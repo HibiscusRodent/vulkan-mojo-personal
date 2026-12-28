@@ -129,9 +129,7 @@ struct DebugReport(Copyable):
             object,
             location,
             message_code,
-            Ptr(to=p_layer_prefix).bitcast[
-                CStringSpan[ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_layer_prefix).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
             Ptr(to=p_message).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
         )
 
