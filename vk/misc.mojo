@@ -93,7 +93,7 @@ struct Version(Hashable, TrivialRegisterPassable, Writable):
 
 
 @fieldwise_init
-struct ListResult[T: Copyable & ImplicitlyDeletable](Copyable):
+struct ListResult[T: Copyable & Deinitable](Copyable):
     var list: List[Self.T]
     var result: Result
 
