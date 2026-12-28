@@ -8,7 +8,7 @@ version = "0.1.0"
 [tasks]
 bindgen = "python3 bindgen.py"
 compile = "mojo precompile vk -o vk.mojoc"
-build = {depends-on = ["bindgen", "compile"]}
+# build = {depends-on = ["bindgen", "compile"]}
 
 [dependencies]
 mojo = ">=1.4.0.dev2026122705,<2"
