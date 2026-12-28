@@ -13749,7 +13749,9 @@ struct HostImageCopyFlags(
     def is_superset(self, other: HostImageCopyFlags) -> Bool:
         return self & other == other
 
-    comptime unsafe_memcpy = Self(value=HostImageCopyFlagBits.unsafe_memcpy.value())
+    comptime unsafe_memcpy = Self(
+        value=HostImageCopyFlagBits.unsafe_memcpy.value()
+    )
 
 
 struct HostImageCopyFlagBits(Hashable, TrivialRegisterPassable, Writable):

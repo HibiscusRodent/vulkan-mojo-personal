@@ -2131,7 +2131,9 @@ struct StructureType(Equatable, Hashable, TrivialRegisterPassable, Writable):
     comptime COPY_MEMORY_TO_IMAGE_INFO = StructureType(value=1000270005)
     comptime HOST_IMAGE_LAYOUT_TRANSITION_INFO = StructureType(value=1000270006)
     comptime COPY_IMAGE_TO_IMAGE_INFO = StructureType(value=1000270007)
-    comptime SUBRESOURCE_HOST_unsafe_memcpy_SIZE = StructureType(value=1000270008)
+    comptime SUBRESOURCE_HOST_unsafe_memcpy_SIZE = StructureType(
+        value=1000270008
+    )
     comptime HOST_IMAGE_COPY_DEVICE_PERFORMANCE_QUERY = StructureType(
         value=1000270009
     )
