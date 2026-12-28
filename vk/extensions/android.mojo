@@ -19,7 +19,8 @@ struct ExternalMemoryAndroidHardwareBuffer(Copyable):
             MemoryGetAndroidHardwareBufferInfoANDROID, ImmUntrackedOrigin
         ],
         p_buffer: Ptr[
-            Ptr[AHardwareBuffer, MutUnsafeUntrackedOrigin], MutUnsafeUntrackedOrigin
+            Ptr[AHardwareBuffer, MutUnsafeUntrackedOrigin],
+            MutUnsafeUntrackedOrigin,
         ],
     ) thin abi("C") -> Result
 

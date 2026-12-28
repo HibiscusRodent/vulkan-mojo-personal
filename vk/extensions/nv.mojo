@@ -305,7 +305,9 @@ struct RayTracing(Copyable):
         p_info: Ptr[
             AccelerationStructureMemoryRequirementsInfoNV, ImmUntrackedOrigin
         ],
-        p_memory_requirements: Ptr[MemoryRequirements2KHR, MutUnsafeUntrackedOrigin],
+        p_memory_requirements: Ptr[
+            MemoryRequirements2KHR, MutUnsafeUntrackedOrigin
+        ],
     ) thin abi("C")
     var _bind_acceleration_structure_memory: def(
         device: Device,
@@ -955,12 +957,16 @@ struct DeviceDiagnosticCheckpoints(Copyable):
     var _get_queue_checkpoint_data: def(
         queue: Queue,
         p_checkpoint_data_count: Ptr[UInt32, MutUnsafeUntrackedOrigin],
-        p_checkpoint_data: Optional[Ptr[CheckpointDataNV, MutUnsafeUntrackedOrigin]],
+        p_checkpoint_data: Optional[
+            Ptr[CheckpointDataNV, MutUnsafeUntrackedOrigin]
+        ],
     ) thin abi("C")
     var _get_queue_checkpoint_data_2: def(
         queue: Queue,
         p_checkpoint_data_count: Ptr[UInt32, MutUnsafeUntrackedOrigin],
-        p_checkpoint_data: Optional[Ptr[CheckpointData2NV, MutUnsafeUntrackedOrigin]],
+        p_checkpoint_data: Optional[
+            Ptr[CheckpointData2NV, MutUnsafeUntrackedOrigin]
+        ],
     ) thin abi("C")
 
     def __init__[
@@ -1163,7 +1169,9 @@ struct CooperativeMatrix(Copyable):
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_properties).unsafe_bitcast[
-                Optional[Ptr[CooperativeMatrixPropertiesNV, MutUnsafeUntrackedOrigin]]
+                Optional[
+                    Ptr[CooperativeMatrixPropertiesNV, MutUnsafeUntrackedOrigin]
+                ]
             ]()[],
         )
 
@@ -1264,7 +1272,8 @@ struct CoverageReductionMode(Copyable):
             Ptr(to=p_combinations).unsafe_bitcast[
                 Optional[
                     Ptr[
-                        FramebufferMixedSamplesCombinationNV, MutUnsafeUntrackedOrigin
+                        FramebufferMixedSamplesCombinationNV,
+                        MutUnsafeUntrackedOrigin,
                     ]
                 ]
             ]()[],
@@ -1290,7 +1299,8 @@ struct CoverageReductionMode(Copyable):
                 .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
                 Optional[
                     Ptr[
-                        FramebufferMixedSamplesCombinationNV, MutUnsafeUntrackedOrigin
+                        FramebufferMixedSamplesCombinationNV,
+                        MutUnsafeUntrackedOrigin,
                     ]
                 ](),
             )
@@ -1301,7 +1311,9 @@ struct CoverageReductionMode(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -1314,7 +1326,9 @@ struct DeviceGeneratedCommands(Copyable):
         p_info: Ptr[
             GeneratedCommandsMemoryRequirementsInfoNV, ImmUntrackedOrigin
         ],
-        p_memory_requirements: Ptr[MemoryRequirements2, MutUnsafeUntrackedOrigin],
+        p_memory_requirements: Ptr[
+            MemoryRequirements2, MutUnsafeUntrackedOrigin
+        ],
     ) thin abi("C")
     var _cmd_preprocess_generated_commands: def(
         command_buffer: CommandBuffer,
@@ -2077,7 +2091,9 @@ struct DeviceGeneratedCommandsCompute(Copyable):
     var _get_pipeline_indirect_memory_requirements: def(
         device: Device,
         p_create_info: Ptr[ComputePipelineCreateInfo, ImmUntrackedOrigin],
-        p_memory_requirements: Ptr[MemoryRequirements2, MutUnsafeUntrackedOrigin],
+        p_memory_requirements: Ptr[
+            MemoryRequirements2, MutUnsafeUntrackedOrigin
+        ],
     ) thin abi("C")
     var _cmd_update_pipeline_indirect_buffer: def(
         command_buffer: CommandBuffer,
@@ -2284,7 +2300,10 @@ struct OpticalFlow(Copyable):
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_image_format_properties).unsafe_bitcast[
                 Optional[
-                    Ptr[OpticalFlowImageFormatPropertiesNV, MutUnsafeUntrackedOrigin]
+                    Ptr[
+                        OpticalFlowImageFormatPropertiesNV,
+                        MutUnsafeUntrackedOrigin,
+                    ]
                 ]
             ]()[],
         )
@@ -2313,7 +2332,10 @@ struct OpticalFlow(Copyable):
                 .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
                 Optional[
-                    Ptr[OpticalFlowImageFormatPropertiesNV, MutUnsafeUntrackedOrigin]
+                    Ptr[
+                        OpticalFlowImageFormatPropertiesNV,
+                        MutUnsafeUntrackedOrigin,
+                    ]
                 ](),
             )
             if result == Result.SUCCESS:
@@ -2326,7 +2348,9 @@ struct OpticalFlow(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -2493,7 +2517,9 @@ struct CooperativeVector(Copyable):
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_properties).unsafe_bitcast[
-                Optional[Ptr[CooperativeVectorPropertiesNV, MutUnsafeUntrackedOrigin]]
+                Optional[
+                    Ptr[CooperativeVectorPropertiesNV, MutUnsafeUntrackedOrigin]
+                ]
             ]()[],
         )
 
@@ -2590,7 +2616,9 @@ struct LowLatency2(Copyable):
     var _get_latency_timings: def(
         device: Device,
         swapchain: SwapchainKHR,
-        p_latency_marker_info: Ptr[GetLatencyMarkerInfoNV, MutUnsafeUntrackedOrigin],
+        p_latency_marker_info: Ptr[
+            GetLatencyMarkerInfoNV, MutUnsafeUntrackedOrigin
+        ],
     ) thin abi("C")
     var _queue_notify_out_of_band: def(
         queue: Queue,
@@ -3120,7 +3148,9 @@ struct CooperativeMatrix2(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)

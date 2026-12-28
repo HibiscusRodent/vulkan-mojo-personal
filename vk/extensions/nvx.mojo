@@ -190,7 +190,9 @@ struct ImageViewHandle(Copyable):
     var _get_image_view_address: def(
         device: Device,
         image_view: ImageView,
-        p_properties: Ptr[ImageViewAddressPropertiesNVX, MutUnsafeUntrackedOrigin],
+        p_properties: Ptr[
+            ImageViewAddressPropertiesNVX, MutUnsafeUntrackedOrigin
+        ],
     ) thin abi("C") -> Result
     var _get_device_combined_image_sampler_index: def(
         device: Device, image_view_index: UInt64, sampler_index: UInt64

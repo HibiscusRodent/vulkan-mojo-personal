@@ -32,7 +32,9 @@ struct PerformanceQuery(Copyable):
         p_acquire_info: Ptr[
             PerformanceConfigurationAcquireInfoINTEL, ImmUntrackedOrigin
         ],
-        p_configuration: Ptr[PerformanceConfigurationINTEL, MutUnsafeUntrackedOrigin],
+        p_configuration: Ptr[
+            PerformanceConfigurationINTEL, MutUnsafeUntrackedOrigin
+        ],
     ) thin abi("C") -> Result
     var _release_performance_configuration: def(
         device: Device, configuration: PerformanceConfigurationINTEL

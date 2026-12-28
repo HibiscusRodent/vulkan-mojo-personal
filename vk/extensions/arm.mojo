@@ -31,7 +31,9 @@ struct Tensors(Copyable):
     var _get_tensor_memory_requirements: def(
         device: Device,
         p_info: Ptr[TensorMemoryRequirementsInfoARM, ImmUntrackedOrigin],
-        p_memory_requirements: Ptr[MemoryRequirements2, MutUnsafeUntrackedOrigin],
+        p_memory_requirements: Ptr[
+            MemoryRequirements2, MutUnsafeUntrackedOrigin
+        ],
     ) thin abi("C")
     var _bind_tensor_memory: def(
         device: Device,
@@ -41,7 +43,9 @@ struct Tensors(Copyable):
     var _get_device_tensor_memory_requirements: def(
         device: Device,
         p_info: Ptr[DeviceTensorMemoryRequirementsARM, ImmUntrackedOrigin],
-        p_memory_requirements: Ptr[MemoryRequirements2, MutUnsafeUntrackedOrigin],
+        p_memory_requirements: Ptr[
+            MemoryRequirements2, MutUnsafeUntrackedOrigin
+        ],
     ) thin abi("C")
     var _cmd_copy_tensor: def(
         command_buffer: CommandBuffer,
@@ -426,7 +430,9 @@ struct DataGraph(Copyable):
             DataGraphPipelineSessionMemoryRequirementsInfoARM,
             ImmUntrackedOrigin,
         ],
-        p_memory_requirements: Ptr[MemoryRequirements2, MutUnsafeUntrackedOrigin],
+        p_memory_requirements: Ptr[
+            MemoryRequirements2, MutUnsafeUntrackedOrigin
+        ],
     ) thin abi("C")
     var _bind_data_graph_pipeline_session_memory: def(
         device: Device,
@@ -739,7 +745,9 @@ struct DataGraph(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -855,7 +863,9 @@ struct DataGraph(Copyable):
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_properties).unsafe_bitcast[
-                Optional[Ptr[DataGraphPipelinePropertyARM, MutUnsafeUntrackedOrigin]]
+                Optional[
+                    Ptr[DataGraphPipelinePropertyARM, MutUnsafeUntrackedOrigin]
+                ]
             ]()[],
         )
 
@@ -894,7 +904,9 @@ struct DataGraph(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -921,7 +933,10 @@ struct DataGraph(Copyable):
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             properties_count,
             Ptr(to=p_properties).unsafe_bitcast[
-                Ptr[DataGraphPipelinePropertyQueryResultARM, MutUnsafeUntrackedOrigin]
+                Ptr[
+                    DataGraphPipelinePropertyQueryResultARM,
+                    MutUnsafeUntrackedOrigin,
+                ]
             ]()[],
         )
 
@@ -951,7 +966,10 @@ struct DataGraph(Copyable):
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_queue_family_data_graph_properties).unsafe_bitcast[
                 Optional[
-                    Ptr[QueueFamilyDataGraphPropertiesARM, MutUnsafeUntrackedOrigin]
+                    Ptr[
+                        QueueFamilyDataGraphPropertiesARM,
+                        MutUnsafeUntrackedOrigin,
+                    ]
                 ]
             ]()[],
         )
@@ -992,7 +1010,9 @@ struct DataGraph(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -1026,7 +1046,9 @@ struct PerformanceCountersByRegion(Copyable):
         physical_device: PhysicalDevice,
         queue_family_index: UInt32,
         p_counter_count: Ptr[UInt32, MutUnsafeUntrackedOrigin],
-        p_counters: Optional[Ptr[PerformanceCounterARM, MutUnsafeUntrackedOrigin]],
+        p_counters: Optional[
+            Ptr[PerformanceCounterARM, MutUnsafeUntrackedOrigin]
+        ],
         p_counter_descriptions: Optional[
             Ptr[PerformanceCounterDescriptionARM, MutUnsafeUntrackedOrigin]
         ],
@@ -1086,7 +1108,10 @@ struct PerformanceCountersByRegion(Copyable):
             ]()[],
             Ptr(to=p_counter_descriptions).unsafe_bitcast[
                 Optional[
-                    Ptr[PerformanceCounterDescriptionARM, MutUnsafeUntrackedOrigin]
+                    Ptr[
+                        PerformanceCounterDescriptionARM,
+                        MutUnsafeUntrackedOrigin,
+                    ]
                 ]
             ]()[],
         )

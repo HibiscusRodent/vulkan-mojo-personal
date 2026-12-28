@@ -84,7 +84,9 @@ struct DisplayTiming(Copyable):
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_presentation_timings).unsafe_bitcast[
-                Optional[Ptr[PastPresentationTimingGOOGLE, MutUnsafeUntrackedOrigin]]
+                Optional[
+                    Ptr[PastPresentationTimingGOOGLE, MutUnsafeUntrackedOrigin]
+                ]
             ]()[],
         )
 
@@ -119,7 +121,9 @@ struct DisplayTiming(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)

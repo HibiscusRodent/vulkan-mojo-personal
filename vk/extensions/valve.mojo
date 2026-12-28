@@ -18,7 +18,9 @@ struct DescriptorSetHostMapping(Copyable):
     var _get_descriptor_set_host_mapping: def(
         device: Device,
         descriptor_set: DescriptorSet,
-        pp_data: Ptr[Ptr[NoneType, MutUnsafeUntrackedOrigin], MutUnsafeUntrackedOrigin],
+        pp_data: Ptr[
+            Ptr[NoneType, MutUnsafeUntrackedOrigin], MutUnsafeUntrackedOrigin
+        ],
     ) thin abi("C")
 
     def __init__[

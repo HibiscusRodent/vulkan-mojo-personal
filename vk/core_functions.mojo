@@ -108,7 +108,9 @@ struct GlobalFunctionsV1_0(GlobalFunctions, Movable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -156,7 +158,9 @@ struct GlobalFunctionsV1_0(GlobalFunctions, Movable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -258,7 +262,9 @@ struct GlobalFunctionsV1_1(GlobalFunctions, Movable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -306,7 +312,9 @@ struct GlobalFunctionsV1_1(GlobalFunctions, Movable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -419,7 +427,9 @@ struct GlobalFunctionsV1_2(GlobalFunctions, Movable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -467,7 +477,9 @@ struct GlobalFunctionsV1_2(GlobalFunctions, Movable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -580,7 +592,9 @@ struct GlobalFunctionsV1_3(GlobalFunctions, Movable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -628,7 +642,9 @@ struct GlobalFunctionsV1_3(GlobalFunctions, Movable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -741,7 +757,9 @@ struct GlobalFunctionsV1_4(GlobalFunctions, Movable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -789,7 +807,9 @@ struct GlobalFunctionsV1_4(GlobalFunctions, Movable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -883,7 +903,9 @@ struct InstanceFunctionsV1_0(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -1134,7 +1156,9 @@ struct InstanceFunctionsV1_0(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -1186,7 +1210,9 @@ struct InstanceFunctionsV1_0(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -1221,7 +1247,9 @@ struct InstanceFunctionsV1_0(Copyable):
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_properties).unsafe_bitcast[
-                Optional[Ptr[SparseImageFormatProperties, MutUnsafeUntrackedOrigin]]
+                Optional[
+                    Ptr[SparseImageFormatProperties, MutUnsafeUntrackedOrigin]
+                ]
             ]()[],
         )
 
@@ -1252,7 +1280,9 @@ struct InstanceFunctionsV1_0(Copyable):
             Ptr(to=count)
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-            Optional[Ptr[SparseImageFormatProperties, MutUnsafeUntrackedOrigin]](),
+            Optional[
+                Ptr[SparseImageFormatProperties, MutUnsafeUntrackedOrigin]
+            ](),
         )
         list.reserve(Int(count))
         self._v1_0.get_physical_device_sparse_image_format_properties(
@@ -1350,7 +1380,9 @@ struct InstanceFunctionsV1_1(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -1601,7 +1633,9 @@ struct InstanceFunctionsV1_1(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -1653,7 +1687,9 @@ struct InstanceFunctionsV1_1(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -1688,7 +1724,9 @@ struct InstanceFunctionsV1_1(Copyable):
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_properties).unsafe_bitcast[
-                Optional[Ptr[SparseImageFormatProperties, MutUnsafeUntrackedOrigin]]
+                Optional[
+                    Ptr[SparseImageFormatProperties, MutUnsafeUntrackedOrigin]
+                ]
             ]()[],
         )
 
@@ -1719,7 +1757,9 @@ struct InstanceFunctionsV1_1(Copyable):
             Ptr(to=count)
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-            Optional[Ptr[SparseImageFormatProperties, MutUnsafeUntrackedOrigin]](),
+            Optional[
+                Ptr[SparseImageFormatProperties, MutUnsafeUntrackedOrigin]
+            ](),
         )
         list.reserve(Int(count))
         self._v1_0.get_physical_device_sparse_image_format_properties(
@@ -1760,7 +1800,9 @@ struct InstanceFunctionsV1_1(Copyable):
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_physical_device_group_properties).unsafe_bitcast[
-                Optional[Ptr[PhysicalDeviceGroupProperties, MutUnsafeUntrackedOrigin]]
+                Optional[
+                    Ptr[PhysicalDeviceGroupProperties, MutUnsafeUntrackedOrigin]
+                ]
             ]()[],
         )
 
@@ -1791,7 +1833,9 @@ struct InstanceFunctionsV1_1(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -1957,7 +2001,9 @@ struct InstanceFunctionsV1_1(Copyable):
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_properties).unsafe_bitcast[
-                Optional[Ptr[SparseImageFormatProperties2, MutUnsafeUntrackedOrigin]]
+                Optional[
+                    Ptr[SparseImageFormatProperties2, MutUnsafeUntrackedOrigin]
+                ]
             ]()[],
         )
 
@@ -1982,7 +2028,9 @@ struct InstanceFunctionsV1_1(Copyable):
             Ptr(to=count)
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-            Optional[Ptr[SparseImageFormatProperties2, MutUnsafeUntrackedOrigin]](),
+            Optional[
+                Ptr[SparseImageFormatProperties2, MutUnsafeUntrackedOrigin]
+            ](),
         )
         list.reserve(Int(count))
         self._v1_1.get_physical_device_sparse_image_format_properties_2(
@@ -2138,7 +2186,9 @@ struct InstanceFunctionsV1_2(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -2389,7 +2439,9 @@ struct InstanceFunctionsV1_2(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -2441,7 +2493,9 @@ struct InstanceFunctionsV1_2(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -2476,7 +2530,9 @@ struct InstanceFunctionsV1_2(Copyable):
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_properties).unsafe_bitcast[
-                Optional[Ptr[SparseImageFormatProperties, MutUnsafeUntrackedOrigin]]
+                Optional[
+                    Ptr[SparseImageFormatProperties, MutUnsafeUntrackedOrigin]
+                ]
             ]()[],
         )
 
@@ -2507,7 +2563,9 @@ struct InstanceFunctionsV1_2(Copyable):
             Ptr(to=count)
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-            Optional[Ptr[SparseImageFormatProperties, MutUnsafeUntrackedOrigin]](),
+            Optional[
+                Ptr[SparseImageFormatProperties, MutUnsafeUntrackedOrigin]
+            ](),
         )
         list.reserve(Int(count))
         self._v1_0.get_physical_device_sparse_image_format_properties(
@@ -2548,7 +2606,9 @@ struct InstanceFunctionsV1_2(Copyable):
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_physical_device_group_properties).unsafe_bitcast[
-                Optional[Ptr[PhysicalDeviceGroupProperties, MutUnsafeUntrackedOrigin]]
+                Optional[
+                    Ptr[PhysicalDeviceGroupProperties, MutUnsafeUntrackedOrigin]
+                ]
             ]()[],
         )
 
@@ -2579,7 +2639,9 @@ struct InstanceFunctionsV1_2(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -2745,7 +2807,9 @@ struct InstanceFunctionsV1_2(Copyable):
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_properties).unsafe_bitcast[
-                Optional[Ptr[SparseImageFormatProperties2, MutUnsafeUntrackedOrigin]]
+                Optional[
+                    Ptr[SparseImageFormatProperties2, MutUnsafeUntrackedOrigin]
+                ]
             ]()[],
         )
 
@@ -2770,7 +2834,9 @@ struct InstanceFunctionsV1_2(Copyable):
             Ptr(to=count)
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-            Optional[Ptr[SparseImageFormatProperties2, MutUnsafeUntrackedOrigin]](),
+            Optional[
+                Ptr[SparseImageFormatProperties2, MutUnsafeUntrackedOrigin]
+            ](),
         )
         list.reserve(Int(count))
         self._v1_1.get_physical_device_sparse_image_format_properties_2(
@@ -2928,7 +2994,9 @@ struct InstanceFunctionsV1_3(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -3179,7 +3247,9 @@ struct InstanceFunctionsV1_3(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -3231,7 +3301,9 @@ struct InstanceFunctionsV1_3(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -3266,7 +3338,9 @@ struct InstanceFunctionsV1_3(Copyable):
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_properties).unsafe_bitcast[
-                Optional[Ptr[SparseImageFormatProperties, MutUnsafeUntrackedOrigin]]
+                Optional[
+                    Ptr[SparseImageFormatProperties, MutUnsafeUntrackedOrigin]
+                ]
             ]()[],
         )
 
@@ -3297,7 +3371,9 @@ struct InstanceFunctionsV1_3(Copyable):
             Ptr(to=count)
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-            Optional[Ptr[SparseImageFormatProperties, MutUnsafeUntrackedOrigin]](),
+            Optional[
+                Ptr[SparseImageFormatProperties, MutUnsafeUntrackedOrigin]
+            ](),
         )
         list.reserve(Int(count))
         self._v1_0.get_physical_device_sparse_image_format_properties(
@@ -3338,7 +3414,9 @@ struct InstanceFunctionsV1_3(Copyable):
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_physical_device_group_properties).unsafe_bitcast[
-                Optional[Ptr[PhysicalDeviceGroupProperties, MutUnsafeUntrackedOrigin]]
+                Optional[
+                    Ptr[PhysicalDeviceGroupProperties, MutUnsafeUntrackedOrigin]
+                ]
             ]()[],
         )
 
@@ -3369,7 +3447,9 @@ struct InstanceFunctionsV1_3(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -3535,7 +3615,9 @@ struct InstanceFunctionsV1_3(Copyable):
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_properties).unsafe_bitcast[
-                Optional[Ptr[SparseImageFormatProperties2, MutUnsafeUntrackedOrigin]]
+                Optional[
+                    Ptr[SparseImageFormatProperties2, MutUnsafeUntrackedOrigin]
+                ]
             ]()[],
         )
 
@@ -3560,7 +3642,9 @@ struct InstanceFunctionsV1_3(Copyable):
             Ptr(to=count)
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-            Optional[Ptr[SparseImageFormatProperties2, MutUnsafeUntrackedOrigin]](),
+            Optional[
+                Ptr[SparseImageFormatProperties2, MutUnsafeUntrackedOrigin]
+            ](),
         )
         list.reserve(Int(count))
         self._v1_1.get_physical_device_sparse_image_format_properties_2(
@@ -3656,7 +3740,9 @@ struct InstanceFunctionsV1_3(Copyable):
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_tool_properties).unsafe_bitcast[
-                Optional[Ptr[PhysicalDeviceToolProperties, MutUnsafeUntrackedOrigin]]
+                Optional[
+                    Ptr[PhysicalDeviceToolProperties, MutUnsafeUntrackedOrigin]
+                ]
             ]()[],
         )
 
@@ -3689,7 +3775,9 @@ struct InstanceFunctionsV1_3(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -3776,7 +3864,9 @@ struct InstanceFunctionsV1_4(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -4027,7 +4117,9 @@ struct InstanceFunctionsV1_4(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -4079,7 +4171,9 @@ struct InstanceFunctionsV1_4(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -4114,7 +4208,9 @@ struct InstanceFunctionsV1_4(Copyable):
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_properties).unsafe_bitcast[
-                Optional[Ptr[SparseImageFormatProperties, MutUnsafeUntrackedOrigin]]
+                Optional[
+                    Ptr[SparseImageFormatProperties, MutUnsafeUntrackedOrigin]
+                ]
             ]()[],
         )
 
@@ -4145,7 +4241,9 @@ struct InstanceFunctionsV1_4(Copyable):
             Ptr(to=count)
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-            Optional[Ptr[SparseImageFormatProperties, MutUnsafeUntrackedOrigin]](),
+            Optional[
+                Ptr[SparseImageFormatProperties, MutUnsafeUntrackedOrigin]
+            ](),
         )
         list.reserve(Int(count))
         self._v1_0.get_physical_device_sparse_image_format_properties(
@@ -4186,7 +4284,9 @@ struct InstanceFunctionsV1_4(Copyable):
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_physical_device_group_properties).unsafe_bitcast[
-                Optional[Ptr[PhysicalDeviceGroupProperties, MutUnsafeUntrackedOrigin]]
+                Optional[
+                    Ptr[PhysicalDeviceGroupProperties, MutUnsafeUntrackedOrigin]
+                ]
             ]()[],
         )
 
@@ -4217,7 +4317,9 @@ struct InstanceFunctionsV1_4(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -4383,7 +4485,9 @@ struct InstanceFunctionsV1_4(Copyable):
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_properties).unsafe_bitcast[
-                Optional[Ptr[SparseImageFormatProperties2, MutUnsafeUntrackedOrigin]]
+                Optional[
+                    Ptr[SparseImageFormatProperties2, MutUnsafeUntrackedOrigin]
+                ]
             ]()[],
         )
 
@@ -4408,7 +4512,9 @@ struct InstanceFunctionsV1_4(Copyable):
             Ptr(to=count)
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-            Optional[Ptr[SparseImageFormatProperties2, MutUnsafeUntrackedOrigin]](),
+            Optional[
+                Ptr[SparseImageFormatProperties2, MutUnsafeUntrackedOrigin]
+            ](),
         )
         list.reserve(Int(count))
         self._v1_1.get_physical_device_sparse_image_format_properties_2(
@@ -4504,7 +4610,9 @@ struct InstanceFunctionsV1_4(Copyable):
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_tool_properties).unsafe_bitcast[
-                Optional[Ptr[PhysicalDeviceToolProperties, MutUnsafeUntrackedOrigin]]
+                Optional[
+                    Ptr[PhysicalDeviceToolProperties, MutUnsafeUntrackedOrigin]
+                ]
             ]()[],
         )
 
@@ -4537,7 +4645,9 @@ struct InstanceFunctionsV1_4(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -4869,7 +4979,9 @@ struct DeviceFunctionsV1_0(Copyable):
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_sparse_memory_requirements).unsafe_bitcast[
-                Optional[Ptr[SparseImageMemoryRequirements, MutUnsafeUntrackedOrigin]]
+                Optional[
+                    Ptr[SparseImageMemoryRequirements, MutUnsafeUntrackedOrigin]
+                ]
             ]()[],
         )
 
@@ -4890,7 +5002,9 @@ struct DeviceFunctionsV1_0(Copyable):
             Ptr(to=count)
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-            Optional[Ptr[SparseImageMemoryRequirements, MutUnsafeUntrackedOrigin]](),
+            Optional[
+                Ptr[SparseImageMemoryRequirements, MutUnsafeUntrackedOrigin]
+            ](),
         )
         list.reserve(Int(count))
         self._v1_0.get_image_sparse_memory_requirements(
@@ -7397,7 +7511,9 @@ struct DeviceFunctionsV1_1(Copyable):
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_sparse_memory_requirements).unsafe_bitcast[
-                Optional[Ptr[SparseImageMemoryRequirements, MutUnsafeUntrackedOrigin]]
+                Optional[
+                    Ptr[SparseImageMemoryRequirements, MutUnsafeUntrackedOrigin]
+                ]
             ]()[],
         )
 
@@ -7418,7 +7534,9 @@ struct DeviceFunctionsV1_1(Copyable):
             Ptr(to=count)
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-            Optional[Ptr[SparseImageMemoryRequirements, MutUnsafeUntrackedOrigin]](),
+            Optional[
+                Ptr[SparseImageMemoryRequirements, MutUnsafeUntrackedOrigin]
+            ](),
         )
         list.reserve(Int(count))
         self._v1_0.get_image_sparse_memory_requirements(
@@ -9735,7 +9853,9 @@ struct DeviceFunctionsV1_1(Copyable):
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_sparse_memory_requirements).unsafe_bitcast[
                 Optional[
-                    Ptr[SparseImageMemoryRequirements2, MutUnsafeUntrackedOrigin]
+                    Ptr[
+                        SparseImageMemoryRequirements2, MutUnsafeUntrackedOrigin
+                    ]
                 ]
             ]()[],
         )
@@ -9759,7 +9879,9 @@ struct DeviceFunctionsV1_1(Copyable):
             Ptr(to=count)
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-            Optional[Ptr[SparseImageMemoryRequirements2, MutUnsafeUntrackedOrigin]](),
+            Optional[
+                Ptr[SparseImageMemoryRequirements2, MutUnsafeUntrackedOrigin]
+            ](),
         )
         list.reserve(Int(count))
         self._v1_1.get_image_sparse_memory_requirements_2(
@@ -10293,7 +10415,9 @@ struct DeviceFunctionsV1_2(Copyable):
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_sparse_memory_requirements).unsafe_bitcast[
-                Optional[Ptr[SparseImageMemoryRequirements, MutUnsafeUntrackedOrigin]]
+                Optional[
+                    Ptr[SparseImageMemoryRequirements, MutUnsafeUntrackedOrigin]
+                ]
             ]()[],
         )
 
@@ -10314,7 +10438,9 @@ struct DeviceFunctionsV1_2(Copyable):
             Ptr(to=count)
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-            Optional[Ptr[SparseImageMemoryRequirements, MutUnsafeUntrackedOrigin]](),
+            Optional[
+                Ptr[SparseImageMemoryRequirements, MutUnsafeUntrackedOrigin]
+            ](),
         )
         list.reserve(Int(count))
         self._v1_0.get_image_sparse_memory_requirements(
@@ -12631,7 +12757,9 @@ struct DeviceFunctionsV1_2(Copyable):
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_sparse_memory_requirements).unsafe_bitcast[
                 Optional[
-                    Ptr[SparseImageMemoryRequirements2, MutUnsafeUntrackedOrigin]
+                    Ptr[
+                        SparseImageMemoryRequirements2, MutUnsafeUntrackedOrigin
+                    ]
                 ]
             ]()[],
         )
@@ -12655,7 +12783,9 @@ struct DeviceFunctionsV1_2(Copyable):
             Ptr(to=count)
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-            Optional[Ptr[SparseImageMemoryRequirements2, MutUnsafeUntrackedOrigin]](),
+            Optional[
+                Ptr[SparseImageMemoryRequirements2, MutUnsafeUntrackedOrigin]
+            ](),
         )
         list.reserve(Int(count))
         self._v1_1.get_image_sparse_memory_requirements_2(
@@ -13420,7 +13550,9 @@ struct DeviceFunctionsV1_3(Copyable):
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_sparse_memory_requirements).unsafe_bitcast[
-                Optional[Ptr[SparseImageMemoryRequirements, MutUnsafeUntrackedOrigin]]
+                Optional[
+                    Ptr[SparseImageMemoryRequirements, MutUnsafeUntrackedOrigin]
+                ]
             ]()[],
         )
 
@@ -13441,7 +13573,9 @@ struct DeviceFunctionsV1_3(Copyable):
             Ptr(to=count)
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-            Optional[Ptr[SparseImageMemoryRequirements, MutUnsafeUntrackedOrigin]](),
+            Optional[
+                Ptr[SparseImageMemoryRequirements, MutUnsafeUntrackedOrigin]
+            ](),
         )
         list.reserve(Int(count))
         self._v1_0.get_image_sparse_memory_requirements(
@@ -15758,7 +15892,9 @@ struct DeviceFunctionsV1_3(Copyable):
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_sparse_memory_requirements).unsafe_bitcast[
                 Optional[
-                    Ptr[SparseImageMemoryRequirements2, MutUnsafeUntrackedOrigin]
+                    Ptr[
+                        SparseImageMemoryRequirements2, MutUnsafeUntrackedOrigin
+                    ]
                 ]
             ]()[],
         )
@@ -15782,7 +15918,9 @@ struct DeviceFunctionsV1_3(Copyable):
             Ptr(to=count)
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-            Optional[Ptr[SparseImageMemoryRequirements2, MutUnsafeUntrackedOrigin]](),
+            Optional[
+                Ptr[SparseImageMemoryRequirements2, MutUnsafeUntrackedOrigin]
+            ](),
         )
         list.reserve(Int(count))
         self._v1_1.get_image_sparse_memory_requirements_2(
@@ -16477,7 +16615,9 @@ struct DeviceFunctionsV1_3(Copyable):
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_sparse_memory_requirements).unsafe_bitcast[
                 Optional[
-                    Ptr[SparseImageMemoryRequirements2, MutUnsafeUntrackedOrigin]
+                    Ptr[
+                        SparseImageMemoryRequirements2, MutUnsafeUntrackedOrigin
+                    ]
                 ]
             ]()[],
         )
@@ -16501,7 +16641,9 @@ struct DeviceFunctionsV1_3(Copyable):
             Ptr(to=count)
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-            Optional[Ptr[SparseImageMemoryRequirements2, MutUnsafeUntrackedOrigin]](),
+            Optional[
+                Ptr[SparseImageMemoryRequirements2, MutUnsafeUntrackedOrigin]
+            ](),
         )
         list.reserve(Int(count))
         self._v1_3.get_device_image_sparse_memory_requirements(
@@ -17174,7 +17316,9 @@ struct DeviceFunctionsV1_4(Copyable):
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_sparse_memory_requirements).unsafe_bitcast[
-                Optional[Ptr[SparseImageMemoryRequirements, MutUnsafeUntrackedOrigin]]
+                Optional[
+                    Ptr[SparseImageMemoryRequirements, MutUnsafeUntrackedOrigin]
+                ]
             ]()[],
         )
 
@@ -17195,7 +17339,9 @@ struct DeviceFunctionsV1_4(Copyable):
             Ptr(to=count)
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-            Optional[Ptr[SparseImageMemoryRequirements, MutUnsafeUntrackedOrigin]](),
+            Optional[
+                Ptr[SparseImageMemoryRequirements, MutUnsafeUntrackedOrigin]
+            ](),
         )
         list.reserve(Int(count))
         self._v1_0.get_image_sparse_memory_requirements(
@@ -19512,7 +19658,9 @@ struct DeviceFunctionsV1_4(Copyable):
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_sparse_memory_requirements).unsafe_bitcast[
                 Optional[
-                    Ptr[SparseImageMemoryRequirements2, MutUnsafeUntrackedOrigin]
+                    Ptr[
+                        SparseImageMemoryRequirements2, MutUnsafeUntrackedOrigin
+                    ]
                 ]
             ]()[],
         )
@@ -19536,7 +19684,9 @@ struct DeviceFunctionsV1_4(Copyable):
             Ptr(to=count)
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-            Optional[Ptr[SparseImageMemoryRequirements2, MutUnsafeUntrackedOrigin]](),
+            Optional[
+                Ptr[SparseImageMemoryRequirements2, MutUnsafeUntrackedOrigin]
+            ](),
         )
         list.reserve(Int(count))
         self._v1_1.get_image_sparse_memory_requirements_2(
@@ -20231,7 +20381,9 @@ struct DeviceFunctionsV1_4(Copyable):
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_sparse_memory_requirements).unsafe_bitcast[
                 Optional[
-                    Ptr[SparseImageMemoryRequirements2, MutUnsafeUntrackedOrigin]
+                    Ptr[
+                        SparseImageMemoryRequirements2, MutUnsafeUntrackedOrigin
+                    ]
                 ]
             ]()[],
         )
@@ -20255,7 +20407,9 @@ struct DeviceFunctionsV1_4(Copyable):
             Ptr(to=count)
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-            Optional[Ptr[SparseImageMemoryRequirements2, MutUnsafeUntrackedOrigin]](),
+            Optional[
+                Ptr[SparseImageMemoryRequirements2, MutUnsafeUntrackedOrigin]
+            ](),
         )
         list.reserve(Int(count))
         self._v1_3.get_device_image_sparse_memory_requirements(
@@ -20941,7 +21095,9 @@ struct GlobalFunctionsAdditionsV1_0(Copyable):
     var enumerate_instance_extension_properties: def(
         p_layer_name: CStringSpan[ImmUntrackedOrigin],
         p_property_count: Ptr[UInt32, MutUnsafeUntrackedOrigin],
-        p_properties: Optional[Ptr[ExtensionProperties, MutUnsafeUntrackedOrigin]],
+        p_properties: Optional[
+            Ptr[ExtensionProperties, MutUnsafeUntrackedOrigin]
+        ],
     ) thin abi("C") -> Result
     var enumerate_instance_layer_properties: def(
         p_property_count: Ptr[UInt32, MutUnsafeUntrackedOrigin],
@@ -21001,7 +21157,9 @@ struct InstanceFunctionsAdditionsV1_0(Copyable):
     var enumerate_physical_devices: def(
         instance: Instance,
         p_physical_device_count: Ptr[UInt32, MutUnsafeUntrackedOrigin],
-        p_physical_devices: Optional[Ptr[PhysicalDevice, MutUnsafeUntrackedOrigin]],
+        p_physical_devices: Optional[
+            Ptr[PhysicalDevice, MutUnsafeUntrackedOrigin]
+        ],
     ) thin abi("C") -> Result
     var get_physical_device_features: def(
         physical_device: PhysicalDevice,
@@ -21053,7 +21211,9 @@ struct InstanceFunctionsAdditionsV1_0(Copyable):
         physical_device: PhysicalDevice,
         p_layer_name: CStringSpan[ImmUntrackedOrigin],
         p_property_count: Ptr[UInt32, MutUnsafeUntrackedOrigin],
-        p_properties: Optional[Ptr[ExtensionProperties, MutUnsafeUntrackedOrigin]],
+        p_properties: Optional[
+            Ptr[ExtensionProperties, MutUnsafeUntrackedOrigin]
+        ],
     ) thin abi("C") -> Result
     var enumerate_device_layer_properties: def(
         physical_device: PhysicalDevice,
@@ -21403,7 +21563,9 @@ struct DeviceFunctionsAdditionsV1_0(Copyable):
         offset: DeviceSize,
         size: DeviceSize,
         flags: MemoryMapFlags,
-        pp_data: Ptr[Ptr[NoneType, MutUnsafeUntrackedOrigin], MutUnsafeUntrackedOrigin],
+        pp_data: Ptr[
+            Ptr[NoneType, MutUnsafeUntrackedOrigin], MutUnsafeUntrackedOrigin
+        ],
     ) thin abi("C") -> Result
     var unmap_memory: def(device: Device, memory: DeviceMemory) thin abi("C")
     var flush_mapped_memory_ranges: def(
@@ -21436,17 +21598,23 @@ struct DeviceFunctionsAdditionsV1_0(Copyable):
     var get_buffer_memory_requirements: def(
         device: Device,
         buffer: Buffer,
-        p_memory_requirements: Ptr[MemoryRequirements, MutUnsafeUntrackedOrigin],
+        p_memory_requirements: Ptr[
+            MemoryRequirements, MutUnsafeUntrackedOrigin
+        ],
     ) thin abi("C")
     var get_image_memory_requirements: def(
         device: Device,
         image: Image,
-        p_memory_requirements: Ptr[MemoryRequirements, MutUnsafeUntrackedOrigin],
+        p_memory_requirements: Ptr[
+            MemoryRequirements, MutUnsafeUntrackedOrigin
+        ],
     ) thin abi("C")
     var get_image_sparse_memory_requirements: def(
         device: Device,
         image: Image,
-        p_sparse_memory_requirement_count: Ptr[UInt32, MutUnsafeUntrackedOrigin],
+        p_sparse_memory_requirement_count: Ptr[
+            UInt32, MutUnsafeUntrackedOrigin
+        ],
         p_sparse_memory_requirements: Optional[
             Ptr[SparseImageMemoryRequirements, MutUnsafeUntrackedOrigin]
         ],
@@ -22642,7 +22810,9 @@ struct DeviceFunctionsAdditionsV1_1(Copyable):
         heap_index: UInt32,
         local_device_index: UInt32,
         remote_device_index: UInt32,
-        p_peer_memory_features: Ptr[PeerMemoryFeatureFlags, MutUnsafeUntrackedOrigin],
+        p_peer_memory_features: Ptr[
+            PeerMemoryFeatureFlags, MutUnsafeUntrackedOrigin
+        ],
     ) thin abi("C")
     var cmd_set_device_mask: def(
         command_buffer: CommandBuffer, device_mask: UInt32
@@ -22650,17 +22820,23 @@ struct DeviceFunctionsAdditionsV1_1(Copyable):
     var get_image_memory_requirements_2: def(
         device: Device,
         p_info: Ptr[ImageMemoryRequirementsInfo2, ImmUntrackedOrigin],
-        p_memory_requirements: Ptr[MemoryRequirements2, MutUnsafeUntrackedOrigin],
+        p_memory_requirements: Ptr[
+            MemoryRequirements2, MutUnsafeUntrackedOrigin
+        ],
     ) thin abi("C")
     var get_buffer_memory_requirements_2: def(
         device: Device,
         p_info: Ptr[BufferMemoryRequirementsInfo2, ImmUntrackedOrigin],
-        p_memory_requirements: Ptr[MemoryRequirements2, MutUnsafeUntrackedOrigin],
+        p_memory_requirements: Ptr[
+            MemoryRequirements2, MutUnsafeUntrackedOrigin
+        ],
     ) thin abi("C")
     var get_image_sparse_memory_requirements_2: def(
         device: Device,
         p_info: Ptr[ImageSparseMemoryRequirementsInfo2, ImmUntrackedOrigin],
-        p_sparse_memory_requirement_count: Ptr[UInt32, MutUnsafeUntrackedOrigin],
+        p_sparse_memory_requirement_count: Ptr[
+            UInt32, MutUnsafeUntrackedOrigin
+        ],
         p_sparse_memory_requirements: Optional[
             Ptr[SparseImageMemoryRequirements2, MutUnsafeUntrackedOrigin]
         ],
@@ -22714,7 +22890,9 @@ struct DeviceFunctionsAdditionsV1_1(Copyable):
             SamplerYcbcrConversionCreateInfo, ImmUntrackedOrigin
         ],
         p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
-        p_ycbcr_conversion: Ptr[SamplerYcbcrConversion, MutUnsafeUntrackedOrigin],
+        p_ycbcr_conversion: Ptr[
+            SamplerYcbcrConversion, MutUnsafeUntrackedOrigin
+        ],
     ) thin abi("C") -> Result
     var destroy_sampler_ycbcr_conversion: def(
         device: Device,
@@ -23028,17 +23206,23 @@ struct DeviceFunctionsAdditionsV1_3(Copyable):
     var get_device_buffer_memory_requirements: def(
         device: Device,
         p_info: Ptr[DeviceBufferMemoryRequirements, ImmUntrackedOrigin],
-        p_memory_requirements: Ptr[MemoryRequirements2, MutUnsafeUntrackedOrigin],
+        p_memory_requirements: Ptr[
+            MemoryRequirements2, MutUnsafeUntrackedOrigin
+        ],
     ) thin abi("C")
     var get_device_image_memory_requirements: def(
         device: Device,
         p_info: Ptr[DeviceImageMemoryRequirements, ImmUntrackedOrigin],
-        p_memory_requirements: Ptr[MemoryRequirements2, MutUnsafeUntrackedOrigin],
+        p_memory_requirements: Ptr[
+            MemoryRequirements2, MutUnsafeUntrackedOrigin
+        ],
     ) thin abi("C")
     var get_device_image_sparse_memory_requirements: def(
         device: Device,
         p_info: Ptr[DeviceImageMemoryRequirements, ImmUntrackedOrigin],
-        p_sparse_memory_requirement_count: Ptr[UInt32, MutUnsafeUntrackedOrigin],
+        p_sparse_memory_requirement_count: Ptr[
+            UInt32, MutUnsafeUntrackedOrigin
+        ],
         p_sparse_memory_requirements: Optional[
             Ptr[SparseImageMemoryRequirements2, MutUnsafeUntrackedOrigin]
         ],
@@ -23327,7 +23511,9 @@ struct DeviceFunctionsAdditionsV1_4(Copyable):
     var map_memory_2: def(
         device: Device,
         p_memory_map_info: Ptr[MemoryMapInfo, ImmUntrackedOrigin],
-        pp_data: Ptr[Ptr[NoneType, MutUnsafeUntrackedOrigin], MutUnsafeUntrackedOrigin],
+        pp_data: Ptr[
+            Ptr[NoneType, MutUnsafeUntrackedOrigin], MutUnsafeUntrackedOrigin
+        ],
     ) thin abi("C") -> Result
     var unmap_memory_2: def(
         device: Device,

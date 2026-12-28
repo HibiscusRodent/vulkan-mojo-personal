@@ -15,7 +15,8 @@ struct ExternalMemory(Copyable):
         device: Device,
         p_info: Ptr[MemoryGetNativeBufferInfoOHOS, ImmUntrackedOrigin],
         p_buffer: Ptr[
-            Ptr[OH_NativeBuffer, MutUnsafeUntrackedOrigin], MutUnsafeUntrackedOrigin
+            Ptr[OH_NativeBuffer, MutUnsafeUntrackedOrigin],
+            MutUnsafeUntrackedOrigin,
         ],
     ) thin abi("C") -> Result
 

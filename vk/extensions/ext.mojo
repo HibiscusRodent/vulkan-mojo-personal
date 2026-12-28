@@ -2080,7 +2080,9 @@ struct CalibratedTimestamps(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -2414,7 +2416,9 @@ struct ToolingInfo(Copyable):
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_tool_properties).unsafe_bitcast[
-                Optional[Ptr[PhysicalDeviceToolProperties, MutUnsafeUntrackedOrigin]]
+                Optional[
+                    Ptr[PhysicalDeviceToolProperties, MutUnsafeUntrackedOrigin]
+                ]
             ]()[],
         )
 
@@ -2447,7 +2451,9 @@ struct ToolingInfo(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -2459,7 +2465,9 @@ struct FullScreenExclusive(Copyable):
         physical_device: PhysicalDevice,
         p_surface_info: Ptr[PhysicalDeviceSurfaceInfo2KHR, ImmUntrackedOrigin],
         p_present_mode_count: Ptr[UInt32, MutUnsafeUntrackedOrigin],
-        p_present_modes: Optional[Ptr[PresentModeKHR, MutUnsafeUntrackedOrigin]],
+        p_present_modes: Optional[
+            Ptr[PresentModeKHR, MutUnsafeUntrackedOrigin]
+        ],
     ) thin abi("C") -> Result
     var _acquire_full_screen_exclusive_mode: def(
         device: Device, swapchain: SwapchainKHR
@@ -2582,7 +2590,9 @@ struct FullScreenExclusive(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -4122,7 +4132,9 @@ struct DeviceFault(Copyable):
     var _get_device_fault_info: def(
         device: Device,
         p_fault_counts: Ptr[DeviceFaultCountsEXT, MutUnsafeUntrackedOrigin],
-        p_fault_info: Optional[Ptr[DeviceFaultInfoEXT, MutUnsafeUntrackedOrigin]],
+        p_fault_info: Optional[
+            Ptr[DeviceFaultInfoEXT, MutUnsafeUntrackedOrigin]
+        ],
     ) thin abi("C") -> Result
 
     def __init__[
@@ -7439,7 +7451,9 @@ struct DeviceGeneratedCommands(Copyable):
         p_info: Ptr[
             GeneratedCommandsMemoryRequirementsInfoEXT, ImmUntrackedOrigin
         ],
-        p_memory_requirements: Ptr[MemoryRequirements2, MutUnsafeUntrackedOrigin],
+        p_memory_requirements: Ptr[
+            MemoryRequirements2, MutUnsafeUntrackedOrigin
+        ],
     ) thin abi("C")
     var _cmd_preprocess_generated_commands: def(
         command_buffer: CommandBuffer,
@@ -7823,7 +7837,9 @@ struct ExternalMemoryMetal(Copyable):
         p_get_metal_handle_info: Ptr[
             MemoryGetMetalHandleInfoEXT, ImmUntrackedOrigin
         ],
-        p_handle: Ptr[Ptr[NoneType, MutUnsafeUntrackedOrigin], MutUnsafeUntrackedOrigin],
+        p_handle: Ptr[
+            Ptr[NoneType, MutUnsafeUntrackedOrigin], MutUnsafeUntrackedOrigin
+        ],
     ) thin abi("C") -> Result
     var _get_memory_metal_handle_properties: def(
         device: Device,

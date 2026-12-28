@@ -101,7 +101,9 @@ struct TileProperties(Copyable):
         device: Device,
         framebuffer: Framebuffer,
         p_properties_count: Ptr[UInt32, MutUnsafeUntrackedOrigin],
-        p_properties: Optional[Ptr[TilePropertiesQCOM, MutUnsafeUntrackedOrigin]],
+        p_properties: Optional[
+            Ptr[TilePropertiesQCOM, MutUnsafeUntrackedOrigin]
+        ],
     ) thin abi("C") -> Result
     var _get_dynamic_rendering_tile_properties: def(
         device: Device,
@@ -187,7 +189,9 @@ struct TileProperties(Copyable):
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[
+                        MutUnsafeUntrackedOrigin
+                    ](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)

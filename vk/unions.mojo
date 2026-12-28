@@ -146,7 +146,8 @@ struct ClusterAccelerationStructureOpInputNV(ImplicitlyCopyable):
     def __init__(
         out self,
         value: Ptr[
-            ClusterAccelerationStructureMoveObjectsInputNV, MutUnsafeUntrackedOrigin
+            ClusterAccelerationStructureMoveObjectsInputNV,
+            MutUnsafeUntrackedOrigin,
         ],
     ):
         self._value = zero_init[Self._InnerType]()
