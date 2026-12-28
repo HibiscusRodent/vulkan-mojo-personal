@@ -1,0 +1,1847 @@
+Imported from vk/__init__.mojo:10:
+Imported from vk/unions.mojo:4:
+Imported from vk/structs.mojo:10:
+vk/misc.mojo:1:44: error: package 'memory' does not contain 'memcpy'
+from std.memory import unsafe_memset_zero, memcpy
+                                           ^
+Imported from vk/__init__.mojo:10:
+Imported from vk/unions.mojo:4:
+Imported from vk/structs.mojo:10:
+vk/misc.mojo:96:33: error: use of unknown declaration 'ImplicitlyDeletable'
+struct ListResult[T: Copyable & ImplicitlyDeletable](Copyable):
+                                ^~~~~~~~~~~~~~~~~~~
+Imported from vk/__init__.mojo:10:
+vk/unions.mojo:1:24: error: package 'memory' does not contain 'memcpy'
+from std.memory import memcpy
+                       ^
+vk/core_functions.mojo:20956:10: error: cannot call function that may raise in a context that cannot raise
+        ]("vkGetInstanceProcAddr")
+~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/core_functions.mojo:20956:10: note: try surrounding the call in a 'try' block
+        ]("vkGetInstanceProcAddr")
+         ^
+vk/core_functions.mojo:20951:9: note: or mark surrounding function as 'raises'
+    def __init__(out self, dlhandle: ArcPointer[OwnedDLHandle]):
+        ^
+vk/core_functions.mojo:20988:10: error: cannot call function that may raise in a context that cannot raise
+        ]("vkGetInstanceProcAddr")
+~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/core_functions.mojo:20988:10: note: try surrounding the call in a 'try' block
+        ]("vkGetInstanceProcAddr")
+         ^
+vk/core_functions.mojo:20983:9: note: or mark surrounding function as 'raises'
+    def __init__(out self, dlhandle: ArcPointer[OwnedDLHandle]):
+        ^
+vk/core_functions.mojo:21083:10: error: cannot call function that may raise in a context that cannot raise
+        ]("vkGetInstanceProcAddr")
+~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/core_functions.mojo:21083:10: note: try surrounding the call in a 'try' block
+        ]("vkGetInstanceProcAddr")
+         ^
+vk/core_functions.mojo:21076:9: note: or mark surrounding function as 'raises'
+    def __init__(
+        ^
+vk/core_functions.mojo:21258:10: error: cannot call function that may raise in a context that cannot raise
+        ]("vkGetInstanceProcAddr")
+~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/core_functions.mojo:21258:10: note: try surrounding the call in a 'try' block
+        ]("vkGetInstanceProcAddr")
+         ^
+vk/core_functions.mojo:21251:9: note: or mark surrounding function as 'raises'
+    def __init__(
+        ^
+vk/core_functions.mojo:21358:10: error: cannot call function that may raise in a context that cannot raise
+        ]("vkGetInstanceProcAddr")
+~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/core_functions.mojo:21358:10: note: try surrounding the call in a 'try' block
+        ]("vkGetInstanceProcAddr")
+         ^
+vk/core_functions.mojo:21351:9: note: or mark surrounding function as 'raises'
+    def __init__(
+        ^
+vk/core_functions.mojo:22061:10: error: cannot call function that may raise in a context that cannot raise
+        ]("vkGetDeviceProcAddr")
+~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/core_functions.mojo:22061:10: note: try surrounding the call in a 'try' block
+        ]("vkGetDeviceProcAddr")
+         ^
+vk/core_functions.mojo:22056:9: note: or mark surrounding function as 'raises'
+    def __init__(out self, dlhandle: ArcPointer[OwnedDLHandle], device: Device):
+        ^
+vk/core_functions.mojo:22730:10: error: cannot call function that may raise in a context that cannot raise
+        ]("vkGetDeviceProcAddr")
+~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/core_functions.mojo:22730:10: note: try surrounding the call in a 'try' block
+        ]("vkGetDeviceProcAddr")
+         ^
+vk/core_functions.mojo:22725:9: note: or mark surrounding function as 'raises'
+    def __init__(out self, dlhandle: ArcPointer[OwnedDLHandle], device: Device):
+        ^
+vk/core_functions.mojo:22895:10: error: cannot call function that may raise in a context that cannot raise
+        ]("vkGetDeviceProcAddr")
+~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/core_functions.mojo:22895:10: note: try surrounding the call in a 'try' block
+        ]("vkGetDeviceProcAddr")
+         ^
+vk/core_functions.mojo:22890:9: note: or mark surrounding function as 'raises'
+    def __init__(out self, dlhandle: ArcPointer[OwnedDLHandle], device: Device):
+        ^
+vk/core_functions.mojo:23141:10: error: cannot call function that may raise in a context that cannot raise
+        ]("vkGetDeviceProcAddr")
+~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/core_functions.mojo:23141:10: note: try surrounding the call in a 'try' block
+        ]("vkGetDeviceProcAddr")
+         ^
+vk/core_functions.mojo:23136:9: note: or mark surrounding function as 'raises'
+    def __init__(out self, dlhandle: ArcPointer[OwnedDLHandle], device: Device):
+        ^
+vk/core_functions.mojo:23442:10: error: cannot call function that may raise in a context that cannot raise
+        ]("vkGetDeviceProcAddr")
+~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/core_functions.mojo:23442:10: note: try surrounding the call in a 'try' block
+        ]("vkGetDeviceProcAddr")
+         ^
+vk/core_functions.mojo:23437:9: note: or mark surrounding function as 'raises'
+    def __init__(out self, dlhandle: ArcPointer[OwnedDLHandle], device: Device):
+        ^
+Imported from vk/__init__.mojo:10:
+Imported from vk/unions.mojo:4:
+Imported from vk/structs.mojo:5:
+vk/enums.mojo:3666:22: error: no matching function in call to 'write'
+        return String.write(self)
+               ~~~~~~^~~~~~
+Mojo/stdlib/std/collections/string/string.mojo:527:1: note: candidate not viable: value passed to mutable argument 'self' must be mutable
+def write[*Ts: Writable](mut self, *args: *Ts.values)    # note - synthetic signature
+^
+Mojo/stdlib/std/collections/string/string.mojo:550:1: note: candidate not viable: missing required argument: 'value'
+def write[T: Writable](mut self, value: T)    # note - synthetic signature
+^
+vk/extensions/amd.mojo:37:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/amd.mojo:37:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/amd.mojo:28:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/amd.mojo:119:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/amd.mojo:119:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/amd.mojo:110:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/amd.mojo:226:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/amd.mojo:226:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/amd.mojo:217:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/amd.mojo:287:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/amd.mojo:287:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/amd.mojo:278:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/amd.mojo:323:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/amd.mojo:323:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/amd.mojo:314:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/amdx.mojo:68:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/amdx.mojo:68:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/amdx.mojo:59:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/android.mojo:35:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/android.mojo:35:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/android.mojo:26:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/arm.mojo:80:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/arm.mojo:80:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/arm.mojo:70:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/arm.mojo:87:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/arm.mojo:87:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/arm.mojo:70:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/arm.mojo:500:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/arm.mojo:500:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/arm.mojo:490:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/arm.mojo:507:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/arm.mojo:507:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/arm.mojo:490:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/arm.mojo:1047:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/arm.mojo:1047:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/arm.mojo:1037:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:43:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:43:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/ext.mojo:33:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:170:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:170:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:161:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:322:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:322:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:313:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:523:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:523:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:514:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:576:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:576:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/ext.mojo:566:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:618:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:618:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/ext.mojo:608:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:692:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:692:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/ext.mojo:682:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:758:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:758:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:749:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:899:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:899:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:890:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:982:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:982:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:973:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:1078:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:1078:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/ext.mojo:1068:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:1085:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:1085:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:1068:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:1371:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:1371:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/ext.mojo:1361:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:1378:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:1378:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:1361:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:1639:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:1639:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/ext.mojo:1629:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:1646:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:1646:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:1629:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:1716:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:1716:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:1707:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:1781:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:1781:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:1772:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:1953:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:1953:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:1944:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:2012:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:2012:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/ext.mojo:2002:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:2019:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:2019:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:2002:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:2162:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:2162:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:2153:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:2294:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:2294:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/ext.mojo:2284:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:2345:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:2345:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:2336:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:2388:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:2388:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/ext.mojo:2378:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:2486:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:2486:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/ext.mojo:2476:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:2493:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:2493:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:2476:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:2648:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:2648:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/ext.mojo:2638:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:2700:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:2700:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:2691:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:2741:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:2741:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:2732:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:2828:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:2828:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:2819:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:3116:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:3116:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:3107:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:3245:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:3245:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:3236:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:3284:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:3284:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:3275:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:3329:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:3329:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/ext.mojo:3319:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:3412:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:3412:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:3403:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:3538:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:3538:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:3529:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:3640:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:3640:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:3631:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:3997:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:3997:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:3988:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:4089:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:4089:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:4080:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:4137:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:4137:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:4128:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:4192:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:4192:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/ext.mojo:4182:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:4277:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:4277:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:4268:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:4336:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:4336:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:4327:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:4392:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:4392:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:4383:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:4491:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:4491:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:4482:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:4549:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:4549:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:4540:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:4711:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:4711:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:4702:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:5084:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:5084:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:5075:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:5234:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:5234:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:5225:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:5869:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:5869:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:5860:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:6164:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:6164:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:6155:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:7331:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:7331:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:7322:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:7380:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:7380:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:7371:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:7514:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:7514:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:7505:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:7788:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:7788:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:7779:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:7846:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:7846:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:7837:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:7925:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:7925:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:7916:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ext.mojo:7972:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:7972:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ext.mojo:7963:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/fuchsia.mojo:28:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/fuchsia.mojo:28:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/fuchsia.mojo:18:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/fuchsia.mojo:90:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/fuchsia.mojo:90:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/fuchsia.mojo:81:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/fuchsia.mojo:170:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/fuchsia.mojo:170:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/fuchsia.mojo:161:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/fuchsia.mojo:267:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/fuchsia.mojo:267:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/fuchsia.mojo:258:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ggp.mojo:28:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ggp.mojo:28:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/ggp.mojo:18:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/google.mojo:34:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/google.mojo:34:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/google.mojo:25:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/huawei.mojo:25:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/huawei.mojo:25:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/huawei.mojo:16:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/huawei.mojo:87:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/huawei.mojo:87:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/huawei.mojo:78:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/huawei.mojo:131:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/huawei.mojo:131:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/huawei.mojo:122:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/intel.mojo:58:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/intel.mojo:58:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/intel.mojo:49:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:48:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:48:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/khr.mojo:38:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:324:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:324:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/khr.mojo:314:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:331:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:331:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:314:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:699:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:699:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/khr.mojo:689:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:1068:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:1068:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:1059:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:1132:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:1132:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/khr.mojo:1122:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:1221:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:1221:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/khr.mojo:1211:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:1308:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:1308:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/khr.mojo:1298:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:1389:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:1389:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/khr.mojo:1379:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:1446:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:1446:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/khr.mojo:1436:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:1592:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:1592:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/khr.mojo:1582:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:1599:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:1599:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:1582:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:2020:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:2020:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:2011:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:2060:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:2060:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:2051:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:2153:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:2153:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/khr.mojo:2143:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:2464:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:2464:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/khr.mojo:2454:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:2471:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:2471:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:2454:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:2703:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:2703:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:2694:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:2744:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:2744:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/khr.mojo:2734:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:2834:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:2834:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/khr.mojo:2824:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:2893:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:2893:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:2884:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:2971:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:2971:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:2962:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:3044:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:3044:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/khr.mojo:3034:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:3102:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:3102:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:3093:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:3175:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:3175:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:3166:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:3247:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:3247:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:3238:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:3355:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:3355:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:3346:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:3505:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:3505:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:3496:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:3624:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:3624:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:3615:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:3664:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:3664:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/khr.mojo:3654:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:3721:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:3721:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:3712:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:3792:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:3792:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:3783:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:3871:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:3871:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/khr.mojo:3861:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:3878:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:3878:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:3861:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:4014:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:4014:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/khr.mojo:4004:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:4160:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:4160:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/khr.mojo:4150:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:4412:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:4412:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:4403:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:4686:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:4686:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:4677:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:5286:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:5286:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:5277:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:5541:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:5541:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:5532:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:5623:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:5623:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:5614:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:5694:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:5694:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:5685:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:5753:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:5753:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:5744:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:5841:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:5841:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:5832:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:5929:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:5929:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/khr.mojo:5919:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:5936:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:5936:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:5919:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:6062:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:6062:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:6053:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:6132:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:6132:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:6123:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:6178:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:6178:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:6169:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:6273:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:6273:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:6264:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:6410:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:6410:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:6401:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:6675:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:6675:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:6666:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:6758:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:6758:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/khr.mojo:6748:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:6765:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:6765:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:6748:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:6977:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:6977:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:6968:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:7151:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:7151:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:7142:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:7290:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:7290:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:7281:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:7342:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:7342:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:7333:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:7512:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:7512:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:7503:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:7631:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:7631:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:7622:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:7700:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:7700:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:7691:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:7918:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:7918:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:7909:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:7961:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:7961:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/khr.mojo:7951:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:8055:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:8055:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:8046:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:8103:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:8103:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/khr.mojo:8093:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:8110:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:8110:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:8093:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:8257:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:8257:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:8248:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:8419:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:8419:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:8410:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/khr.mojo:8483:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:8483:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/khr.mojo:8474:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/mvk.mojo:26:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/mvk.mojo:26:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/mvk.mojo:16:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/mvk.mojo:80:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/mvk.mojo:80:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/mvk.mojo:70:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nn.mojo:26:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nn.mojo:26:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/nn.mojo:16:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:32:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:32:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/nv.mojo:22:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:91:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:91:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/nv.mojo:82:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:138:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:138:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/nv.mojo:129:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:202:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:202:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/nv.mojo:193:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:396:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:396:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/nv.mojo:387:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:794:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:794:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/nv.mojo:785:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:889:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:889:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/nv.mojo:880:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:975:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:975:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/nv.mojo:966:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:1134:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:1134:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/nv.mojo:1124:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:1231:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:1231:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/nv.mojo:1221:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:1363:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:1363:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/nv.mojo:1354:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:1559:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:1559:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/nv.mojo:1550:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:1774:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:1774:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/nv.mojo:1765:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:1818:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:1818:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/nv.mojo:1808:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:1878:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:1878:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/nv.mojo:1869:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:1934:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:1934:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/nv.mojo:1925:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:2018:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:2018:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/nv.mojo:2009:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:2101:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:2101:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/nv.mojo:2092:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:2221:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:2221:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/nv.mojo:2211:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:2228:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:2228:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/nv.mojo:2211:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:2444:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:2444:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/nv.mojo:2434:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:2451:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:2451:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/nv.mojo:2434:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:2609:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:2609:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/nv.mojo:2600:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:2755:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:2755:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/nv.mojo:2745:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:2762:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:2762:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/nv.mojo:2745:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:2876:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:2876:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/nv.mojo:2867:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:2962:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:2962:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/nv.mojo:2953:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:3045:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:3045:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/nv.mojo:3035:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nv.mojo:3147:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:3147:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/nv.mojo:3138:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nvx.mojo:45:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nvx.mojo:45:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/nvx.mojo:36:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/nvx.mojo:208:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/nvx.mojo:208:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/nvx.mojo:199:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ohos.mojo:31:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ohos.mojo:31:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/ohos.mojo:22:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/ohos.mojo:106:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/ohos.mojo:106:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/ohos.mojo:96:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/qcom.mojo:31:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/qcom.mojo:31:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/qcom.mojo:22:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/qcom.mojo:121:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/qcom.mojo:121:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/qcom.mojo:112:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/qcom.mojo:234:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/qcom.mojo:234:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/qcom.mojo:225:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/qnx.mojo:31:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetInstanceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/qnx.mojo:31:14: note: try surrounding the call in a 'try' block
+            ]("vkGetInstanceProcAddr")
+             ^
+vk/extensions/qnx.mojo:21:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/qnx.mojo:106:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/qnx.mojo:106:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/qnx.mojo:97:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+vk/extensions/valve.mojo:33:14: error: cannot call function that may raise in a context that cannot raise
+            ]("vkGetDeviceProcAddr")
+~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+vk/extensions/valve.mojo:33:14: note: try surrounding the call in a 'try' block
+            ]("vkGetDeviceProcAddr")
+             ^
+vk/extensions/valve.mojo:24:9: note: or mark surrounding function as 'raises'
+    def __init__[
+        ^
+/home/hibiscusrodent/Documents/WorkStuffs/vulkan-mojo-personal/.pixi/envs/default/bin/mojo: error: failed to parse the provided Mojo source module
