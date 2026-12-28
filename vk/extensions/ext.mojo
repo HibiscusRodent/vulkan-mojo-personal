@@ -129,8 +129,12 @@ struct DebugReport(Copyable):
             object,
             location,
             message_code,
-            Ptr(to=p_layer_prefix).unsafe_bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
-            Ptr(to=p_message).unsafe_bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_layer_prefix).unsafe_bitcast[
+                CStringSpan[ImmUntrackedOrigin]
+            ]()[],
+            Ptr(to=p_message).unsafe_bitcast[
+                CStringSpan[ImmUntrackedOrigin]
+            ]()[],
         )
 
 
@@ -370,8 +374,12 @@ struct TransformFeedback(Copyable):
             command_buffer,
             first_binding,
             binding_count,
-            Ptr(to=p_buffers).unsafe_bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
-            Ptr(to=p_offsets).unsafe_bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_buffers).unsafe_bitcast[
+                Ptr[Buffer, ImmUntrackedOrigin]
+            ]()[],
+            Ptr(to=p_offsets).unsafe_bitcast[
+                Ptr[DeviceSize, ImmUntrackedOrigin]
+            ]()[],
             Ptr(to=p_sizes).unsafe_bitcast[
                 Optional[Ptr[DeviceSize, ImmUntrackedOrigin]]
             ]()[],
@@ -688,7 +696,9 @@ struct DisplaySurfaceCounter(Copyable):
                 instance,
                 "vkGetPhysicalDeviceSurfaceCapabilities2EXT".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._get_physical_device_surface_capabilities_2)]()[]
+        ).unsafe_bitcast[
+            type_of(self._get_physical_device_surface_capabilities_2)
+        ]()[]
 
     def get_physical_device_surface_capabilities_2(
         self,
@@ -1591,7 +1601,9 @@ struct DescriptorHeap(Copyable):
         return self._get_tensor_opaque_capture_data(
             device,
             tensor_count,
-            Ptr(to=p_tensors).unsafe_bitcast[Ptr[TensorARM, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_tensors).unsafe_bitcast[
+                Ptr[TensorARM, ImmUntrackedOrigin]
+            ]()[],
             Ptr(to=p_datas).unsafe_bitcast[
                 Ptr[HostAddressRangeEXT, MutUntrackedOrigin]
             ]()[],
@@ -1643,7 +1655,9 @@ struct SampleLocations(Copyable):
                 instance,
                 "vkGetPhysicalDeviceMultisamplePropertiesEXT".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._get_physical_device_multisample_properties)]()[]
+        ).unsafe_bitcast[
+            type_of(self._get_physical_device_multisample_properties)
+        ]()[]
 
     def cmd_set_sample_locations(
         self,
@@ -1706,7 +1720,9 @@ struct ImageDrmFormatModifier(Copyable):
                 device,
                 "vkGetImageDrmFormatModifierPropertiesEXT".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._get_image_drm_format_modifier_properties)]()[]
+        ).unsafe_bitcast[
+            type_of(self._get_image_drm_format_modifier_properties)
+        ]()[]
 
     def get_image_drm_format_modifier_properties(
         self,
@@ -2092,7 +2108,9 @@ struct CalibratedTimestamps(Copyable):
             Ptr(to=p_timestamp_infos).unsafe_bitcast[
                 Ptr[CalibratedTimestampInfoKHR, ImmUntrackedOrigin]
             ]()[],
-            Ptr(to=p_timestamps).unsafe_bitcast[Ptr[UInt64, MutUntrackedOrigin]]()[],
+            Ptr(to=p_timestamps).unsafe_bitcast[
+                Ptr[UInt64, MutUntrackedOrigin]
+            ]()[],
             Ptr(to=max_deviation)
             .unsafe_bitcast[UInt64]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -2148,7 +2166,9 @@ struct PresentTiming(Copyable):
                 device,
                 "vkSetSwapchainPresentTimingQueueSizeEXT".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._set_swapchain_present_timing_queue_size)]()[]
+        ).unsafe_bitcast[
+            type_of(self._set_swapchain_present_timing_queue_size)
+        ]()[]
         self._get_swapchain_timing_properties = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetSwapchainTimingPropertiesEXT".as_c_string_span()
@@ -2159,7 +2179,9 @@ struct PresentTiming(Copyable):
                 device,
                 "vkGetSwapchainTimeDomainPropertiesEXT".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._get_swapchain_time_domain_properties)]()[]
+        ).unsafe_bitcast[
+            type_of(self._get_swapchain_time_domain_properties)
+        ]()[]
         self._get_past_presentation_timing = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetPastPresentationTimingEXT".as_c_string_span()
@@ -2495,7 +2517,9 @@ struct FullScreenExclusive(Copyable):
                 device,
                 "vkGetDeviceGroupSurfacePresentModes2EXT".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._get_device_group_surface_present_modes_2)]()[]
+        ).unsafe_bitcast[
+            type_of(self._get_device_group_surface_present_modes_2)
+        ]()[]
 
     def get_physical_device_surface_present_modes_2[
         p_present_modes_origin: MutOrigin = MutUntrackedOrigin
@@ -2910,7 +2934,9 @@ struct ExtendedDynamicState(Copyable):
         return self._cmd_set_viewport_with_count(
             command_buffer,
             viewport_count,
-            Ptr(to=p_viewports).unsafe_bitcast[Ptr[Viewport, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_viewports).unsafe_bitcast[
+                Ptr[Viewport, ImmUntrackedOrigin]
+            ]()[],
         )
 
     def cmd_set_scissor_with_count[
@@ -2928,7 +2954,9 @@ struct ExtendedDynamicState(Copyable):
         return self._cmd_set_scissor_with_count(
             command_buffer,
             scissor_count,
-            Ptr(to=p_scissors).unsafe_bitcast[Ptr[Rect2D, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_scissors).unsafe_bitcast[
+                Ptr[Rect2D, ImmUntrackedOrigin]
+            ]()[],
         )
 
     def cmd_bind_vertex_buffers_2[
@@ -2954,8 +2982,12 @@ struct ExtendedDynamicState(Copyable):
             command_buffer,
             first_binding,
             binding_count,
-            Ptr(to=p_buffers).unsafe_bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
-            Ptr(to=p_offsets).unsafe_bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_buffers).unsafe_bitcast[
+                Ptr[Buffer, ImmUntrackedOrigin]
+            ]()[],
+            Ptr(to=p_offsets).unsafe_bitcast[
+                Ptr[DeviceSize, ImmUntrackedOrigin]
+            ]()[],
             Ptr(to=p_sizes).unsafe_bitcast[
                 Optional[Ptr[DeviceSize, ImmUntrackedOrigin]]
             ]()[],
@@ -3617,7 +3649,9 @@ struct DescriptorBuffer(Copyable):
                 device,
                 "vkGetDescriptorSetLayoutBindingOffsetEXT".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._get_descriptor_set_layout_binding_offset)]()[]
+        ).unsafe_bitcast[
+            type_of(self._get_descriptor_set_layout_binding_offset)
+        ]()[]
         self._get_descriptor = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetDescriptorEXT".as_c_string_span()
@@ -3646,13 +3680,17 @@ struct DescriptorBuffer(Copyable):
                 device,
                 "vkGetBufferOpaqueCaptureDescriptorDataEXT".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._get_buffer_opaque_capture_descriptor_data)]()[]
+        ).unsafe_bitcast[
+            type_of(self._get_buffer_opaque_capture_descriptor_data)
+        ]()[]
         self._get_image_opaque_capture_descriptor_data = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkGetImageOpaqueCaptureDescriptorDataEXT".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._get_image_opaque_capture_descriptor_data)]()[]
+        ).unsafe_bitcast[
+            type_of(self._get_image_opaque_capture_descriptor_data)
+        ]()[]
         self._get_image_view_opaque_capture_descriptor_data = Ptr(
             to=get_device_proc_addr(
                 device,
@@ -3666,7 +3704,9 @@ struct DescriptorBuffer(Copyable):
                 device,
                 "vkGetSamplerOpaqueCaptureDescriptorDataEXT".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._get_sampler_opaque_capture_descriptor_data)]()[]
+        ).unsafe_bitcast[
+            type_of(self._get_sampler_opaque_capture_descriptor_data)
+        ]()[]
         self._get_acceleration_structure_opaque_capture_descriptor_data = Ptr(
             to=get_device_proc_addr(
                 device,
@@ -3736,7 +3776,9 @@ struct DescriptorBuffer(Copyable):
             .unsafe_bitcast[DescriptorGetInfoEXT]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             data_size,
-            Ptr(to=p_descriptor).unsafe_bitcast[Ptr[NoneType, MutUntrackedOrigin]]()[],
+            Ptr(to=p_descriptor).unsafe_bitcast[
+                Ptr[NoneType, MutUntrackedOrigin]
+            ]()[],
         )
 
     def cmd_bind_descriptor_buffers[
@@ -3787,7 +3829,9 @@ struct DescriptorBuffer(Copyable):
             Ptr(to=p_buffer_indices).unsafe_bitcast[
                 Ptr[UInt32, ImmUntrackedOrigin]
             ]()[],
-            Ptr(to=p_offsets).unsafe_bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_offsets).unsafe_bitcast[
+                Ptr[DeviceSize, ImmUntrackedOrigin]
+            ]()[],
         )
 
     def cmd_bind_descriptor_buffer_embedded_samplers(
@@ -3822,7 +3866,9 @@ struct DescriptorBuffer(Copyable):
             Ptr(to=info)
             .unsafe_bitcast[BufferCaptureDescriptorDataInfoEXT]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_data).unsafe_bitcast[Ptr[NoneType, MutUntrackedOrigin]]()[],
+            Ptr(to=p_data).unsafe_bitcast[
+                Ptr[NoneType, MutUntrackedOrigin]
+            ]()[],
         )
 
     def get_image_opaque_capture_descriptor_data[
@@ -3842,7 +3888,9 @@ struct DescriptorBuffer(Copyable):
             Ptr(to=info)
             .unsafe_bitcast[ImageCaptureDescriptorDataInfoEXT]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_data).unsafe_bitcast[Ptr[NoneType, MutUntrackedOrigin]]()[],
+            Ptr(to=p_data).unsafe_bitcast[
+                Ptr[NoneType, MutUntrackedOrigin]
+            ]()[],
         )
 
     def get_image_view_opaque_capture_descriptor_data[
@@ -3862,7 +3910,9 @@ struct DescriptorBuffer(Copyable):
             Ptr(to=info)
             .unsafe_bitcast[ImageViewCaptureDescriptorDataInfoEXT]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_data).unsafe_bitcast[Ptr[NoneType, MutUntrackedOrigin]]()[],
+            Ptr(to=p_data).unsafe_bitcast[
+                Ptr[NoneType, MutUntrackedOrigin]
+            ]()[],
         )
 
     def get_sampler_opaque_capture_descriptor_data[
@@ -3882,7 +3932,9 @@ struct DescriptorBuffer(Copyable):
             Ptr(to=info)
             .unsafe_bitcast[SamplerCaptureDescriptorDataInfoEXT]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_data).unsafe_bitcast[Ptr[NoneType, MutUntrackedOrigin]]()[],
+            Ptr(to=p_data).unsafe_bitcast[
+                Ptr[NoneType, MutUntrackedOrigin]
+            ]()[],
         )
 
     def get_acceleration_structure_opaque_capture_descriptor_data[
@@ -3902,7 +3954,9 @@ struct DescriptorBuffer(Copyable):
             Ptr(to=info)
             .unsafe_bitcast[AccelerationStructureCaptureDescriptorDataInfoEXT]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_data).unsafe_bitcast[Ptr[NoneType, MutUntrackedOrigin]]()[],
+            Ptr(to=p_data).unsafe_bitcast[
+                Ptr[NoneType, MutUntrackedOrigin]
+            ]()[],
         )
 
 
@@ -4895,7 +4949,9 @@ struct OpacityMicromap(Copyable):
             ]()[],
             query_type,
             data_size,
-            Ptr(to=p_data).unsafe_bitcast[Ptr[NoneType, MutUntrackedOrigin]]()[],
+            Ptr(to=p_data).unsafe_bitcast[
+                Ptr[NoneType, MutUntrackedOrigin]
+            ]()[],
             stride,
         )
 
@@ -5243,7 +5299,9 @@ struct ExtendedDynamicState3(Copyable):
                 device,
                 "vkCmdSetConservativeRasterizationModeEXT".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._cmd_set_conservative_rasterization_mode)]()[]
+        ).unsafe_bitcast[
+            type_of(self._cmd_set_conservative_rasterization_mode)
+        ]()[]
         self._cmd_set_extra_primitive_overestimation_size = Ptr(
             to=get_device_proc_addr(
                 device,
@@ -5287,7 +5345,9 @@ struct ExtendedDynamicState3(Copyable):
                 device,
                 "vkCmdSetDepthClipNegativeOneToOneEXT".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._cmd_set_depth_clip_negative_one_to_one)]()[]
+        ).unsafe_bitcast[
+            type_of(self._cmd_set_depth_clip_negative_one_to_one)
+        ]()[]
         self._cmd_set_viewport_w_scaling_enable = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetViewportWScalingEnableNV".as_c_string_span()
@@ -5318,7 +5378,9 @@ struct ExtendedDynamicState3(Copyable):
                 device,
                 "vkCmdSetCoverageModulationTableEnableNV".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._cmd_set_coverage_modulation_table_enable)]()[]
+        ).unsafe_bitcast[
+            type_of(self._cmd_set_coverage_modulation_table_enable)
+        ]()[]
         self._cmd_set_coverage_modulation_table = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetCoverageModulationTableNV".as_c_string_span()
@@ -5816,7 +5878,9 @@ struct ShaderModuleIdentifier(Copyable):
                 device,
                 "vkGetShaderModuleCreateInfoIdentifierEXT".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._get_shader_module_create_info_identifier)]()[]
+        ).unsafe_bitcast[
+            type_of(self._get_shader_module_create_info_identifier)
+        ]()[]
 
     def get_shader_module_identifier(
         self,
@@ -6275,7 +6339,9 @@ struct ShaderObject(Copyable):
                 device,
                 "vkCmdSetConservativeRasterizationModeEXT".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._cmd_set_conservative_rasterization_mode)]()[]
+        ).unsafe_bitcast[
+            type_of(self._cmd_set_conservative_rasterization_mode)
+        ]()[]
         self._cmd_set_extra_primitive_overestimation_size = Ptr(
             to=get_device_proc_addr(
                 device,
@@ -6319,7 +6385,9 @@ struct ShaderObject(Copyable):
                 device,
                 "vkCmdSetDepthClipNegativeOneToOneEXT".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._cmd_set_depth_clip_negative_one_to_one)]()[]
+        ).unsafe_bitcast[
+            type_of(self._cmd_set_depth_clip_negative_one_to_one)
+        ]()[]
         self._cmd_set_viewport_w_scaling_enable = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetViewportWScalingEnableNV".as_c_string_span()
@@ -6350,7 +6418,9 @@ struct ShaderObject(Copyable):
                 device,
                 "vkCmdSetCoverageModulationTableEnableNV".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._cmd_set_coverage_modulation_table_enable)]()[]
+        ).unsafe_bitcast[
+            type_of(self._cmd_set_coverage_modulation_table_enable)
+        ]()[]
         self._cmd_set_coverage_modulation_table = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetCoverageModulationTableNV".as_c_string_span()
@@ -6405,7 +6475,9 @@ struct ShaderObject(Copyable):
             Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
-            Ptr(to=p_shaders).unsafe_bitcast[Ptr[ShaderEXT, MutUntrackedOrigin]]()[],
+            Ptr(to=p_shaders).unsafe_bitcast[
+                Ptr[ShaderEXT, MutUntrackedOrigin]
+            ]()[],
         )
 
     def destroy_shader[
@@ -6506,7 +6578,9 @@ struct ShaderObject(Copyable):
             Ptr(to=p_stages).unsafe_bitcast[
                 Ptr[ShaderStageFlagBits, ImmUntrackedOrigin]
             ]()[],
-            Ptr(to=p_shaders).unsafe_bitcast[Ptr[ShaderEXT, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_shaders).unsafe_bitcast[
+                Ptr[ShaderEXT, ImmUntrackedOrigin]
+            ]()[],
         )
 
     def cmd_set_cull_mode(
@@ -6555,7 +6629,9 @@ struct ShaderObject(Copyable):
         return self._cmd_set_viewport_with_count(
             command_buffer,
             viewport_count,
-            Ptr(to=p_viewports).unsafe_bitcast[Ptr[Viewport, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_viewports).unsafe_bitcast[
+                Ptr[Viewport, ImmUntrackedOrigin]
+            ]()[],
         )
 
     def cmd_set_scissor_with_count[
@@ -6573,7 +6649,9 @@ struct ShaderObject(Copyable):
         return self._cmd_set_scissor_with_count(
             command_buffer,
             scissor_count,
-            Ptr(to=p_scissors).unsafe_bitcast[Ptr[Rect2D, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_scissors).unsafe_bitcast[
+                Ptr[Rect2D, ImmUntrackedOrigin]
+            ]()[],
         )
 
     def cmd_bind_vertex_buffers_2[
@@ -6599,8 +6677,12 @@ struct ShaderObject(Copyable):
             command_buffer,
             first_binding,
             binding_count,
-            Ptr(to=p_buffers).unsafe_bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
-            Ptr(to=p_offsets).unsafe_bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_buffers).unsafe_bitcast[
+                Ptr[Buffer, ImmUntrackedOrigin]
+            ]()[],
+            Ptr(to=p_offsets).unsafe_bitcast[
+                Ptr[DeviceSize, ImmUntrackedOrigin]
+            ]()[],
             Ptr(to=p_sizes).unsafe_bitcast[
                 Optional[Ptr[DeviceSize, ImmUntrackedOrigin]]
             ]()[],
@@ -7253,7 +7335,9 @@ struct AttachmentFeedbackLoopDynamicState(Copyable):
                 device,
                 "vkCmdSetAttachmentFeedbackLoopEnableEXT".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._cmd_set_attachment_feedback_loop_enable)]()[]
+        ).unsafe_bitcast[
+            type_of(self._cmd_set_attachment_feedback_loop_enable)
+        ]()[]
 
     def cmd_set_attachment_feedback_loop_enable(
         self, command_buffer: CommandBuffer, aspect_mask: ImageAspectFlags
@@ -7305,7 +7389,9 @@ struct MemoryDecompression(Copyable):
                 device,
                 "vkCmdDecompressMemoryIndirectCountEXT".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._cmd_decompress_memory_indirect_count)]()[]
+        ).unsafe_bitcast[
+            type_of(self._cmd_decompress_memory_indirect_count)
+        ]()[]
 
     def cmd_decompress_memory(
         self,
@@ -7432,7 +7518,9 @@ struct DeviceGeneratedCommands(Copyable):
                 device,
                 "vkGetGeneratedCommandsMemoryRequirementsEXT".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._get_generated_commands_memory_requirements)]()[]
+        ).unsafe_bitcast[
+            type_of(self._get_generated_commands_memory_requirements)
+        ]()[]
         self._cmd_preprocess_generated_commands = Ptr(
             to=get_device_proc_addr(
                 device,
@@ -7469,13 +7557,17 @@ struct DeviceGeneratedCommands(Copyable):
                 device,
                 "vkUpdateIndirectExecutionSetPipelineEXT".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._update_indirect_execution_set_pipeline)]()[]
+        ).unsafe_bitcast[
+            type_of(self._update_indirect_execution_set_pipeline)
+        ]()[]
         self._update_indirect_execution_set_shader = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkUpdateIndirectExecutionSetShaderEXT".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._update_indirect_execution_set_shader)]()[]
+        ).unsafe_bitcast[
+            type_of(self._update_indirect_execution_set_shader)
+        ]()[]
 
     def get_generated_commands_memory_requirements(
         self,
@@ -7803,7 +7895,9 @@ struct ExternalMemoryMetal(Copyable):
         return self._get_memory_metal_handle_properties(
             device,
             handle_type,
-            Ptr(to=p_handle).unsafe_bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_handle).unsafe_bitcast[
+                Ptr[NoneType, ImmUntrackedOrigin]
+            ]()[],
             Ptr(to=memory_metal_handle_properties)
             .unsafe_bitcast[MemoryMetalHandlePropertiesEXT]()
             .unsafe_origin_cast[MutUntrackedOrigin](),

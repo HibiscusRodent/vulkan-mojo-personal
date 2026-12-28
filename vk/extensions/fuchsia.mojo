@@ -276,14 +276,18 @@ struct BufferCollection(Copyable):
                 device,
                 "vkSetBufferCollectionImageConstraintsFUCHSIA".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._set_buffer_collection_image_constraints)]()[]
+        ).unsafe_bitcast[
+            type_of(self._set_buffer_collection_image_constraints)
+        ]()[]
         self._set_buffer_collection_buffer_constraints = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkSetBufferCollectionBufferConstraintsFUCHSIA"
                 .as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._set_buffer_collection_buffer_constraints)]()[]
+        ).unsafe_bitcast[
+            type_of(self._set_buffer_collection_buffer_constraints)
+        ]()[]
         self._destroy_buffer_collection = Ptr(
             to=get_device_proc_addr(
                 device, "vkDestroyBufferCollectionFUCHSIA".as_c_string_span()

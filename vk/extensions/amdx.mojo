@@ -78,13 +78,17 @@ struct ShaderEnqueue(Copyable):
                 device,
                 "vkGetExecutionGraphPipelineScratchSizeAMDX".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._get_execution_graph_pipeline_scratch_size)]()[]
+        ).unsafe_bitcast[
+            type_of(self._get_execution_graph_pipeline_scratch_size)
+        ]()[]
         self._get_execution_graph_pipeline_node_index = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkGetExecutionGraphPipelineNodeIndexAMDX".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._get_execution_graph_pipeline_node_index)]()[]
+        ).unsafe_bitcast[
+            type_of(self._get_execution_graph_pipeline_node_index)
+        ]()[]
         self._cmd_initialize_graph_scratch_memory = Ptr(
             to=get_device_proc_addr(
                 device,
@@ -137,7 +141,9 @@ struct ShaderEnqueue(Copyable):
             Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
-            Ptr(to=p_pipelines).unsafe_bitcast[Ptr[Pipeline, MutUntrackedOrigin]]()[],
+            Ptr(to=p_pipelines).unsafe_bitcast[
+                Ptr[Pipeline, MutUntrackedOrigin]
+            ]()[],
         )
 
     def get_execution_graph_pipeline_scratch_size(

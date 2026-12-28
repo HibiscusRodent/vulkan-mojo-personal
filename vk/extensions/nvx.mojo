@@ -227,7 +227,9 @@ struct ImageViewHandle(Copyable):
                 device,
                 "vkGetDeviceCombinedImageSamplerIndexNVX".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._get_device_combined_image_sampler_index)]()[]
+        ).unsafe_bitcast[
+            type_of(self._get_device_combined_image_sampler_index)
+        ]()[]
 
     def get_image_view_handle(
         self, device: Device, info: ImageViewHandleInfoNVX

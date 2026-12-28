@@ -729,9 +729,9 @@ struct DeviceCreateInfo(Copyable, Equatable):
             type_of(self.p_queue_create_infos)
         ]()[]
         self.enabled_layer_count = enabled_layer_count
-        self.pp_enabled_layer_names = Ptr(to=pp_enabled_layer_names).unsafe_bitcast[
-            type_of(self.pp_enabled_layer_names)
-        ]()[]
+        self.pp_enabled_layer_names = Ptr(
+            to=pp_enabled_layer_names
+        ).unsafe_bitcast[type_of(self.pp_enabled_layer_names)]()[]
         self.enabled_extension_count = enabled_extension_count
         self.pp_enabled_extension_names = Ptr(
             to=pp_enabled_extension_names
@@ -802,9 +802,9 @@ struct InstanceCreateInfo(Copyable, Equatable):
             type_of(self.p_application_info)
         ]()[]
         self.enabled_layer_count = enabled_layer_count
-        self.pp_enabled_layer_names = Ptr(to=pp_enabled_layer_names).unsafe_bitcast[
-            type_of(self.pp_enabled_layer_names)
-        ]()[]
+        self.pp_enabled_layer_names = Ptr(
+            to=pp_enabled_layer_names
+        ).unsafe_bitcast[type_of(self.pp_enabled_layer_names)]()[]
         self.enabled_extension_count = enabled_extension_count
         self.pp_enabled_extension_names = Ptr(
             to=pp_enabled_extension_names
@@ -1209,9 +1209,9 @@ struct BufferCreateInfo(Copyable, Equatable):
         self.usage = usage
         self.sharing_mode = sharing_mode
         self.queue_family_index_count = queue_family_index_count
-        self.p_queue_family_indices = Ptr(to=p_queue_family_indices).unsafe_bitcast[
-            type_of(self.p_queue_family_indices)
-        ]()[]
+        self.p_queue_family_indices = Ptr(
+            to=p_queue_family_indices
+        ).unsafe_bitcast[type_of(self.p_queue_family_indices)]()[]
 
 
 struct BufferViewCreateInfo(Copyable, Equatable):
@@ -1462,9 +1462,9 @@ struct ImageCreateInfo(Copyable, Equatable):
         self.usage = usage
         self.sharing_mode = sharing_mode
         self.queue_family_index_count = queue_family_index_count
-        self.p_queue_family_indices = Ptr(to=p_queue_family_indices).unsafe_bitcast[
-            type_of(self.p_queue_family_indices)
-        ]()[]
+        self.p_queue_family_indices = Ptr(
+            to=p_queue_family_indices
+        ).unsafe_bitcast[type_of(self.p_queue_family_indices)]()[]
         self.initial_layout = initial_layout
 
 
@@ -2221,9 +2221,9 @@ struct PipelineShaderStageCreateInfo(Copyable, Equatable):
         self.stage = stage
         self.module = module
         self.p_name = Ptr(to=p_name).unsafe_bitcast[type_of(self.p_name)]()[]
-        self.p_specialization_info = Ptr(to=p_specialization_info).unsafe_bitcast[
-            type_of(self.p_specialization_info)
-        ]()[]
+        self.p_specialization_info = Ptr(
+            to=p_specialization_info
+        ).unsafe_bitcast[type_of(self.p_specialization_info)]()[]
 
 
 struct ComputePipelineCreateInfo(Copyable, Equatable):
@@ -2966,28 +2966,30 @@ struct GraphicsPipelineCreateInfo(Copyable, Equatable):
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.flags = flags
         self.stage_count = stage_count
-        self.p_stages = Ptr(to=p_stages).unsafe_bitcast[type_of(self.p_stages)]()[]
+        self.p_stages = Ptr(to=p_stages).unsafe_bitcast[
+            type_of(self.p_stages)
+        ]()[]
         self.p_vertex_input_state = Ptr(to=p_vertex_input_state).unsafe_bitcast[
             type_of(self.p_vertex_input_state)
         ]()[]
-        self.p_input_assembly_state = Ptr(to=p_input_assembly_state).unsafe_bitcast[
-            type_of(self.p_input_assembly_state)
-        ]()[]
+        self.p_input_assembly_state = Ptr(
+            to=p_input_assembly_state
+        ).unsafe_bitcast[type_of(self.p_input_assembly_state)]()[]
         self.p_tessellation_state = Ptr(to=p_tessellation_state).unsafe_bitcast[
             type_of(self.p_tessellation_state)
         ]()[]
         self.p_viewport_state = Ptr(to=p_viewport_state).unsafe_bitcast[
             type_of(self.p_viewport_state)
         ]()[]
-        self.p_rasterization_state = Ptr(to=p_rasterization_state).unsafe_bitcast[
-            type_of(self.p_rasterization_state)
-        ]()[]
+        self.p_rasterization_state = Ptr(
+            to=p_rasterization_state
+        ).unsafe_bitcast[type_of(self.p_rasterization_state)]()[]
         self.p_multisample_state = Ptr(to=p_multisample_state).unsafe_bitcast[
             type_of(self.p_multisample_state)
         ]()[]
-        self.p_depth_stencil_state = Ptr(to=p_depth_stencil_state).unsafe_bitcast[
-            type_of(self.p_depth_stencil_state)
-        ]()[]
+        self.p_depth_stencil_state = Ptr(
+            to=p_depth_stencil_state
+        ).unsafe_bitcast[type_of(self.p_depth_stencil_state)]()[]
         self.p_color_blend_state = Ptr(to=p_color_blend_state).unsafe_bitcast[
             type_of(self.p_color_blend_state)
         ]()[]
@@ -3219,9 +3221,9 @@ struct PipelineBinaryCreateInfoKHR(Copyable, Equatable):
             type_of(self.p_keys_and_data_info)
         ]()[]
         self.pipeline = pipeline
-        self.p_pipeline_create_info = Ptr(to=p_pipeline_create_info).unsafe_bitcast[
-            type_of(self.p_pipeline_create_info)
-        ]()[]
+        self.p_pipeline_create_info = Ptr(
+            to=p_pipeline_create_info
+        ).unsafe_bitcast[type_of(self.p_pipeline_create_info)]()[]
 
 
 struct PipelineBinaryHandlesInfoKHR(Copyable, Equatable):
@@ -3296,12 +3298,12 @@ struct PipelineBinaryKeysAndDataKHR(Copyable, Equatable):
         ](),
     ):
         self.binary_count = binary_count
-        self.p_pipeline_binary_keys = Ptr(to=p_pipeline_binary_keys).unsafe_bitcast[
-            type_of(self.p_pipeline_binary_keys)
-        ]()[]
-        self.p_pipeline_binary_data = Ptr(to=p_pipeline_binary_data).unsafe_bitcast[
-            type_of(self.p_pipeline_binary_data)
-        ]()[]
+        self.p_pipeline_binary_keys = Ptr(
+            to=p_pipeline_binary_keys
+        ).unsafe_bitcast[type_of(self.p_pipeline_binary_keys)]()[]
+        self.p_pipeline_binary_data = Ptr(
+            to=p_pipeline_binary_data
+        ).unsafe_bitcast[type_of(self.p_pipeline_binary_data)]()[]
 
 
 struct PipelineBinaryKeyKHR(Copyable, Equatable):
@@ -3453,9 +3455,9 @@ struct PipelineLayoutCreateInfo(Copyable, Equatable):
             type_of(self.p_set_layouts)
         ]()[]
         self.push_constant_range_count = push_constant_range_count
-        self.p_push_constant_ranges = Ptr(to=p_push_constant_ranges).unsafe_bitcast[
-            type_of(self.p_push_constant_ranges)
-        ]()[]
+        self.p_push_constant_ranges = Ptr(
+            to=p_push_constant_ranges
+        ).unsafe_bitcast[type_of(self.p_push_constant_ranges)]()[]
 
 
 struct SamplerCreateInfo(Copyable, Equatable):
@@ -3819,16 +3821,16 @@ struct SubpassDescription(Copyable, Equatable):
         self.p_color_attachments = Ptr(to=p_color_attachments).unsafe_bitcast[
             type_of(self.p_color_attachments)
         ]()[]
-        self.p_resolve_attachments = Ptr(to=p_resolve_attachments).unsafe_bitcast[
-            type_of(self.p_resolve_attachments)
-        ]()[]
+        self.p_resolve_attachments = Ptr(
+            to=p_resolve_attachments
+        ).unsafe_bitcast[type_of(self.p_resolve_attachments)]()[]
         self.p_depth_stencil_attachment = Ptr(
             to=p_depth_stencil_attachment
         ).unsafe_bitcast[type_of(self.p_depth_stencil_attachment)]()[]
         self.preserve_attachment_count = preserve_attachment_count
-        self.p_preserve_attachments = Ptr(to=p_preserve_attachments).unsafe_bitcast[
-            type_of(self.p_preserve_attachments)
-        ]()[]
+        self.p_preserve_attachments = Ptr(
+            to=p_preserve_attachments
+        ).unsafe_bitcast[type_of(self.p_preserve_attachments)]()[]
 
 
 struct SubpassDependency(Copyable, Equatable):
@@ -4864,9 +4866,9 @@ struct SubmitInfo(Copyable, Equatable):
         self.p_wait_semaphores = Ptr(to=p_wait_semaphores).unsafe_bitcast[
             type_of(self.p_wait_semaphores)
         ]()[]
-        self.p_wait_dst_stage_mask = Ptr(to=p_wait_dst_stage_mask).unsafe_bitcast[
-            type_of(self.p_wait_dst_stage_mask)
-        ]()[]
+        self.p_wait_dst_stage_mask = Ptr(
+            to=p_wait_dst_stage_mask
+        ).unsafe_bitcast[type_of(self.p_wait_dst_stage_mask)]()[]
         self.command_buffer_count = command_buffer_count
         self.p_command_buffers = Ptr(to=p_command_buffers).unsafe_bitcast[
             type_of(self.p_command_buffers)
@@ -5522,9 +5524,9 @@ struct SwapchainCreateInfoKHR(Copyable, Equatable):
         self.image_usage = image_usage
         self.image_sharing_mode = image_sharing_mode
         self.queue_family_index_count = queue_family_index_count
-        self.p_queue_family_indices = Ptr(to=p_queue_family_indices).unsafe_bitcast[
-            type_of(self.p_queue_family_indices)
-        ]()[]
+        self.p_queue_family_indices = Ptr(
+            to=p_queue_family_indices
+        ).unsafe_bitcast[type_of(self.p_queue_family_indices)]()[]
         self.pre_transform = pre_transform
         self.composite_alpha = composite_alpha
         self.present_mode = present_mode
@@ -5582,7 +5584,9 @@ struct PresentInfoKHR(Copyable, Equatable):
         self.p_image_indices = Ptr(to=p_image_indices).unsafe_bitcast[
             type_of(self.p_image_indices)
         ]()[]
-        self.p_results = Ptr(to=p_results).unsafe_bitcast[type_of(self.p_results)]()[]
+        self.p_results = Ptr(to=p_results).unsafe_bitcast[
+            type_of(self.p_results)
+        ]()[]
 
 
 struct DebugReportCallbackCreateInfoEXT(Copyable, Equatable):
@@ -5765,7 +5769,9 @@ struct LayerSettingEXT(Copyable, Equatable):
         ]()[]
         self.type = type
         self.value_count = value_count
-        self.p_values = Ptr(to=p_values).unsafe_bitcast[type_of(self.p_values)]()[]
+        self.p_values = Ptr(to=p_values).unsafe_bitcast[
+            type_of(self.p_values)
+        ]()[]
 
 
 struct PipelineRasterizationStateRasterizationOrderAMD(Copyable, Equatable):
@@ -7079,7 +7085,9 @@ struct GraphicsShaderGroupCreateInfoNV(Copyable, Equatable):
         self.s_type = s_type
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.stage_count = stage_count
-        self.p_stages = Ptr(to=p_stages).unsafe_bitcast[type_of(self.p_stages)]()[]
+        self.p_stages = Ptr(to=p_stages).unsafe_bitcast[
+            type_of(self.p_stages)
+        ]()[]
         self.p_vertex_input_state = Ptr(to=p_vertex_input_state).unsafe_bitcast[
             type_of(self.p_vertex_input_state)
         ]()[]
@@ -7118,7 +7126,9 @@ struct GraphicsPipelineShaderGroupsCreateInfoNV(Copyable, Equatable):
         self.s_type = s_type
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.group_count = group_count
-        self.p_groups = Ptr(to=p_groups).unsafe_bitcast[type_of(self.p_groups)]()[]
+        self.p_groups = Ptr(to=p_groups).unsafe_bitcast[
+            type_of(self.p_groups)
+        ]()[]
         self.pipeline_count = pipeline_count
         self.p_pipelines = Ptr(to=p_pipelines).unsafe_bitcast[
             type_of(self.p_pipelines)
@@ -7296,7 +7306,9 @@ struct IndirectCommandsLayoutCreateInfoNV(Copyable, Equatable):
         self.flags = flags
         self.pipeline_bind_point = pipeline_bind_point
         self.token_count = token_count
-        self.p_tokens = Ptr(to=p_tokens).unsafe_bitcast[type_of(self.p_tokens)]()[]
+        self.p_tokens = Ptr(to=p_tokens).unsafe_bitcast[
+            type_of(self.p_tokens)
+        ]()[]
         self.stream_count = stream_count
         self.p_stream_strides = Ptr(to=p_stream_strides).unsafe_bitcast[
             type_of(self.p_stream_strides)
@@ -7353,7 +7365,9 @@ struct GeneratedCommandsInfoNV(Copyable, Equatable):
         self.pipeline = pipeline
         self.indirect_commands_layout = indirect_commands_layout
         self.stream_count = stream_count
-        self.p_streams = Ptr(to=p_streams).unsafe_bitcast[type_of(self.p_streams)]()[]
+        self.p_streams = Ptr(to=p_streams).unsafe_bitcast[
+            type_of(self.p_streams)
+        ]()[]
         self.sequences_count = sequences_count
         self.preprocess_buffer = preprocess_buffer
         self.preprocess_offset = preprocess_offset
@@ -7748,7 +7762,9 @@ struct PresentRegionsKHR(Copyable, Equatable):
         self.s_type = s_type
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.swapchain_count = swapchain_count
-        self.p_regions = Ptr(to=p_regions).unsafe_bitcast[type_of(self.p_regions)]()[]
+        self.p_regions = Ptr(to=p_regions).unsafe_bitcast[
+            type_of(self.p_regions)
+        ]()[]
 
 
 struct PresentRegionKHR(Copyable, Equatable):
@@ -8590,9 +8606,9 @@ struct D3D12FenceSubmitInfoKHR(Copyable, Equatable):
         self.s_type = s_type
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.wait_semaphore_values_count = wait_semaphore_values_count
-        self.p_wait_semaphore_values = Ptr(to=p_wait_semaphore_values).unsafe_bitcast[
-            type_of(self.p_wait_semaphore_values)
-        ]()[]
+        self.p_wait_semaphore_values = Ptr(
+            to=p_wait_semaphore_values
+        ).unsafe_bitcast[type_of(self.p_wait_semaphore_values)]()[]
         self.signal_semaphore_values_count = signal_semaphore_values_count
         self.p_signal_semaphore_values = Ptr(
             to=p_signal_semaphore_values
@@ -9397,9 +9413,9 @@ struct DeviceGroupRenderPassBeginInfo(Copyable, Equatable):
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.device_mask = device_mask
         self.device_render_area_count = device_render_area_count
-        self.p_device_render_areas = Ptr(to=p_device_render_areas).unsafe_bitcast[
-            type_of(self.p_device_render_areas)
-        ]()[]
+        self.p_device_render_areas = Ptr(
+            to=p_device_render_areas
+        ).unsafe_bitcast[type_of(self.p_device_render_areas)]()[]
 
 
 struct DeviceGroupCommandBufferBeginInfo(Copyable, Equatable):
@@ -10127,9 +10143,9 @@ struct PastPresentationTimingPropertiesEXT(Copyable, Equatable):
         self.timing_properties_counter = timing_properties_counter
         self.time_domains_counter = time_domains_counter
         self.presentation_timing_count = presentation_timing_count
-        self.p_presentation_timings = Ptr(to=p_presentation_timings).unsafe_bitcast[
-            type_of(self.p_presentation_timings)
-        ]()[]
+        self.p_presentation_timings = Ptr(
+            to=p_presentation_timings
+        ).unsafe_bitcast[type_of(self.p_presentation_timings)]()[]
 
 
 struct PastPresentationTimingEXT(Copyable, Equatable):
@@ -10571,9 +10587,9 @@ struct PipelineViewportWScalingStateCreateInfoNV(Copyable, Equatable):
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.viewport_w_scaling_enable = viewport_w_scaling_enable
         self.viewport_count = viewport_count
-        self.p_viewport_w_scalings = Ptr(to=p_viewport_w_scalings).unsafe_bitcast[
-            type_of(self.p_viewport_w_scalings)
-        ]()[]
+        self.p_viewport_w_scalings = Ptr(
+            to=p_viewport_w_scalings
+        ).unsafe_bitcast[type_of(self.p_viewport_w_scalings)]()[]
 
 
 struct ViewportSwizzleNV(Copyable, Equatable):
@@ -11819,7 +11835,9 @@ struct RenderPassSampleLocationsBeginInfoEXT(Copyable, Equatable):
         )
         self.p_attachment_initial_sample_locations = Ptr(
             to=p_attachment_initial_sample_locations
-        ).unsafe_bitcast[type_of(self.p_attachment_initial_sample_locations)]()[]
+        ).unsafe_bitcast[
+            type_of(self.p_attachment_initial_sample_locations)
+        ]()[]
         self.post_subpass_sample_locations_count = (
             post_subpass_sample_locations_count
         )
@@ -13354,7 +13372,9 @@ struct DebugUtilsMessengerCallbackDataEXT(Copyable, Equatable):
             type_of(self.p_message_id_name)
         ]()[]
         self.message_id_number = message_id_number
-        self.p_message = Ptr(to=p_message).unsafe_bitcast[type_of(self.p_message)]()[]
+        self.p_message = Ptr(to=p_message).unsafe_bitcast[
+            type_of(self.p_message)
+        ]()[]
         self.queue_label_count = queue_label_count
         self.p_queue_labels = Ptr(to=p_queue_labels).unsafe_bitcast[
             type_of(self.p_queue_labels)
@@ -13364,7 +13384,9 @@ struct DebugUtilsMessengerCallbackDataEXT(Copyable, Equatable):
             type_of(self.p_cmd_buf_labels)
         ]()[]
         self.object_count = object_count
-        self.p_objects = Ptr(to=p_objects).unsafe_bitcast[type_of(self.p_objects)]()[]
+        self.p_objects = Ptr(to=p_objects).unsafe_bitcast[
+            type_of(self.p_objects)
+        ]()[]
 
 
 struct PhysicalDeviceDeviceMemoryReportFeaturesEXT(Copyable, Equatable):
@@ -14278,16 +14300,16 @@ struct SubpassDescription2(Copyable, Equatable):
         self.p_color_attachments = Ptr(to=p_color_attachments).unsafe_bitcast[
             type_of(self.p_color_attachments)
         ]()[]
-        self.p_resolve_attachments = Ptr(to=p_resolve_attachments).unsafe_bitcast[
-            type_of(self.p_resolve_attachments)
-        ]()[]
+        self.p_resolve_attachments = Ptr(
+            to=p_resolve_attachments
+        ).unsafe_bitcast[type_of(self.p_resolve_attachments)]()[]
         self.p_depth_stencil_attachment = Ptr(
             to=p_depth_stencil_attachment
         ).unsafe_bitcast[type_of(self.p_depth_stencil_attachment)]()[]
         self.preserve_attachment_count = preserve_attachment_count
-        self.p_preserve_attachments = Ptr(to=p_preserve_attachments).unsafe_bitcast[
-            type_of(self.p_preserve_attachments)
-        ]()[]
+        self.p_preserve_attachments = Ptr(
+            to=p_preserve_attachments
+        ).unsafe_bitcast[type_of(self.p_preserve_attachments)]()[]
 
 
 struct SubpassDependency2(Copyable, Equatable):
@@ -14390,9 +14412,9 @@ struct RenderPassCreateInfo2(Copyable, Equatable):
             type_of(self.p_dependencies)
         ]()[]
         self.correlated_view_mask_count = correlated_view_mask_count
-        self.p_correlated_view_masks = Ptr(to=p_correlated_view_masks).unsafe_bitcast[
-            type_of(self.p_correlated_view_masks)
-        ]()[]
+        self.p_correlated_view_masks = Ptr(
+            to=p_correlated_view_masks
+        ).unsafe_bitcast[type_of(self.p_correlated_view_masks)]()[]
 
 
 struct SubpassBeginInfo(Copyable, Equatable):
@@ -14529,9 +14551,9 @@ struct TimelineSemaphoreSubmitInfo(Copyable, Equatable):
         self.s_type = s_type
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.wait_semaphore_value_count = wait_semaphore_value_count
-        self.p_wait_semaphore_values = Ptr(to=p_wait_semaphore_values).unsafe_bitcast[
-            type_of(self.p_wait_semaphore_values)
-        ]()[]
+        self.p_wait_semaphore_values = Ptr(
+            to=p_wait_semaphore_values
+        ).unsafe_bitcast[type_of(self.p_wait_semaphore_values)]()[]
         self.signal_semaphore_value_count = signal_semaphore_value_count
         self.p_signal_semaphore_values = Ptr(
             to=p_signal_semaphore_values
@@ -14572,7 +14594,9 @@ struct SemaphoreWaitInfo(Copyable, Equatable):
         self.p_semaphores = Ptr(to=p_semaphores).unsafe_bitcast[
             type_of(self.p_semaphores)
         ]()[]
-        self.p_values = Ptr(to=p_values).unsafe_bitcast[type_of(self.p_values)]()[]
+        self.p_values = Ptr(to=p_values).unsafe_bitcast[
+            type_of(self.p_values)
+        ]()[]
 
 
 struct SemaphoreSignalInfo(Copyable, Equatable):
@@ -15799,9 +15823,9 @@ struct PipelineViewportShadingRateImageStateCreateInfoNV(Copyable, Equatable):
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.shading_rate_image_enable = shading_rate_image_enable
         self.viewport_count = viewport_count
-        self.p_shading_rate_palettes = Ptr(to=p_shading_rate_palettes).unsafe_bitcast[
-            type_of(self.p_shading_rate_palettes)
-        ]()[]
+        self.p_shading_rate_palettes = Ptr(
+            to=p_shading_rate_palettes
+        ).unsafe_bitcast[type_of(self.p_shading_rate_palettes)]()[]
 
 
 struct PhysicalDeviceShadingRateImageFeaturesNV(Copyable, Equatable):
@@ -15948,9 +15972,9 @@ struct PipelineViewportCoarseSampleOrderStateCreateInfoNV(Copyable, Equatable):
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.sample_order_type = sample_order_type
         self.custom_sample_order_count = custom_sample_order_count
-        self.p_custom_sample_orders = Ptr(to=p_custom_sample_orders).unsafe_bitcast[
-            type_of(self.p_custom_sample_orders)
-        ]()[]
+        self.p_custom_sample_orders = Ptr(
+            to=p_custom_sample_orders
+        ).unsafe_bitcast[type_of(self.p_custom_sample_orders)]()[]
 
 
 struct PhysicalDeviceMeshShaderFeaturesNV(Copyable, Equatable):
@@ -16355,9 +16379,13 @@ struct RayTracingPipelineCreateInfoNV(Copyable, Equatable):
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.flags = flags
         self.stage_count = stage_count
-        self.p_stages = Ptr(to=p_stages).unsafe_bitcast[type_of(self.p_stages)]()[]
+        self.p_stages = Ptr(to=p_stages).unsafe_bitcast[
+            type_of(self.p_stages)
+        ]()[]
         self.group_count = group_count
-        self.p_groups = Ptr(to=p_groups).unsafe_bitcast[type_of(self.p_groups)]()[]
+        self.p_groups = Ptr(to=p_groups).unsafe_bitcast[
+            type_of(self.p_groups)
+        ]()[]
         self.max_recursion_depth = max_recursion_depth
         self.layout = layout
         self.base_pipeline_handle = base_pipeline_handle
@@ -16444,9 +16472,13 @@ struct RayTracingPipelineCreateInfoKHR(Copyable, Equatable):
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.flags = flags
         self.stage_count = stage_count
-        self.p_stages = Ptr(to=p_stages).unsafe_bitcast[type_of(self.p_stages)]()[]
+        self.p_stages = Ptr(to=p_stages).unsafe_bitcast[
+            type_of(self.p_stages)
+        ]()[]
         self.group_count = group_count
-        self.p_groups = Ptr(to=p_groups).unsafe_bitcast[type_of(self.p_groups)]()[]
+        self.p_groups = Ptr(to=p_groups).unsafe_bitcast[
+            type_of(self.p_groups)
+        ]()[]
         self.max_pipeline_ray_recursion_depth = max_pipeline_ray_recursion_depth
         self.p_library_info = Ptr(to=p_library_info).unsafe_bitcast[
             type_of(self.p_library_info)
@@ -17248,9 +17280,9 @@ struct PhysicalDeviceImageDrmFormatModifierInfoEXT(Copyable, Equatable):
         self.drm_format_modifier = drm_format_modifier
         self.sharing_mode = sharing_mode
         self.queue_family_index_count = queue_family_index_count
-        self.p_queue_family_indices = Ptr(to=p_queue_family_indices).unsafe_bitcast[
-            type_of(self.p_queue_family_indices)
-        ]()[]
+        self.p_queue_family_indices = Ptr(
+            to=p_queue_family_indices
+        ).unsafe_bitcast[type_of(self.p_queue_family_indices)]()[]
 
 
 struct ImageDrmFormatModifierListCreateInfoEXT(Copyable, Equatable):
@@ -17276,9 +17308,9 @@ struct ImageDrmFormatModifierListCreateInfoEXT(Copyable, Equatable):
         self.s_type = s_type
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.drm_format_modifier_count = drm_format_modifier_count
-        self.p_drm_format_modifiers = Ptr(to=p_drm_format_modifiers).unsafe_bitcast[
-            type_of(self.p_drm_format_modifiers)
-        ]()[]
+        self.p_drm_format_modifiers = Ptr(
+            to=p_drm_format_modifiers
+        ).unsafe_bitcast[type_of(self.p_drm_format_modifiers)]()[]
 
 
 struct ImageDrmFormatModifierExplicitCreateInfoEXT(Copyable, Equatable):
@@ -21123,7 +21155,9 @@ struct FaultCallbackInfo(Copyable, Equatable):
         self.s_type = s_type
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.fault_count = fault_count
-        self.p_faults = Ptr(to=p_faults).unsafe_bitcast[type_of(self.p_faults)]()[]
+        self.p_faults = Ptr(to=p_faults).unsafe_bitcast[
+            type_of(self.p_faults)
+        ]()[]
         self.pfn_fault_callback = pfn_fault_callback
 
 
@@ -23258,7 +23292,9 @@ struct CopyBufferInfo2(Copyable, Equatable):
         self.src_buffer = src_buffer
         self.dst_buffer = dst_buffer
         self.region_count = region_count
-        self.p_regions = Ptr(to=p_regions).unsafe_bitcast[type_of(self.p_regions)]()[]
+        self.p_regions = Ptr(to=p_regions).unsafe_bitcast[
+            type_of(self.p_regions)
+        ]()[]
 
 
 struct CopyImageInfo2(Copyable, Equatable):
@@ -23296,7 +23332,9 @@ struct CopyImageInfo2(Copyable, Equatable):
         self.dst_image = dst_image
         self.dst_image_layout = dst_image_layout
         self.region_count = region_count
-        self.p_regions = Ptr(to=p_regions).unsafe_bitcast[type_of(self.p_regions)]()[]
+        self.p_regions = Ptr(to=p_regions).unsafe_bitcast[
+            type_of(self.p_regions)
+        ]()[]
 
 
 struct BlitImageInfo2(Copyable, Equatable):
@@ -23336,7 +23374,9 @@ struct BlitImageInfo2(Copyable, Equatable):
         self.dst_image = dst_image
         self.dst_image_layout = dst_image_layout
         self.region_count = region_count
-        self.p_regions = Ptr(to=p_regions).unsafe_bitcast[type_of(self.p_regions)]()[]
+        self.p_regions = Ptr(to=p_regions).unsafe_bitcast[
+            type_of(self.p_regions)
+        ]()[]
         self.filter = filter
 
 
@@ -23372,7 +23412,9 @@ struct CopyBufferToImageInfo2(Copyable, Equatable):
         self.dst_image = dst_image
         self.dst_image_layout = dst_image_layout
         self.region_count = region_count
-        self.p_regions = Ptr(to=p_regions).unsafe_bitcast[type_of(self.p_regions)]()[]
+        self.p_regions = Ptr(to=p_regions).unsafe_bitcast[
+            type_of(self.p_regions)
+        ]()[]
 
 
 struct CopyImageToBufferInfo2(Copyable, Equatable):
@@ -23407,7 +23449,9 @@ struct CopyImageToBufferInfo2(Copyable, Equatable):
         self.src_image_layout = src_image_layout
         self.dst_buffer = dst_buffer
         self.region_count = region_count
-        self.p_regions = Ptr(to=p_regions).unsafe_bitcast[type_of(self.p_regions)]()[]
+        self.p_regions = Ptr(to=p_regions).unsafe_bitcast[
+            type_of(self.p_regions)
+        ]()[]
 
 
 struct ResolveImageInfo2(Copyable, Equatable):
@@ -23445,7 +23489,9 @@ struct ResolveImageInfo2(Copyable, Equatable):
         self.dst_image = dst_image
         self.dst_image_layout = dst_image_layout
         self.region_count = region_count
-        self.p_regions = Ptr(to=p_regions).unsafe_bitcast[type_of(self.p_regions)]()[]
+        self.p_regions = Ptr(to=p_regions).unsafe_bitcast[
+            type_of(self.p_regions)
+        ]()[]
 
 
 struct PhysicalDeviceShaderImageAtomicInt64FeaturesEXT(Copyable, Equatable):
@@ -24286,7 +24332,9 @@ struct GeneratedCommandsShaderInfoEXT(Copyable, Equatable):
         self.s_type = s_type
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.shader_count = shader_count
-        self.p_shaders = Ptr(to=p_shaders).unsafe_bitcast[type_of(self.p_shaders)]()[]
+        self.p_shaders = Ptr(to=p_shaders).unsafe_bitcast[
+            type_of(self.p_shaders)
+        ]()[]
 
 
 struct GeneratedCommandsMemoryRequirementsInfoEXT(Copyable, Equatable):
@@ -24430,9 +24478,9 @@ struct IndirectExecutionSetShaderInfoEXT(Copyable, Equatable):
         ]()[]
         self.max_shader_count = max_shader_count
         self.push_constant_range_count = push_constant_range_count
-        self.p_push_constant_ranges = Ptr(to=p_push_constant_ranges).unsafe_bitcast[
-            type_of(self.p_push_constant_ranges)
-        ]()[]
+        self.p_push_constant_ranges = Ptr(
+            to=p_push_constant_ranges
+        ).unsafe_bitcast[type_of(self.p_push_constant_ranges)]()[]
 
 
 struct IndirectExecutionSetCreateInfoEXT(Copyable, Equatable):
@@ -24596,7 +24644,9 @@ struct IndirectCommandsLayoutCreateInfoEXT(Copyable, Equatable):
         self.indirect_stride = indirect_stride
         self.pipeline_layout = pipeline_layout
         self.token_count = token_count
-        self.p_tokens = Ptr(to=p_tokens).unsafe_bitcast[type_of(self.p_tokens)]()[]
+        self.p_tokens = Ptr(to=p_tokens).unsafe_bitcast[
+            type_of(self.p_tokens)
+        ]()[]
 
 
 struct IndirectCommandsLayoutTokenEXT(Copyable, Equatable):
@@ -24958,9 +25008,9 @@ struct PipelineColorWriteCreateInfoEXT(Copyable, Equatable):
         self.s_type = s_type
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.attachment_count = attachment_count
-        self.p_color_write_enables = Ptr(to=p_color_write_enables).unsafe_bitcast[
-            type_of(self.p_color_write_enables)
-        ]()[]
+        self.p_color_write_enables = Ptr(
+            to=p_color_write_enables
+        ).unsafe_bitcast[type_of(self.p_color_write_enables)]()[]
 
 
 struct MemoryBarrier2(Copyable, Equatable):
@@ -25160,9 +25210,9 @@ struct DependencyInfo(Copyable, Equatable):
             to=p_buffer_memory_barriers
         ).unsafe_bitcast[type_of(self.p_buffer_memory_barriers)]()[]
         self.image_memory_barrier_count = image_memory_barrier_count
-        self.p_image_memory_barriers = Ptr(to=p_image_memory_barriers).unsafe_bitcast[
-            type_of(self.p_image_memory_barriers)
-        ]()[]
+        self.p_image_memory_barriers = Ptr(
+            to=p_image_memory_barriers
+        ).unsafe_bitcast[type_of(self.p_image_memory_barriers)]()[]
 
 
 struct SemaphoreSubmitInfo(Copyable, Equatable):
@@ -25263,13 +25313,13 @@ struct SubmitInfo2(Copyable, Equatable):
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.flags = flags
         self.wait_semaphore_info_count = wait_semaphore_info_count
-        self.p_wait_semaphore_infos = Ptr(to=p_wait_semaphore_infos).unsafe_bitcast[
-            type_of(self.p_wait_semaphore_infos)
-        ]()[]
+        self.p_wait_semaphore_infos = Ptr(
+            to=p_wait_semaphore_infos
+        ).unsafe_bitcast[type_of(self.p_wait_semaphore_infos)]()[]
         self.command_buffer_info_count = command_buffer_info_count
-        self.p_command_buffer_infos = Ptr(to=p_command_buffer_infos).unsafe_bitcast[
-            type_of(self.p_command_buffer_infos)
-        ]()[]
+        self.p_command_buffer_infos = Ptr(
+            to=p_command_buffer_infos
+        ).unsafe_bitcast[type_of(self.p_command_buffer_infos)]()[]
         self.signal_semaphore_info_count = signal_semaphore_info_count
         self.p_signal_semaphore_infos = Ptr(
             to=p_signal_semaphore_infos
@@ -25554,7 +25604,9 @@ struct CopyMemoryToImageInfo(Copyable, Equatable):
         self.dst_image = dst_image
         self.dst_image_layout = dst_image_layout
         self.region_count = region_count
-        self.p_regions = Ptr(to=p_regions).unsafe_bitcast[type_of(self.p_regions)]()[]
+        self.p_regions = Ptr(to=p_regions).unsafe_bitcast[
+            type_of(self.p_regions)
+        ]()[]
 
 
 struct CopyImageToMemoryInfo(Copyable, Equatable):
@@ -25589,7 +25641,9 @@ struct CopyImageToMemoryInfo(Copyable, Equatable):
         self.src_image = src_image
         self.src_image_layout = src_image_layout
         self.region_count = region_count
-        self.p_regions = Ptr(to=p_regions).unsafe_bitcast[type_of(self.p_regions)]()[]
+        self.p_regions = Ptr(to=p_regions).unsafe_bitcast[
+            type_of(self.p_regions)
+        ]()[]
 
 
 struct CopyImageToImageInfo(Copyable, Equatable):
@@ -25630,7 +25684,9 @@ struct CopyImageToImageInfo(Copyable, Equatable):
         self.dst_image = dst_image
         self.dst_image_layout = dst_image_layout
         self.region_count = region_count
-        self.p_regions = Ptr(to=p_regions).unsafe_bitcast[type_of(self.p_regions)]()[]
+        self.p_regions = Ptr(to=p_regions).unsafe_bitcast[
+            type_of(self.p_regions)
+        ]()[]
 
 
 struct HostImageLayoutTransitionInfo(Copyable, Equatable):
@@ -25931,9 +25987,9 @@ struct DeviceObjectReservationCreateInfo(Copyable, Equatable):
             to=p_pipeline_cache_create_infos
         ).unsafe_bitcast[type_of(self.p_pipeline_cache_create_infos)]()[]
         self.pipeline_pool_size_count = pipeline_pool_size_count
-        self.p_pipeline_pool_sizes = Ptr(to=p_pipeline_pool_sizes).unsafe_bitcast[
-            type_of(self.p_pipeline_pool_sizes)
-        ]()[]
+        self.p_pipeline_pool_sizes = Ptr(
+            to=p_pipeline_pool_sizes
+        ).unsafe_bitcast[type_of(self.p_pipeline_pool_sizes)]()[]
         self.semaphore_request_count = semaphore_request_count
         self.command_buffer_request_count = command_buffer_request_count
         self.fence_request_count = fence_request_count
@@ -26829,9 +26885,9 @@ struct VideoDecodeInfoKHR(Copyable, Equatable):
         self.src_buffer_offset = src_buffer_offset
         self.src_buffer_range = src_buffer_range
         self.dst_picture_resource = dst_picture_resource.copy()
-        self.p_setup_reference_slot = Ptr(to=p_setup_reference_slot).unsafe_bitcast[
-            type_of(self.p_setup_reference_slot)
-        ]()[]
+        self.p_setup_reference_slot = Ptr(
+            to=p_setup_reference_slot
+        ).unsafe_bitcast[type_of(self.p_setup_reference_slot)]()[]
         self.reference_slot_count = reference_slot_count
         self.p_reference_slots = Ptr(to=p_reference_slots).unsafe_bitcast[
             type_of(self.p_reference_slots)
@@ -27035,9 +27091,9 @@ struct VideoDecodeH264SessionParametersCreateInfoKHR(Copyable, Equatable):
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.max_std_sps_count = max_std_sps_count
         self.max_std_pps_count = max_std_pps_count
-        self.p_parameters_add_info = Ptr(to=p_parameters_add_info).unsafe_bitcast[
-            type_of(self.p_parameters_add_info)
-        ]()[]
+        self.p_parameters_add_info = Ptr(
+            to=p_parameters_add_info
+        ).unsafe_bitcast[type_of(self.p_parameters_add_info)]()[]
 
 
 struct VideoDecodeH264InlineSessionParametersInfoKHR(Copyable, Equatable):
@@ -27073,8 +27129,12 @@ struct VideoDecodeH264InlineSessionParametersInfoKHR(Copyable, Equatable):
     ):
         self.s_type = s_type
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
-        self.p_std_sps = Ptr(to=p_std_sps).unsafe_bitcast[type_of(self.p_std_sps)]()[]
-        self.p_std_pps = Ptr(to=p_std_pps).unsafe_bitcast[type_of(self.p_std_pps)]()[]
+        self.p_std_sps = Ptr(to=p_std_sps).unsafe_bitcast[
+            type_of(self.p_std_sps)
+        ]()[]
+        self.p_std_pps = Ptr(to=p_std_pps).unsafe_bitcast[
+            type_of(self.p_std_pps)
+        ]()[]
 
 
 struct VideoDecodeH264PictureInfoKHR(Copyable, Equatable):
@@ -27283,9 +27343,9 @@ struct VideoDecodeH265SessionParametersCreateInfoKHR(Copyable, Equatable):
         self.max_std_vps_count = max_std_vps_count
         self.max_std_sps_count = max_std_sps_count
         self.max_std_pps_count = max_std_pps_count
-        self.p_parameters_add_info = Ptr(to=p_parameters_add_info).unsafe_bitcast[
-            type_of(self.p_parameters_add_info)
-        ]()[]
+        self.p_parameters_add_info = Ptr(
+            to=p_parameters_add_info
+        ).unsafe_bitcast[type_of(self.p_parameters_add_info)]()[]
 
 
 struct VideoDecodeH265InlineSessionParametersInfoKHR(Copyable, Equatable):
@@ -27330,9 +27390,15 @@ struct VideoDecodeH265InlineSessionParametersInfoKHR(Copyable, Equatable):
     ):
         self.s_type = s_type
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
-        self.p_std_vps = Ptr(to=p_std_vps).unsafe_bitcast[type_of(self.p_std_vps)]()[]
-        self.p_std_sps = Ptr(to=p_std_sps).unsafe_bitcast[type_of(self.p_std_sps)]()[]
-        self.p_std_pps = Ptr(to=p_std_pps).unsafe_bitcast[type_of(self.p_std_pps)]()[]
+        self.p_std_vps = Ptr(to=p_std_vps).unsafe_bitcast[
+            type_of(self.p_std_vps)
+        ]()[]
+        self.p_std_sps = Ptr(to=p_std_sps).unsafe_bitcast[
+            type_of(self.p_std_sps)
+        ]()[]
+        self.p_std_pps = Ptr(to=p_std_pps).unsafe_bitcast[
+            type_of(self.p_std_pps)
+        ]()[]
 
 
 struct VideoDecodeH265PictureInfoKHR(Copyable, Equatable):
@@ -27370,9 +27436,9 @@ struct VideoDecodeH265PictureInfoKHR(Copyable, Equatable):
             type_of(self.p_std_picture_info)
         ]()[]
         self.slice_segment_count = slice_segment_count
-        self.p_slice_segment_offsets = Ptr(to=p_slice_segment_offsets).unsafe_bitcast[
-            type_of(self.p_slice_segment_offsets)
-        ]()[]
+        self.p_slice_segment_offsets = Ptr(
+            to=p_slice_segment_offsets
+        ).unsafe_bitcast[type_of(self.p_slice_segment_offsets)]()[]
 
 
 struct VideoDecodeH265DpbSlotInfoKHR(Copyable, Equatable):
@@ -27578,9 +27644,9 @@ struct VideoDecodeAV1SessionParametersCreateInfoKHR(Copyable, Equatable):
     ):
         self.s_type = s_type
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
-        self.p_std_sequence_header = Ptr(to=p_std_sequence_header).unsafe_bitcast[
-            type_of(self.p_std_sequence_header)
-        ]()[]
+        self.p_std_sequence_header = Ptr(
+            to=p_std_sequence_header
+        ).unsafe_bitcast[type_of(self.p_std_sequence_header)]()[]
 
 
 struct VideoDecodeAV1InlineSessionParametersInfoKHR(Copyable, Equatable):
@@ -27609,9 +27675,9 @@ struct VideoDecodeAV1InlineSessionParametersInfoKHR(Copyable, Equatable):
     ):
         self.s_type = s_type
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
-        self.p_std_sequence_header = Ptr(to=p_std_sequence_header).unsafe_bitcast[
-            type_of(self.p_std_sequence_header)
-        ]()[]
+        self.p_std_sequence_header = Ptr(
+            to=p_std_sequence_header
+        ).unsafe_bitcast[type_of(self.p_std_sequence_header)]()[]
 
 
 struct VideoDecodeAV1PictureInfoKHR(Copyable, Equatable):
@@ -28022,9 +28088,9 @@ struct VideoEncodeInfoKHR(Copyable, Equatable):
         self.dst_buffer_offset = dst_buffer_offset
         self.dst_buffer_range = dst_buffer_range
         self.src_picture_resource = src_picture_resource.copy()
-        self.p_setup_reference_slot = Ptr(to=p_setup_reference_slot).unsafe_bitcast[
-            type_of(self.p_setup_reference_slot)
-        ]()[]
+        self.p_setup_reference_slot = Ptr(
+            to=p_setup_reference_slot
+        ).unsafe_bitcast[type_of(self.p_setup_reference_slot)]()[]
         self.reference_slot_count = reference_slot_count
         self.p_reference_slots = Ptr(to=p_reference_slots).unsafe_bitcast[
             type_of(self.p_reference_slots)
@@ -28235,7 +28301,9 @@ struct VideoEncodeRateControlInfoKHR(Copyable, Equatable):
         self.flags = flags
         self.rate_control_mode = rate_control_mode
         self.layer_count = layer_count
-        self.p_layers = Ptr(to=p_layers).unsafe_bitcast[type_of(self.p_layers)]()[]
+        self.p_layers = Ptr(to=p_layers).unsafe_bitcast[
+            type_of(self.p_layers)
+        ]()[]
         self.virtual_buffer_size_in_ms = virtual_buffer_size_in_ms
         self.initial_virtual_buffer_size_in_ms = (
             initial_virtual_buffer_size_in_ms
@@ -28539,9 +28607,9 @@ struct VideoEncodeH264SessionParametersCreateInfoKHR(Copyable, Equatable):
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.max_std_sps_count = max_std_sps_count
         self.max_std_pps_count = max_std_pps_count
-        self.p_parameters_add_info = Ptr(to=p_parameters_add_info).unsafe_bitcast[
-            type_of(self.p_parameters_add_info)
-        ]()[]
+        self.p_parameters_add_info = Ptr(
+            to=p_parameters_add_info
+        ).unsafe_bitcast[type_of(self.p_parameters_add_info)]()[]
 
 
 struct VideoEncodeH264SessionParametersGetInfoKHR(Copyable, Equatable):
@@ -29106,9 +29174,9 @@ struct VideoEncodeH265SessionParametersCreateInfoKHR(Copyable, Equatable):
         self.max_std_vps_count = max_std_vps_count
         self.max_std_sps_count = max_std_sps_count
         self.max_std_pps_count = max_std_pps_count
-        self.p_parameters_add_info = Ptr(to=p_parameters_add_info).unsafe_bitcast[
-            type_of(self.p_parameters_add_info)
-        ]()[]
+        self.p_parameters_add_info = Ptr(
+            to=p_parameters_add_info
+        ).unsafe_bitcast[type_of(self.p_parameters_add_info)]()[]
 
 
 struct VideoEncodeH265SessionParametersGetInfoKHR(Copyable, Equatable):
@@ -29767,16 +29835,16 @@ struct VideoEncodeAV1SessionParametersCreateInfoKHR(Copyable, Equatable):
     ):
         self.s_type = s_type
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
-        self.p_std_sequence_header = Ptr(to=p_std_sequence_header).unsafe_bitcast[
-            type_of(self.p_std_sequence_header)
-        ]()[]
+        self.p_std_sequence_header = Ptr(
+            to=p_std_sequence_header
+        ).unsafe_bitcast[type_of(self.p_std_sequence_header)]()[]
         self.p_std_decoder_model_info = Ptr(
             to=p_std_decoder_model_info
         ).unsafe_bitcast[type_of(self.p_std_decoder_model_info)]()[]
         self.std_operating_point_count = std_operating_point_count
-        self.p_std_operating_points = Ptr(to=p_std_operating_points).unsafe_bitcast[
-            type_of(self.p_std_operating_points)
-        ]()[]
+        self.p_std_operating_points = Ptr(
+            to=p_std_operating_points
+        ).unsafe_bitcast[type_of(self.p_std_operating_points)]()[]
 
 
 struct VideoEncodeAV1DpbSlotInfoKHR(Copyable, Equatable):
@@ -30431,9 +30499,13 @@ struct CuLaunchInfoNVX(Copyable, Equatable):
         self.block_dim_z = block_dim_z
         self.shared_mem_bytes = shared_mem_bytes
         self.param_count = param_count
-        self.p_params = Ptr(to=p_params).unsafe_bitcast[type_of(self.p_params)]()[]
+        self.p_params = Ptr(to=p_params).unsafe_bitcast[
+            type_of(self.p_params)
+        ]()[]
         self.extra_count = extra_count
-        self.p_extras = Ptr(to=p_extras).unsafe_bitcast[type_of(self.p_extras)]()[]
+        self.p_extras = Ptr(to=p_extras).unsafe_bitcast[
+            type_of(self.p_extras)
+        ]()[]
 
 
 struct PhysicalDeviceDescriptorBufferFeaturesEXT(Copyable, Equatable):
@@ -32007,9 +32079,13 @@ struct CudaLaunchInfoNV(Copyable, Equatable):
         self.block_dim_z = block_dim_z
         self.shared_mem_bytes = shared_mem_bytes
         self.param_count = param_count
-        self.p_params = Ptr(to=p_params).unsafe_bitcast[type_of(self.p_params)]()[]
+        self.p_params = Ptr(to=p_params).unsafe_bitcast[
+            type_of(self.p_params)
+        ]()[]
         self.extra_count = extra_count
-        self.p_extras = Ptr(to=p_extras).unsafe_bitcast[type_of(self.p_extras)]()[]
+        self.p_extras = Ptr(to=p_extras).unsafe_bitcast[
+            type_of(self.p_extras)
+        ]()[]
 
 
 struct PhysicalDeviceRGBA10X6FormatsFeaturesEXT(Copyable, Equatable):
@@ -33181,9 +33257,9 @@ struct RenderPassCreationFeedbackCreateInfoEXT(Copyable, Equatable):
     ):
         self.s_type = s_type
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
-        self.p_render_pass_feedback = Ptr(to=p_render_pass_feedback).unsafe_bitcast[
-            type_of(self.p_render_pass_feedback)
-        ]()[]
+        self.p_render_pass_feedback = Ptr(
+            to=p_render_pass_feedback
+        ).unsafe_bitcast[type_of(self.p_render_pass_feedback)]()[]
 
 
 struct RenderPassSubpassFeedbackInfoEXT(Copyable, Equatable):
@@ -34847,7 +34923,9 @@ struct OpticalFlowExecuteInfoNV(Copyable, Equatable):
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.flags = flags
         self.region_count = region_count
-        self.p_regions = Ptr(to=p_regions).unsafe_bitcast[type_of(self.p_regions)]()[]
+        self.p_regions = Ptr(to=p_regions).unsafe_bitcast[
+            type_of(self.p_regions)
+        ]()[]
 
 
 struct PhysicalDeviceFaultFeaturesEXT(Copyable, Equatable):
@@ -35187,7 +35265,9 @@ struct DecompressMemoryInfoEXT(Copyable, Equatable):
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.decompression_method = decompression_method
         self.region_count = region_count
-        self.p_regions = Ptr(to=p_regions).unsafe_bitcast[type_of(self.p_regions)]()[]
+        self.p_regions = Ptr(to=p_regions).unsafe_bitcast[
+            type_of(self.p_regions)
+        ]()[]
 
 
 struct PhysicalDeviceShaderCoreBuiltinsPropertiesARM(Copyable, Equatable):
@@ -35281,9 +35361,13 @@ struct FrameBoundaryEXT(Copyable, Equatable):
         self.flags = flags
         self.frame_id = frame_id
         self.image_count = image_count
-        self.p_images = Ptr(to=p_images).unsafe_bitcast[type_of(self.p_images)]()[]
+        self.p_images = Ptr(to=p_images).unsafe_bitcast[
+            type_of(self.p_images)
+        ]()[]
         self.buffer_count = buffer_count
-        self.p_buffers = Ptr(to=p_buffers).unsafe_bitcast[type_of(self.p_buffers)]()[]
+        self.p_buffers = Ptr(to=p_buffers).unsafe_bitcast[
+            type_of(self.p_buffers)
+        ]()[]
         self.tag_name = tag_name
         self.tag_size = tag_size
         self.p_tag = Ptr(to=p_tag).unsafe_bitcast[type_of(self.p_tag)]()[]
@@ -35484,7 +35568,9 @@ struct SwapchainPresentFenceInfoKHR(Copyable, Equatable):
         self.s_type = s_type
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.swapchain_count = swapchain_count
-        self.p_fences = Ptr(to=p_fences).unsafe_bitcast[type_of(self.p_fences)]()[]
+        self.p_fences = Ptr(to=p_fences).unsafe_bitcast[
+            type_of(self.p_fences)
+        ]()[]
 
 
 struct SwapchainPresentModesCreateInfoKHR(Copyable, Equatable):
@@ -35853,7 +35939,9 @@ struct DirectDriverLoadingListLUNARG(Copyable, Equatable):
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.mode = mode
         self.driver_count = driver_count
-        self.p_drivers = Ptr(to=p_drivers).unsafe_bitcast[type_of(self.p_drivers)]()[]
+        self.p_drivers = Ptr(to=p_drivers).unsafe_bitcast[
+            type_of(self.p_drivers)
+        ]()[]
 
 
 struct PhysicalDeviceMultiviewPerViewViewportsFeaturesQCOM(Copyable, Equatable):
@@ -36000,9 +36088,9 @@ struct MultiviewPerViewRenderAreasRenderPassBeginInfoQCOM(Copyable, Equatable):
         self.s_type = s_type
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.per_view_render_area_count = per_view_render_area_count
-        self.p_per_view_render_areas = Ptr(to=p_per_view_render_areas).unsafe_bitcast[
-            type_of(self.p_per_view_render_areas)
-        ]()[]
+        self.p_per_view_render_areas = Ptr(
+            to=p_per_view_render_areas
+        ).unsafe_bitcast[type_of(self.p_per_view_render_areas)]()[]
 
 
 struct QueryLowLatencySupportNV(Copyable, Equatable):
@@ -36203,12 +36291,12 @@ struct ShaderCreateInfoEXT(Copyable, Equatable):
             type_of(self.p_set_layouts)
         ]()[]
         self.push_constant_range_count = push_constant_range_count
-        self.p_push_constant_ranges = Ptr(to=p_push_constant_ranges).unsafe_bitcast[
-            type_of(self.p_push_constant_ranges)
-        ]()[]
-        self.p_specialization_info = Ptr(to=p_specialization_info).unsafe_bitcast[
-            type_of(self.p_specialization_info)
-        ]()[]
+        self.p_push_constant_ranges = Ptr(
+            to=p_push_constant_ranges
+        ).unsafe_bitcast[type_of(self.p_push_constant_ranges)]()[]
+        self.p_specialization_info = Ptr(
+            to=p_specialization_info
+        ).unsafe_bitcast[type_of(self.p_specialization_info)]()[]
 
 
 struct PhysicalDeviceShaderTileImageFeaturesEXT(Copyable, Equatable):
@@ -36629,7 +36717,9 @@ struct ExecutionGraphPipelineCreateInfoAMDX(Copyable, Equatable):
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.flags = flags
         self.stage_count = stage_count
-        self.p_stages = Ptr(to=p_stages).unsafe_bitcast[type_of(self.p_stages)]()[]
+        self.p_stages = Ptr(to=p_stages).unsafe_bitcast[
+            type_of(self.p_stages)
+        ]()[]
         self.p_library_info = Ptr(to=p_library_info).unsafe_bitcast[
             type_of(self.p_library_info)
         ]()[]
@@ -36829,7 +36919,9 @@ struct BindMemoryStatus(Copyable, Equatable):
     ):
         self.s_type = s_type
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
-        self.p_result = Ptr(to=p_result).unsafe_bitcast[type_of(self.p_result)]()[]
+        self.p_result = Ptr(to=p_result).unsafe_bitcast[
+            type_of(self.p_result)
+        ]()[]
 
 
 struct PhysicalDeviceTileMemoryHeapFeaturesQCOM(Copyable, Equatable):
@@ -36998,7 +37090,9 @@ struct PushConstantsInfo(Copyable, Equatable):
         self.stage_flags = stage_flags
         self.offset = offset
         self.size = size
-        self.p_values = Ptr(to=p_values).unsafe_bitcast[type_of(self.p_values)]()[]
+        self.p_values = Ptr(to=p_values).unsafe_bitcast[
+            type_of(self.p_values)
+        ]()[]
 
 
 struct PushDescriptorSetInfo(Copyable, Equatable):
@@ -37112,7 +37206,9 @@ struct SetDescriptorBufferOffsetsInfoEXT(Copyable, Equatable):
         self.p_buffer_indices = Ptr(to=p_buffer_indices).unsafe_bitcast[
             type_of(self.p_buffer_indices)
         ]()[]
-        self.p_offsets = Ptr(to=p_offsets).unsafe_bitcast[type_of(self.p_offsets)]()[]
+        self.p_offsets = Ptr(to=p_offsets).unsafe_bitcast[
+            type_of(self.p_offsets)
+        ]()[]
 
 
 struct BindDescriptorBufferEmbeddedSamplersInfoEXT(Copyable, Equatable):
@@ -37579,7 +37675,9 @@ struct GetLatencyMarkerInfoNV(Copyable, Equatable):
         self.s_type = s_type
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.timing_count = timing_count
-        self.p_timings = Ptr(to=p_timings).unsafe_bitcast[type_of(self.p_timings)]()[]
+        self.p_timings = Ptr(to=p_timings).unsafe_bitcast[
+            type_of(self.p_timings)
+        ]()[]
 
 
 struct LatencyTimingsFrameReportNV(Copyable, Equatable):
@@ -39333,7 +39431,9 @@ struct TensorDescriptionARM(Copyable, Equatable):
         self.p_dimensions = Ptr(to=p_dimensions).unsafe_bitcast[
             type_of(self.p_dimensions)
         ]()[]
-        self.p_strides = Ptr(to=p_strides).unsafe_bitcast[type_of(self.p_strides)]()[]
+        self.p_strides = Ptr(to=p_strides).unsafe_bitcast[
+            type_of(self.p_strides)
+        ]()[]
         self.usage = usage
 
 
@@ -39374,9 +39474,9 @@ struct TensorCreateInfoARM(Copyable, Equatable):
         ]()[]
         self.sharing_mode = sharing_mode
         self.queue_family_index_count = queue_family_index_count
-        self.p_queue_family_indices = Ptr(to=p_queue_family_indices).unsafe_bitcast[
-            type_of(self.p_queue_family_indices)
-        ]()[]
+        self.p_queue_family_indices = Ptr(
+            to=p_queue_family_indices
+        ).unsafe_bitcast[type_of(self.p_queue_family_indices)]()[]
 
 
 struct TensorViewCreateInfoARM(Copyable, Equatable):
@@ -39757,7 +39857,9 @@ struct CopyTensorInfoARM(Copyable, Equatable):
         self.src_tensor = src_tensor
         self.dst_tensor = dst_tensor
         self.region_count = region_count
-        self.p_regions = Ptr(to=p_regions).unsafe_bitcast[type_of(self.p_regions)]()[]
+        self.p_regions = Ptr(to=p_regions).unsafe_bitcast[
+            type_of(self.p_regions)
+        ]()[]
 
 
 struct TensorCopyARM(Copyable, Equatable):
@@ -39799,7 +39901,9 @@ struct TensorCopyARM(Copyable, Equatable):
         self.p_dst_offset = Ptr(to=p_dst_offset).unsafe_bitcast[
             type_of(self.p_dst_offset)
         ]()[]
-        self.p_extent = Ptr(to=p_extent).unsafe_bitcast[type_of(self.p_extent)]()[]
+        self.p_extent = Ptr(to=p_extent).unsafe_bitcast[
+            type_of(self.p_extent)
+        ]()[]
 
 
 struct MemoryDedicatedAllocateInfoTensorARM(Copyable, Equatable):
@@ -39959,7 +40063,9 @@ struct FrameBoundaryTensorsARM(Copyable, Equatable):
         self.s_type = s_type
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.tensor_count = tensor_count
-        self.p_tensors = Ptr(to=p_tensors).unsafe_bitcast[type_of(self.p_tensors)]()[]
+        self.p_tensors = Ptr(to=p_tensors).unsafe_bitcast[
+            type_of(self.p_tensors)
+        ]()[]
 
 
 struct PhysicalDeviceExternalTensorInfoARM(Copyable, Equatable):
@@ -40313,9 +40419,9 @@ struct DataGraphPipelineShaderModuleCreateInfoARM(Copyable, Equatable):
         self.p_next = Ptr(to=p_next).unsafe_bitcast[type_of(self.p_next)]()[]
         self.module = module
         self.p_name = Ptr(to=p_name).unsafe_bitcast[type_of(self.p_name)]()[]
-        self.p_specialization_info = Ptr(to=p_specialization_info).unsafe_bitcast[
-            type_of(self.p_specialization_info)
-        ]()[]
+        self.p_specialization_info = Ptr(
+            to=p_specialization_info
+        ).unsafe_bitcast[type_of(self.p_specialization_info)]()[]
         self.constant_count = constant_count
         self.p_constants = Ptr(to=p_constants).unsafe_bitcast[
             type_of(self.p_constants)

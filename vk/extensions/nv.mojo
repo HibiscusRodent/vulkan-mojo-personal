@@ -211,7 +211,9 @@ struct ShadingRateImage(Copyable):
                 device,
                 "vkCmdSetViewportShadingRatePaletteNV".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._cmd_set_viewport_shading_rate_palette)]()[]
+        ).unsafe_bitcast[
+            type_of(self._cmd_set_viewport_shading_rate_palette)
+        ]()[]
         self._cmd_set_coarse_sample_order = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetCoarseSampleOrderNV".as_c_string_span()
@@ -443,7 +445,9 @@ struct RayTracing(Copyable):
                 device,
                 "vkGetRayTracingShaderGroupHandlesKHR".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._get_ray_tracing_shader_group_handles)]()[]
+        ).unsafe_bitcast[
+            type_of(self._get_ray_tracing_shader_group_handles)
+        ]()[]
         self._get_acceleration_structure_handle = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetAccelerationStructureHandleNV".as_c_string_span()
@@ -665,7 +669,9 @@ struct RayTracing(Copyable):
             Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
-            Ptr(to=p_pipelines).unsafe_bitcast[Ptr[Pipeline, MutUntrackedOrigin]]()[],
+            Ptr(to=p_pipelines).unsafe_bitcast[
+                Ptr[Pipeline, MutUntrackedOrigin]
+            ]()[],
         )
 
     def get_ray_tracing_shader_group_handles[
@@ -689,7 +695,9 @@ struct RayTracing(Copyable):
             first_group,
             group_count,
             data_size,
-            Ptr(to=p_data).unsafe_bitcast[Ptr[NoneType, MutUntrackedOrigin]]()[],
+            Ptr(to=p_data).unsafe_bitcast[
+                Ptr[NoneType, MutUntrackedOrigin]
+            ]()[],
         )
 
     def get_acceleration_structure_handle[
@@ -709,7 +717,9 @@ struct RayTracing(Copyable):
             device,
             acceleration_structure,
             data_size,
-            Ptr(to=p_data).unsafe_bitcast[Ptr[NoneType, MutUntrackedOrigin]]()[],
+            Ptr(to=p_data).unsafe_bitcast[
+                Ptr[NoneType, MutUntrackedOrigin]
+            ]()[],
         )
 
     def cmd_write_acceleration_structures_properties[
@@ -1357,7 +1367,9 @@ struct DeviceGeneratedCommands(Copyable):
                 device,
                 "vkGetGeneratedCommandsMemoryRequirementsNV".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._get_generated_commands_memory_requirements)]()[]
+        ).unsafe_bitcast[
+            type_of(self._get_generated_commands_memory_requirements)
+        ]()[]
         self._cmd_preprocess_generated_commands = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdPreprocessGeneratedCommandsNV".as_c_string_span()
@@ -2015,7 +2027,9 @@ struct MemoryDecompression(Copyable):
                 device,
                 "vkCmdDecompressMemoryIndirectCountNV".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._cmd_decompress_memory_indirect_count)]()[]
+        ).unsafe_bitcast[
+            type_of(self._cmd_decompress_memory_indirect_count)
+        ]()[]
 
     def cmd_decompress_memory[
         p_decompress_memory_regions_origin: ImmOrigin = ImmUntrackedOrigin
@@ -2091,7 +2105,9 @@ struct DeviceGeneratedCommandsCompute(Copyable):
                 device,
                 "vkGetPipelineIndirectMemoryRequirementsNV".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._get_pipeline_indirect_memory_requirements)]()[]
+        ).unsafe_bitcast[
+            type_of(self._get_pipeline_indirect_memory_requirements)
+        ]()[]
         self._cmd_update_pipeline_indirect_buffer = Ptr(
             to=get_device_proc_addr(
                 device,
@@ -2103,7 +2119,9 @@ struct DeviceGeneratedCommandsCompute(Copyable):
                 device,
                 "vkGetPipelineIndirectDeviceAddressNV".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._get_pipeline_indirect_device_address)]()[]
+        ).unsafe_bitcast[
+            type_of(self._get_pipeline_indirect_device_address)
+        ]()[]
 
     def get_pipeline_indirect_memory_requirements(
         self,
@@ -2451,7 +2469,9 @@ struct CooperativeVector(Copyable):
                 device,
                 "vkCmdConvertCooperativeVectorMatrixNV".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._cmd_convert_cooperative_vector_matrix)]()[]
+        ).unsafe_bitcast[
+            type_of(self._cmd_convert_cooperative_vector_matrix)
+        ]()[]
 
     def get_physical_device_cooperative_vector_properties[
         p_properties_origin: MutOrigin = MutUntrackedOrigin
@@ -2820,7 +2840,9 @@ struct ExternalComputeQueue(Copyable):
             Ptr(to=params)
             .unsafe_bitcast[ExternalComputeQueueDataParamsNV]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_data).unsafe_bitcast[Ptr[NoneType, MutUntrackedOrigin]]()[],
+            Ptr(to=p_data).unsafe_bitcast[
+                Ptr[NoneType, MutUntrackedOrigin]
+            ]()[],
         )
 
 

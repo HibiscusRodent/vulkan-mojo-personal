@@ -130,7 +130,9 @@ struct TileProperties(Copyable):
                 device,
                 "vkGetDynamicRenderingTilePropertiesQCOM".as_c_string_span(),
             )
-        ).unsafe_bitcast[type_of(self._get_dynamic_rendering_tile_properties)]()[]
+        ).unsafe_bitcast[
+            type_of(self._get_dynamic_rendering_tile_properties)
+        ]()[]
 
     def get_framebuffer_tile_properties[
         p_properties_origin: MutOrigin = MutUntrackedOrigin
