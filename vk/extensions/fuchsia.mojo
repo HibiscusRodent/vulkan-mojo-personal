@@ -9,9 +9,9 @@ struct ImagepipeSurface(Copyable):
     var _create_image_pipe_surface: def(
         instance: Instance,
         p_create_info: Ptr[
-            ImagePipeSurfaceCreateInfoFUCHSIA, ImmUntrackedOrigin
+            ImagePipeSurfaceCreateInfoFUCHSIA, ImmUnsafeUntrackedOrigin
         ],
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUnsafeUntrackedOrigin]],
         p_surface: Ptr[SurfaceKHR, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
 
@@ -34,7 +34,7 @@ struct ImagepipeSurface(Copyable):
         ).unsafe_bitcast[type_of(self._create_image_pipe_surface)]()[]
 
     def create_image_pipe_surface[
-        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         self,
         instance: Instance,
@@ -50,9 +50,9 @@ struct ImagepipeSurface(Copyable):
             instance,
             Ptr(to=create_info)
             .unsafe_bitcast[ImagePipeSurfaceCreateInfoFUCHSIA]()
-            .unsafe_origin_cast[ImmUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUnsafeUntrackedOrigin](),
             Ptr(to=p_allocator).unsafe_bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUnsafeUntrackedOrigin]]
             ]()[],
             Ptr(to=surface)
             .unsafe_bitcast[SurfaceKHR]()
@@ -65,7 +65,7 @@ struct ExternalMemory(Copyable):
     var _get_memory_zircon_handle: def(
         device: Device,
         p_get_zircon_handle_info: Ptr[
-            MemoryGetZirconHandleInfoFUCHSIA, ImmUntrackedOrigin
+            MemoryGetZirconHandleInfoFUCHSIA, ImmUnsafeUntrackedOrigin
         ],
         p_zircon_handle: Ptr[zx_handle_t, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
@@ -115,7 +115,7 @@ struct ExternalMemory(Copyable):
             device,
             Ptr(to=get_zircon_handle_info)
             .unsafe_bitcast[MemoryGetZirconHandleInfoFUCHSIA]()
-            .unsafe_origin_cast[ImmUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUnsafeUntrackedOrigin](),
             Ptr(to=zircon_handle)
             .unsafe_bitcast[zx_handle_t]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
@@ -147,13 +147,13 @@ struct ExternalSemaphore(Copyable):
     var _import_semaphore_zircon_handle: def(
         device: Device,
         p_import_semaphore_zircon_handle_info: Ptr[
-            ImportSemaphoreZirconHandleInfoFUCHSIA, ImmUntrackedOrigin
+            ImportSemaphoreZirconHandleInfoFUCHSIA, ImmUnsafeUntrackedOrigin
         ],
     ) thin abi("C") -> Result
     var _get_semaphore_zircon_handle: def(
         device: Device,
         p_get_zircon_handle_info: Ptr[
-            SemaphoreGetZirconHandleInfoFUCHSIA, ImmUntrackedOrigin
+            SemaphoreGetZirconHandleInfoFUCHSIA, ImmUnsafeUntrackedOrigin
         ],
         p_zircon_handle: Ptr[zx_handle_t, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
@@ -194,7 +194,7 @@ struct ExternalSemaphore(Copyable):
             device,
             Ptr(to=import_semaphore_zircon_handle_info)
             .unsafe_bitcast[ImportSemaphoreZirconHandleInfoFUCHSIA]()
-            .unsafe_origin_cast[ImmUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUnsafeUntrackedOrigin](),
         )
 
     def get_semaphore_zircon_handle(
@@ -211,7 +211,7 @@ struct ExternalSemaphore(Copyable):
             device,
             Ptr(to=get_zircon_handle_info)
             .unsafe_bitcast[SemaphoreGetZirconHandleInfoFUCHSIA]()
-            .unsafe_origin_cast[ImmUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUnsafeUntrackedOrigin](),
             Ptr(to=zircon_handle)
             .unsafe_bitcast[zx_handle_t]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
@@ -223,29 +223,29 @@ struct BufferCollection(Copyable):
     var _create_buffer_collection: def(
         device: Device,
         p_create_info: Ptr[
-            BufferCollectionCreateInfoFUCHSIA, ImmUntrackedOrigin
+            BufferCollectionCreateInfoFUCHSIA, ImmUnsafeUntrackedOrigin
         ],
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUnsafeUntrackedOrigin]],
         p_collection: Ptr[BufferCollectionFUCHSIA, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
     var _set_buffer_collection_image_constraints: def(
         device: Device,
         collection: BufferCollectionFUCHSIA,
         p_image_constraints_info: Ptr[
-            ImageConstraintsInfoFUCHSIA, ImmUntrackedOrigin
+            ImageConstraintsInfoFUCHSIA, ImmUnsafeUntrackedOrigin
         ],
     ) thin abi("C") -> Result
     var _set_buffer_collection_buffer_constraints: def(
         device: Device,
         collection: BufferCollectionFUCHSIA,
         p_buffer_constraints_info: Ptr[
-            BufferConstraintsInfoFUCHSIA, ImmUntrackedOrigin
+            BufferConstraintsInfoFUCHSIA, ImmUnsafeUntrackedOrigin
         ],
     ) thin abi("C") -> Result
     var _destroy_buffer_collection: def(
         device: Device,
         collection: BufferCollectionFUCHSIA,
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUnsafeUntrackedOrigin]],
     ) thin abi("C")
     var _get_buffer_collection_properties: def(
         device: Device,
@@ -301,7 +301,7 @@ struct BufferCollection(Copyable):
         ).unsafe_bitcast[type_of(self._get_buffer_collection_properties)]()[]
 
     def create_buffer_collection[
-        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         self,
         device: Device,
@@ -317,9 +317,9 @@ struct BufferCollection(Copyable):
             device,
             Ptr(to=create_info)
             .unsafe_bitcast[BufferCollectionCreateInfoFUCHSIA]()
-            .unsafe_origin_cast[ImmUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUnsafeUntrackedOrigin](),
             Ptr(to=p_allocator).unsafe_bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUnsafeUntrackedOrigin]]
             ]()[],
             Ptr(to=collection)
             .unsafe_bitcast[BufferCollectionFUCHSIA]()
@@ -341,7 +341,7 @@ struct BufferCollection(Copyable):
             collection,
             Ptr(to=image_constraints_info)
             .unsafe_bitcast[ImageConstraintsInfoFUCHSIA]()
-            .unsafe_origin_cast[ImmUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUnsafeUntrackedOrigin](),
         )
 
     def set_buffer_collection_buffer_constraints(
@@ -359,11 +359,11 @@ struct BufferCollection(Copyable):
             collection,
             Ptr(to=buffer_constraints_info)
             .unsafe_bitcast[BufferConstraintsInfoFUCHSIA]()
-            .unsafe_origin_cast[ImmUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUnsafeUntrackedOrigin](),
         )
 
     def destroy_buffer_collection[
-        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         self,
         device: Device,
@@ -378,7 +378,7 @@ struct BufferCollection(Copyable):
             device,
             collection,
             Ptr(to=p_allocator).unsafe_bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUnsafeUntrackedOrigin]]
             ]()[],
         )
 

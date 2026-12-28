@@ -49,8 +49,8 @@ comptime PFN_vkDebugReportCallbackEXT = def(
     object: UInt64,
     location: UInt,
     message_code: Int32,
-    p_layer_prefix: CStringSpan[ImmUntrackedOrigin],
-    p_message: CStringSpan[ImmUntrackedOrigin],
+    p_layer_prefix: CStringSpan[ImmUnsafeUntrackedOrigin],
+    p_message: CStringSpan[ImmUnsafeUntrackedOrigin],
     p_user_data: Ptr[NoneType, MutUnsafeUntrackedOrigin],
 ) thin abi("C") -> Bool32
 
@@ -59,7 +59,7 @@ comptime PFN_vkDebugUtilsMessengerCallbackEXT = def(
     message_severity: DebugUtilsMessageSeverityFlagBitsEXT,
     message_types: DebugUtilsMessageTypeFlagsEXT,
     p_callback_data: Ptr[
-        DebugUtilsMessengerCallbackDataEXT, ImmUntrackedOrigin
+        DebugUtilsMessengerCallbackDataEXT, ImmUnsafeUntrackedOrigin
     ],
     p_user_data: Ptr[NoneType, MutUnsafeUntrackedOrigin],
 ) thin abi("C") -> Bool32
@@ -68,16 +68,16 @@ comptime PFN_vkDebugUtilsMessengerCallbackEXT = def(
 comptime PFN_vkFaultCallbackFunction = def(
     unrecorded_faults: Bool32,
     fault_count: UInt32,
-    p_faults: Ptr[FaultData, ImmUntrackedOrigin],
+    p_faults: Ptr[FaultData, ImmUnsafeUntrackedOrigin],
 ) thin abi("C")
 
 
 comptime PFN_vkDeviceMemoryReportCallbackEXT = def(
-    p_callback_data: Ptr[DeviceMemoryReportCallbackDataEXT, ImmUntrackedOrigin],
+    p_callback_data: Ptr[DeviceMemoryReportCallbackDataEXT, ImmUnsafeUntrackedOrigin],
     p_user_data: Ptr[NoneType, MutUnsafeUntrackedOrigin],
 ) thin abi("C")
 
 
 comptime PFN_vkGetInstanceProcAddrLUNARG = def(
-    instance: Instance, p_name: CStringSpan[ImmUntrackedOrigin]
+    instance: Instance, p_name: CStringSpan[ImmUnsafeUntrackedOrigin]
 ) thin abi("C") -> PFN_vkVoidFunction

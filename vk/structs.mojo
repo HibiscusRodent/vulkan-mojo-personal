@@ -297,10 +297,10 @@ struct BaseOutStructure(Copyable, Equatable):
 
 struct BaseInStructure(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[BaseInStructure, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[BaseInStructure, ImmUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = zero_init[StructureType](),
@@ -543,17 +543,17 @@ struct LayerProperties(Copyable, Equatable):
 
 struct ApplicationInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
-    var p_application_name: CStringSpan[ImmUntrackedOrigin]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
+    var p_application_name: CStringSpan[ImmUnsafeUntrackedOrigin]
     var application_version: Version
-    var p_engine_name: CStringSpan[ImmUntrackedOrigin]
+    var p_engine_name: CStringSpan[ImmUnsafeUntrackedOrigin]
     var engine_version: Version
     var api_version: Version
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_application_name_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_engine_name_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_application_name_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_engine_name_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.APPLICATION_INFO,
@@ -624,15 +624,15 @@ struct AllocationCallbacks(Copyable, Equatable):
 
 struct DeviceQueueCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: DeviceQueueCreateFlags
     var queue_family_index: UInt32
     var queue_count: UInt32
-    var p_queue_priorities: Ptr[Float32, ImmUntrackedOrigin]
+    var p_queue_priorities: Ptr[Float32, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_queue_priorities_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_queue_priorities_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DEVICE_QUEUE_CREATE_INFO,
@@ -658,30 +658,30 @@ struct DeviceQueueCreateInfo(Copyable, Equatable):
 
 struct DeviceCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: DeviceCreateFlags
     var queue_create_info_count: UInt32
-    var p_queue_create_infos: Ptr[DeviceQueueCreateInfo, ImmUntrackedOrigin]
+    var p_queue_create_infos: Ptr[DeviceQueueCreateInfo, ImmUnsafeUntrackedOrigin]
     var enabled_layer_count: UInt32
     var pp_enabled_layer_names: Ptr[
-        CStringSpan[ImmUntrackedOrigin], ImmUntrackedOrigin
+        CStringSpan[ImmUnsafeUntrackedOrigin], ImmUnsafeUntrackedOrigin
     ]
     var enabled_extension_count: UInt32
     var pp_enabled_extension_names: Ptr[
-        CStringSpan[ImmUntrackedOrigin], ImmUntrackedOrigin
+        CStringSpan[ImmUnsafeUntrackedOrigin], ImmUnsafeUntrackedOrigin
     ]
     var p_enabled_features: Optional[
-        Ptr[PhysicalDeviceFeatures, ImmUntrackedOrigin]
+        Ptr[PhysicalDeviceFeatures, ImmUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_queue_create_infos_origin: ImmOrigin = ImmUntrackedOrigin,
-        pp_enabled_layer_names_origin: ImmOrigin = ImmUntrackedOrigin,
-        pp_enabled_layer_names_origin_2: ImmOrigin = ImmUntrackedOrigin,
-        pp_enabled_extension_names_origin: ImmOrigin = ImmUntrackedOrigin,
-        pp_enabled_extension_names_origin_2: ImmOrigin = ImmUntrackedOrigin,
-        p_enabled_features_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_queue_create_infos_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        pp_enabled_layer_names_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        pp_enabled_layer_names_origin_2: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        pp_enabled_extension_names_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        pp_enabled_extension_names_origin_2: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_enabled_features_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DEVICE_CREATE_INFO,
@@ -743,25 +743,25 @@ struct DeviceCreateInfo(Copyable, Equatable):
 
 struct InstanceCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: InstanceCreateFlags
-    var p_application_info: Optional[Ptr[ApplicationInfo, ImmUntrackedOrigin]]
+    var p_application_info: Optional[Ptr[ApplicationInfo, ImmUnsafeUntrackedOrigin]]
     var enabled_layer_count: UInt32
     var pp_enabled_layer_names: Ptr[
-        CStringSpan[ImmUntrackedOrigin], ImmUntrackedOrigin
+        CStringSpan[ImmUnsafeUntrackedOrigin], ImmUnsafeUntrackedOrigin
     ]
     var enabled_extension_count: UInt32
     var pp_enabled_extension_names: Ptr[
-        CStringSpan[ImmUntrackedOrigin], ImmUntrackedOrigin
+        CStringSpan[ImmUnsafeUntrackedOrigin], ImmUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_application_info_origin: ImmOrigin = ImmUntrackedOrigin,
-        pp_enabled_layer_names_origin: ImmOrigin = ImmUntrackedOrigin,
-        pp_enabled_layer_names_origin_2: ImmOrigin = ImmUntrackedOrigin,
-        pp_enabled_extension_names_origin: ImmOrigin = ImmUntrackedOrigin,
-        pp_enabled_extension_names_origin_2: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_application_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        pp_enabled_layer_names_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        pp_enabled_layer_names_origin_2: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        pp_enabled_extension_names_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        pp_enabled_extension_names_origin_2: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.INSTANCE_CREATE_INFO,
@@ -857,12 +857,12 @@ struct PhysicalDeviceMemoryProperties(Copyable, Equatable):
 
 struct MemoryAllocateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var allocation_size: DeviceSize
     var memory_type_index: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.MEMORY_ALLOCATE_INFO,
@@ -962,13 +962,13 @@ struct MemoryHeap(Copyable, Equatable):
 
 struct MappedMemoryRange(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var memory: DeviceMemory
     var offset: DeviceSize
     var size: DeviceSize
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.MAPPED_MEMORY_RANGE,
@@ -1062,21 +1062,21 @@ struct DescriptorImageInfo(Copyable, Equatable):
 
 struct WriteDescriptorSet(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var dst_set: DescriptorSet
     var dst_binding: UInt32
     var dst_array_element: UInt32
     var descriptor_count: UInt32
     var descriptor_type: DescriptorType
-    var p_image_info: Ptr[DescriptorImageInfo, ImmUntrackedOrigin]
-    var p_buffer_info: Ptr[DescriptorBufferInfo, ImmUntrackedOrigin]
-    var p_texel_buffer_view: Ptr[BufferView, ImmUntrackedOrigin]
+    var p_image_info: Ptr[DescriptorImageInfo, ImmUnsafeUntrackedOrigin]
+    var p_buffer_info: Ptr[DescriptorBufferInfo, ImmUnsafeUntrackedOrigin]
+    var p_texel_buffer_view: Ptr[BufferView, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_image_info_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_buffer_info_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_texel_buffer_view_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_image_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_buffer_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_texel_buffer_view_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.WRITE_DESCRIPTOR_SET,
@@ -1118,7 +1118,7 @@ struct WriteDescriptorSet(Copyable, Equatable):
 
 struct CopyDescriptorSet(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src_set: DescriptorSet
     var src_binding: UInt32
     var src_array_element: UInt32
@@ -1128,7 +1128,7 @@ struct CopyDescriptorSet(Copyable, Equatable):
     var descriptor_count: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.COPY_DESCRIPTOR_SET,
@@ -1156,11 +1156,11 @@ struct CopyDescriptorSet(Copyable, Equatable):
 
 struct BufferUsageFlags2CreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var usage: BufferUsageFlags2
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.BUFFER_USAGE_FLAGS_2_CREATE_INFO,
@@ -1176,17 +1176,17 @@ struct BufferUsageFlags2CreateInfo(Copyable, Equatable):
 
 struct BufferCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: BufferCreateFlags
     var size: DeviceSize
     var usage: BufferUsageFlags
     var sharing_mode: SharingMode
     var queue_family_index_count: UInt32
-    var p_queue_family_indices: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_queue_family_indices: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_queue_family_indices_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_queue_family_indices_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.BUFFER_CREATE_INFO,
@@ -1216,7 +1216,7 @@ struct BufferCreateInfo(Copyable, Equatable):
 
 struct BufferViewCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: BufferViewCreateFlags
     var buffer: Buffer
     var format: Format
@@ -1224,7 +1224,7 @@ struct BufferViewCreateInfo(Copyable, Equatable):
     var range: DeviceSize
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.BUFFER_VIEW_CREATE_INFO,
@@ -1305,12 +1305,12 @@ struct ImageSubresourceRange(Copyable, Equatable):
 
 struct MemoryBarrier(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src_access_mask: AccessFlags
     var dst_access_mask: AccessFlags
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.MEMORY_BARRIER,
@@ -1328,7 +1328,7 @@ struct MemoryBarrier(Copyable, Equatable):
 
 struct BufferMemoryBarrier(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src_access_mask: AccessFlags
     var dst_access_mask: AccessFlags
     var src_queue_family_index: UInt32
@@ -1338,7 +1338,7 @@ struct BufferMemoryBarrier(Copyable, Equatable):
     var size: DeviceSize
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.BUFFER_MEMORY_BARRIER,
@@ -1366,7 +1366,7 @@ struct BufferMemoryBarrier(Copyable, Equatable):
 
 struct ImageMemoryBarrier(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src_access_mask: AccessFlags
     var dst_access_mask: AccessFlags
     var old_layout: ImageLayout
@@ -1377,7 +1377,7 @@ struct ImageMemoryBarrier(Copyable, Equatable):
     var subresource_range: ImageSubresourceRange
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMAGE_MEMORY_BARRIER,
@@ -1409,7 +1409,7 @@ struct ImageMemoryBarrier(Copyable, Equatable):
 
 struct ImageCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: ImageCreateFlags
     var image_type: ImageType
     var format: Format
@@ -1421,12 +1421,12 @@ struct ImageCreateInfo(Copyable, Equatable):
     var usage: ImageUsageFlags
     var sharing_mode: SharingMode
     var queue_family_index_count: UInt32
-    var p_queue_family_indices: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_queue_family_indices: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
     var initial_layout: ImageLayout
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_queue_family_indices_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_queue_family_indices_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.IMAGE_CREATE_INFO,
@@ -1492,7 +1492,7 @@ struct SubresourceLayout(Copyable, Equatable):
 
 struct ImageViewCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: ImageViewCreateFlags
     var image: Image
     var view_type: ImageViewType
@@ -1501,7 +1501,7 @@ struct ImageViewCreateInfo(Copyable, Equatable):
     var subresource_range: ImageSubresourceRange
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMAGE_VIEW_CREATE_INFO,
@@ -1593,10 +1593,10 @@ struct SparseImageMemoryBind(Copyable, Equatable):
 struct SparseBufferMemoryBindInfo(Copyable, Equatable):
     var buffer: Buffer
     var bind_count: UInt32
-    var p_binds: Ptr[SparseMemoryBind, ImmUntrackedOrigin]
+    var p_binds: Ptr[SparseMemoryBind, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_binds_origin: ImmOrigin = ImmUntrackedOrigin
+        p_binds_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         buffer: Buffer = zero_init[Buffer](),
@@ -1613,10 +1613,10 @@ struct SparseBufferMemoryBindInfo(Copyable, Equatable):
 struct SparseImageOpaqueMemoryBindInfo(Copyable, Equatable):
     var image: Image
     var bind_count: UInt32
-    var p_binds: Ptr[SparseMemoryBind, ImmUntrackedOrigin]
+    var p_binds: Ptr[SparseMemoryBind, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_binds_origin: ImmOrigin = ImmUntrackedOrigin
+        p_binds_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         image: Image = zero_init[Image](),
@@ -1633,10 +1633,10 @@ struct SparseImageOpaqueMemoryBindInfo(Copyable, Equatable):
 struct SparseImageMemoryBindInfo(Copyable, Equatable):
     var image: Image
     var bind_count: UInt32
-    var p_binds: Ptr[SparseImageMemoryBind, ImmUntrackedOrigin]
+    var p_binds: Ptr[SparseImageMemoryBind, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_binds_origin: ImmOrigin = ImmUntrackedOrigin
+        p_binds_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         image: Image = zero_init[Image](),
@@ -1652,27 +1652,27 @@ struct SparseImageMemoryBindInfo(Copyable, Equatable):
 
 struct BindSparseInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var wait_semaphore_count: UInt32
-    var p_wait_semaphores: Ptr[Semaphore, ImmUntrackedOrigin]
+    var p_wait_semaphores: Ptr[Semaphore, ImmUnsafeUntrackedOrigin]
     var buffer_bind_count: UInt32
-    var p_buffer_binds: Ptr[SparseBufferMemoryBindInfo, ImmUntrackedOrigin]
+    var p_buffer_binds: Ptr[SparseBufferMemoryBindInfo, ImmUnsafeUntrackedOrigin]
     var image_opaque_bind_count: UInt32
     var p_image_opaque_binds: Ptr[
-        SparseImageOpaqueMemoryBindInfo, ImmUntrackedOrigin
+        SparseImageOpaqueMemoryBindInfo, ImmUnsafeUntrackedOrigin
     ]
     var image_bind_count: UInt32
-    var p_image_binds: Ptr[SparseImageMemoryBindInfo, ImmUntrackedOrigin]
+    var p_image_binds: Ptr[SparseImageMemoryBindInfo, ImmUnsafeUntrackedOrigin]
     var signal_semaphore_count: UInt32
-    var p_signal_semaphores: Ptr[Semaphore, ImmUntrackedOrigin]
+    var p_signal_semaphores: Ptr[Semaphore, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_wait_semaphores_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_buffer_binds_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_image_opaque_binds_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_image_binds_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_signal_semaphores_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_wait_semaphores_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_buffer_binds_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_image_opaque_binds_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_image_binds_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_signal_semaphores_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.BIND_SPARSE_INFO,
@@ -1840,14 +1840,14 @@ struct CopyMemoryIndirectCommandKHR(Copyable, Equatable):
 
 struct CopyMemoryIndirectInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src_copy_flags: AddressCopyFlagsKHR
     var dst_copy_flags: AddressCopyFlagsKHR
     var copy_count: UInt32
     var copy_address_range: StridedDeviceAddressRangeKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.COPY_MEMORY_INDIRECT_INFO,
@@ -1898,17 +1898,17 @@ struct CopyMemoryToImageIndirectCommandKHR(Copyable, Equatable):
 
 struct CopyMemoryToImageIndirectInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src_copy_flags: AddressCopyFlagsKHR
     var copy_count: UInt32
     var copy_address_range: StridedDeviceAddressRangeKHR
     var dst_image: Image
     var dst_image_layout: ImageLayout
-    var p_image_subresources: Ptr[ImageSubresourceLayers, ImmUntrackedOrigin]
+    var p_image_subresources: Ptr[ImageSubresourceLayers, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_image_subresources_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_image_subresources_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.COPY_MEMORY_TO_IMAGE_INDIRECT_INFO,
@@ -1968,14 +1968,14 @@ struct ImageResolve(Copyable, Equatable):
 
 struct ShaderModuleCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: ShaderModuleCreateFlags
     var code_size: UInt
-    var p_code: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_code: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_code_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_code_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.SHADER_MODULE_CREATE_INFO,
@@ -2000,10 +2000,10 @@ struct DescriptorSetLayoutBinding(Copyable, Equatable):
     var descriptor_type: DescriptorType
     var descriptor_count: UInt32
     var stage_flags: ShaderStageFlags
-    var p_immutable_samplers: Optional[Ptr[Sampler, ImmUntrackedOrigin]]
+    var p_immutable_samplers: Optional[Ptr[Sampler, ImmUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_immutable_samplers_origin: ImmOrigin = ImmUntrackedOrigin
+        p_immutable_samplers_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         binding: UInt32 = zero_init[UInt32](),
@@ -2025,14 +2025,14 @@ struct DescriptorSetLayoutBinding(Copyable, Equatable):
 
 struct DescriptorSetLayoutCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: DescriptorSetLayoutCreateFlags
     var binding_count: UInt32
-    var p_bindings: Ptr[DescriptorSetLayoutBinding, ImmUntrackedOrigin]
+    var p_bindings: Ptr[DescriptorSetLayoutBinding, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_bindings_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_bindings_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DESCRIPTOR_SET_LAYOUT_CREATE_INFO,
@@ -2071,15 +2071,15 @@ struct DescriptorPoolSize(Copyable, Equatable):
 
 struct DescriptorPoolCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: DescriptorPoolCreateFlags
     var max_sets: UInt32
     var pool_size_count: UInt32
-    var p_pool_sizes: Ptr[DescriptorPoolSize, ImmUntrackedOrigin]
+    var p_pool_sizes: Ptr[DescriptorPoolSize, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_pool_sizes_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_pool_sizes_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DESCRIPTOR_POOL_CREATE_INFO,
@@ -2107,14 +2107,14 @@ struct DescriptorPoolCreateInfo(Copyable, Equatable):
 
 struct DescriptorSetAllocateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var descriptor_pool: DescriptorPool
     var descriptor_set_count: UInt32
-    var p_set_layouts: Ptr[DescriptorSetLayout, ImmUntrackedOrigin]
+    var p_set_layouts: Ptr[DescriptorSetLayout, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_set_layouts_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_set_layouts_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DESCRIPTOR_SET_ALLOCATE_INFO,
@@ -2154,13 +2154,13 @@ struct SpecializationMapEntry(Copyable, Equatable):
 
 struct SpecializationInfo(Copyable, Equatable):
     var map_entry_count: UInt32
-    var p_map_entries: Ptr[SpecializationMapEntry, ImmUntrackedOrigin]
+    var p_map_entries: Ptr[SpecializationMapEntry, ImmUnsafeUntrackedOrigin]
     var data_size: UInt
-    var p_data: Ptr[NoneType, ImmUntrackedOrigin]
+    var p_data: Ptr[NoneType, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_map_entries_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_data_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_map_entries_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_data_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         map_entry_count: UInt32 = zero_init[UInt32](),
@@ -2182,19 +2182,19 @@ struct SpecializationInfo(Copyable, Equatable):
 
 struct PipelineShaderStageCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PipelineShaderStageCreateFlags
     var stage: ShaderStageFlagBits
     var module: ShaderModule
-    var p_name: CStringSpan[ImmUntrackedOrigin]
+    var p_name: CStringSpan[ImmUnsafeUntrackedOrigin]
     var p_specialization_info: Optional[
-        Ptr[SpecializationInfo, ImmUntrackedOrigin]
+        Ptr[SpecializationInfo, ImmUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_name_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_specialization_info_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_name_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_specialization_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_SHADER_STAGE_CREATE_INFO,
@@ -2228,7 +2228,7 @@ struct PipelineShaderStageCreateInfo(Copyable, Equatable):
 
 struct ComputePipelineCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PipelineCreateFlags
     var stage: PipelineShaderStageCreateInfo
     var layout: PipelineLayout
@@ -2236,7 +2236,7 @@ struct ComputePipelineCreateInfo(Copyable, Equatable):
     var base_pipeline_index: Int32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.COMPUTE_PIPELINE_CREATE_INFO,
@@ -2262,13 +2262,13 @@ struct ComputePipelineCreateInfo(Copyable, Equatable):
 
 struct ComputePipelineIndirectBufferInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var device_address: DeviceAddress
     var size: DeviceSize
     var pipeline_device_address_capture_replay: DeviceAddress
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.COMPUTE_PIPELINE_INDIRECT_BUFFER_INFO,
@@ -2292,11 +2292,11 @@ struct ComputePipelineIndirectBufferInfoNV(Copyable, Equatable):
 
 struct PipelineCreateFlags2CreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PipelineCreateFlags2
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_CREATE_FLAGS_2_CREATE_INFO,
@@ -2347,21 +2347,21 @@ struct VertexInputAttributeDescription(Copyable, Equatable):
 
 struct PipelineVertexInputStateCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PipelineVertexInputStateCreateFlags
     var vertex_binding_description_count: UInt32
     var p_vertex_binding_descriptions: Ptr[
-        VertexInputBindingDescription, ImmUntrackedOrigin
+        VertexInputBindingDescription, ImmUnsafeUntrackedOrigin
     ]
     var vertex_attribute_description_count: UInt32
     var p_vertex_attribute_descriptions: Ptr[
-        VertexInputAttributeDescription, ImmUntrackedOrigin
+        VertexInputAttributeDescription, ImmUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_vertex_binding_descriptions_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_vertex_attribute_descriptions_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_vertex_binding_descriptions_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_vertex_attribute_descriptions_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO,
@@ -2408,13 +2408,13 @@ struct PipelineVertexInputStateCreateInfo(Copyable, Equatable):
 
 struct PipelineInputAssemblyStateCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PipelineInputAssemblyStateCreateFlags
     var topology: PrimitiveTopology
     var primitive_restart_enable: Bool32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO,
@@ -2436,12 +2436,12 @@ struct PipelineInputAssemblyStateCreateInfo(Copyable, Equatable):
 
 struct PipelineTessellationStateCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PipelineTessellationStateCreateFlags
     var patch_control_points: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_TESSELLATION_STATE_CREATE_INFO,
@@ -2461,17 +2461,17 @@ struct PipelineTessellationStateCreateInfo(Copyable, Equatable):
 
 struct PipelineViewportStateCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PipelineViewportStateCreateFlags
     var viewport_count: UInt32
-    var p_viewports: Optional[Ptr[Viewport, ImmUntrackedOrigin]]
+    var p_viewports: Optional[Ptr[Viewport, ImmUnsafeUntrackedOrigin]]
     var scissor_count: UInt32
-    var p_scissors: Optional[Ptr[Rect2D, ImmUntrackedOrigin]]
+    var p_scissors: Optional[Ptr[Rect2D, ImmUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_viewports_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_scissors_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_viewports_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_scissors_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_VIEWPORT_STATE_CREATE_INFO,
@@ -2505,7 +2505,7 @@ struct PipelineViewportStateCreateInfo(Copyable, Equatable):
 
 struct PipelineRasterizationStateCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PipelineRasterizationStateCreateFlags
     var depth_clamp_enable: Bool32
     var rasterizer_discard_enable: Bool32
@@ -2519,7 +2519,7 @@ struct PipelineRasterizationStateCreateInfo(Copyable, Equatable):
     var line_width: Float32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_RASTERIZATION_STATE_CREATE_INFO,
@@ -2557,18 +2557,18 @@ struct PipelineRasterizationStateCreateInfo(Copyable, Equatable):
 
 struct PipelineMultisampleStateCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PipelineMultisampleStateCreateFlags
     var rasterization_samples: SampleCountFlagBits
     var sample_shading_enable: Bool32
     var min_sample_shading: Float32
-    var p_sample_mask: Optional[Ptr[SampleMask, ImmUntrackedOrigin]]
+    var p_sample_mask: Optional[Ptr[SampleMask, ImmUnsafeUntrackedOrigin]]
     var alpha_to_coverage_enable: Bool32
     var alpha_to_one_enable: Bool32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_sample_mask_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_sample_mask_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_MULTISAMPLE_STATE_CREATE_INFO,
@@ -2637,19 +2637,19 @@ struct PipelineColorBlendAttachmentState(Copyable, Equatable):
 
 struct PipelineColorBlendStateCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PipelineColorBlendStateCreateFlags
     var logic_op_enable: Bool32
     var logic_op: LogicOp
     var attachment_count: UInt32
     var p_attachments: Optional[
-        Ptr[PipelineColorBlendAttachmentState, ImmUntrackedOrigin]
+        Ptr[PipelineColorBlendAttachmentState, ImmUnsafeUntrackedOrigin]
     ]
     var blend_constants: Array[Float32, Int(4)]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_attachments_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_attachments_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_COLOR_BLEND_STATE_CREATE_INFO,
@@ -2687,14 +2687,14 @@ struct PipelineColorBlendStateCreateInfo(Copyable, Equatable):
 
 struct PipelineDynamicStateCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PipelineDynamicStateCreateFlags
     var dynamic_state_count: UInt32
-    var p_dynamic_states: Ptr[DynamicState, ImmUntrackedOrigin]
+    var p_dynamic_states: Ptr[DynamicState, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_dynamic_states_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_dynamic_states_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_DYNAMIC_STATE_CREATE_INFO,
@@ -2748,7 +2748,7 @@ struct StencilOpState(Copyable, Equatable):
 
 struct PipelineDepthStencilStateCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PipelineDepthStencilStateCreateFlags
     var depth_test_enable: Bool32
     var depth_write_enable: Bool32
@@ -2761,7 +2761,7 @@ struct PipelineDepthStencilStateCreateInfo(Copyable, Equatable):
     var max_depth_bounds: Float32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO,
@@ -2797,38 +2797,38 @@ struct PipelineDepthStencilStateCreateInfo(Copyable, Equatable):
 
 struct GraphicsPipelineCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PipelineCreateFlags
     var stage_count: UInt32
     var p_stages: Optional[
-        Ptr[PipelineShaderStageCreateInfo, ImmUntrackedOrigin]
+        Ptr[PipelineShaderStageCreateInfo, ImmUnsafeUntrackedOrigin]
     ]
     var p_vertex_input_state: Optional[
-        Ptr[PipelineVertexInputStateCreateInfo, ImmUntrackedOrigin]
+        Ptr[PipelineVertexInputStateCreateInfo, ImmUnsafeUntrackedOrigin]
     ]
     var p_input_assembly_state: Optional[
-        Ptr[PipelineInputAssemblyStateCreateInfo, ImmUntrackedOrigin]
+        Ptr[PipelineInputAssemblyStateCreateInfo, ImmUnsafeUntrackedOrigin]
     ]
     var p_tessellation_state: Optional[
-        Ptr[PipelineTessellationStateCreateInfo, ImmUntrackedOrigin]
+        Ptr[PipelineTessellationStateCreateInfo, ImmUnsafeUntrackedOrigin]
     ]
     var p_viewport_state: Optional[
-        Ptr[PipelineViewportStateCreateInfo, ImmUntrackedOrigin]
+        Ptr[PipelineViewportStateCreateInfo, ImmUnsafeUntrackedOrigin]
     ]
     var p_rasterization_state: Optional[
-        Ptr[PipelineRasterizationStateCreateInfo, ImmUntrackedOrigin]
+        Ptr[PipelineRasterizationStateCreateInfo, ImmUnsafeUntrackedOrigin]
     ]
     var p_multisample_state: Optional[
-        Ptr[PipelineMultisampleStateCreateInfo, ImmUntrackedOrigin]
+        Ptr[PipelineMultisampleStateCreateInfo, ImmUnsafeUntrackedOrigin]
     ]
     var p_depth_stencil_state: Optional[
-        Ptr[PipelineDepthStencilStateCreateInfo, ImmUntrackedOrigin]
+        Ptr[PipelineDepthStencilStateCreateInfo, ImmUnsafeUntrackedOrigin]
     ]
     var p_color_blend_state: Optional[
-        Ptr[PipelineColorBlendStateCreateInfo, ImmUntrackedOrigin]
+        Ptr[PipelineColorBlendStateCreateInfo, ImmUnsafeUntrackedOrigin]
     ]
     var p_dynamic_state: Optional[
-        Ptr[PipelineDynamicStateCreateInfo, ImmUntrackedOrigin]
+        Ptr[PipelineDynamicStateCreateInfo, ImmUnsafeUntrackedOrigin]
     ]
     var layout: PipelineLayout
     var render_pass: RenderPass
@@ -2837,17 +2837,17 @@ struct GraphicsPipelineCreateInfo(Copyable, Equatable):
     var base_pipeline_index: Int32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_stages_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_vertex_input_state_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_input_assembly_state_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_tessellation_state_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_viewport_state_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_rasterization_state_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_multisample_state_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_depth_stencil_state_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_color_blend_state_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_dynamic_state_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_stages_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_vertex_input_state_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_input_assembly_state_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_tessellation_state_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_viewport_state_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_rasterization_state_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_multisample_state_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_depth_stencil_state_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_color_blend_state_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_dynamic_state_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.GRAPHICS_PIPELINE_CREATE_INFO,
@@ -3005,14 +3005,14 @@ struct GraphicsPipelineCreateInfo(Copyable, Equatable):
 
 struct PipelineCacheCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PipelineCacheCreateFlags
     var initial_data_size: UInt
-    var p_initial_data: Ptr[NoneType, ImmUntrackedOrigin]
+    var p_initial_data: Ptr[NoneType, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_initial_data_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_initial_data_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_CACHE_CREATE_INFO,
@@ -3182,19 +3182,19 @@ struct PushConstantRange(Copyable, Equatable):
 
 struct PipelineBinaryCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var p_keys_and_data_info: Optional[
-        Ptr[PipelineBinaryKeysAndDataKHR, ImmUntrackedOrigin]
+        Ptr[PipelineBinaryKeysAndDataKHR, ImmUnsafeUntrackedOrigin]
     ]
     var pipeline: Pipeline
     var p_pipeline_create_info: Optional[
-        Ptr[PipelineCreateInfoKHR, ImmUntrackedOrigin]
+        Ptr[PipelineCreateInfoKHR, ImmUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_keys_and_data_info_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_pipeline_create_info_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_keys_and_data_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_pipeline_create_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_BINARY_CREATE_INFO,
@@ -3228,14 +3228,14 @@ struct PipelineBinaryCreateInfoKHR(Copyable, Equatable):
 
 struct PipelineBinaryHandlesInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var pipeline_binary_count: UInt32
     var p_pipeline_binaries: Optional[
         Ptr[PipelineBinaryKHR, MutUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         p_pipeline_binaries_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -3277,12 +3277,12 @@ struct PipelineBinaryDataKHR(Copyable, Equatable):
 
 struct PipelineBinaryKeysAndDataKHR(Copyable, Equatable):
     var binary_count: UInt32
-    var p_pipeline_binary_keys: Ptr[PipelineBinaryKeyKHR, ImmUntrackedOrigin]
-    var p_pipeline_binary_data: Ptr[PipelineBinaryDataKHR, ImmUntrackedOrigin]
+    var p_pipeline_binary_keys: Ptr[PipelineBinaryKeyKHR, ImmUnsafeUntrackedOrigin]
+    var p_pipeline_binary_data: Ptr[PipelineBinaryDataKHR, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_pipeline_binary_keys_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_pipeline_binary_data_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_pipeline_binary_keys_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_pipeline_binary_data_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         binary_count: UInt32 = zero_init[UInt32](),
@@ -3333,13 +3333,13 @@ struct PipelineBinaryKeyKHR(Copyable, Equatable):
 
 struct PipelineBinaryInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var binary_count: UInt32
-    var p_pipeline_binaries: Ptr[PipelineBinaryKHR, ImmUntrackedOrigin]
+    var p_pipeline_binaries: Ptr[PipelineBinaryKHR, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_pipeline_binaries_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_pipeline_binaries_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_BINARY_INFO,
@@ -3418,17 +3418,17 @@ struct PipelineCreateInfoKHR(Copyable, Equatable):
 
 struct PipelineLayoutCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PipelineLayoutCreateFlags
     var set_layout_count: UInt32
-    var p_set_layouts: Ptr[DescriptorSetLayout, ImmUntrackedOrigin]
+    var p_set_layouts: Ptr[DescriptorSetLayout, ImmUnsafeUntrackedOrigin]
     var push_constant_range_count: UInt32
-    var p_push_constant_ranges: Ptr[PushConstantRange, ImmUntrackedOrigin]
+    var p_push_constant_ranges: Ptr[PushConstantRange, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_set_layouts_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_push_constant_ranges_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_set_layouts_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_push_constant_ranges_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_LAYOUT_CREATE_INFO,
@@ -3462,7 +3462,7 @@ struct PipelineLayoutCreateInfo(Copyable, Equatable):
 
 struct SamplerCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: SamplerCreateFlags
     var mag_filter: Filter
     var min_filter: Filter
@@ -3481,7 +3481,7 @@ struct SamplerCreateInfo(Copyable, Equatable):
     var unnormalized_coordinates: Bool32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SAMPLER_CREATE_INFO,
@@ -3527,12 +3527,12 @@ struct SamplerCreateInfo(Copyable, Equatable):
 
 struct CommandPoolCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: CommandPoolCreateFlags
     var queue_family_index: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.COMMAND_POOL_CREATE_INFO,
@@ -3550,13 +3550,13 @@ struct CommandPoolCreateInfo(Copyable, Equatable):
 
 struct CommandBufferAllocateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var command_pool: CommandPool
     var level: CommandBufferLevel
     var command_buffer_count: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.COMMAND_BUFFER_ALLOCATE_INFO,
@@ -3576,7 +3576,7 @@ struct CommandBufferAllocateInfo(Copyable, Equatable):
 
 struct CommandBufferInheritanceInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var render_pass: RenderPass
     var subpass: UInt32
     var framebuffer: Framebuffer
@@ -3585,7 +3585,7 @@ struct CommandBufferInheritanceInfo(Copyable, Equatable):
     var pipeline_statistics: QueryPipelineStatisticFlags
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.COMMAND_BUFFER_INHERITANCE_INFO,
@@ -3613,15 +3613,15 @@ struct CommandBufferInheritanceInfo(Copyable, Equatable):
 
 struct CommandBufferBeginInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: CommandBufferUsageFlags
     var p_inheritance_info: Optional[
-        Ptr[CommandBufferInheritanceInfo, ImmUntrackedOrigin]
+        Ptr[CommandBufferInheritanceInfo, ImmUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_inheritance_info_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_inheritance_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.COMMAND_BUFFER_BEGIN_INFO,
@@ -3647,16 +3647,16 @@ struct CommandBufferBeginInfo(Copyable, Equatable):
 
 struct RenderPassBeginInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var render_pass: RenderPass
     var framebuffer: Framebuffer
     var render_area: Rect2D
     var clear_value_count: UInt32
-    var p_clear_values: Ptr[ClearValue, ImmUntrackedOrigin]
+    var p_clear_values: Ptr[ClearValue, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_clear_values_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_clear_values_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.RENDER_PASS_BEGIN_INFO,
@@ -3764,24 +3764,24 @@ struct SubpassDescription(Copyable, Equatable):
     var flags: SubpassDescriptionFlags
     var pipeline_bind_point: PipelineBindPoint
     var input_attachment_count: UInt32
-    var p_input_attachments: Ptr[AttachmentReference, ImmUntrackedOrigin]
+    var p_input_attachments: Ptr[AttachmentReference, ImmUnsafeUntrackedOrigin]
     var color_attachment_count: UInt32
-    var p_color_attachments: Ptr[AttachmentReference, ImmUntrackedOrigin]
+    var p_color_attachments: Ptr[AttachmentReference, ImmUnsafeUntrackedOrigin]
     var p_resolve_attachments: Optional[
-        Ptr[AttachmentReference, ImmUntrackedOrigin]
+        Ptr[AttachmentReference, ImmUnsafeUntrackedOrigin]
     ]
     var p_depth_stencil_attachment: Optional[
-        Ptr[AttachmentReference, ImmUntrackedOrigin]
+        Ptr[AttachmentReference, ImmUnsafeUntrackedOrigin]
     ]
     var preserve_attachment_count: UInt32
-    var p_preserve_attachments: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_preserve_attachments: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_input_attachments_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_color_attachments_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_resolve_attachments_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_depth_stencil_attachment_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_preserve_attachments_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_input_attachments_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_color_attachments_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_resolve_attachments_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_depth_stencil_attachment_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_preserve_attachments_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         flags: SubpassDescriptionFlags = zero_init[SubpassDescriptionFlags](),
@@ -3863,20 +3863,20 @@ struct SubpassDependency(Copyable, Equatable):
 
 struct RenderPassCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: RenderPassCreateFlags
     var attachment_count: UInt32
-    var p_attachments: Ptr[AttachmentDescription, ImmUntrackedOrigin]
+    var p_attachments: Ptr[AttachmentDescription, ImmUnsafeUntrackedOrigin]
     var subpass_count: UInt32
-    var p_subpasses: Ptr[SubpassDescription, ImmUntrackedOrigin]
+    var p_subpasses: Ptr[SubpassDescription, ImmUnsafeUntrackedOrigin]
     var dependency_count: UInt32
-    var p_dependencies: Ptr[SubpassDependency, ImmUntrackedOrigin]
+    var p_dependencies: Ptr[SubpassDependency, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_attachments_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_subpasses_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_dependencies_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_attachments_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_subpasses_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_dependencies_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.RENDER_PASS_CREATE_INFO,
@@ -3916,11 +3916,11 @@ struct RenderPassCreateInfo(Copyable, Equatable):
 
 struct EventCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: EventCreateFlags
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.EVENT_CREATE_INFO,
@@ -3936,11 +3936,11 @@ struct EventCreateInfo(Copyable, Equatable):
 
 struct FenceCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: FenceCreateFlags
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.FENCE_CREATE_INFO,
@@ -4643,11 +4643,11 @@ struct PhysicalDeviceLimits(Copyable, Equatable):
 
 struct SemaphoreCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: SemaphoreCreateFlags
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SEMAPHORE_CREATE_INFO,
@@ -4663,14 +4663,14 @@ struct SemaphoreCreateInfo(Copyable, Equatable):
 
 struct QueryPoolCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: QueryPoolCreateFlags
     var query_type: QueryType
     var query_count: UInt32
     var pipeline_statistics: QueryPipelineStatisticFlags
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.QUERY_POOL_CREATE_INFO,
@@ -4694,18 +4694,18 @@ struct QueryPoolCreateInfo(Copyable, Equatable):
 
 struct FramebufferCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: FramebufferCreateFlags
     var render_pass: RenderPass
     var attachment_count: UInt32
-    var p_attachments: Ptr[ImageView, ImmUntrackedOrigin]
+    var p_attachments: Ptr[ImageView, ImmUnsafeUntrackedOrigin]
     var width: UInt32
     var height: UInt32
     var layers: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_attachments_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_attachments_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.FRAMEBUFFER_CREATE_INFO,
@@ -4823,21 +4823,21 @@ struct MultiDrawIndexedInfoEXT(Copyable, Equatable):
 
 struct SubmitInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var wait_semaphore_count: UInt32
-    var p_wait_semaphores: Ptr[Semaphore, ImmUntrackedOrigin]
-    var p_wait_dst_stage_mask: Ptr[PipelineStageFlags, ImmUntrackedOrigin]
+    var p_wait_semaphores: Ptr[Semaphore, ImmUnsafeUntrackedOrigin]
+    var p_wait_dst_stage_mask: Ptr[PipelineStageFlags, ImmUnsafeUntrackedOrigin]
     var command_buffer_count: UInt32
-    var p_command_buffers: Ptr[CommandBuffer, ImmUntrackedOrigin]
+    var p_command_buffers: Ptr[CommandBuffer, ImmUnsafeUntrackedOrigin]
     var signal_semaphore_count: UInt32
-    var p_signal_semaphores: Ptr[Semaphore, ImmUntrackedOrigin]
+    var p_signal_semaphores: Ptr[Semaphore, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_wait_semaphores_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_wait_dst_stage_mask_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_command_buffers_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_signal_semaphores_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_wait_semaphores_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_wait_dst_stage_mask_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_command_buffers_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_signal_semaphores_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.SUBMIT_INFO,
@@ -4881,7 +4881,7 @@ struct SubmitInfo(Copyable, Equatable):
 
 struct DisplayPropertiesKHR(Copyable, Equatable):
     var display: DisplayKHR
-    var display_name: CStringSpan[ImmUntrackedOrigin]
+    var display_name: CStringSpan[ImmUnsafeUntrackedOrigin]
     var physical_dimensions: Extent2D
     var physical_resolution: Extent2D
     var supported_transforms: SurfaceTransformFlagsKHR
@@ -4889,7 +4889,7 @@ struct DisplayPropertiesKHR(Copyable, Equatable):
     var persistent_content: Bool32
 
     def __init__[
-        display_name_origin: ImmOrigin = ImmUntrackedOrigin
+        display_name_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         display: DisplayKHR = zero_init[DisplayKHR](),
@@ -4958,12 +4958,12 @@ struct DisplayModePropertiesKHR(Copyable, Equatable):
 
 struct DisplayModeCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: DisplayModeCreateFlagsKHR
     var parameters: DisplayModeParametersKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DISPLAY_MODE_CREATE_INFO,
@@ -5021,7 +5021,7 @@ struct DisplayPlaneCapabilitiesKHR(Copyable, Equatable):
 
 struct DisplaySurfaceCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: DisplaySurfaceCreateFlagsKHR
     var display_mode: DisplayModeKHR
     var plane_index: UInt32
@@ -5032,7 +5032,7 @@ struct DisplaySurfaceCreateInfoKHR(Copyable, Equatable):
     var image_extent: Extent2D
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DISPLAY_SURFACE_CREATE_INFO,
@@ -5068,11 +5068,11 @@ struct DisplaySurfaceCreateInfoKHR(Copyable, Equatable):
 
 struct DisplaySurfaceStereoCreateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var stereo_type: DisplaySurfaceStereoTypeNV
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DISPLAY_SURFACE_STEREO_CREATE_INFO,
@@ -5090,13 +5090,13 @@ struct DisplaySurfaceStereoCreateInfoNV(Copyable, Equatable):
 
 struct DisplayPresentInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src_rect: Rect2D
     var dst_rect: Rect2D
     var persistent: Bool32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DISPLAY_PRESENT_INFO,
@@ -5159,12 +5159,12 @@ struct SurfaceCapabilitiesKHR(Copyable, Equatable):
 
 struct AndroidSurfaceCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: AndroidSurfaceCreateFlagsKHR
     var window: Ptr[ANativeWindow, MutUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         window_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -5187,12 +5187,12 @@ struct AndroidSurfaceCreateInfoKHR(Copyable, Equatable):
 
 struct ViSurfaceCreateInfoNN(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: ViSurfaceCreateFlagsNN
     var window: Ptr[NoneType, MutUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         window_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -5213,13 +5213,13 @@ struct ViSurfaceCreateInfoNN(Copyable, Equatable):
 
 struct WaylandSurfaceCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: WaylandSurfaceCreateFlagsKHR
     var display: Ptr[wl_display, MutUnsafeUntrackedOrigin]
     var surface: Ptr[wl_surface, MutUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         display_origin: MutOrigin = MutUnsafeUntrackedOrigin,
         surface_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
@@ -5247,13 +5247,13 @@ struct WaylandSurfaceCreateInfoKHR(Copyable, Equatable):
 
 struct Win32SurfaceCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: Win32SurfaceCreateFlagsKHR
     var hinstance: HINSTANCE
     var hwnd: HWND
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.WIN32_SURFACE_CREATE_INFO,
@@ -5275,13 +5275,13 @@ struct Win32SurfaceCreateInfoKHR(Copyable, Equatable):
 
 struct XlibSurfaceCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: XlibSurfaceCreateFlagsKHR
     var dpy: Ptr[Display, MutUnsafeUntrackedOrigin]
     var window: Window
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         dpy_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -5304,13 +5304,13 @@ struct XlibSurfaceCreateInfoKHR(Copyable, Equatable):
 
 struct XcbSurfaceCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: XcbSurfaceCreateFlagsKHR
     var connection: Ptr[xcb_connection_t, MutUnsafeUntrackedOrigin]
     var window: xcb_window_t
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         connection_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -5335,13 +5335,13 @@ struct XcbSurfaceCreateInfoKHR(Copyable, Equatable):
 
 struct DirectFBSurfaceCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: DirectFBSurfaceCreateFlagsEXT
     var dfb: Ptr[IDirectFB, MutUnsafeUntrackedOrigin]
     var surface: Ptr[IDirectFBSurface, MutUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         dfb_origin: MutOrigin = MutUnsafeUntrackedOrigin,
         surface_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
@@ -5369,12 +5369,12 @@ struct DirectFBSurfaceCreateInfoEXT(Copyable, Equatable):
 
 struct ImagePipeSurfaceCreateInfoFUCHSIA(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: ImagePipeSurfaceCreateFlagsFUCHSIA
     var image_pipe_handle: zx_handle_t
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMAGEPIPE_SURFACE_CREATE_INFO,
@@ -5394,12 +5394,12 @@ struct ImagePipeSurfaceCreateInfoFUCHSIA(Copyable, Equatable):
 
 struct StreamDescriptorSurfaceCreateInfoGGP(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: StreamDescriptorSurfaceCreateFlagsGGP
     var stream_descriptor: GgpStreamDescriptor
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.STREAM_DESCRIPTOR_SURFACE_CREATE_INFO,
@@ -5421,13 +5421,13 @@ struct StreamDescriptorSurfaceCreateInfoGGP(Copyable, Equatable):
 
 struct ScreenSurfaceCreateInfoQNX(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: ScreenSurfaceCreateFlagsQNX
     var context: screen_context_t
     var window: screen_window_t
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SCREEN_SURFACE_CREATE_INFO,
@@ -5462,7 +5462,7 @@ struct SurfaceFormatKHR(Copyable, Equatable):
 
 struct SwapchainCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: SwapchainCreateFlagsKHR
     var surface: SurfaceKHR
     var min_image_count: UInt32
@@ -5473,7 +5473,7 @@ struct SwapchainCreateInfoKHR(Copyable, Equatable):
     var image_usage: ImageUsageFlags
     var image_sharing_mode: SharingMode
     var queue_family_index_count: UInt32
-    var p_queue_family_indices: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_queue_family_indices: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
     var pre_transform: SurfaceTransformFlagBitsKHR
     var composite_alpha: CompositeAlphaFlagBitsKHR
     var present_mode: PresentModeKHR
@@ -5481,8 +5481,8 @@ struct SwapchainCreateInfoKHR(Copyable, Equatable):
     var old_swapchain: SwapchainKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_queue_family_indices_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_queue_family_indices_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.SWAPCHAIN_CREATE_INFO,
@@ -5536,19 +5536,19 @@ struct SwapchainCreateInfoKHR(Copyable, Equatable):
 
 struct PresentInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var wait_semaphore_count: UInt32
-    var p_wait_semaphores: Ptr[Semaphore, ImmUntrackedOrigin]
+    var p_wait_semaphores: Ptr[Semaphore, ImmUnsafeUntrackedOrigin]
     var swapchain_count: UInt32
-    var p_swapchains: Ptr[SwapchainKHR, ImmUntrackedOrigin]
-    var p_image_indices: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_swapchains: Ptr[SwapchainKHR, ImmUnsafeUntrackedOrigin]
+    var p_image_indices: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
     var p_results: Optional[Ptr[Result, MutUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_wait_semaphores_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_swapchains_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_image_indices_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_wait_semaphores_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_swapchains_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_image_indices_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         p_results_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -5591,13 +5591,13 @@ struct PresentInfoKHR(Copyable, Equatable):
 
 struct DebugReportCallbackCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: DebugReportFlagsEXT
     var pfn_callback: PFN_vkDebugReportCallbackEXT
     var p_user_data: Optional[Ptr[NoneType, MutUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         p_user_data_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -5624,15 +5624,15 @@ struct DebugReportCallbackCreateInfoEXT(Copyable, Equatable):
 
 struct ValidationFlagsEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var disabled_validation_check_count: UInt32
     var p_disabled_validation_checks: Ptr[
-        ValidationCheckEXT, ImmUntrackedOrigin
+        ValidationCheckEXT, ImmUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_disabled_validation_checks_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_disabled_validation_checks_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VALIDATION_FLAGS,
@@ -5656,20 +5656,20 @@ struct ValidationFlagsEXT(Copyable, Equatable):
 
 struct ValidationFeaturesEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var enabled_validation_feature_count: UInt32
     var p_enabled_validation_features: Ptr[
-        ValidationFeatureEnableEXT, ImmUntrackedOrigin
+        ValidationFeatureEnableEXT, ImmUnsafeUntrackedOrigin
     ]
     var disabled_validation_feature_count: UInt32
     var p_disabled_validation_features: Ptr[
-        ValidationFeatureDisableEXT, ImmUntrackedOrigin
+        ValidationFeatureDisableEXT, ImmUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_enabled_validation_features_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_disabled_validation_features_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_enabled_validation_features_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_disabled_validation_features_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VALIDATION_FEATURES,
@@ -5710,13 +5710,13 @@ struct ValidationFeaturesEXT(Copyable, Equatable):
 
 struct LayerSettingsCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var setting_count: UInt32
-    var p_settings: Ptr[LayerSettingEXT, ImmUntrackedOrigin]
+    var p_settings: Ptr[LayerSettingEXT, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_settings_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_settings_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.LAYER_SETTINGS_CREATE_INFO,
@@ -5737,16 +5737,16 @@ struct LayerSettingsCreateInfoEXT(Copyable, Equatable):
 
 
 struct LayerSettingEXT(Copyable, Equatable):
-    var p_layer_name: CStringSpan[ImmUntrackedOrigin]
-    var p_setting_name: CStringSpan[ImmUntrackedOrigin]
+    var p_layer_name: CStringSpan[ImmUnsafeUntrackedOrigin]
+    var p_setting_name: CStringSpan[ImmUnsafeUntrackedOrigin]
     var type: LayerSettingTypeEXT
     var value_count: UInt32
-    var p_values: Ptr[NoneType, ImmUntrackedOrigin]
+    var p_values: Ptr[NoneType, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_layer_name_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_setting_name_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_values_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_layer_name_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_setting_name_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_values_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         p_layer_name: CStringSpan[p_layer_name_origin] = zero_init[
@@ -5776,11 +5776,11 @@ struct LayerSettingEXT(Copyable, Equatable):
 
 struct PipelineRasterizationStateRasterizationOrderAMD(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var rasterization_order: RasterizationOrderAMD
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_RASTERIZATION_STATE_RASTERIZATION_ORDER,
@@ -5798,14 +5798,14 @@ struct PipelineRasterizationStateRasterizationOrderAMD(Copyable, Equatable):
 
 struct DebugMarkerObjectNameInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var object_type: DebugReportObjectTypeEXT
     var object: UInt64
-    var p_object_name: CStringSpan[ImmUntrackedOrigin]
+    var p_object_name: CStringSpan[ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_object_name_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_object_name_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DEBUG_MARKER_OBJECT_NAME_INFO,
@@ -5831,16 +5831,16 @@ struct DebugMarkerObjectNameInfoEXT(Copyable, Equatable):
 
 struct DebugMarkerObjectTagInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var object_type: DebugReportObjectTypeEXT
     var object: UInt64
     var tag_name: UInt64
     var tag_size: UInt
-    var p_tag: Ptr[NoneType, ImmUntrackedOrigin]
+    var p_tag: Ptr[NoneType, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_tag_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_tag_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DEBUG_MARKER_OBJECT_TAG_INFO,
@@ -5868,13 +5868,13 @@ struct DebugMarkerObjectTagInfoEXT(Copyable, Equatable):
 
 struct DebugMarkerMarkerInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
-    var p_marker_name: CStringSpan[ImmUntrackedOrigin]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
+    var p_marker_name: CStringSpan[ImmUnsafeUntrackedOrigin]
     var color: Array[Float32, Int(4)]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_marker_name_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_marker_name_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DEBUG_MARKER_MARKER_INFO,
@@ -5896,11 +5896,11 @@ struct DebugMarkerMarkerInfoEXT(Copyable, Equatable):
 
 struct DedicatedAllocationImageCreateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var dedicated_allocation: Bool32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DEDICATED_ALLOCATION_IMAGE_CREATE_INFO,
@@ -5916,11 +5916,11 @@ struct DedicatedAllocationImageCreateInfoNV(Copyable, Equatable):
 
 struct DedicatedAllocationBufferCreateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var dedicated_allocation: Bool32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DEDICATED_ALLOCATION_BUFFER_CREATE_INFO,
@@ -5936,12 +5936,12 @@ struct DedicatedAllocationBufferCreateInfoNV(Copyable, Equatable):
 
 struct DedicatedAllocationMemoryAllocateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var image: Image
     var buffer: Buffer
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DEDICATED_ALLOCATION_MEMORY_ALLOCATE_INFO,
@@ -5988,11 +5988,11 @@ struct ExternalImageFormatPropertiesNV(Copyable, Equatable):
 
 struct ExternalMemoryImageCreateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var handle_types: ExternalMemoryHandleTypeFlagsNV
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.EXTERNAL_MEMORY_IMAGE_CREATE_INFO,
@@ -6010,11 +6010,11 @@ struct ExternalMemoryImageCreateInfoNV(Copyable, Equatable):
 
 struct ExportMemoryAllocateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var handle_types: ExternalMemoryHandleTypeFlagsNV
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.EXPORT_MEMORY_ALLOCATE_INFO,
@@ -6032,12 +6032,12 @@ struct ExportMemoryAllocateInfoNV(Copyable, Equatable):
 
 struct ImportMemoryWin32HandleInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var handle_type: ExternalMemoryHandleTypeFlagsNV
     var handle: HANDLE
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMPORT_MEMORY_WIN32_HANDLE_INFO,
@@ -6057,13 +6057,13 @@ struct ImportMemoryWin32HandleInfoNV(Copyable, Equatable):
 
 struct ExportMemoryWin32HandleInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
-    var p_attributes: Optional[Ptr[SECURITY_ATTRIBUTES, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
+    var p_attributes: Optional[Ptr[SECURITY_ATTRIBUTES, ImmUnsafeUntrackedOrigin]]
     var dw_access: DWORD
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_attributes_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_attributes_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.EXPORT_MEMORY_WIN32_HANDLE_INFO,
@@ -6087,22 +6087,22 @@ struct ExportMemoryWin32HandleInfoNV(Copyable, Equatable):
 
 struct Win32KeyedMutexAcquireReleaseInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var acquire_count: UInt32
-    var p_acquire_syncs: Ptr[DeviceMemory, ImmUntrackedOrigin]
-    var p_acquire_keys: Ptr[UInt64, ImmUntrackedOrigin]
-    var p_acquire_timeout_milliseconds: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_acquire_syncs: Ptr[DeviceMemory, ImmUnsafeUntrackedOrigin]
+    var p_acquire_keys: Ptr[UInt64, ImmUnsafeUntrackedOrigin]
+    var p_acquire_timeout_milliseconds: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
     var release_count: UInt32
-    var p_release_syncs: Ptr[DeviceMemory, ImmUntrackedOrigin]
-    var p_release_keys: Ptr[UInt64, ImmUntrackedOrigin]
+    var p_release_syncs: Ptr[DeviceMemory, ImmUnsafeUntrackedOrigin]
+    var p_release_keys: Ptr[UInt64, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_acquire_syncs_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_acquire_keys_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_acquire_timeout_milliseconds_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_release_syncs_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_release_keys_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_acquire_syncs_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_acquire_keys_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_acquire_timeout_milliseconds_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_release_syncs_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_release_keys_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO,
@@ -6170,11 +6170,11 @@ struct PhysicalDeviceDeviceGeneratedCommandsFeaturesNV(Copyable, Equatable):
 
 struct PushConstantBankInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var bank: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PUSH_CONSTANT_BANK_INFO,
@@ -6271,11 +6271,11 @@ struct PhysicalDeviceDeviceGeneratedCommandsComputeFeaturesNV(
 
 struct DevicePrivateDataCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var private_data_slot_request_count: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DEVICE_PRIVATE_DATA_CREATE_INFO,
@@ -6291,11 +6291,11 @@ struct DevicePrivateDataCreateInfo(Copyable, Equatable):
 
 struct PrivateDataSlotCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PrivateDataSlotCreateFlags
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PRIVATE_DATA_SLOT_CREATE_INFO,
@@ -7034,21 +7034,21 @@ struct PhysicalDeviceMultiDrawPropertiesEXT(Copyable, Equatable):
 
 struct GraphicsShaderGroupCreateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var stage_count: UInt32
-    var p_stages: Ptr[PipelineShaderStageCreateInfo, ImmUntrackedOrigin]
+    var p_stages: Ptr[PipelineShaderStageCreateInfo, ImmUnsafeUntrackedOrigin]
     var p_vertex_input_state: Optional[
-        Ptr[PipelineVertexInputStateCreateInfo, ImmUntrackedOrigin]
+        Ptr[PipelineVertexInputStateCreateInfo, ImmUnsafeUntrackedOrigin]
     ]
     var p_tessellation_state: Optional[
-        Ptr[PipelineTessellationStateCreateInfo, ImmUntrackedOrigin]
+        Ptr[PipelineTessellationStateCreateInfo, ImmUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_stages_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_vertex_input_state_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_tessellation_state_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_stages_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_vertex_input_state_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_tessellation_state_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.GRAPHICS_SHADER_GROUP_CREATE_INFO,
@@ -7098,16 +7098,16 @@ struct GraphicsShaderGroupCreateInfoNV(Copyable, Equatable):
 
 struct GraphicsPipelineShaderGroupsCreateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var group_count: UInt32
-    var p_groups: Ptr[GraphicsShaderGroupCreateInfoNV, ImmUntrackedOrigin]
+    var p_groups: Ptr[GraphicsShaderGroupCreateInfoNV, ImmUnsafeUntrackedOrigin]
     var pipeline_count: UInt32
-    var p_pipelines: Ptr[Pipeline, ImmUntrackedOrigin]
+    var p_pipelines: Ptr[Pipeline, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_groups_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_pipelines_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_groups_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_pipelines_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.GRAPHICS_PIPELINE_SHADER_GROUPS_CREATE_INFO,
@@ -7196,7 +7196,7 @@ struct IndirectCommandsStreamNV(Copyable, Equatable):
 
 struct IndirectCommandsLayoutTokenNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var token_type: IndirectCommandsTokenTypeNV
     var stream: UInt32
     var offset: UInt32
@@ -7208,13 +7208,13 @@ struct IndirectCommandsLayoutTokenNV(Copyable, Equatable):
     var pushconstant_size: UInt32
     var indirect_state_flags: IndirectStateFlagsNV
     var index_type_count: UInt32
-    var p_index_types: Ptr[IndexType, ImmUntrackedOrigin]
-    var p_index_type_values: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_index_types: Ptr[IndexType, ImmUnsafeUntrackedOrigin]
+    var p_index_type_values: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_index_types_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_index_type_values_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_index_types_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_index_type_values_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.INDIRECT_COMMANDS_LAYOUT_TOKEN,
@@ -7270,18 +7270,18 @@ struct IndirectCommandsLayoutTokenNV(Copyable, Equatable):
 
 struct IndirectCommandsLayoutCreateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: IndirectCommandsLayoutUsageFlagsNV
     var pipeline_bind_point: PipelineBindPoint
     var token_count: UInt32
-    var p_tokens: Ptr[IndirectCommandsLayoutTokenNV, ImmUntrackedOrigin]
+    var p_tokens: Ptr[IndirectCommandsLayoutTokenNV, ImmUnsafeUntrackedOrigin]
     var stream_count: UInt32
-    var p_stream_strides: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_stream_strides: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_tokens_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_stream_strides_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_tokens_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_stream_strides_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.INDIRECT_COMMANDS_LAYOUT_CREATE_INFO,
@@ -7317,12 +7317,12 @@ struct IndirectCommandsLayoutCreateInfoNV(Copyable, Equatable):
 
 struct GeneratedCommandsInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var pipeline_bind_point: PipelineBindPoint
     var pipeline: Pipeline
     var indirect_commands_layout: IndirectCommandsLayoutNV
     var stream_count: UInt32
-    var p_streams: Ptr[IndirectCommandsStreamNV, ImmUntrackedOrigin]
+    var p_streams: Ptr[IndirectCommandsStreamNV, ImmUnsafeUntrackedOrigin]
     var sequences_count: UInt32
     var preprocess_buffer: Buffer
     var preprocess_offset: DeviceSize
@@ -7333,8 +7333,8 @@ struct GeneratedCommandsInfoNV(Copyable, Equatable):
     var sequences_index_offset: DeviceSize
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_streams_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_streams_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.GENERATED_COMMANDS_INFO,
@@ -7380,14 +7380,14 @@ struct GeneratedCommandsInfoNV(Copyable, Equatable):
 
 struct GeneratedCommandsMemoryRequirementsInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var pipeline_bind_point: PipelineBindPoint
     var pipeline: Pipeline
     var indirect_commands_layout: IndirectCommandsLayoutNV
     var max_sequences_count: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.GENERATED_COMMANDS_MEMORY_REQUIREMENTS_INFO,
@@ -7411,12 +7411,12 @@ struct GeneratedCommandsMemoryRequirementsInfoNV(Copyable, Equatable):
 
 struct PipelineIndirectDeviceAddressInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var pipeline_bind_point: PipelineBindPoint
     var pipeline: Pipeline
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_INDIRECT_DEVICE_ADDRESS_INFO,
@@ -7527,7 +7527,7 @@ struct ImageFormatProperties2(Copyable, Equatable):
 
 struct PhysicalDeviceImageFormatInfo2(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var format: Format
     var type: ImageType
     var tiling: ImageTiling
@@ -7535,7 +7535,7 @@ struct PhysicalDeviceImageFormatInfo2(Copyable, Equatable):
     var flags: ImageCreateFlags
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PHYSICAL_DEVICE_IMAGE_FORMAT_INFO_2,
@@ -7625,7 +7625,7 @@ struct SparseImageFormatProperties2(Copyable, Equatable):
 
 struct PhysicalDeviceSparseImageFormatInfo2(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var format: Format
     var type: ImageType
     var samples: SampleCountFlagBits
@@ -7633,7 +7633,7 @@ struct PhysicalDeviceSparseImageFormatInfo2(Copyable, Equatable):
     var tiling: ImageTiling
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PHYSICAL_DEVICE_SPARSE_IMAGE_FORMAT_INFO_2,
@@ -7741,13 +7741,13 @@ struct PhysicalDeviceDriverProperties(Copyable, Equatable):
 
 struct PresentRegionsKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var swapchain_count: UInt32
-    var p_regions: Optional[Ptr[PresentRegionKHR, ImmUntrackedOrigin]]
+    var p_regions: Optional[Ptr[PresentRegionKHR, ImmUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_regions_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_regions_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PRESENT_REGIONS,
@@ -7769,10 +7769,10 @@ struct PresentRegionsKHR(Copyable, Equatable):
 
 struct PresentRegionKHR(Copyable, Equatable):
     var rectangle_count: UInt32
-    var p_rectangles: Optional[Ptr[RectLayerKHR, ImmUntrackedOrigin]]
+    var p_rectangles: Optional[Ptr[RectLayerKHR, ImmUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_rectangles_origin: ImmOrigin = ImmUntrackedOrigin
+        p_rectangles_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         rectangle_count: UInt32 = zero_init[UInt32](),
@@ -7851,11 +7851,11 @@ struct ExternalMemoryProperties(Copyable, Equatable):
 
 struct PhysicalDeviceExternalImageFormatInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var handle_type: ExternalMemoryHandleTypeFlagBits
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PHYSICAL_DEVICE_EXTERNAL_IMAGE_FORMAT_INFO,
@@ -7895,13 +7895,13 @@ struct ExternalImageFormatProperties(Copyable, Equatable):
 
 struct PhysicalDeviceExternalBufferInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: BufferCreateFlags
     var usage: BufferUsageFlags
     var handle_type: ExternalMemoryHandleTypeFlagBits
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PHYSICAL_DEVICE_EXTERNAL_BUFFER_INFO,
@@ -7983,11 +7983,11 @@ struct PhysicalDeviceIDProperties(Copyable, Equatable):
 
 struct ExternalMemoryImageCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var handle_types: ExternalMemoryHandleTypeFlags
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.EXTERNAL_MEMORY_IMAGE_CREATE_INFO,
@@ -8005,11 +8005,11 @@ struct ExternalMemoryImageCreateInfo(Copyable, Equatable):
 
 struct ExternalMemoryBufferCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var handle_types: ExternalMemoryHandleTypeFlags
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.EXTERNAL_MEMORY_BUFFER_CREATE_INFO,
@@ -8027,11 +8027,11 @@ struct ExternalMemoryBufferCreateInfo(Copyable, Equatable):
 
 struct ExportMemoryAllocateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var handle_types: ExternalMemoryHandleTypeFlags
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.EXPORT_MEMORY_ALLOCATE_INFO,
@@ -8049,13 +8049,13 @@ struct ExportMemoryAllocateInfo(Copyable, Equatable):
 
 struct ImportMemoryWin32HandleInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var handle_type: ExternalMemoryHandleTypeFlagBits
     var handle: HANDLE
     var name: LPCWSTR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMPORT_MEMORY_WIN32_HANDLE_INFO,
@@ -8077,14 +8077,14 @@ struct ImportMemoryWin32HandleInfoKHR(Copyable, Equatable):
 
 struct ExportMemoryWin32HandleInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
-    var p_attributes: Optional[Ptr[SECURITY_ATTRIBUTES, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
+    var p_attributes: Optional[Ptr[SECURITY_ATTRIBUTES, ImmUnsafeUntrackedOrigin]]
     var dw_access: DWORD
     var name: LPCWSTR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_attributes_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_attributes_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.EXPORT_MEMORY_WIN32_HANDLE_INFO,
@@ -8110,12 +8110,12 @@ struct ExportMemoryWin32HandleInfoKHR(Copyable, Equatable):
 
 struct ImportMemoryZirconHandleInfoFUCHSIA(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var handle_type: ExternalMemoryHandleTypeFlagBits
     var handle: zx_handle_t
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMPORT_MEMORY_ZIRCON_HANDLE_INFO,
@@ -8155,12 +8155,12 @@ struct MemoryZirconHandlePropertiesFUCHSIA(Copyable, Equatable):
 
 struct MemoryGetZirconHandleInfoFUCHSIA(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var memory: DeviceMemory
     var handle_type: ExternalMemoryHandleTypeFlagBits
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.MEMORY_GET_ZIRCON_HANDLE_INFO,
@@ -8200,12 +8200,12 @@ struct MemoryWin32HandlePropertiesKHR(Copyable, Equatable):
 
 struct MemoryGetWin32HandleInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var memory: DeviceMemory
     var handle_type: ExternalMemoryHandleTypeFlagBits
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.MEMORY_GET_WIN32_HANDLE_INFO,
@@ -8225,12 +8225,12 @@ struct MemoryGetWin32HandleInfoKHR(Copyable, Equatable):
 
 struct ImportMemoryFdInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var handle_type: ExternalMemoryHandleTypeFlagBits
     var fd: Int32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMPORT_MEMORY_FD_INFO,
@@ -8270,12 +8270,12 @@ struct MemoryFdPropertiesKHR(Copyable, Equatable):
 
 struct MemoryGetFdInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var memory: DeviceMemory
     var handle_type: ExternalMemoryHandleTypeFlagBits
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.MEMORY_GET_FD_INFO,
@@ -8295,22 +8295,22 @@ struct MemoryGetFdInfoKHR(Copyable, Equatable):
 
 struct Win32KeyedMutexAcquireReleaseInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var acquire_count: UInt32
-    var p_acquire_syncs: Ptr[DeviceMemory, ImmUntrackedOrigin]
-    var p_acquire_keys: Ptr[UInt64, ImmUntrackedOrigin]
-    var p_acquire_timeouts: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_acquire_syncs: Ptr[DeviceMemory, ImmUnsafeUntrackedOrigin]
+    var p_acquire_keys: Ptr[UInt64, ImmUnsafeUntrackedOrigin]
+    var p_acquire_timeouts: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
     var release_count: UInt32
-    var p_release_syncs: Ptr[DeviceMemory, ImmUntrackedOrigin]
-    var p_release_keys: Ptr[UInt64, ImmUntrackedOrigin]
+    var p_release_syncs: Ptr[DeviceMemory, ImmUnsafeUntrackedOrigin]
+    var p_release_keys: Ptr[UInt64, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_acquire_syncs_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_acquire_keys_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_acquire_timeouts_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_release_syncs_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_release_keys_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_acquire_syncs_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_acquire_keys_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_acquire_timeouts_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_release_syncs_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_release_keys_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO,
@@ -8358,12 +8358,12 @@ struct Win32KeyedMutexAcquireReleaseInfoKHR(Copyable, Equatable):
 
 struct ImportMemoryMetalHandleInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var handle_type: ExternalMemoryHandleTypeFlagBits
     var handle: Optional[Ptr[NoneType, MutUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         handle_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -8406,12 +8406,12 @@ struct MemoryMetalHandlePropertiesEXT(Copyable, Equatable):
 
 struct MemoryGetMetalHandleInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var memory: DeviceMemory
     var handle_type: ExternalMemoryHandleTypeFlagBits
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.MEMORY_GET_METAL_HANDLE_INFO,
@@ -8431,11 +8431,11 @@ struct MemoryGetMetalHandleInfoEXT(Copyable, Equatable):
 
 struct PhysicalDeviceExternalSemaphoreInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var handle_type: ExternalSemaphoreHandleTypeFlagBits
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_INFO,
@@ -8487,11 +8487,11 @@ struct ExternalSemaphoreProperties(Copyable, Equatable):
 
 struct ExportSemaphoreCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var handle_types: ExternalSemaphoreHandleTypeFlags
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.EXPORT_SEMAPHORE_CREATE_INFO,
@@ -8509,7 +8509,7 @@ struct ExportSemaphoreCreateInfo(Copyable, Equatable):
 
 struct ImportSemaphoreWin32HandleInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var semaphore: Semaphore
     var flags: SemaphoreImportFlags
     var handle_type: ExternalSemaphoreHandleTypeFlagBits
@@ -8517,7 +8517,7 @@ struct ImportSemaphoreWin32HandleInfoKHR(Copyable, Equatable):
     var name: LPCWSTR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMPORT_SEMAPHORE_WIN32_HANDLE_INFO,
@@ -8543,14 +8543,14 @@ struct ImportSemaphoreWin32HandleInfoKHR(Copyable, Equatable):
 
 struct ExportSemaphoreWin32HandleInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
-    var p_attributes: Optional[Ptr[SECURITY_ATTRIBUTES, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
+    var p_attributes: Optional[Ptr[SECURITY_ATTRIBUTES, ImmUnsafeUntrackedOrigin]]
     var dw_access: DWORD
     var name: LPCWSTR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_attributes_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_attributes_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.EXPORT_SEMAPHORE_WIN32_HANDLE_INFO,
@@ -8576,16 +8576,16 @@ struct ExportSemaphoreWin32HandleInfoKHR(Copyable, Equatable):
 
 struct D3D12FenceSubmitInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var wait_semaphore_values_count: UInt32
-    var p_wait_semaphore_values: Optional[Ptr[UInt64, ImmUntrackedOrigin]]
+    var p_wait_semaphore_values: Optional[Ptr[UInt64, ImmUnsafeUntrackedOrigin]]
     var signal_semaphore_values_count: UInt32
-    var p_signal_semaphore_values: Optional[Ptr[UInt64, ImmUntrackedOrigin]]
+    var p_signal_semaphore_values: Optional[Ptr[UInt64, ImmUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_wait_semaphore_values_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_signal_semaphore_values_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_wait_semaphore_values_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_signal_semaphore_values_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.D3D12_FENCE_SUBMIT_INFO,
@@ -8617,12 +8617,12 @@ struct D3D12FenceSubmitInfoKHR(Copyable, Equatable):
 
 struct SemaphoreGetWin32HandleInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var semaphore: Semaphore
     var handle_type: ExternalSemaphoreHandleTypeFlagBits
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SEMAPHORE_GET_WIN32_HANDLE_INFO,
@@ -8642,14 +8642,14 @@ struct SemaphoreGetWin32HandleInfoKHR(Copyable, Equatable):
 
 struct ImportSemaphoreFdInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var semaphore: Semaphore
     var flags: SemaphoreImportFlags
     var handle_type: ExternalSemaphoreHandleTypeFlagBits
     var fd: Int32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMPORT_SEMAPHORE_FD_INFO,
@@ -8673,12 +8673,12 @@ struct ImportSemaphoreFdInfoKHR(Copyable, Equatable):
 
 struct SemaphoreGetFdInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var semaphore: Semaphore
     var handle_type: ExternalSemaphoreHandleTypeFlagBits
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SEMAPHORE_GET_FD_INFO,
@@ -8698,14 +8698,14 @@ struct SemaphoreGetFdInfoKHR(Copyable, Equatable):
 
 struct ImportSemaphoreZirconHandleInfoFUCHSIA(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var semaphore: Semaphore
     var flags: SemaphoreImportFlags
     var handle_type: ExternalSemaphoreHandleTypeFlagBits
     var zircon_handle: zx_handle_t
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMPORT_SEMAPHORE_ZIRCON_HANDLE_INFO,
@@ -8729,12 +8729,12 @@ struct ImportSemaphoreZirconHandleInfoFUCHSIA(Copyable, Equatable):
 
 struct SemaphoreGetZirconHandleInfoFUCHSIA(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var semaphore: Semaphore
     var handle_type: ExternalSemaphoreHandleTypeFlagBits
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SEMAPHORE_GET_ZIRCON_HANDLE_INFO,
@@ -8754,11 +8754,11 @@ struct SemaphoreGetZirconHandleInfoFUCHSIA(Copyable, Equatable):
 
 struct PhysicalDeviceExternalFenceInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var handle_type: ExternalFenceHandleTypeFlagBits
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PHYSICAL_DEVICE_EXTERNAL_FENCE_INFO,
@@ -8810,11 +8810,11 @@ struct ExternalFenceProperties(Copyable, Equatable):
 
 struct ExportFenceCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var handle_types: ExternalFenceHandleTypeFlags
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.EXPORT_FENCE_CREATE_INFO,
@@ -8832,7 +8832,7 @@ struct ExportFenceCreateInfo(Copyable, Equatable):
 
 struct ImportFenceWin32HandleInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var fence: Fence
     var flags: FenceImportFlags
     var handle_type: ExternalFenceHandleTypeFlagBits
@@ -8840,7 +8840,7 @@ struct ImportFenceWin32HandleInfoKHR(Copyable, Equatable):
     var name: LPCWSTR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMPORT_FENCE_WIN32_HANDLE_INFO,
@@ -8866,14 +8866,14 @@ struct ImportFenceWin32HandleInfoKHR(Copyable, Equatable):
 
 struct ExportFenceWin32HandleInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
-    var p_attributes: Optional[Ptr[SECURITY_ATTRIBUTES, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
+    var p_attributes: Optional[Ptr[SECURITY_ATTRIBUTES, ImmUnsafeUntrackedOrigin]]
     var dw_access: DWORD
     var name: LPCWSTR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_attributes_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_attributes_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.EXPORT_FENCE_WIN32_HANDLE_INFO,
@@ -8899,12 +8899,12 @@ struct ExportFenceWin32HandleInfoKHR(Copyable, Equatable):
 
 struct FenceGetWin32HandleInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var fence: Fence
     var handle_type: ExternalFenceHandleTypeFlagBits
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.FENCE_GET_WIN32_HANDLE_INFO,
@@ -8924,14 +8924,14 @@ struct FenceGetWin32HandleInfoKHR(Copyable, Equatable):
 
 struct ImportFenceFdInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var fence: Fence
     var flags: FenceImportFlags
     var handle_type: ExternalFenceHandleTypeFlagBits
     var fd: Int32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMPORT_FENCE_FD_INFO,
@@ -8955,12 +8955,12 @@ struct ImportFenceFdInfoKHR(Copyable, Equatable):
 
 struct FenceGetFdInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var fence: Fence
     var handle_type: ExternalFenceHandleTypeFlagBits
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.FENCE_GET_FD_INFO,
@@ -9029,19 +9029,19 @@ struct PhysicalDeviceMultiviewProperties(Copyable, Equatable):
 
 struct RenderPassMultiviewCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var subpass_count: UInt32
-    var p_view_masks: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_view_masks: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
     var dependency_count: UInt32
-    var p_view_offsets: Ptr[Int32, ImmUntrackedOrigin]
+    var p_view_offsets: Ptr[Int32, ImmUnsafeUntrackedOrigin]
     var correlation_mask_count: UInt32
-    var p_correlation_masks: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_correlation_masks: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_view_masks_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_view_offsets_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_correlation_masks_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_view_masks_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_view_offsets_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_correlation_masks_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.RENDER_PASS_MULTIVIEW_CREATE_INFO,
@@ -9137,11 +9137,11 @@ struct SurfaceCapabilities2EXT(Copyable, Equatable):
 
 struct DisplayPowerInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var power_state: DisplayPowerStateEXT
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DISPLAY_POWER_INFO,
@@ -9157,11 +9157,11 @@ struct DisplayPowerInfoEXT(Copyable, Equatable):
 
 struct DeviceEventInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var device_event: DeviceEventTypeEXT
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DEVICE_EVENT_INFO,
@@ -9177,11 +9177,11 @@ struct DeviceEventInfoEXT(Copyable, Equatable):
 
 struct DisplayEventInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var display_event: DisplayEventTypeEXT
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DISPLAY_EVENT_INFO,
@@ -9197,11 +9197,11 @@ struct DisplayEventInfoEXT(Copyable, Equatable):
 
 struct SwapchainCounterCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var surface_counters: SurfaceCounterFlagsEXT
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SWAPCHAIN_COUNTER_CREATE_INFO,
@@ -9247,12 +9247,12 @@ struct PhysicalDeviceGroupProperties(Copyable, Equatable):
 
 struct MemoryAllocateFlagsInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: MemoryAllocateFlags
     var device_mask: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.MEMORY_ALLOCATE_FLAGS_INFO,
@@ -9270,13 +9270,13 @@ struct MemoryAllocateFlagsInfo(Copyable, Equatable):
 
 struct BindBufferMemoryInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var buffer: Buffer
     var memory: DeviceMemory
     var memory_offset: DeviceSize
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.BIND_BUFFER_MEMORY_INFO,
@@ -9296,13 +9296,13 @@ struct BindBufferMemoryInfo(Copyable, Equatable):
 
 struct BindBufferMemoryDeviceGroupInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var device_index_count: UInt32
-    var p_device_indices: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_device_indices: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_device_indices_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_device_indices_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.BIND_BUFFER_MEMORY_DEVICE_GROUP_INFO,
@@ -9324,13 +9324,13 @@ struct BindBufferMemoryDeviceGroupInfo(Copyable, Equatable):
 
 struct BindImageMemoryInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var image: Image
     var memory: DeviceMemory
     var memory_offset: DeviceSize
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.BIND_IMAGE_MEMORY_INFO,
@@ -9350,16 +9350,16 @@ struct BindImageMemoryInfo(Copyable, Equatable):
 
 struct BindImageMemoryDeviceGroupInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var device_index_count: UInt32
-    var p_device_indices: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_device_indices: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
     var split_instance_bind_region_count: UInt32
-    var p_split_instance_bind_regions: Ptr[Rect2D, ImmUntrackedOrigin]
+    var p_split_instance_bind_regions: Ptr[Rect2D, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_device_indices_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_split_instance_bind_regions_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_device_indices_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_split_instance_bind_regions_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.BIND_IMAGE_MEMORY_DEVICE_GROUP_INFO,
@@ -9389,14 +9389,14 @@ struct BindImageMemoryDeviceGroupInfo(Copyable, Equatable):
 
 struct DeviceGroupRenderPassBeginInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var device_mask: UInt32
     var device_render_area_count: UInt32
-    var p_device_render_areas: Ptr[Rect2D, ImmUntrackedOrigin]
+    var p_device_render_areas: Ptr[Rect2D, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_device_render_areas_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_device_render_areas_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DEVICE_GROUP_RENDER_PASS_BEGIN_INFO,
@@ -9420,11 +9420,11 @@ struct DeviceGroupRenderPassBeginInfo(Copyable, Equatable):
 
 struct DeviceGroupCommandBufferBeginInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var device_mask: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DEVICE_GROUP_COMMAND_BUFFER_BEGIN_INFO,
@@ -9440,19 +9440,19 @@ struct DeviceGroupCommandBufferBeginInfo(Copyable, Equatable):
 
 struct DeviceGroupSubmitInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var wait_semaphore_count: UInt32
-    var p_wait_semaphore_device_indices: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_wait_semaphore_device_indices: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
     var command_buffer_count: UInt32
-    var p_command_buffer_device_masks: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_command_buffer_device_masks: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
     var signal_semaphore_count: UInt32
-    var p_signal_semaphore_device_indices: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_signal_semaphore_device_indices: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_wait_semaphore_device_indices_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_command_buffer_device_masks_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_signal_semaphore_device_indices_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_wait_semaphore_device_indices_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_command_buffer_device_masks_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_signal_semaphore_device_indices_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DEVICE_GROUP_SUBMIT_INFO,
@@ -9490,12 +9490,12 @@ struct DeviceGroupSubmitInfo(Copyable, Equatable):
 
 struct DeviceGroupBindSparseInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var resource_device_index: UInt32
     var memory_device_index: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DEVICE_GROUP_BIND_SPARSE_INFO,
@@ -9540,11 +9540,11 @@ struct DeviceGroupPresentCapabilitiesKHR(Copyable, Equatable):
 
 struct ImageSwapchainCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var swapchain: SwapchainKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMAGE_SWAPCHAIN_CREATE_INFO,
@@ -9560,12 +9560,12 @@ struct ImageSwapchainCreateInfoKHR(Copyable, Equatable):
 
 struct BindImageMemorySwapchainInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var swapchain: SwapchainKHR
     var image_index: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.BIND_IMAGE_MEMORY_SWAPCHAIN_INFO,
@@ -9583,7 +9583,7 @@ struct BindImageMemorySwapchainInfoKHR(Copyable, Equatable):
 
 struct AcquireNextImageInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var swapchain: SwapchainKHR
     var timeout: UInt64
     var semaphore: Semaphore
@@ -9591,7 +9591,7 @@ struct AcquireNextImageInfoKHR(Copyable, Equatable):
     var device_mask: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.ACQUIRE_NEXT_IMAGE_INFO,
@@ -9615,14 +9615,14 @@ struct AcquireNextImageInfoKHR(Copyable, Equatable):
 
 struct DeviceGroupPresentInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var swapchain_count: UInt32
-    var p_device_masks: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_device_masks: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
     var mode: DeviceGroupPresentModeFlagBitsKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_device_masks_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_device_masks_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DEVICE_GROUP_PRESENT_INFO,
@@ -9648,13 +9648,13 @@ struct DeviceGroupPresentInfoKHR(Copyable, Equatable):
 
 struct DeviceGroupDeviceCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var physical_device_count: UInt32
-    var p_physical_devices: Ptr[PhysicalDevice, ImmUntrackedOrigin]
+    var p_physical_devices: Ptr[PhysicalDevice, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_physical_devices_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_physical_devices_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DEVICE_GROUP_DEVICE_CREATE_INFO,
@@ -9676,11 +9676,11 @@ struct DeviceGroupDeviceCreateInfo(Copyable, Equatable):
 
 struct DeviceGroupSwapchainCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var modes: DeviceGroupPresentModeFlagsKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DEVICE_GROUP_SWAPCHAIN_CREATE_INFO,
@@ -9723,11 +9723,11 @@ struct DescriptorUpdateTemplateEntry(Copyable, Equatable):
 
 struct DescriptorUpdateTemplateCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: DescriptorUpdateTemplateCreateFlags
     var descriptor_update_entry_count: UInt32
     var p_descriptor_update_entries: Ptr[
-        DescriptorUpdateTemplateEntry, ImmUntrackedOrigin
+        DescriptorUpdateTemplateEntry, ImmUnsafeUntrackedOrigin
     ]
     var template_type: DescriptorUpdateTemplateType
     var descriptor_set_layout: DescriptorSetLayout
@@ -9736,8 +9736,8 @@ struct DescriptorUpdateTemplateCreateInfo(Copyable, Equatable):
     var set: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_descriptor_update_entries_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_descriptor_update_entries_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DESCRIPTOR_UPDATE_TEMPLATE_CREATE_INFO,
@@ -9815,13 +9815,13 @@ struct PhysicalDevicePresentIdFeaturesKHR(Copyable, Equatable):
 
 struct PresentIdKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var swapchain_count: UInt32
-    var p_present_ids: Optional[Ptr[UInt64, ImmUntrackedOrigin]]
+    var p_present_ids: Optional[Ptr[UInt64, ImmUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_present_ids_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_present_ids_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PRESENT_ID,
@@ -9863,13 +9863,13 @@ struct PhysicalDevicePresentId2FeaturesKHR(Copyable, Equatable):
 
 struct PresentId2KHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var swapchain_count: UInt32
-    var p_present_ids: Optional[Ptr[UInt64, ImmUntrackedOrigin]]
+    var p_present_ids: Optional[Ptr[UInt64, ImmUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_present_ids_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_present_ids_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PRESENT_ID_2,
@@ -9891,12 +9891,12 @@ struct PresentId2KHR(Copyable, Equatable):
 
 struct PresentWait2InfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var present_id: UInt64
     var timeout: UInt64
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PRESENT_WAIT_2_INFO,
@@ -10087,12 +10087,12 @@ struct PresentStageTimeEXT(Copyable, Equatable):
 
 struct PastPresentationTimingInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PastPresentationTimingFlagsEXT
     var swapchain: SwapchainKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PAST_PRESENTATION_TIMING_INFO,
@@ -10193,13 +10193,13 @@ struct PastPresentationTimingEXT(Copyable, Equatable):
 
 struct PresentTimingsInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var swapchain_count: UInt32
-    var p_timing_infos: Optional[Ptr[PresentTimingInfoEXT, ImmUntrackedOrigin]]
+    var p_timing_infos: Optional[Ptr[PresentTimingInfoEXT, ImmUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_timing_infos_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_timing_infos_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PRESENT_TIMINGS_INFO,
@@ -10223,7 +10223,7 @@ struct PresentTimingsInfoEXT(Copyable, Equatable):
 
 struct PresentTimingInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PresentTimingInfoFlagsEXT
     var target_time: UInt64
     var time_domain_id: UInt64
@@ -10231,7 +10231,7 @@ struct PresentTimingInfoEXT(Copyable, Equatable):
     var target_time_domain_present_stage: PresentStageFlagsEXT
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PRESENT_TIMING_INFO,
@@ -10261,13 +10261,13 @@ struct PresentTimingInfoEXT(Copyable, Equatable):
 
 struct SwapchainCalibratedTimestampInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var swapchain: SwapchainKHR
     var present_stage: PresentStageFlagsEXT
     var time_domain_id: UInt64
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SWAPCHAIN_CALIBRATED_TIMESTAMP_INFO,
@@ -10287,7 +10287,7 @@ struct SwapchainCalibratedTimestampInfoEXT(Copyable, Equatable):
 
 struct HdrMetadataEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var display_primary_red: XYColorEXT
     var display_primary_green: XYColorEXT
     var display_primary_blue: XYColorEXT
@@ -10298,7 +10298,7 @@ struct HdrMetadataEXT(Copyable, Equatable):
     var max_frame_average_light_level: Float32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.HDR_METADATA,
@@ -10328,13 +10328,13 @@ struct HdrMetadataEXT(Copyable, Equatable):
 
 struct HdrVividDynamicMetadataHUAWEI(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var dynamic_metadata_size: UInt
-    var p_dynamic_metadata: Ptr[NoneType, ImmUntrackedOrigin]
+    var p_dynamic_metadata: Ptr[NoneType, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_dynamic_metadata_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_dynamic_metadata_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.HDR_VIVID_DYNAMIC_METADATA,
@@ -10376,11 +10376,11 @@ struct DisplayNativeHdrSurfaceCapabilitiesAMD(Copyable, Equatable):
 
 struct SwapchainDisplayNativeHdrCreateInfoAMD(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var local_dimming_enable: Bool32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SWAPCHAIN_DISPLAY_NATIVE_HDR_CREATE_INFO,
@@ -10425,13 +10425,13 @@ struct PastPresentationTimingGOOGLE(Copyable, Equatable):
 
 struct PresentTimesInfoGOOGLE(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var swapchain_count: UInt32
-    var p_times: Optional[Ptr[PresentTimeGOOGLE, ImmUntrackedOrigin]]
+    var p_times: Optional[Ptr[PresentTimeGOOGLE, ImmUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_times_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_times_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PRESENT_TIMES_INFO,
@@ -10464,13 +10464,13 @@ struct PresentTimeGOOGLE(Copyable, Equatable):
 
 struct IOSSurfaceCreateInfoMVK(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: IOSSurfaceCreateFlagsMVK
-    var p_view: Ptr[NoneType, ImmUntrackedOrigin]
+    var p_view: Ptr[NoneType, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_view_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_view_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.IOS_SURFACE_CREATE_INFO,
@@ -10490,13 +10490,13 @@ struct IOSSurfaceCreateInfoMVK(Copyable, Equatable):
 
 struct MacOSSurfaceCreateInfoMVK(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: MacOSSurfaceCreateFlagsMVK
-    var p_view: Ptr[NoneType, ImmUntrackedOrigin]
+    var p_view: Ptr[NoneType, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_view_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_view_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.MACOS_SURFACE_CREATE_INFO,
@@ -10518,13 +10518,13 @@ struct MacOSSurfaceCreateInfoMVK(Copyable, Equatable):
 
 struct MetalSurfaceCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: MetalSurfaceCreateFlagsEXT
-    var p_layer: Ptr[CAMetalLayer, ImmUntrackedOrigin]
+    var p_layer: Ptr[CAMetalLayer, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_layer_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_layer_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.METAL_SURFACE_CREATE_INFO,
@@ -10559,16 +10559,16 @@ struct ViewportWScalingNV(Copyable, Equatable):
 
 struct PipelineViewportWScalingStateCreateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var viewport_w_scaling_enable: Bool32
     var viewport_count: UInt32
     var p_viewport_w_scalings: Optional[
-        Ptr[ViewportWScalingNV, ImmUntrackedOrigin]
+        Ptr[ViewportWScalingNV, ImmUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_viewport_w_scalings_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_viewport_w_scalings_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_VIEWPORT_W_SCALING_STATE_CREATE_INFO,
@@ -10621,14 +10621,14 @@ struct ViewportSwizzleNV(Copyable, Equatable):
 
 struct PipelineViewportSwizzleStateCreateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PipelineViewportSwizzleStateCreateFlagsNV
     var viewport_count: UInt32
-    var p_viewport_swizzles: Ptr[ViewportSwizzleNV, ImmUntrackedOrigin]
+    var p_viewport_swizzles: Ptr[ViewportSwizzleNV, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_viewport_swizzles_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_viewport_swizzles_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_VIEWPORT_SWIZZLE_STATE_CREATE_INFO,
@@ -10674,15 +10674,15 @@ struct PhysicalDeviceDiscardRectanglePropertiesEXT(Copyable, Equatable):
 
 struct PipelineDiscardRectangleStateCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PipelineDiscardRectangleStateCreateFlagsEXT
     var discard_rectangle_mode: DiscardRectangleModeEXT
     var discard_rectangle_count: UInt32
-    var p_discard_rectangles: Ptr[Rect2D, ImmUntrackedOrigin]
+    var p_discard_rectangles: Ptr[Rect2D, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_discard_rectangles_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_discard_rectangles_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_DISCARD_RECTANGLE_STATE_CREATE_INFO,
@@ -10750,15 +10750,15 @@ struct InputAttachmentAspectReference(Copyable, Equatable):
 
 struct RenderPassInputAttachmentAspectCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var aspect_reference_count: UInt32
     var p_aspect_references: Ptr[
-        InputAttachmentAspectReference, ImmUntrackedOrigin
+        InputAttachmentAspectReference, ImmUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_aspect_references_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_aspect_references_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.RENDER_PASS_INPUT_ATTACHMENT_ASPECT_CREATE_INFO,
@@ -10782,11 +10782,11 @@ struct RenderPassInputAttachmentAspectCreateInfo(Copyable, Equatable):
 
 struct PhysicalDeviceSurfaceInfo2KHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var surface: SurfaceKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PHYSICAL_DEVICE_SURFACE_INFO_2,
@@ -10930,12 +10930,12 @@ struct DisplayModeStereoPropertiesNV(Copyable, Equatable):
 
 struct DisplayPlaneInfo2KHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var mode: DisplayModeKHR
     var plane_index: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DISPLAY_PLANE_INFO_2,
@@ -11081,11 +11081,11 @@ struct PhysicalDeviceShaderSubgroupExtendedTypesFeatures(Copyable, Equatable):
 
 struct BufferMemoryRequirementsInfo2(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var buffer: Buffer
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.BUFFER_MEMORY_REQUIREMENTS_INFO_2,
@@ -11101,12 +11101,12 @@ struct BufferMemoryRequirementsInfo2(Copyable, Equatable):
 
 struct DeviceBufferMemoryRequirements(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
-    var p_create_info: Ptr[BufferCreateInfo, ImmUntrackedOrigin]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
+    var p_create_info: Ptr[BufferCreateInfo, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_create_info_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_create_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DEVICE_BUFFER_MEMORY_REQUIREMENTS,
@@ -11126,11 +11126,11 @@ struct DeviceBufferMemoryRequirements(Copyable, Equatable):
 
 struct ImageMemoryRequirementsInfo2(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var image: Image
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMAGE_MEMORY_REQUIREMENTS_INFO_2,
@@ -11146,11 +11146,11 @@ struct ImageMemoryRequirementsInfo2(Copyable, Equatable):
 
 struct ImageSparseMemoryRequirementsInfo2(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var image: Image
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMAGE_SPARSE_MEMORY_REQUIREMENTS_INFO_2,
@@ -11166,13 +11166,13 @@ struct ImageSparseMemoryRequirementsInfo2(Copyable, Equatable):
 
 struct DeviceImageMemoryRequirements(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
-    var p_create_info: Ptr[ImageCreateInfo, ImmUntrackedOrigin]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
+    var p_create_info: Ptr[ImageCreateInfo, ImmUnsafeUntrackedOrigin]
     var plane_aspect: ImageAspectFlagBits
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_create_info_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_create_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DEVICE_IMAGE_MEMORY_REQUIREMENTS,
@@ -11283,12 +11283,12 @@ struct MemoryDedicatedRequirements(Copyable, Equatable):
 
 struct MemoryDedicatedAllocateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var image: Image
     var buffer: Buffer
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.MEMORY_DEDICATED_ALLOCATE_INFO,
@@ -11306,11 +11306,11 @@ struct MemoryDedicatedAllocateInfo(Copyable, Equatable):
 
 struct ImageViewUsageCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var usage: ImageUsageFlags
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMAGE_VIEW_USAGE_CREATE_INFO,
@@ -11326,12 +11326,12 @@ struct ImageViewUsageCreateInfo(Copyable, Equatable):
 
 struct ImageViewSlicedCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var slice_offset: UInt32
     var slice_count: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMAGE_VIEW_SLICED_CREATE_INFO,
@@ -11349,11 +11349,11 @@ struct ImageViewSlicedCreateInfoEXT(Copyable, Equatable):
 
 struct PipelineTessellationDomainOriginStateCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var domain_origin: TessellationDomainOrigin
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_TESSELLATION_DOMAIN_ORIGIN_STATE_CREATE_INFO,
@@ -11371,11 +11371,11 @@ struct PipelineTessellationDomainOriginStateCreateInfo(Copyable, Equatable):
 
 struct SamplerYcbcrConversionInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var conversion: SamplerYcbcrConversion
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SAMPLER_YCBCR_CONVERSION_INFO,
@@ -11393,7 +11393,7 @@ struct SamplerYcbcrConversionInfo(Copyable, Equatable):
 
 struct SamplerYcbcrConversionCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var format: Format
     var ycbcr_model: SamplerYcbcrModelConversion
     var ycbcr_range: SamplerYcbcrRange
@@ -11404,7 +11404,7 @@ struct SamplerYcbcrConversionCreateInfo(Copyable, Equatable):
     var force_explicit_reconstruction: Bool32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SAMPLER_YCBCR_CONVERSION_CREATE_INFO,
@@ -11436,11 +11436,11 @@ struct SamplerYcbcrConversionCreateInfo(Copyable, Equatable):
 
 struct BindImagePlaneMemoryInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var plane_aspect: ImageAspectFlagBits
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.BIND_IMAGE_PLANE_MEMORY_INFO,
@@ -11456,11 +11456,11 @@ struct BindImagePlaneMemoryInfo(Copyable, Equatable):
 
 struct ImagePlaneMemoryRequirementsInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var plane_aspect: ImageAspectFlagBits
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMAGE_PLANE_MEMORY_REQUIREMENTS_INFO,
@@ -11540,13 +11540,13 @@ struct TextureLODGatherFormatPropertiesAMD(Copyable, Equatable):
 
 struct ConditionalRenderingBeginInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var buffer: Buffer
     var offset: DeviceSize
     var flags: ConditionalRenderingFlagsEXT
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.CONDITIONAL_RENDERING_BEGIN_INFO,
@@ -11568,11 +11568,11 @@ struct ConditionalRenderingBeginInfoEXT(Copyable, Equatable):
 
 struct ProtectedSubmitInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var protected_submit: Bool32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PROTECTED_SUBMIT_INFO,
@@ -11628,13 +11628,13 @@ struct PhysicalDeviceProtectedMemoryProperties(Copyable, Equatable):
 
 struct DeviceQueueInfo2(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: DeviceQueueCreateFlags
     var queue_family_index: UInt32
     var queue_index: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DEVICE_QUEUE_INFO_2,
@@ -11654,13 +11654,13 @@ struct DeviceQueueInfo2(Copyable, Equatable):
 
 struct PipelineCoverageToColorStateCreateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PipelineCoverageToColorStateCreateFlagsNV
     var coverage_to_color_enable: Bool32
     var coverage_to_color_location: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_COVERAGE_TO_COLOR_STATE_CREATE_INFO,
@@ -11722,15 +11722,15 @@ struct SampleLocationEXT(Copyable, Equatable):
 
 struct SampleLocationsInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var sample_locations_per_pixel: SampleCountFlagBits
     var sample_location_grid_size: Extent2D
     var sample_locations_count: UInt32
-    var p_sample_locations: Ptr[SampleLocationEXT, ImmUntrackedOrigin]
+    var p_sample_locations: Ptr[SampleLocationEXT, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_sample_locations_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_sample_locations_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.SAMPLE_LOCATIONS_INFO,
@@ -11788,20 +11788,20 @@ struct SubpassSampleLocationsEXT(Copyable, Equatable):
 
 struct RenderPassSampleLocationsBeginInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var attachment_initial_sample_locations_count: UInt32
     var p_attachment_initial_sample_locations: Ptr[
-        AttachmentSampleLocationsEXT, ImmUntrackedOrigin
+        AttachmentSampleLocationsEXT, ImmUnsafeUntrackedOrigin
     ]
     var post_subpass_sample_locations_count: UInt32
     var p_post_subpass_sample_locations: Ptr[
-        SubpassSampleLocationsEXT, ImmUntrackedOrigin
+        SubpassSampleLocationsEXT, ImmUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_attachment_initial_sample_locations_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_post_subpass_sample_locations_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_attachment_initial_sample_locations_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_post_subpass_sample_locations_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.RENDER_PASS_SAMPLE_LOCATIONS_BEGIN_INFO,
@@ -11848,12 +11848,12 @@ struct RenderPassSampleLocationsBeginInfoEXT(Copyable, Equatable):
 
 struct PipelineSampleLocationsStateCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var sample_locations_enable: Bool32
     var sample_locations_info: SampleLocationsInfoEXT
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_SAMPLE_LOCATIONS_STATE_CREATE_INFO,
@@ -11935,11 +11935,11 @@ struct MultisamplePropertiesEXT(Copyable, Equatable):
 
 struct SamplerReductionModeCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var reduction_mode: SamplerReductionMode
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SAMPLER_REDUCTION_MODE_CREATE_INFO,
@@ -12046,13 +12046,13 @@ struct PhysicalDeviceBlendOperationAdvancedPropertiesEXT(Copyable, Equatable):
 
 struct PipelineColorBlendAdvancedStateCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src_premultiplied: Bool32
     var dst_premultiplied: Bool32
     var blend_overlap: BlendOverlapEXT
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_COLOR_BLEND_ADVANCED_STATE_CREATE_INFO,
@@ -12145,13 +12145,13 @@ struct PhysicalDeviceInlineUniformBlockProperties(Copyable, Equatable):
 
 struct WriteDescriptorSetInlineUniformBlock(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var data_size: UInt32
-    var p_data: Ptr[NoneType, ImmUntrackedOrigin]
+    var p_data: Ptr[NoneType, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_data_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_data_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.WRITE_DESCRIPTOR_SET_INLINE_UNIFORM_BLOCK,
@@ -12171,11 +12171,11 @@ struct WriteDescriptorSetInlineUniformBlock(Copyable, Equatable):
 
 struct DescriptorPoolInlineUniformBlockCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var max_inline_uniform_block_bindings: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DESCRIPTOR_POOL_INLINE_UNIFORM_BLOCK_CREATE_INFO,
@@ -12193,16 +12193,16 @@ struct DescriptorPoolInlineUniformBlockCreateInfo(Copyable, Equatable):
 
 struct PipelineCoverageModulationStateCreateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PipelineCoverageModulationStateCreateFlagsNV
     var coverage_modulation_mode: CoverageModulationModeNV
     var coverage_modulation_table_enable: Bool32
     var coverage_modulation_table_count: UInt32
-    var p_coverage_modulation_table: Optional[Ptr[Float32, ImmUntrackedOrigin]]
+    var p_coverage_modulation_table: Optional[Ptr[Float32, ImmUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_coverage_modulation_table_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_coverage_modulation_table_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_COVERAGE_MODULATION_STATE_CREATE_INFO,
@@ -12236,13 +12236,13 @@ struct PipelineCoverageModulationStateCreateInfoNV(Copyable, Equatable):
 
 struct ImageFormatListCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var view_format_count: UInt32
-    var p_view_formats: Ptr[Format, ImmUntrackedOrigin]
+    var p_view_formats: Ptr[Format, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_view_formats_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_view_formats_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.IMAGE_FORMAT_LIST_CREATE_INFO,
@@ -12264,14 +12264,14 @@ struct ImageFormatListCreateInfo(Copyable, Equatable):
 
 struct ValidationCacheCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: ValidationCacheCreateFlagsEXT
     var initial_data_size: UInt
-    var p_initial_data: Ptr[NoneType, ImmUntrackedOrigin]
+    var p_initial_data: Ptr[NoneType, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_initial_data_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_initial_data_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VALIDATION_CACHE_CREATE_INFO,
@@ -12297,11 +12297,11 @@ struct ValidationCacheCreateInfoEXT(Copyable, Equatable):
 
 struct ShaderModuleValidationCacheCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var validation_cache: ValidationCacheEXT
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SHADER_MODULE_VALIDATION_CACHE_CREATE_INFO,
@@ -12835,16 +12835,16 @@ struct QueueFamilyOwnershipTransferPropertiesKHR(Copyable, Equatable):
 
 struct RenderingAreaInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var view_mask: UInt32
     var color_attachment_count: UInt32
-    var p_color_attachment_formats: Ptr[Format, ImmUntrackedOrigin]
+    var p_color_attachment_formats: Ptr[Format, ImmUnsafeUntrackedOrigin]
     var depth_attachment_format: Format
     var stencil_attachment_format: Format
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_color_attachment_formats_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_color_attachment_formats_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.RENDERING_AREA_INFO,
@@ -13111,11 +13111,11 @@ struct ShaderStatisticsInfoAMD(Copyable, Equatable):
 
 struct DeviceQueueGlobalPriorityCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var global_priority: QueueGlobalPriority
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO,
@@ -13178,14 +13178,14 @@ struct QueueFamilyGlobalPriorityProperties(Copyable, Equatable):
 
 struct DebugUtilsObjectNameInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var object_type: ObjectType
     var object_handle: UInt64
-    var p_object_name: CStringSpan[ImmUntrackedOrigin]
+    var p_object_name: CStringSpan[ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_object_name_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_object_name_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DEBUG_UTILS_OBJECT_NAME_INFO,
@@ -13209,16 +13209,16 @@ struct DebugUtilsObjectNameInfoEXT(Copyable, Equatable):
 
 struct DebugUtilsObjectTagInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var object_type: ObjectType
     var object_handle: UInt64
     var tag_name: UInt64
     var tag_size: UInt
-    var p_tag: Ptr[NoneType, ImmUntrackedOrigin]
+    var p_tag: Ptr[NoneType, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_tag_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_tag_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DEBUG_UTILS_OBJECT_TAG_INFO,
@@ -13244,13 +13244,13 @@ struct DebugUtilsObjectTagInfoEXT(Copyable, Equatable):
 
 struct DebugUtilsLabelEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
-    var p_label_name: CStringSpan[ImmUntrackedOrigin]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
+    var p_label_name: CStringSpan[ImmUnsafeUntrackedOrigin]
     var color: Array[Float32, Int(4)]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_label_name_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_label_name_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DEBUG_UTILS_LABEL,
@@ -13272,7 +13272,7 @@ struct DebugUtilsLabelEXT(Copyable, Equatable):
 
 struct DebugUtilsMessengerCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: DebugUtilsMessengerCreateFlagsEXT
     var message_severity: DebugUtilsMessageSeverityFlagsEXT
     var message_type: DebugUtilsMessageTypeFlagsEXT
@@ -13280,7 +13280,7 @@ struct DebugUtilsMessengerCreateInfoEXT(Copyable, Equatable):
     var p_user_data: Optional[Ptr[NoneType, MutUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         p_user_data_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -13317,25 +13317,25 @@ struct DebugUtilsMessengerCreateInfoEXT(Copyable, Equatable):
 
 struct DebugUtilsMessengerCallbackDataEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: DebugUtilsMessengerCallbackDataFlagsEXT
-    var p_message_id_name: CStringSpan[ImmUntrackedOrigin]
+    var p_message_id_name: CStringSpan[ImmUnsafeUntrackedOrigin]
     var message_id_number: Int32
-    var p_message: CStringSpan[ImmUntrackedOrigin]
+    var p_message: CStringSpan[ImmUnsafeUntrackedOrigin]
     var queue_label_count: UInt32
-    var p_queue_labels: Ptr[DebugUtilsLabelEXT, ImmUntrackedOrigin]
+    var p_queue_labels: Ptr[DebugUtilsLabelEXT, ImmUnsafeUntrackedOrigin]
     var cmd_buf_label_count: UInt32
-    var p_cmd_buf_labels: Ptr[DebugUtilsLabelEXT, ImmUntrackedOrigin]
+    var p_cmd_buf_labels: Ptr[DebugUtilsLabelEXT, ImmUnsafeUntrackedOrigin]
     var object_count: UInt32
-    var p_objects: Ptr[DebugUtilsObjectNameInfoEXT, ImmUntrackedOrigin]
+    var p_objects: Ptr[DebugUtilsObjectNameInfoEXT, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_message_id_name_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_message_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_queue_labels_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_cmd_buf_labels_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_objects_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_message_id_name_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_message_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_queue_labels_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_cmd_buf_labels_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_objects_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DEBUG_UTILS_MESSENGER_CALLBACK_DATA,
@@ -13411,13 +13411,13 @@ struct PhysicalDeviceDeviceMemoryReportFeaturesEXT(Copyable, Equatable):
 
 struct DeviceDeviceMemoryReportCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: DeviceMemoryReportFlagsEXT
     var pfn_user_callback: PFN_vkDeviceMemoryReportCallbackEXT
     var p_user_data: Optional[Ptr[NoneType, MutUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         p_user_data_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -13488,12 +13488,12 @@ struct DeviceMemoryReportCallbackDataEXT(Copyable, Equatable):
 
 struct ImportMemoryHostPointerInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var handle_type: ExternalMemoryHandleTypeFlagBits
     var p_host_pointer: Ptr[NoneType, MutUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         p_host_pointer_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -13624,11 +13624,11 @@ struct PhysicalDeviceConservativeRasterizationPropertiesEXT(
 
 struct CalibratedTimestampInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var time_domain: TimeDomainKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.CALIBRATED_TIMESTAMP_INFO,
@@ -13728,13 +13728,13 @@ struct PhysicalDeviceShaderCoreProperties2AMD(Copyable, Equatable):
 
 struct PipelineRasterizationConservativeStateCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PipelineRasterizationConservativeStateCreateFlagsEXT
     var conservative_rasterization_mode: ConservativeRasterizationModeEXT
     var extra_primitive_overestimation_size: Float32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_RASTERIZATION_CONSERVATIVE_STATE_CREATE_INFO,
@@ -14081,13 +14081,13 @@ struct PhysicalDeviceDescriptorIndexingProperties(Copyable, Equatable):
 
 struct DescriptorSetLayoutBindingFlagsCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var binding_count: UInt32
-    var p_binding_flags: Ptr[DescriptorBindingFlags, ImmUntrackedOrigin]
+    var p_binding_flags: Ptr[DescriptorBindingFlags, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_binding_flags_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_binding_flags_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DESCRIPTOR_SET_LAYOUT_BINDING_FLAGS_CREATE_INFO,
@@ -14109,13 +14109,13 @@ struct DescriptorSetLayoutBindingFlagsCreateInfo(Copyable, Equatable):
 
 struct DescriptorSetVariableDescriptorCountAllocateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var descriptor_set_count: UInt32
-    var p_descriptor_counts: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_descriptor_counts: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_descriptor_counts_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_descriptor_counts_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_ALLOCATE_INFO,
@@ -14157,7 +14157,7 @@ struct DescriptorSetVariableDescriptorCountLayoutSupport(Copyable, Equatable):
 
 struct AttachmentDescription2(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: AttachmentDescriptionFlags
     var format: Format
     var samples: SampleCountFlagBits
@@ -14169,7 +14169,7 @@ struct AttachmentDescription2(Copyable, Equatable):
     var final_layout: ImageLayout
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.ATTACHMENT_DESCRIPTION_2,
@@ -14203,13 +14203,13 @@ struct AttachmentDescription2(Copyable, Equatable):
 
 struct AttachmentReference2(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var attachment: UInt32
     var layout: ImageLayout
     var aspect_mask: ImageAspectFlags
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.ATTACHMENT_REFERENCE_2,
@@ -14229,30 +14229,30 @@ struct AttachmentReference2(Copyable, Equatable):
 
 struct SubpassDescription2(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: SubpassDescriptionFlags
     var pipeline_bind_point: PipelineBindPoint
     var view_mask: UInt32
     var input_attachment_count: UInt32
-    var p_input_attachments: Ptr[AttachmentReference2, ImmUntrackedOrigin]
+    var p_input_attachments: Ptr[AttachmentReference2, ImmUnsafeUntrackedOrigin]
     var color_attachment_count: UInt32
-    var p_color_attachments: Ptr[AttachmentReference2, ImmUntrackedOrigin]
+    var p_color_attachments: Ptr[AttachmentReference2, ImmUnsafeUntrackedOrigin]
     var p_resolve_attachments: Optional[
-        Ptr[AttachmentReference2, ImmUntrackedOrigin]
+        Ptr[AttachmentReference2, ImmUnsafeUntrackedOrigin]
     ]
     var p_depth_stencil_attachment: Optional[
-        Ptr[AttachmentReference2, ImmUntrackedOrigin]
+        Ptr[AttachmentReference2, ImmUnsafeUntrackedOrigin]
     ]
     var preserve_attachment_count: UInt32
-    var p_preserve_attachments: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_preserve_attachments: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_input_attachments_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_color_attachments_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_resolve_attachments_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_depth_stencil_attachment_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_preserve_attachments_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_input_attachments_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_color_attachments_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_resolve_attachments_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_depth_stencil_attachment_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_preserve_attachments_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.SUBPASS_DESCRIPTION_2,
@@ -14314,7 +14314,7 @@ struct SubpassDescription2(Copyable, Equatable):
 
 struct SubpassDependency2(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src_subpass: UInt32
     var dst_subpass: UInt32
     var src_stage_mask: PipelineStageFlags
@@ -14325,7 +14325,7 @@ struct SubpassDependency2(Copyable, Equatable):
     var view_offset: Int32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SUBPASS_DEPENDENCY_2,
@@ -14355,23 +14355,23 @@ struct SubpassDependency2(Copyable, Equatable):
 
 struct RenderPassCreateInfo2(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: RenderPassCreateFlags
     var attachment_count: UInt32
-    var p_attachments: Ptr[AttachmentDescription2, ImmUntrackedOrigin]
+    var p_attachments: Ptr[AttachmentDescription2, ImmUnsafeUntrackedOrigin]
     var subpass_count: UInt32
-    var p_subpasses: Ptr[SubpassDescription2, ImmUntrackedOrigin]
+    var p_subpasses: Ptr[SubpassDescription2, ImmUnsafeUntrackedOrigin]
     var dependency_count: UInt32
-    var p_dependencies: Ptr[SubpassDependency2, ImmUntrackedOrigin]
+    var p_dependencies: Ptr[SubpassDependency2, ImmUnsafeUntrackedOrigin]
     var correlated_view_mask_count: UInt32
-    var p_correlated_view_masks: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_correlated_view_masks: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_attachments_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_subpasses_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_dependencies_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_correlated_view_masks_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_attachments_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_subpasses_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_dependencies_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_correlated_view_masks_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.RENDER_PASS_CREATE_INFO_2,
@@ -14419,11 +14419,11 @@ struct RenderPassCreateInfo2(Copyable, Equatable):
 
 struct SubpassBeginInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var contents: SubpassContents
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SUBPASS_BEGIN_INFO,
@@ -14439,10 +14439,10 @@ struct SubpassBeginInfo(Copyable, Equatable):
 
 struct SubpassEndInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SUBPASS_END_INFO,
@@ -14498,12 +14498,12 @@ struct PhysicalDeviceTimelineSemaphoreProperties(Copyable, Equatable):
 
 struct SemaphoreTypeCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var semaphore_type: SemaphoreType
     var initial_value: UInt64
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SEMAPHORE_TYPE_CREATE_INFO,
@@ -14521,16 +14521,16 @@ struct SemaphoreTypeCreateInfo(Copyable, Equatable):
 
 struct TimelineSemaphoreSubmitInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var wait_semaphore_value_count: UInt32
-    var p_wait_semaphore_values: Optional[Ptr[UInt64, ImmUntrackedOrigin]]
+    var p_wait_semaphore_values: Optional[Ptr[UInt64, ImmUnsafeUntrackedOrigin]]
     var signal_semaphore_value_count: UInt32
-    var p_signal_semaphore_values: Optional[Ptr[UInt64, ImmUntrackedOrigin]]
+    var p_signal_semaphore_values: Optional[Ptr[UInt64, ImmUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_wait_semaphore_values_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_signal_semaphore_values_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_wait_semaphore_values_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_signal_semaphore_values_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.TIMELINE_SEMAPHORE_SUBMIT_INFO,
@@ -14562,16 +14562,16 @@ struct TimelineSemaphoreSubmitInfo(Copyable, Equatable):
 
 struct SemaphoreWaitInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: SemaphoreWaitFlags
     var semaphore_count: UInt32
-    var p_semaphores: Ptr[Semaphore, ImmUntrackedOrigin]
-    var p_values: Ptr[UInt64, ImmUntrackedOrigin]
+    var p_semaphores: Ptr[Semaphore, ImmUnsafeUntrackedOrigin]
+    var p_values: Ptr[UInt64, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_semaphores_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_values_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_semaphores_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_values_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.SEMAPHORE_WAIT_INFO,
@@ -14601,12 +14601,12 @@ struct SemaphoreWaitInfo(Copyable, Equatable):
 
 struct SemaphoreSignalInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var semaphore: Semaphore
     var value: UInt64
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SEMAPHORE_SIGNAL_INFO,
@@ -14637,15 +14637,15 @@ struct VertexInputBindingDivisorDescription(Copyable, Equatable):
 
 struct PipelineVertexInputDivisorStateCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var vertex_binding_divisor_count: UInt32
     var p_vertex_binding_divisors: Ptr[
-        VertexInputBindingDivisorDescription, ImmUntrackedOrigin
+        VertexInputBindingDivisorDescription, ImmUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_vertex_binding_divisors_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_vertex_binding_divisors_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_VERTEX_INPUT_DIVISOR_STATE_CREATE_INFO,
@@ -14745,11 +14745,11 @@ struct PhysicalDevicePCIBusInfoPropertiesEXT(Copyable, Equatable):
 
 struct ImportAndroidHardwareBufferInfoANDROID(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var buffer: Ptr[AHardwareBuffer, MutUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         buffer_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -14811,11 +14811,11 @@ struct AndroidHardwareBufferPropertiesANDROID(Copyable, Equatable):
 
 struct MemoryGetAndroidHardwareBufferInfoANDROID(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var memory: DeviceMemory
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.MEMORY_GET_ANDROID_HARDWARE_BUFFER_INFO,
@@ -14880,11 +14880,11 @@ struct AndroidHardwareBufferFormatPropertiesANDROID(Copyable, Equatable):
 
 struct CommandBufferInheritanceConditionalRenderingInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var conditional_rendering_enable: Bool32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.COMMAND_BUFFER_INHERITANCE_CONDITIONAL_RENDERING_INFO,
@@ -15270,16 +15270,16 @@ struct PhysicalDeviceDepthStencilResolveProperties(Copyable, Equatable):
 
 struct SubpassDescriptionDepthStencilResolve(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var depth_resolve_mode: ResolveModeFlagBits
     var stencil_resolve_mode: ResolveModeFlagBits
     var p_depth_stencil_resolve_attachment: Optional[
-        Ptr[AttachmentReference2, ImmUntrackedOrigin]
+        Ptr[AttachmentReference2, ImmUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_depth_stencil_resolve_attachment_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_depth_stencil_resolve_attachment_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.SUBPASS_DESCRIPTION_DEPTH_STENCIL_RESOLVE,
@@ -15314,11 +15314,11 @@ struct SubpassDescriptionDepthStencilResolve(Copyable, Equatable):
 
 struct ImageViewASTCDecodeModeEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var decode_mode: Format
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMAGE_VIEW_ASTC_DECODE_MODE,
@@ -15442,12 +15442,12 @@ struct PhysicalDeviceTransformFeedbackPropertiesEXT(Copyable, Equatable):
 
 struct PipelineRasterizationStateStreamCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PipelineRasterizationStateStreamCreateFlagsEXT
     var rasterization_stream: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_RASTERIZATION_STATE_STREAM_CREATE_INFO,
@@ -15487,11 +15487,11 @@ struct PhysicalDeviceRepresentativeFragmentTestFeaturesNV(Copyable, Equatable):
 
 struct PipelineRepresentativeFragmentTestStateCreateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var representative_fragment_test_enable: Bool32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_REPRESENTATIVE_FRAGMENT_TEST_STATE_CREATE_INFO,
@@ -15529,13 +15529,13 @@ struct PhysicalDeviceExclusiveScissorFeaturesNV(Copyable, Equatable):
 
 struct PipelineViewportExclusiveScissorStateCreateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var exclusive_scissor_count: UInt32
-    var p_exclusive_scissors: Ptr[Rect2D, ImmUntrackedOrigin]
+    var p_exclusive_scissors: Ptr[Rect2D, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_exclusive_scissors_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_exclusive_scissors_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_VIEWPORT_EXCLUSIVE_SCISSOR_STATE_CREATE_INFO,
@@ -15773,11 +15773,11 @@ struct PhysicalDeviceMemoryDecompressionPropertiesEXT(Copyable, Equatable):
 struct ShadingRatePaletteNV(Copyable, Equatable):
     var shading_rate_palette_entry_count: UInt32
     var p_shading_rate_palette_entries: Ptr[
-        ShadingRatePaletteEntryNV, ImmUntrackedOrigin
+        ShadingRatePaletteEntryNV, ImmUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_shading_rate_palette_entries_origin: ImmOrigin = ImmUntrackedOrigin
+        p_shading_rate_palette_entries_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         shading_rate_palette_entry_count: UInt32 = zero_init[UInt32](),
@@ -15797,14 +15797,14 @@ struct ShadingRatePaletteNV(Copyable, Equatable):
 
 struct PipelineViewportShadingRateImageStateCreateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var shading_rate_image_enable: Bool32
     var viewport_count: UInt32
-    var p_shading_rate_palettes: Ptr[ShadingRatePaletteNV, ImmUntrackedOrigin]
+    var p_shading_rate_palettes: Ptr[ShadingRatePaletteNV, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_shading_rate_palettes_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_shading_rate_palettes_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_VIEWPORT_SHADING_RATE_IMAGE_STATE_CREATE_INFO,
@@ -15917,10 +15917,10 @@ struct CoarseSampleOrderCustomNV(Copyable, Equatable):
     var shading_rate: ShadingRatePaletteEntryNV
     var sample_count: UInt32
     var sample_location_count: UInt32
-    var p_sample_locations: Ptr[CoarseSampleLocationNV, ImmUntrackedOrigin]
+    var p_sample_locations: Ptr[CoarseSampleLocationNV, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_sample_locations_origin: ImmOrigin = ImmUntrackedOrigin
+        p_sample_locations_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         shading_rate: ShadingRatePaletteEntryNV = zero_init[
@@ -15942,16 +15942,16 @@ struct CoarseSampleOrderCustomNV(Copyable, Equatable):
 
 struct PipelineViewportCoarseSampleOrderStateCreateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var sample_order_type: CoarseSampleOrderTypeNV
     var custom_sample_order_count: UInt32
     var p_custom_sample_orders: Ptr[
-        CoarseSampleOrderCustomNV, ImmUntrackedOrigin
+        CoarseSampleOrderCustomNV, ImmUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_custom_sample_orders_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_custom_sample_orders_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_VIEWPORT_COARSE_SAMPLE_ORDER_STATE_CREATE_INFO,
@@ -16258,7 +16258,7 @@ struct DrawMeshTasksIndirectCommandEXT(Copyable, Equatable):
 
 struct RayTracingShaderGroupCreateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var type: RayTracingShaderGroupTypeKHR
     var general_shader: UInt32
     var closest_hit_shader: UInt32
@@ -16266,7 +16266,7 @@ struct RayTracingShaderGroupCreateInfoNV(Copyable, Equatable):
     var intersection_shader: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.RAY_TRACING_SHADER_GROUP_CREATE_INFO,
@@ -16292,19 +16292,19 @@ struct RayTracingShaderGroupCreateInfoNV(Copyable, Equatable):
 
 struct RayTracingShaderGroupCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var type: RayTracingShaderGroupTypeKHR
     var general_shader: UInt32
     var closest_hit_shader: UInt32
     var any_hit_shader: UInt32
     var intersection_shader: UInt32
     var p_shader_group_capture_replay_handle: Optional[
-        Ptr[NoneType, ImmUntrackedOrigin]
+        Ptr[NoneType, ImmUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_shader_group_capture_replay_handle_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_shader_group_capture_replay_handle_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.RAY_TRACING_SHADER_GROUP_CREATE_INFO,
@@ -16338,21 +16338,21 @@ struct RayTracingShaderGroupCreateInfoKHR(Copyable, Equatable):
 
 struct RayTracingPipelineCreateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PipelineCreateFlags
     var stage_count: UInt32
-    var p_stages: Ptr[PipelineShaderStageCreateInfo, ImmUntrackedOrigin]
+    var p_stages: Ptr[PipelineShaderStageCreateInfo, ImmUnsafeUntrackedOrigin]
     var group_count: UInt32
-    var p_groups: Ptr[RayTracingShaderGroupCreateInfoNV, ImmUntrackedOrigin]
+    var p_groups: Ptr[RayTracingShaderGroupCreateInfoNV, ImmUnsafeUntrackedOrigin]
     var max_recursion_depth: UInt32
     var layout: PipelineLayout
     var base_pipeline_handle: Pipeline
     var base_pipeline_index: Int32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_stages_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_groups_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_stages_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_groups_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.RAY_TRACING_PIPELINE_CREATE_INFO,
@@ -16394,33 +16394,33 @@ struct RayTracingPipelineCreateInfoNV(Copyable, Equatable):
 
 struct RayTracingPipelineCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PipelineCreateFlags
     var stage_count: UInt32
-    var p_stages: Ptr[PipelineShaderStageCreateInfo, ImmUntrackedOrigin]
+    var p_stages: Ptr[PipelineShaderStageCreateInfo, ImmUnsafeUntrackedOrigin]
     var group_count: UInt32
-    var p_groups: Ptr[RayTracingShaderGroupCreateInfoKHR, ImmUntrackedOrigin]
+    var p_groups: Ptr[RayTracingShaderGroupCreateInfoKHR, ImmUnsafeUntrackedOrigin]
     var max_pipeline_ray_recursion_depth: UInt32
     var p_library_info: Optional[
-        Ptr[PipelineLibraryCreateInfoKHR, ImmUntrackedOrigin]
+        Ptr[PipelineLibraryCreateInfoKHR, ImmUnsafeUntrackedOrigin]
     ]
     var p_library_interface: Optional[
-        Ptr[RayTracingPipelineInterfaceCreateInfoKHR, ImmUntrackedOrigin]
+        Ptr[RayTracingPipelineInterfaceCreateInfoKHR, ImmUnsafeUntrackedOrigin]
     ]
     var p_dynamic_state: Optional[
-        Ptr[PipelineDynamicStateCreateInfo, ImmUntrackedOrigin]
+        Ptr[PipelineDynamicStateCreateInfo, ImmUnsafeUntrackedOrigin]
     ]
     var layout: PipelineLayout
     var base_pipeline_handle: Pipeline
     var base_pipeline_index: Int32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_stages_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_groups_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_library_info_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_library_interface_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_dynamic_state_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_stages_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_groups_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_library_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_library_interface_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_dynamic_state_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.RAY_TRACING_PIPELINE_CREATE_INFO,
@@ -16496,7 +16496,7 @@ struct RayTracingPipelineCreateInfoKHR(Copyable, Equatable):
 
 struct GeometryTrianglesNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var vertex_data: Buffer
     var vertex_offset: DeviceSize
     var vertex_count: UInt32
@@ -16510,7 +16510,7 @@ struct GeometryTrianglesNV(Copyable, Equatable):
     var transform_offset: DeviceSize
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.GEOMETRY_TRIANGLES,
@@ -16546,14 +16546,14 @@ struct GeometryTrianglesNV(Copyable, Equatable):
 
 struct GeometryAABBNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var aabb_data: Buffer
     var num_aab_bs: UInt32
     var stride: UInt32
     var offset: DeviceSize
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.GEOMETRY_AABB,
@@ -16588,13 +16588,13 @@ struct GeometryDataNV(Copyable, Equatable):
 
 struct GeometryNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var geometry_type: GeometryTypeKHR
     var geometry: GeometryDataNV
     var flags: GeometryFlagsKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.GEOMETRY,
@@ -16614,16 +16614,16 @@ struct GeometryNV(Copyable, Equatable):
 
 struct AccelerationStructureInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var type: AccelerationStructureTypeNV
     var flags: BuildAccelerationStructureFlagsNV
     var instance_count: UInt32
     var geometry_count: UInt32
-    var p_geometries: Ptr[GeometryNV, ImmUntrackedOrigin]
+    var p_geometries: Ptr[GeometryNV, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_geometries_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_geometries_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.ACCELERATION_STRUCTURE_INFO,
@@ -16655,12 +16655,12 @@ struct AccelerationStructureInfoNV(Copyable, Equatable):
 
 struct AccelerationStructureCreateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var compacted_size: DeviceSize
     var info: AccelerationStructureInfoNV
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.ACCELERATION_STRUCTURE_CREATE_INFO,
@@ -16680,16 +16680,16 @@ struct AccelerationStructureCreateInfoNV(Copyable, Equatable):
 
 struct BindAccelerationStructureMemoryInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var acceleration_structure: AccelerationStructureNV
     var memory: DeviceMemory
     var memory_offset: DeviceSize
     var device_index_count: UInt32
-    var p_device_indices: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_device_indices: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_device_indices_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_device_indices_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.BIND_ACCELERATION_STRUCTURE_MEMORY_INFO,
@@ -16719,15 +16719,15 @@ struct BindAccelerationStructureMemoryInfoNV(Copyable, Equatable):
 
 struct WriteDescriptorSetAccelerationStructureKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var acceleration_structure_count: UInt32
     var p_acceleration_structures: Ptr[
-        AccelerationStructureKHR, ImmUntrackedOrigin
+        AccelerationStructureKHR, ImmUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_acceleration_structures_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_acceleration_structures_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE,
@@ -16751,15 +16751,15 @@ struct WriteDescriptorSetAccelerationStructureKHR(Copyable, Equatable):
 
 struct WriteDescriptorSetAccelerationStructureNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var acceleration_structure_count: UInt32
     var p_acceleration_structures: Ptr[
-        AccelerationStructureNV, ImmUntrackedOrigin
+        AccelerationStructureNV, ImmUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_acceleration_structures_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_acceleration_structures_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE,
@@ -16783,12 +16783,12 @@ struct WriteDescriptorSetAccelerationStructureNV(Copyable, Equatable):
 
 struct AccelerationStructureMemoryRequirementsInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var type: AccelerationStructureMemoryRequirementsTypeNV
     var acceleration_structure: AccelerationStructureNV
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.ACCELERATION_STRUCTURE_MEMORY_REQUIREMENTS_INFO,
@@ -17253,15 +17253,15 @@ struct DrmFormatModifierPropertiesEXT(Copyable, Equatable):
 
 struct PhysicalDeviceImageDrmFormatModifierInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var drm_format_modifier: UInt64
     var sharing_mode: SharingMode
     var queue_family_index_count: UInt32
-    var p_queue_family_indices: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_queue_family_indices: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_queue_family_indices_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_queue_family_indices_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PHYSICAL_DEVICE_IMAGE_DRM_FORMAT_MODIFIER_INFO,
@@ -17287,13 +17287,13 @@ struct PhysicalDeviceImageDrmFormatModifierInfoEXT(Copyable, Equatable):
 
 struct ImageDrmFormatModifierListCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var drm_format_modifier_count: UInt32
-    var p_drm_format_modifiers: Ptr[UInt64, ImmUntrackedOrigin]
+    var p_drm_format_modifiers: Ptr[UInt64, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_drm_format_modifiers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_drm_format_modifiers_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.IMAGE_DRM_FORMAT_MODIFIER_LIST_CREATE_INFO,
@@ -17315,14 +17315,14 @@ struct ImageDrmFormatModifierListCreateInfoEXT(Copyable, Equatable):
 
 struct ImageDrmFormatModifierExplicitCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var drm_format_modifier: UInt64
     var drm_format_modifier_plane_count: UInt32
-    var p_plane_layouts: Ptr[SubresourceLayout, ImmUntrackedOrigin]
+    var p_plane_layouts: Ptr[SubresourceLayout, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_plane_layouts_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_plane_layouts_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.IMAGE_DRM_FORMAT_MODIFIER_EXPLICIT_CREATE_INFO,
@@ -17366,11 +17366,11 @@ struct ImageDrmFormatModifierPropertiesEXT(Copyable, Equatable):
 
 struct ImageStencilUsageCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var stencil_usage: ImageUsageFlags
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMAGE_STENCIL_USAGE_CREATE_INFO,
@@ -17386,11 +17386,11 @@ struct ImageStencilUsageCreateInfo(Copyable, Equatable):
 
 struct DeviceMemoryOverallocationCreateInfoAMD(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var overallocation_behavior: MemoryOverallocationBehaviorAMD
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DEVICE_MEMORY_OVERALLOCATION_CREATE_INFO,
@@ -17565,11 +17565,11 @@ struct PhysicalDeviceFragmentDensityMapOffsetPropertiesEXT(Copyable, Equatable):
 
 struct RenderPassFragmentDensityMapCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var fragment_density_map_attachment: AttachmentReference
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.RENDER_PASS_FRAGMENT_DENSITY_MAP_CREATE_INFO,
@@ -17589,13 +17589,13 @@ struct RenderPassFragmentDensityMapCreateInfoEXT(Copyable, Equatable):
 
 struct RenderPassFragmentDensityMapOffsetEndInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var fragment_density_offset_count: UInt32
-    var p_fragment_density_offsets: Ptr[Offset2D, ImmUntrackedOrigin]
+    var p_fragment_density_offsets: Ptr[Offset2D, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_fragment_density_offsets_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_fragment_density_offsets_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.RENDER_PASS_FRAGMENT_DENSITY_MAP_OFFSET_END_INFO,
@@ -17697,12 +17697,12 @@ struct PhysicalDeviceDepthClipEnableFeaturesEXT(Copyable, Equatable):
 
 struct PipelineRasterizationDepthClipStateCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PipelineRasterizationDepthClipStateCreateFlagsEXT
     var depth_clip_enable: Bool32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_RASTERIZATION_DEPTH_CLIP_STATE_CREATE_INFO,
@@ -17769,11 +17769,11 @@ struct PhysicalDeviceMemoryPriorityFeaturesEXT(Copyable, Equatable):
 
 struct MemoryPriorityAllocateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var priority: Float32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.MEMORY_PRIORITY_ALLOCATE_INFO,
@@ -17869,11 +17869,11 @@ struct PhysicalDeviceBufferDeviceAddressFeaturesEXT(Copyable, Equatable):
 
 struct BufferDeviceAddressInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var buffer: Buffer
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.BUFFER_DEVICE_ADDRESS_INFO,
@@ -17889,11 +17889,11 @@ struct BufferDeviceAddressInfo(Copyable, Equatable):
 
 struct BufferOpaqueCaptureAddressCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var opaque_capture_address: UInt64
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.BUFFER_OPAQUE_CAPTURE_ADDRESS_CREATE_INFO,
@@ -17909,11 +17909,11 @@ struct BufferOpaqueCaptureAddressCreateInfo(Copyable, Equatable):
 
 struct BufferDeviceAddressCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var device_address: DeviceAddress
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.BUFFER_DEVICE_ADDRESS_CREATE_INFO,
@@ -17992,15 +17992,15 @@ struct PhysicalDeviceImagelessFramebufferFeatures(Copyable, Equatable):
 
 struct FramebufferAttachmentsCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var attachment_image_info_count: UInt32
     var p_attachment_image_infos: Ptr[
-        FramebufferAttachmentImageInfo, ImmUntrackedOrigin
+        FramebufferAttachmentImageInfo, ImmUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_attachment_image_infos_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_attachment_image_infos_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.FRAMEBUFFER_ATTACHMENTS_CREATE_INFO,
@@ -18024,18 +18024,18 @@ struct FramebufferAttachmentsCreateInfo(Copyable, Equatable):
 
 struct FramebufferAttachmentImageInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: ImageCreateFlags
     var usage: ImageUsageFlags
     var width: UInt32
     var height: UInt32
     var layer_count: UInt32
     var view_format_count: UInt32
-    var p_view_formats: Ptr[Format, ImmUntrackedOrigin]
+    var p_view_formats: Ptr[Format, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_view_formats_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_view_formats_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.FRAMEBUFFER_ATTACHMENT_IMAGE_INFO,
@@ -18067,13 +18067,13 @@ struct FramebufferAttachmentImageInfo(Copyable, Equatable):
 
 struct RenderPassAttachmentBeginInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var attachment_count: UInt32
-    var p_attachments: Ptr[ImageView, ImmUntrackedOrigin]
+    var p_attachments: Ptr[ImageView, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_attachments_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_attachments_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.RENDER_PASS_ATTACHMENT_BEGIN_INFO,
@@ -18225,13 +18225,13 @@ struct PhysicalDeviceYcbcrImageArraysFeaturesEXT(Copyable, Equatable):
 
 struct ImageViewHandleInfoNVX(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var image_view: ImageView
     var descriptor_type: DescriptorType
     var sampler: Sampler
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMAGE_VIEW_HANDLE_INFO,
@@ -18274,11 +18274,11 @@ struct ImageViewAddressPropertiesNVX(Copyable, Equatable):
 
 struct PresentFrameTokenGGP(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var frame_token: GgpFrameToken
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PRESENT_FRAME_TOKEN,
@@ -18309,7 +18309,7 @@ struct PipelineCreationFeedback(Copyable, Equatable):
 
 struct PipelineCreationFeedbackCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var p_pipeline_creation_feedback: Ptr[
         PipelineCreationFeedback, MutUnsafeUntrackedOrigin
     ]
@@ -18319,7 +18319,7 @@ struct PipelineCreationFeedbackCreateInfo(Copyable, Equatable):
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         p_pipeline_creation_feedback_origin: MutOrigin = MutUnsafeUntrackedOrigin,
         p_pipeline_stage_creation_feedbacks_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
@@ -18380,11 +18380,11 @@ struct SurfaceFullScreenExclusiveInfoEXT(Copyable, Equatable):
 
 struct SurfaceFullScreenExclusiveWin32InfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var hmonitor: HMONITOR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SURFACE_FULL_SCREEN_EXCLUSIVE_WIN32_INFO,
@@ -18616,14 +18616,14 @@ struct PerformanceCounterDescriptionKHR(Copyable, Equatable):
 
 struct QueryPoolPerformanceCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var queue_family_index: UInt32
     var counter_index_count: UInt32
-    var p_counter_indices: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_counter_indices: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_counter_indices_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_counter_indices_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.QUERY_POOL_PERFORMANCE_CREATE_INFO,
@@ -18647,12 +18647,12 @@ struct QueryPoolPerformanceCreateInfoKHR(Copyable, Equatable):
 
 struct AcquireProfilingLockInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: AcquireProfilingLockFlagsKHR
     var timeout: UInt64
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.ACQUIRE_PROFILING_LOCK_INFO,
@@ -18672,11 +18672,11 @@ struct AcquireProfilingLockInfoKHR(Copyable, Equatable):
 
 struct PerformanceQuerySubmitInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var counter_pass_index: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PERFORMANCE_QUERY_SUBMIT_INFO,
@@ -18692,11 +18692,11 @@ struct PerformanceQuerySubmitInfoKHR(Copyable, Equatable):
 
 struct PerformanceQueryReservationInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var max_performance_queries_per_pool: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PERFORMANCE_QUERY_RESERVATION_INFO,
@@ -18712,11 +18712,11 @@ struct PerformanceQueryReservationInfoKHR(Copyable, Equatable):
 
 struct HeadlessSurfaceCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: HeadlessSurfaceCreateFlagsEXT
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.HEADLESS_SURFACE_CREATE_INFO,
@@ -18754,12 +18754,12 @@ struct PhysicalDeviceCoverageReductionModeFeaturesNV(Copyable, Equatable):
 
 struct PipelineCoverageReductionStateCreateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PipelineCoverageReductionStateCreateFlagsNV
     var coverage_reduction_mode: CoverageReductionModeNV
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_COVERAGE_REDUCTION_STATE_CREATE_INFO,
@@ -18851,11 +18851,11 @@ struct PerformanceValueINTEL(Copyable, Equatable):
 
 struct InitializePerformanceApiInfoINTEL(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var p_user_data: Optional[Ptr[NoneType, MutUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         p_user_data_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -18876,11 +18876,11 @@ struct InitializePerformanceApiInfoINTEL(Copyable, Equatable):
 
 struct QueryPoolPerformanceQueryCreateInfoINTEL(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var performance_counters_sampling: QueryPoolSamplingModeINTEL
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.QUERY_POOL_PERFORMANCE_QUERY_CREATE_INFO,
@@ -18898,11 +18898,11 @@ struct QueryPoolPerformanceQueryCreateInfoINTEL(Copyable, Equatable):
 
 struct PerformanceMarkerInfoINTEL(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var marker: UInt64
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PERFORMANCE_MARKER_INFO,
@@ -18918,11 +18918,11 @@ struct PerformanceMarkerInfoINTEL(Copyable, Equatable):
 
 struct PerformanceStreamMarkerInfoINTEL(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var marker: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PERFORMANCE_STREAM_MARKER_INFO,
@@ -18938,13 +18938,13 @@ struct PerformanceStreamMarkerInfoINTEL(Copyable, Equatable):
 
 struct PerformanceOverrideInfoINTEL(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var type: PerformanceOverrideTypeINTEL
     var enable: Bool32
     var parameter: UInt64
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PERFORMANCE_OVERRIDE_INFO,
@@ -18966,11 +18966,11 @@ struct PerformanceOverrideInfoINTEL(Copyable, Equatable):
 
 struct PerformanceConfigurationAcquireInfoINTEL(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var type: PerformanceConfigurationTypeINTEL
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PERFORMANCE_CONFIGURATION_ACQUIRE_INFO,
@@ -19214,11 +19214,11 @@ struct PhysicalDevicePipelineExecutablePropertiesFeaturesKHR(
 
 struct PipelineInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var pipeline: Pipeline
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_INFO,
@@ -19277,12 +19277,12 @@ struct PipelineExecutablePropertiesKHR(Copyable, Equatable):
 
 struct PipelineExecutableInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var pipeline: Pipeline
     var executable_index: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_EXECUTABLE_INFO,
@@ -19539,11 +19539,11 @@ struct PhysicalDeviceSubgroupSizeControlProperties(Copyable, Equatable):
 
 struct PipelineShaderStageRequiredSubgroupSizeCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var required_subgroup_size: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_SHADER_STAGE_REQUIRED_SUBGROUP_SIZE_CREATE_INFO,
@@ -19639,11 +19639,11 @@ struct PhysicalDeviceClusterCullingShaderPropertiesHUAWEI(Copyable, Equatable):
 
 struct MemoryOpaqueCaptureAddressAllocateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var opaque_capture_address: UInt64
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.MEMORY_OPAQUE_CAPTURE_ADDRESS_ALLOCATE_INFO,
@@ -19659,11 +19659,11 @@ struct MemoryOpaqueCaptureAddressAllocateInfo(Copyable, Equatable):
 
 struct DeviceMemoryOpaqueCaptureAddressInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var memory: DeviceMemory
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DEVICE_MEMORY_OPAQUE_CAPTURE_ADDRESS_INFO,
@@ -19734,14 +19734,14 @@ struct PhysicalDeviceLineRasterizationProperties(Copyable, Equatable):
 
 struct PipelineRasterizationLineStateCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var line_rasterization_mode: LineRasterizationMode
     var stippled_line_enable: Bool32
     var line_stipple_factor: UInt32
     var line_stipple_pattern: UInt16
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_RASTERIZATION_LINE_STATE_CREATE_INFO,
@@ -21065,11 +21065,11 @@ struct PhysicalDeviceVulkan14Properties(Copyable, Equatable):
 
 struct PipelineCompilerControlCreateInfoAMD(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var compiler_control_flags: PipelineCompilerControlFlagsAMD
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_COMPILER_CONTROL_CREATE_INFO,
@@ -21130,13 +21130,13 @@ struct FaultData(Copyable, Equatable):
 
 struct FaultCallbackInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var fault_count: UInt32
     var p_faults: Optional[Ptr[FaultData, MutUnsafeUntrackedOrigin]]
     var pfn_fault_callback: PFN_vkFaultCallbackFunction
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         p_faults_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -21223,12 +21223,12 @@ struct PhysicalDeviceToolProperties(Copyable, Equatable):
 
 struct SamplerCustomBorderColorCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var custom_border_color: ClearColorValue
     var format: Format
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SAMPLER_CUSTOM_BORDER_COLOR_CREATE_INFO,
@@ -21291,12 +21291,12 @@ struct PhysicalDeviceCustomBorderColorFeaturesEXT(Copyable, Equatable):
 
 struct SamplerBorderColorComponentMappingCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var components: ComponentMapping
     var srgb: Bool32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SAMPLER_BORDER_COLOR_COMPONENT_MAPPING_CREATE_INFO,
@@ -21337,7 +21337,7 @@ struct PhysicalDeviceBorderColorSwizzleFeaturesEXT(Copyable, Equatable):
 
 struct AccelerationStructureGeometryTrianglesDataKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var vertex_format: Format
     var vertex_data: DeviceOrHostAddressConstKHR
     var vertex_stride: DeviceSize
@@ -21347,7 +21347,7 @@ struct AccelerationStructureGeometryTrianglesDataKHR(Copyable, Equatable):
     var transform_data: DeviceOrHostAddressConstKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.ACCELERATION_STRUCTURE_GEOMETRY_TRIANGLES_DATA,
@@ -21381,12 +21381,12 @@ struct AccelerationStructureGeometryTrianglesDataKHR(Copyable, Equatable):
 
 struct AccelerationStructureGeometryAabbsDataKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var data: DeviceOrHostAddressConstKHR
     var stride: DeviceSize
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.ACCELERATION_STRUCTURE_GEOMETRY_AABBS_DATA,
@@ -21406,12 +21406,12 @@ struct AccelerationStructureGeometryAabbsDataKHR(Copyable, Equatable):
 
 struct AccelerationStructureGeometryInstancesDataKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var array_of_pointers: Bool32
     var data: DeviceOrHostAddressConstKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.ACCELERATION_STRUCTURE_GEOMETRY_INSTANCES_DATA,
@@ -21433,7 +21433,7 @@ struct AccelerationStructureGeometryLinearSweptSpheresDataNV(
     Copyable, Equatable
 ):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var vertex_format: Format
     var vertex_data: DeviceOrHostAddressConstKHR
     var vertex_stride: DeviceSize
@@ -21447,7 +21447,7 @@ struct AccelerationStructureGeometryLinearSweptSpheresDataNV(
     var end_caps_mode: RayTracingLssPrimitiveEndCapsModeNV
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.ACCELERATION_STRUCTURE_GEOMETRY_LINEAR_SWEPT_SPHERES_DATA,
@@ -21493,7 +21493,7 @@ struct AccelerationStructureGeometryLinearSweptSpheresDataNV(
 
 struct AccelerationStructureGeometrySpheresDataNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var vertex_format: Format
     var vertex_data: DeviceOrHostAddressConstKHR
     var vertex_stride: DeviceSize
@@ -21505,7 +21505,7 @@ struct AccelerationStructureGeometrySpheresDataNV(Copyable, Equatable):
     var index_stride: DeviceSize
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.ACCELERATION_STRUCTURE_GEOMETRY_SPHERES_DATA,
@@ -21543,13 +21543,13 @@ struct AccelerationStructureGeometrySpheresDataNV(Copyable, Equatable):
 
 struct AccelerationStructureGeometryKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var geometry_type: GeometryTypeKHR
     var geometry: AccelerationStructureGeometryDataKHR
     var flags: GeometryFlagsKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.ACCELERATION_STRUCTURE_GEOMETRY,
@@ -21571,7 +21571,7 @@ struct AccelerationStructureGeometryKHR(Copyable, Equatable):
 
 struct AccelerationStructureBuildGeometryInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var type: AccelerationStructureTypeKHR
     var flags: BuildAccelerationStructureFlagsKHR
     var mode: BuildAccelerationStructureModeKHR
@@ -21579,21 +21579,21 @@ struct AccelerationStructureBuildGeometryInfoKHR(Copyable, Equatable):
     var dst_acceleration_structure: AccelerationStructureKHR
     var geometry_count: UInt32
     var p_geometries: Optional[
-        Ptr[AccelerationStructureGeometryKHR, ImmUntrackedOrigin]
+        Ptr[AccelerationStructureGeometryKHR, ImmUnsafeUntrackedOrigin]
     ]
     var pp_geometries: Optional[
         Ptr[
-            Ptr[AccelerationStructureGeometryKHR, ImmUntrackedOrigin],
-            ImmUntrackedOrigin,
+            Ptr[AccelerationStructureGeometryKHR, ImmUnsafeUntrackedOrigin],
+            ImmUnsafeUntrackedOrigin,
         ]
     ]
     var scratch_data: DeviceOrHostAddressKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_geometries_origin: ImmOrigin = ImmUntrackedOrigin,
-        pp_geometries_origin: ImmOrigin = ImmUntrackedOrigin,
-        pp_geometries_origin_2: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_geometries_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        pp_geometries_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        pp_geometries_origin_2: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.ACCELERATION_STRUCTURE_BUILD_GEOMETRY_INFO,
@@ -21678,7 +21678,7 @@ struct AccelerationStructureBuildRangeInfoKHR(Copyable, Equatable):
 
 struct AccelerationStructureCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var create_flags: AccelerationStructureCreateFlagsKHR
     var buffer: Buffer
     var offset: DeviceSize
@@ -21687,7 +21687,7 @@ struct AccelerationStructureCreateInfoKHR(Copyable, Equatable):
     var device_address: DeviceAddress
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.ACCELERATION_STRUCTURE_CREATE_INFO,
@@ -21809,11 +21809,11 @@ struct AccelerationStructureInstanceKHR(Copyable, Equatable):
 
 struct AccelerationStructureDeviceAddressInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var acceleration_structure: AccelerationStructureKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.ACCELERATION_STRUCTURE_DEVICE_ADDRESS_INFO,
@@ -21831,12 +21831,12 @@ struct AccelerationStructureDeviceAddressInfoKHR(Copyable, Equatable):
 
 struct AccelerationStructureVersionInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
-    var p_version_data: Ptr[UInt8, ImmUntrackedOrigin]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
+    var p_version_data: Ptr[UInt8, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_version_data_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_version_data_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.ACCELERATION_STRUCTURE_VERSION_INFO,
@@ -21856,13 +21856,13 @@ struct AccelerationStructureVersionInfoKHR(Copyable, Equatable):
 
 struct CopyAccelerationStructureInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src: AccelerationStructureKHR
     var dst: AccelerationStructureKHR
     var mode: CopyAccelerationStructureModeKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.COPY_ACCELERATION_STRUCTURE_INFO,
@@ -21884,13 +21884,13 @@ struct CopyAccelerationStructureInfoKHR(Copyable, Equatable):
 
 struct CopyAccelerationStructureToMemoryInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src: AccelerationStructureKHR
     var dst: DeviceOrHostAddressKHR
     var mode: CopyAccelerationStructureModeKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.COPY_ACCELERATION_STRUCTURE_TO_MEMORY_INFO,
@@ -21912,13 +21912,13 @@ struct CopyAccelerationStructureToMemoryInfoKHR(Copyable, Equatable):
 
 struct CopyMemoryToAccelerationStructureInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src: DeviceOrHostAddressConstKHR
     var dst: AccelerationStructureKHR
     var mode: CopyAccelerationStructureModeKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.COPY_MEMORY_TO_ACCELERATION_STRUCTURE_INFO,
@@ -21942,12 +21942,12 @@ struct CopyMemoryToAccelerationStructureInfoKHR(Copyable, Equatable):
 
 struct RayTracingPipelineInterfaceCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var max_pipeline_ray_payload_size: UInt32
     var max_pipeline_ray_hit_attribute_size: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.RAY_TRACING_PIPELINE_INTERFACE_CREATE_INFO,
@@ -21967,13 +21967,13 @@ struct RayTracingPipelineInterfaceCreateInfoKHR(Copyable, Equatable):
 
 struct PipelineLibraryCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var library_count: UInt32
-    var p_libraries: Ptr[Pipeline, ImmUntrackedOrigin]
+    var p_libraries: Ptr[Pipeline, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_libraries_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_libraries_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_LIBRARY_CREATE_INFO,
@@ -22338,11 +22338,11 @@ struct ColorBlendAdvancedEXT(Copyable, Equatable):
 
 struct RenderPassTransformBeginInfoQCOM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var transform: SurfaceTransformFlagBitsKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.RENDER_PASS_TRANSFORM_BEGIN_INFO,
@@ -22360,11 +22360,11 @@ struct RenderPassTransformBeginInfoQCOM(Copyable, Equatable):
 
 struct CopyCommandTransformInfoQCOM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var transform: SurfaceTransformFlagBitsKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.COPY_COMMAND_TRANSFORM_INFO,
@@ -22382,12 +22382,12 @@ struct CopyCommandTransformInfoQCOM(Copyable, Equatable):
 
 struct CommandBufferInheritanceRenderPassTransformInfoQCOM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var transform: SurfaceTransformFlagBitsKHR
     var render_area: Rect2D
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.COMMAND_BUFFER_INHERITANCE_RENDER_PASS_TRANSFORM_INFO,
@@ -22574,11 +22574,11 @@ struct WriteDescriptorSetPartitionedAccelerationStructureNV(
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUnsafeUntrackedOrigin]]
     var acceleration_structure_count: UInt32
-    var p_acceleration_structures: Ptr[DeviceAddress, ImmUntrackedOrigin]
+    var p_acceleration_structures: Ptr[DeviceAddress, ImmUnsafeUntrackedOrigin]
 
     def __init__[
         p_next_origin: MutOrigin = MutUnsafeUntrackedOrigin,
-        p_acceleration_structures_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_acceleration_structures_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.WRITE_DESCRIPTOR_SET_PARTITIONED_ACCELERATION_STRUCTURE,
@@ -22697,11 +22697,11 @@ struct PhysicalDeviceDiagnosticsConfigFeaturesNV(Copyable, Equatable):
 
 struct DeviceDiagnosticsConfigCreateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: DeviceDiagnosticsConfigFlagsNV
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DEVICE_DIAGNOSTICS_CONFIG_CREATE_INFO,
@@ -22719,13 +22719,13 @@ struct DeviceDiagnosticsConfigCreateInfoNV(Copyable, Equatable):
 
 struct PipelineOfflineCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var pipeline_identifier: Array[UInt8, Int(UUID_SIZE)]
     var match_control: PipelineMatchControl
     var pool_entry_size: DeviceSize
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_OFFLINE_CREATE_INFO,
@@ -23093,13 +23093,13 @@ struct PhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI(Copyable, Equatable):
 
 struct BufferCopy2(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src_offset: DeviceSize
     var dst_offset: DeviceSize
     var size: DeviceSize
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.BUFFER_COPY_2,
@@ -23119,7 +23119,7 @@ struct BufferCopy2(Copyable, Equatable):
 
 struct ImageCopy2(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src_subresource: ImageSubresourceLayers
     var src_offset: Offset3D
     var dst_subresource: ImageSubresourceLayers
@@ -23127,7 +23127,7 @@ struct ImageCopy2(Copyable, Equatable):
     var extent: Extent3D
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMAGE_COPY_2,
@@ -23155,14 +23155,14 @@ struct ImageCopy2(Copyable, Equatable):
 
 struct ImageBlit2(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src_subresource: ImageSubresourceLayers
     var src_offsets: Array[Offset3D, Int(2)]
     var dst_subresource: ImageSubresourceLayers
     var dst_offsets: Array[Offset3D, Int(2)]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMAGE_BLIT_2,
@@ -23192,7 +23192,7 @@ struct ImageBlit2(Copyable, Equatable):
 
 struct BufferImageCopy2(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var buffer_offset: DeviceSize
     var buffer_row_length: UInt32
     var buffer_image_height: UInt32
@@ -23201,7 +23201,7 @@ struct BufferImageCopy2(Copyable, Equatable):
     var image_extent: Extent3D
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.BUFFER_IMAGE_COPY_2,
@@ -23229,7 +23229,7 @@ struct BufferImageCopy2(Copyable, Equatable):
 
 struct ImageResolve2(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src_subresource: ImageSubresourceLayers
     var src_offset: Offset3D
     var dst_subresource: ImageSubresourceLayers
@@ -23237,7 +23237,7 @@ struct ImageResolve2(Copyable, Equatable):
     var extent: Extent3D
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMAGE_RESOLVE_2,
@@ -23265,15 +23265,15 @@ struct ImageResolve2(Copyable, Equatable):
 
 struct CopyBufferInfo2(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src_buffer: Buffer
     var dst_buffer: Buffer
     var region_count: UInt32
-    var p_regions: Ptr[BufferCopy2, ImmUntrackedOrigin]
+    var p_regions: Ptr[BufferCopy2, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_regions_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_regions_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.COPY_BUFFER_INFO_2,
@@ -23299,17 +23299,17 @@ struct CopyBufferInfo2(Copyable, Equatable):
 
 struct CopyImageInfo2(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src_image: Image
     var src_image_layout: ImageLayout
     var dst_image: Image
     var dst_image_layout: ImageLayout
     var region_count: UInt32
-    var p_regions: Ptr[ImageCopy2, ImmUntrackedOrigin]
+    var p_regions: Ptr[ImageCopy2, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_regions_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_regions_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.COPY_IMAGE_INFO_2,
@@ -23339,18 +23339,18 @@ struct CopyImageInfo2(Copyable, Equatable):
 
 struct BlitImageInfo2(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src_image: Image
     var src_image_layout: ImageLayout
     var dst_image: Image
     var dst_image_layout: ImageLayout
     var region_count: UInt32
-    var p_regions: Ptr[ImageBlit2, ImmUntrackedOrigin]
+    var p_regions: Ptr[ImageBlit2, ImmUnsafeUntrackedOrigin]
     var filter: Filter
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_regions_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_regions_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.BLIT_IMAGE_INFO_2,
@@ -23382,16 +23382,16 @@ struct BlitImageInfo2(Copyable, Equatable):
 
 struct CopyBufferToImageInfo2(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src_buffer: Buffer
     var dst_image: Image
     var dst_image_layout: ImageLayout
     var region_count: UInt32
-    var p_regions: Ptr[BufferImageCopy2, ImmUntrackedOrigin]
+    var p_regions: Ptr[BufferImageCopy2, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_regions_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_regions_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.COPY_BUFFER_TO_IMAGE_INFO_2,
@@ -23419,16 +23419,16 @@ struct CopyBufferToImageInfo2(Copyable, Equatable):
 
 struct CopyImageToBufferInfo2(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src_image: Image
     var src_image_layout: ImageLayout
     var dst_buffer: Buffer
     var region_count: UInt32
-    var p_regions: Ptr[BufferImageCopy2, ImmUntrackedOrigin]
+    var p_regions: Ptr[BufferImageCopy2, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_regions_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_regions_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.COPY_IMAGE_TO_BUFFER_INFO_2,
@@ -23456,17 +23456,17 @@ struct CopyImageToBufferInfo2(Copyable, Equatable):
 
 struct ResolveImageInfo2(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src_image: Image
     var src_image_layout: ImageLayout
     var dst_image: Image
     var dst_image_layout: ImageLayout
     var region_count: UInt32
-    var p_regions: Ptr[ImageResolve2, ImmUntrackedOrigin]
+    var p_regions: Ptr[ImageResolve2, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_regions_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_regions_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.RESOLVE_IMAGE_INFO_2,
@@ -23519,15 +23519,15 @@ struct PhysicalDeviceShaderImageAtomicInt64FeaturesEXT(Copyable, Equatable):
 
 struct FragmentShadingRateAttachmentInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var p_fragment_shading_rate_attachment: Optional[
-        Ptr[AttachmentReference2, ImmUntrackedOrigin]
+        Ptr[AttachmentReference2, ImmUnsafeUntrackedOrigin]
     ]
     var shading_rate_attachment_texel_size: Extent2D
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_fragment_shading_rate_attachment_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_fragment_shading_rate_attachment_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.FRAGMENT_SHADING_RATE_ATTACHMENT_INFO,
@@ -23558,12 +23558,12 @@ struct FragmentShadingRateAttachmentInfoKHR(Copyable, Equatable):
 
 struct PipelineFragmentShadingRateStateCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var fragment_size: Extent2D
     var combiner_ops: Array[FragmentShadingRateCombinerOpKHR, Int(2)]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_FRAGMENT_SHADING_RATE_STATE_CREATE_INFO,
@@ -23828,13 +23828,13 @@ struct PhysicalDeviceFragmentShadingRateEnumsPropertiesNV(Copyable, Equatable):
 
 struct PipelineFragmentShadingRateEnumStateCreateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var shading_rate_type: FragmentShadingRateTypeNV
     var shading_rate: FragmentShadingRateNV
     var combiner_ops: Array[FragmentShadingRateCombinerOpKHR, Int(2)]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_FRAGMENT_SHADING_RATE_ENUM_STATE_CREATE_INFO,
@@ -24013,10 +24013,10 @@ struct PhysicalDeviceMutableDescriptorTypeFeaturesEXT(Copyable, Equatable):
 
 struct MutableDescriptorTypeListEXT(Copyable, Equatable):
     var descriptor_type_count: UInt32
-    var p_descriptor_types: Ptr[DescriptorType, ImmUntrackedOrigin]
+    var p_descriptor_types: Ptr[DescriptorType, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_descriptor_types_origin: ImmOrigin = ImmUntrackedOrigin
+        p_descriptor_types_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         descriptor_type_count: UInt32 = zero_init[UInt32](),
@@ -24032,15 +24032,15 @@ struct MutableDescriptorTypeListEXT(Copyable, Equatable):
 
 struct MutableDescriptorTypeCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var mutable_descriptor_type_list_count: UInt32
     var p_mutable_descriptor_type_lists: Ptr[
-        MutableDescriptorTypeListEXT, ImmUntrackedOrigin
+        MutableDescriptorTypeListEXT, ImmUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_mutable_descriptor_type_lists_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_mutable_descriptor_type_lists_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.MUTABLE_DESCRIPTOR_TYPE_CREATE_INFO,
@@ -24146,16 +24146,16 @@ struct PhysicalDeviceCustomResolveFeaturesEXT(Copyable, Equatable):
 
 struct CustomResolveCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var custom_resolve: Bool32
     var color_attachment_count: UInt32
-    var p_color_attachment_formats: Ptr[Format, ImmUntrackedOrigin]
+    var p_color_attachment_formats: Ptr[Format, ImmUnsafeUntrackedOrigin]
     var depth_attachment_format: Format
     var stencil_attachment_format: Format
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_color_attachment_formats_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_color_attachment_formats_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.CUSTOM_RESOLVE_CREATE_INFO,
@@ -24313,11 +24313,11 @@ struct GeneratedCommandsShaderInfoEXT(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUnsafeUntrackedOrigin]]
     var shader_count: UInt32
-    var p_shaders: Ptr[ShaderEXT, ImmUntrackedOrigin]
+    var p_shaders: Ptr[ShaderEXT, ImmUnsafeUntrackedOrigin]
 
     def __init__[
         p_next_origin: MutOrigin = MutUnsafeUntrackedOrigin,
-        p_shaders_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_shaders_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.GENERATED_COMMANDS_SHADER_INFO,
@@ -24339,14 +24339,14 @@ struct GeneratedCommandsShaderInfoEXT(Copyable, Equatable):
 
 struct GeneratedCommandsMemoryRequirementsInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var indirect_execution_set: IndirectExecutionSetEXT
     var indirect_commands_layout: IndirectCommandsLayoutEXT
     var max_sequence_count: UInt32
     var max_draw_count: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.GENERATED_COMMANDS_MEMORY_REQUIREMENTS_INFO,
@@ -24372,12 +24372,12 @@ struct GeneratedCommandsMemoryRequirementsInfoEXT(Copyable, Equatable):
 
 struct IndirectExecutionSetPipelineInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var initial_pipeline: Pipeline
     var max_pipeline_count: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.INDIRECT_EXECUTION_SET_PIPELINE_INFO,
@@ -24395,13 +24395,13 @@ struct IndirectExecutionSetPipelineInfoEXT(Copyable, Equatable):
 
 struct IndirectExecutionSetShaderLayoutInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var set_layout_count: UInt32
-    var p_set_layouts: Ptr[DescriptorSetLayout, ImmUntrackedOrigin]
+    var p_set_layouts: Ptr[DescriptorSetLayout, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_set_layouts_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_set_layouts_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.INDIRECT_EXECUTION_SET_SHADER_LAYOUT_INFO,
@@ -24423,21 +24423,21 @@ struct IndirectExecutionSetShaderLayoutInfoEXT(Copyable, Equatable):
 
 struct IndirectExecutionSetShaderInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var shader_count: UInt32
-    var p_initial_shaders: Ptr[ShaderEXT, ImmUntrackedOrigin]
+    var p_initial_shaders: Ptr[ShaderEXT, ImmUnsafeUntrackedOrigin]
     var p_set_layout_infos: Optional[
-        Ptr[IndirectExecutionSetShaderLayoutInfoEXT, ImmUntrackedOrigin]
+        Ptr[IndirectExecutionSetShaderLayoutInfoEXT, ImmUnsafeUntrackedOrigin]
     ]
     var max_shader_count: UInt32
     var push_constant_range_count: UInt32
-    var p_push_constant_ranges: Ptr[PushConstantRange, ImmUntrackedOrigin]
+    var p_push_constant_ranges: Ptr[PushConstantRange, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_initial_shaders_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_set_layout_infos_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_push_constant_ranges_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_initial_shaders_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_set_layout_infos_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_push_constant_ranges_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.INDIRECT_EXECUTION_SET_SHADER_INFO,
@@ -24485,12 +24485,12 @@ struct IndirectExecutionSetShaderInfoEXT(Copyable, Equatable):
 
 struct IndirectExecutionSetCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var type: IndirectExecutionSetInfoTypeEXT
     var info: IndirectExecutionSetInfoEXT
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.INDIRECT_EXECUTION_SET_CREATE_INFO,
@@ -24512,7 +24512,7 @@ struct IndirectExecutionSetCreateInfoEXT(Copyable, Equatable):
 
 struct GeneratedCommandsInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var shader_stages: ShaderStageFlags
     var indirect_execution_set: IndirectExecutionSetEXT
     var indirect_commands_layout: IndirectCommandsLayoutEXT
@@ -24525,7 +24525,7 @@ struct GeneratedCommandsInfoEXT(Copyable, Equatable):
     var max_draw_count: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.GENERATED_COMMANDS_INFO,
@@ -24563,12 +24563,12 @@ struct GeneratedCommandsInfoEXT(Copyable, Equatable):
 
 struct WriteIndirectExecutionSetPipelineEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var index: UInt32
     var pipeline: Pipeline
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.WRITE_INDIRECT_EXECUTION_SET_PIPELINE,
@@ -24586,12 +24586,12 @@ struct WriteIndirectExecutionSetPipelineEXT(Copyable, Equatable):
 
 struct WriteIndirectExecutionSetShaderEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var index: UInt32
     var shader: ShaderEXT
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.WRITE_INDIRECT_EXECUTION_SET_SHADER,
@@ -24609,17 +24609,17 @@ struct WriteIndirectExecutionSetShaderEXT(Copyable, Equatable):
 
 struct IndirectCommandsLayoutCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: IndirectCommandsLayoutUsageFlagsEXT
     var shader_stages: ShaderStageFlags
     var indirect_stride: UInt32
     var pipeline_layout: PipelineLayout
     var token_count: UInt32
-    var p_tokens: Ptr[IndirectCommandsLayoutTokenEXT, ImmUntrackedOrigin]
+    var p_tokens: Ptr[IndirectCommandsLayoutTokenEXT, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_tokens_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_tokens_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.INDIRECT_COMMANDS_LAYOUT_CREATE_INFO,
@@ -24651,13 +24651,13 @@ struct IndirectCommandsLayoutCreateInfoEXT(Copyable, Equatable):
 
 struct IndirectCommandsLayoutTokenEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var type: IndirectCommandsTokenTypeEXT
     var data: IndirectCommandsTokenDataEXT
     var offset: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.INDIRECT_COMMANDS_LAYOUT_TOKEN,
@@ -24773,11 +24773,11 @@ struct IndirectCommandsExecutionSetTokenEXT(Copyable, Equatable):
 
 struct PipelineViewportDepthClipControlCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var negative_one_to_one: Bool32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_VIEWPORT_DEPTH_CLIP_CONTROL_CREATE_INFO,
@@ -24813,15 +24813,15 @@ struct PhysicalDeviceDepthClampControlFeaturesEXT(Copyable, Equatable):
 
 struct PipelineViewportDepthClampControlCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var depth_clamp_mode: DepthClampModeEXT
     var p_depth_clamp_range: Optional[
-        Ptr[DepthClampRangeEXT, ImmUntrackedOrigin]
+        Ptr[DepthClampRangeEXT, ImmUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_depth_clamp_range_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_depth_clamp_range_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_VIEWPORT_DEPTH_CLAMP_CONTROL_CREATE_INFO,
@@ -24987,13 +24987,13 @@ struct PhysicalDeviceColorWriteEnableFeaturesEXT(Copyable, Equatable):
 
 struct PipelineColorWriteCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var attachment_count: UInt32
-    var p_color_write_enables: Ptr[Bool32, ImmUntrackedOrigin]
+    var p_color_write_enables: Ptr[Bool32, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_color_write_enables_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_color_write_enables_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_COLOR_WRITE_CREATE_INFO,
@@ -25015,14 +25015,14 @@ struct PipelineColorWriteCreateInfoEXT(Copyable, Equatable):
 
 struct MemoryBarrier2(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src_stage_mask: PipelineStageFlags2
     var src_access_mask: AccessFlags2
     var dst_stage_mask: PipelineStageFlags2
     var dst_access_mask: AccessFlags2
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.MEMORY_BARRIER_2,
@@ -25044,7 +25044,7 @@ struct MemoryBarrier2(Copyable, Equatable):
 
 struct ImageMemoryBarrier2(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src_stage_mask: PipelineStageFlags2
     var src_access_mask: AccessFlags2
     var dst_stage_mask: PipelineStageFlags2
@@ -25057,7 +25057,7 @@ struct ImageMemoryBarrier2(Copyable, Equatable):
     var subresource_range: ImageSubresourceRange
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMAGE_MEMORY_BARRIER_2,
@@ -25093,7 +25093,7 @@ struct ImageMemoryBarrier2(Copyable, Equatable):
 
 struct BufferMemoryBarrier2(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src_stage_mask: PipelineStageFlags2
     var src_access_mask: AccessFlags2
     var dst_stage_mask: PipelineStageFlags2
@@ -25105,7 +25105,7 @@ struct BufferMemoryBarrier2(Copyable, Equatable):
     var size: DeviceSize
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.BUFFER_MEMORY_BARRIER_2,
@@ -25137,12 +25137,12 @@ struct BufferMemoryBarrier2(Copyable, Equatable):
 
 struct MemoryBarrierAccessFlags3KHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src_access_mask_3: AccessFlags3KHR
     var dst_access_mask_3: AccessFlags3KHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.MEMORY_BARRIER_ACCESS_FLAGS_3,
@@ -25160,20 +25160,20 @@ struct MemoryBarrierAccessFlags3KHR(Copyable, Equatable):
 
 struct DependencyInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var dependency_flags: DependencyFlags
     var memory_barrier_count: UInt32
-    var p_memory_barriers: Ptr[MemoryBarrier2, ImmUntrackedOrigin]
+    var p_memory_barriers: Ptr[MemoryBarrier2, ImmUnsafeUntrackedOrigin]
     var buffer_memory_barrier_count: UInt32
-    var p_buffer_memory_barriers: Ptr[BufferMemoryBarrier2, ImmUntrackedOrigin]
+    var p_buffer_memory_barriers: Ptr[BufferMemoryBarrier2, ImmUnsafeUntrackedOrigin]
     var image_memory_barrier_count: UInt32
-    var p_image_memory_barriers: Ptr[ImageMemoryBarrier2, ImmUntrackedOrigin]
+    var p_image_memory_barriers: Ptr[ImageMemoryBarrier2, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_buffer_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_image_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_memory_barriers_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_buffer_memory_barriers_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_image_memory_barriers_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DEPENDENCY_INFO,
@@ -25217,14 +25217,14 @@ struct DependencyInfo(Copyable, Equatable):
 
 struct SemaphoreSubmitInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var semaphore: Semaphore
     var value: UInt64
     var stage_mask: PipelineStageFlags2
     var device_index: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SEMAPHORE_SUBMIT_INFO,
@@ -25246,12 +25246,12 @@ struct SemaphoreSubmitInfo(Copyable, Equatable):
 
 struct CommandBufferSubmitInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var command_buffer: CommandBuffer
     var device_mask: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.COMMAND_BUFFER_SUBMIT_INFO,
@@ -25269,20 +25269,20 @@ struct CommandBufferSubmitInfo(Copyable, Equatable):
 
 struct SubmitInfo2(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: SubmitFlags
     var wait_semaphore_info_count: UInt32
-    var p_wait_semaphore_infos: Ptr[SemaphoreSubmitInfo, ImmUntrackedOrigin]
+    var p_wait_semaphore_infos: Ptr[SemaphoreSubmitInfo, ImmUnsafeUntrackedOrigin]
     var command_buffer_info_count: UInt32
-    var p_command_buffer_infos: Ptr[CommandBufferSubmitInfo, ImmUntrackedOrigin]
+    var p_command_buffer_infos: Ptr[CommandBufferSubmitInfo, ImmUnsafeUntrackedOrigin]
     var signal_semaphore_info_count: UInt32
-    var p_signal_semaphore_infos: Ptr[SemaphoreSubmitInfo, ImmUntrackedOrigin]
+    var p_signal_semaphore_infos: Ptr[SemaphoreSubmitInfo, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_wait_semaphore_infos_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_command_buffer_infos_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_signal_semaphore_infos_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_wait_semaphore_infos_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_command_buffer_infos_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_signal_semaphore_infos_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.SUBMIT_INFO_2,
@@ -25490,8 +25490,8 @@ struct PhysicalDeviceHostImageCopyProperties(Copyable, Equatable):
 
 struct MemoryToImageCopy(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
-    var p_host_pointer: Ptr[NoneType, ImmUntrackedOrigin]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
+    var p_host_pointer: Ptr[NoneType, ImmUnsafeUntrackedOrigin]
     var memory_row_length: UInt32
     var memory_image_height: UInt32
     var image_subresource: ImageSubresourceLayers
@@ -25499,8 +25499,8 @@ struct MemoryToImageCopy(Copyable, Equatable):
     var image_extent: Extent3D
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_host_pointer_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_host_pointer_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.MEMORY_TO_IMAGE_COPY,
@@ -25532,7 +25532,7 @@ struct MemoryToImageCopy(Copyable, Equatable):
 
 struct ImageToMemoryCopy(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var p_host_pointer: Ptr[NoneType, MutUnsafeUntrackedOrigin]
     var memory_row_length: UInt32
     var memory_image_height: UInt32
@@ -25541,7 +25541,7 @@ struct ImageToMemoryCopy(Copyable, Equatable):
     var image_extent: Extent3D
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         p_host_pointer_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -25574,16 +25574,16 @@ struct ImageToMemoryCopy(Copyable, Equatable):
 
 struct CopyMemoryToImageInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: HostImageCopyFlags
     var dst_image: Image
     var dst_image_layout: ImageLayout
     var region_count: UInt32
-    var p_regions: Ptr[MemoryToImageCopy, ImmUntrackedOrigin]
+    var p_regions: Ptr[MemoryToImageCopy, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_regions_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_regions_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.COPY_MEMORY_TO_IMAGE_INFO,
@@ -25611,16 +25611,16 @@ struct CopyMemoryToImageInfo(Copyable, Equatable):
 
 struct CopyImageToMemoryInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: HostImageCopyFlags
     var src_image: Image
     var src_image_layout: ImageLayout
     var region_count: UInt32
-    var p_regions: Ptr[ImageToMemoryCopy, ImmUntrackedOrigin]
+    var p_regions: Ptr[ImageToMemoryCopy, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_regions_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_regions_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.COPY_IMAGE_TO_MEMORY_INFO,
@@ -25648,18 +25648,18 @@ struct CopyImageToMemoryInfo(Copyable, Equatable):
 
 struct CopyImageToImageInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: HostImageCopyFlags
     var src_image: Image
     var src_image_layout: ImageLayout
     var dst_image: Image
     var dst_image_layout: ImageLayout
     var region_count: UInt32
-    var p_regions: Ptr[ImageCopy2, ImmUntrackedOrigin]
+    var p_regions: Ptr[ImageCopy2, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_regions_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_regions_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.COPY_IMAGE_TO_IMAGE_INFO,
@@ -25691,14 +25691,14 @@ struct CopyImageToImageInfo(Copyable, Equatable):
 
 struct HostImageLayoutTransitionInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var image: Image
     var old_layout: ImageLayout
     var new_layout: ImageLayout
     var subresource_range: ImageSubresourceRange
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.HOST_IMAGE_LAYOUT_TRANSITION_INFO,
@@ -25850,12 +25850,12 @@ struct PhysicalDeviceVulkanSC10Properties(Copyable, Equatable):
 
 struct PipelinePoolSize(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var pool_entry_size: DeviceSize
     var pool_entry_count: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_POOL_SIZE,
@@ -25873,13 +25873,13 @@ struct PipelinePoolSize(Copyable, Equatable):
 
 struct DeviceObjectReservationCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var pipeline_cache_create_info_count: UInt32
     var p_pipeline_cache_create_infos: Ptr[
-        PipelineCacheCreateInfo, ImmUntrackedOrigin
+        PipelineCacheCreateInfo, ImmUnsafeUntrackedOrigin
     ]
     var pipeline_pool_size_count: UInt32
-    var p_pipeline_pool_sizes: Ptr[PipelinePoolSize, ImmUntrackedOrigin]
+    var p_pipeline_pool_sizes: Ptr[PipelinePoolSize, ImmUnsafeUntrackedOrigin]
     var semaphore_request_count: UInt32
     var command_buffer_request_count: UInt32
     var fence_request_count: UInt32
@@ -25919,9 +25919,9 @@ struct DeviceObjectReservationCreateInfo(Copyable, Equatable):
     var max_immutable_samplers_per_descriptor_set_layout: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_pipeline_cache_create_infos_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_pipeline_pool_sizes_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_pipeline_cache_create_infos_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_pipeline_pool_sizes_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DEVICE_OBJECT_RESERVATION_CREATE_INFO,
@@ -26049,12 +26049,12 @@ struct DeviceObjectReservationCreateInfo(Copyable, Equatable):
 
 struct CommandPoolMemoryReservationCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var command_pool_reserved_size: DeviceSize
     var command_pool_max_command_buffers: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.COMMAND_POOL_MEMORY_RESERVATION_CREATE_INFO,
@@ -26256,12 +26256,12 @@ struct SubpassResolvePerformanceQueryEXT(Copyable, Equatable):
 
 struct MultisampledRenderToSingleSampledInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var multisampled_render_to_single_sampled_enable: Bool32
     var rasterization_samples: SampleCountFlagBits
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_INFO,
@@ -26347,13 +26347,13 @@ struct QueueFamilyQueryResultStatusPropertiesKHR(Copyable, Equatable):
 
 struct VideoProfileListInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var profile_count: UInt32
-    var p_profiles: Ptr[VideoProfileInfoKHR, ImmUntrackedOrigin]
+    var p_profiles: Ptr[VideoProfileInfoKHR, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_profiles_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_profiles_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_PROFILE_LIST_INFO,
@@ -26375,11 +26375,11 @@ struct VideoProfileListInfoKHR(Copyable, Equatable):
 
 struct PhysicalDeviceVideoFormatInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var image_usage: ImageUsageFlags
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PHYSICAL_DEVICE_VIDEO_FORMAT_INFO,
@@ -26583,14 +26583,14 @@ struct VideoFormatAV1QuantizationMapPropertiesKHR(Copyable, Equatable):
 
 struct VideoProfileInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var video_codec_operation: VideoCodecOperationFlagBitsKHR
     var chroma_subsampling: VideoChromaSubsamplingFlagsKHR
     var luma_bit_depth: VideoComponentBitDepthFlagsKHR
     var chroma_bit_depth: VideoComponentBitDepthFlagsKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_PROFILE_INFO,
@@ -26699,14 +26699,14 @@ struct VideoSessionMemoryRequirementsKHR(Copyable, Equatable):
 
 struct BindVideoSessionMemoryInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var memory_bind_index: UInt32
     var memory: DeviceMemory
     var memory_offset: DeviceSize
     var memory_size: DeviceSize
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.BIND_VIDEO_SESSION_MEMORY_INFO,
@@ -26728,14 +26728,14 @@ struct BindVideoSessionMemoryInfoKHR(Copyable, Equatable):
 
 struct VideoPictureResourceInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var coded_offset: Offset2D
     var coded_extent: Extent2D
     var base_array_layer: UInt32
     var image_view_binding: ImageView
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_PICTURE_RESOURCE_INFO,
@@ -26757,15 +26757,15 @@ struct VideoPictureResourceInfoKHR(Copyable, Equatable):
 
 struct VideoReferenceSlotInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var slot_index: Int32
     var p_picture_resource: Optional[
-        Ptr[VideoPictureResourceInfoKHR, ImmUntrackedOrigin]
+        Ptr[VideoPictureResourceInfoKHR, ImmUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_picture_resource_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_picture_resource_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_REFERENCE_SLOT_INFO,
@@ -26813,11 +26813,11 @@ struct VideoDecodeCapabilitiesKHR(Copyable, Equatable):
 
 struct VideoDecodeUsageInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var video_usage_hints: VideoDecodeUsageFlagsKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_DECODE_USAGE_INFO,
@@ -26835,22 +26835,22 @@ struct VideoDecodeUsageInfoKHR(Copyable, Equatable):
 
 struct VideoDecodeInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: VideoDecodeFlagsKHR
     var src_buffer: Buffer
     var src_buffer_offset: DeviceSize
     var src_buffer_range: DeviceSize
     var dst_picture_resource: VideoPictureResourceInfoKHR
     var p_setup_reference_slot: Optional[
-        Ptr[VideoReferenceSlotInfoKHR, ImmUntrackedOrigin]
+        Ptr[VideoReferenceSlotInfoKHR, ImmUnsafeUntrackedOrigin]
     ]
     var reference_slot_count: UInt32
-    var p_reference_slots: Ptr[VideoReferenceSlotInfoKHR, ImmUntrackedOrigin]
+    var p_reference_slots: Ptr[VideoReferenceSlotInfoKHR, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_setup_reference_slot_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_reference_slots_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_setup_reference_slot_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_reference_slots_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_DECODE_INFO,
@@ -26936,13 +26936,13 @@ struct PhysicalDeviceVideoMaintenance2FeaturesKHR(Copyable, Equatable):
 
 struct VideoInlineQueryInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var query_pool: QueryPool
     var first_query: UInt32
     var query_count: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_INLINE_QUERY_INFO,
@@ -26962,12 +26962,12 @@ struct VideoInlineQueryInfoKHR(Copyable, Equatable):
 
 struct VideoDecodeH264ProfileInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var std_profile_idc: StdVideoH264ProfileIdc
     var picture_layout: VideoDecodeH264PictureLayoutFlagBitsKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_DECODE_H264_PROFILE_INFO,
@@ -27012,16 +27012,16 @@ struct VideoDecodeH264CapabilitiesKHR(Copyable, Equatable):
 
 struct VideoDecodeH264SessionParametersAddInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var std_sps_count: UInt32
-    var p_std_sp_ss: Ptr[StdVideoH264SequenceParameterSet, ImmUntrackedOrigin]
+    var p_std_sp_ss: Ptr[StdVideoH264SequenceParameterSet, ImmUnsafeUntrackedOrigin]
     var std_pps_count: UInt32
-    var p_std_pp_ss: Ptr[StdVideoH264PictureParameterSet, ImmUntrackedOrigin]
+    var p_std_pp_ss: Ptr[StdVideoH264PictureParameterSet, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_sp_ss_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_pp_ss_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_sp_ss_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_pp_ss_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_DECODE_H264_SESSION_PARAMETERS_ADD_INFO,
@@ -27055,16 +27055,16 @@ struct VideoDecodeH264SessionParametersAddInfoKHR(Copyable, Equatable):
 
 struct VideoDecodeH264SessionParametersCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var max_std_sps_count: UInt32
     var max_std_pps_count: UInt32
     var p_parameters_add_info: Optional[
-        Ptr[VideoDecodeH264SessionParametersAddInfoKHR, ImmUntrackedOrigin]
+        Ptr[VideoDecodeH264SessionParametersAddInfoKHR, ImmUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_parameters_add_info_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_parameters_add_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_DECODE_H264_SESSION_PARAMETERS_CREATE_INFO,
@@ -27098,18 +27098,18 @@ struct VideoDecodeH264SessionParametersCreateInfoKHR(Copyable, Equatable):
 
 struct VideoDecodeH264InlineSessionParametersInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var p_std_sps: Optional[
-        Ptr[StdVideoH264SequenceParameterSet, ImmUntrackedOrigin]
+        Ptr[StdVideoH264SequenceParameterSet, ImmUnsafeUntrackedOrigin]
     ]
     var p_std_pps: Optional[
-        Ptr[StdVideoH264PictureParameterSet, ImmUntrackedOrigin]
+        Ptr[StdVideoH264PictureParameterSet, ImmUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_sps_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_pps_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_sps_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_pps_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_DECODE_H264_INLINE_SESSION_PARAMETERS_INFO,
@@ -27139,17 +27139,17 @@ struct VideoDecodeH264InlineSessionParametersInfoKHR(Copyable, Equatable):
 
 struct VideoDecodeH264PictureInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var p_std_picture_info: Ptr[
-        StdVideoDecodeH264PictureInfo, ImmUntrackedOrigin
+        StdVideoDecodeH264PictureInfo, ImmUnsafeUntrackedOrigin
     ]
     var slice_count: UInt32
-    var p_slice_offsets: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_slice_offsets: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_picture_info_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_slice_offsets_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_picture_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_slice_offsets_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_DECODE_H264_PICTURE_INFO,
@@ -27179,14 +27179,14 @@ struct VideoDecodeH264PictureInfoKHR(Copyable, Equatable):
 
 struct VideoDecodeH264DpbSlotInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var p_std_reference_info: Ptr[
-        StdVideoDecodeH264ReferenceInfo, ImmUntrackedOrigin
+        StdVideoDecodeH264ReferenceInfo, ImmUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_reference_info_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_reference_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_DECODE_H264_DPB_SLOT_INFO,
@@ -27208,11 +27208,11 @@ struct VideoDecodeH264DpbSlotInfoKHR(Copyable, Equatable):
 
 struct VideoDecodeH265ProfileInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var std_profile_idc: StdVideoH265ProfileIdc
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_DECODE_H265_PROFILE_INFO,
@@ -27250,19 +27250,19 @@ struct VideoDecodeH265CapabilitiesKHR(Copyable, Equatable):
 
 struct VideoDecodeH265SessionParametersAddInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var std_vps_count: UInt32
-    var p_std_vp_ss: Ptr[StdVideoH265VideoParameterSet, ImmUntrackedOrigin]
+    var p_std_vp_ss: Ptr[StdVideoH265VideoParameterSet, ImmUnsafeUntrackedOrigin]
     var std_sps_count: UInt32
-    var p_std_sp_ss: Ptr[StdVideoH265SequenceParameterSet, ImmUntrackedOrigin]
+    var p_std_sp_ss: Ptr[StdVideoH265SequenceParameterSet, ImmUnsafeUntrackedOrigin]
     var std_pps_count: UInt32
-    var p_std_pp_ss: Ptr[StdVideoH265PictureParameterSet, ImmUntrackedOrigin]
+    var p_std_pp_ss: Ptr[StdVideoH265PictureParameterSet, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_vp_ss_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_sp_ss_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_pp_ss_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_vp_ss_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_sp_ss_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_pp_ss_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_DECODE_H265_SESSION_PARAMETERS_ADD_INFO,
@@ -27304,17 +27304,17 @@ struct VideoDecodeH265SessionParametersAddInfoKHR(Copyable, Equatable):
 
 struct VideoDecodeH265SessionParametersCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var max_std_vps_count: UInt32
     var max_std_sps_count: UInt32
     var max_std_pps_count: UInt32
     var p_parameters_add_info: Optional[
-        Ptr[VideoDecodeH265SessionParametersAddInfoKHR, ImmUntrackedOrigin]
+        Ptr[VideoDecodeH265SessionParametersAddInfoKHR, ImmUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_parameters_add_info_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_parameters_add_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_DECODE_H265_SESSION_PARAMETERS_CREATE_INFO,
@@ -27350,22 +27350,22 @@ struct VideoDecodeH265SessionParametersCreateInfoKHR(Copyable, Equatable):
 
 struct VideoDecodeH265InlineSessionParametersInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var p_std_vps: Optional[
-        Ptr[StdVideoH265VideoParameterSet, ImmUntrackedOrigin]
+        Ptr[StdVideoH265VideoParameterSet, ImmUnsafeUntrackedOrigin]
     ]
     var p_std_sps: Optional[
-        Ptr[StdVideoH265SequenceParameterSet, ImmUntrackedOrigin]
+        Ptr[StdVideoH265SequenceParameterSet, ImmUnsafeUntrackedOrigin]
     ]
     var p_std_pps: Optional[
-        Ptr[StdVideoH265PictureParameterSet, ImmUntrackedOrigin]
+        Ptr[StdVideoH265PictureParameterSet, ImmUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_vps_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_sps_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_pps_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_vps_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_sps_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_pps_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_DECODE_H265_INLINE_SESSION_PARAMETERS_INFO,
@@ -27403,17 +27403,17 @@ struct VideoDecodeH265InlineSessionParametersInfoKHR(Copyable, Equatable):
 
 struct VideoDecodeH265PictureInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var p_std_picture_info: Ptr[
-        StdVideoDecodeH265PictureInfo, ImmUntrackedOrigin
+        StdVideoDecodeH265PictureInfo, ImmUnsafeUntrackedOrigin
     ]
     var slice_segment_count: UInt32
-    var p_slice_segment_offsets: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_slice_segment_offsets: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_picture_info_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_slice_segment_offsets_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_picture_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_slice_segment_offsets_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_DECODE_H265_PICTURE_INFO,
@@ -27443,14 +27443,14 @@ struct VideoDecodeH265PictureInfoKHR(Copyable, Equatable):
 
 struct VideoDecodeH265DpbSlotInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var p_std_reference_info: Ptr[
-        StdVideoDecodeH265ReferenceInfo, ImmUntrackedOrigin
+        StdVideoDecodeH265ReferenceInfo, ImmUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_reference_info_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_reference_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_DECODE_H265_DPB_SLOT_INFO,
@@ -27492,11 +27492,11 @@ struct PhysicalDeviceVideoDecodeVP9FeaturesKHR(Copyable, Equatable):
 
 struct VideoDecodeVP9ProfileInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var std_profile: StdVideoVP9Profile
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_DECODE_VP9_PROFILE_INFO,
@@ -27532,9 +27532,9 @@ struct VideoDecodeVP9CapabilitiesKHR(Copyable, Equatable):
 
 struct VideoDecodeVP9PictureInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var p_std_picture_info: Ptr[
-        StdVideoDecodeVP9PictureInfo, ImmUntrackedOrigin
+        StdVideoDecodeVP9PictureInfo, ImmUnsafeUntrackedOrigin
     ]
     var reference_name_slot_indices: Array[
         Int32, Int(MAX_VIDEO_VP9_REFERENCES_PER_FRAME_KHR)
@@ -27544,8 +27544,8 @@ struct VideoDecodeVP9PictureInfoKHR(Copyable, Equatable):
     var tiles_offset: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_picture_info_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_picture_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_DECODE_VP9_PICTURE_INFO,
@@ -27579,12 +27579,12 @@ struct VideoDecodeVP9PictureInfoKHR(Copyable, Equatable):
 
 struct VideoDecodeAV1ProfileInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var std_profile: StdVideoAV1Profile
     var film_grain_support: Bool32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_DECODE_AV1_PROFILE_INFO,
@@ -27622,14 +27622,14 @@ struct VideoDecodeAV1CapabilitiesKHR(Copyable, Equatable):
 
 struct VideoDecodeAV1SessionParametersCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var p_std_sequence_header: Ptr[
-        StdVideoAV1SequenceHeader, ImmUntrackedOrigin
+        StdVideoAV1SequenceHeader, ImmUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_sequence_header_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_sequence_header_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_DECODE_AV1_SESSION_PARAMETERS_CREATE_INFO,
@@ -27651,14 +27651,14 @@ struct VideoDecodeAV1SessionParametersCreateInfoKHR(Copyable, Equatable):
 
 struct VideoDecodeAV1InlineSessionParametersInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var p_std_sequence_header: Optional[
-        Ptr[StdVideoAV1SequenceHeader, ImmUntrackedOrigin]
+        Ptr[StdVideoAV1SequenceHeader, ImmUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_sequence_header_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_sequence_header_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_DECODE_AV1_INLINE_SESSION_PARAMETERS_INFO,
@@ -27682,23 +27682,23 @@ struct VideoDecodeAV1InlineSessionParametersInfoKHR(Copyable, Equatable):
 
 struct VideoDecodeAV1PictureInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var p_std_picture_info: Ptr[
-        StdVideoDecodeAV1PictureInfo, ImmUntrackedOrigin
+        StdVideoDecodeAV1PictureInfo, ImmUnsafeUntrackedOrigin
     ]
     var reference_name_slot_indices: Array[
         Int32, Int(MAX_VIDEO_AV1_REFERENCES_PER_FRAME_KHR)
     ]
     var frame_header_offset: UInt32
     var tile_count: UInt32
-    var p_tile_offsets: Ptr[UInt32, ImmUntrackedOrigin]
-    var p_tile_sizes: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_tile_offsets: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
+    var p_tile_sizes: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_picture_info_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_tile_offsets_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_tile_sizes_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_picture_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_tile_offsets_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_tile_sizes_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_DECODE_AV1_PICTURE_INFO,
@@ -27742,14 +27742,14 @@ struct VideoDecodeAV1PictureInfoKHR(Copyable, Equatable):
 
 struct VideoDecodeAV1DpbSlotInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var p_std_reference_info: Ptr[
-        StdVideoDecodeAV1ReferenceInfo, ImmUntrackedOrigin
+        StdVideoDecodeAV1ReferenceInfo, ImmUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_reference_info_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_reference_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_DECODE_AV1_DPB_SLOT_INFO,
@@ -27771,21 +27771,21 @@ struct VideoDecodeAV1DpbSlotInfoKHR(Copyable, Equatable):
 
 struct VideoSessionCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var queue_family_index: UInt32
     var flags: VideoSessionCreateFlagsKHR
-    var p_video_profile: Ptr[VideoProfileInfoKHR, ImmUntrackedOrigin]
+    var p_video_profile: Ptr[VideoProfileInfoKHR, ImmUnsafeUntrackedOrigin]
     var picture_format: Format
     var max_coded_extent: Extent2D
     var reference_picture_format: Format
     var max_dpb_slots: UInt32
     var max_active_reference_pictures: UInt32
-    var p_std_header_version: Ptr[ExtensionProperties, ImmUntrackedOrigin]
+    var p_std_header_version: Ptr[ExtensionProperties, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_video_profile_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_header_version_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_video_profile_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_header_version_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_SESSION_CREATE_INFO,
@@ -27827,13 +27827,13 @@ struct VideoSessionCreateInfoKHR(Copyable, Equatable):
 
 struct VideoSessionParametersCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: VideoSessionParametersCreateFlagsKHR
     var video_session_parameters_template: VideoSessionParametersKHR
     var video_session: VideoSessionKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_SESSION_PARAMETERS_CREATE_INFO,
@@ -27859,11 +27859,11 @@ struct VideoSessionParametersCreateInfoKHR(Copyable, Equatable):
 
 struct VideoSessionParametersUpdateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var update_sequence_count: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_SESSION_PARAMETERS_UPDATE_INFO,
@@ -27879,11 +27879,11 @@ struct VideoSessionParametersUpdateInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeSessionParametersGetInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var video_session_parameters: VideoSessionParametersKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_SESSION_PARAMETERS_GET_INFO,
@@ -27921,16 +27921,16 @@ struct VideoEncodeSessionParametersFeedbackInfoKHR(Copyable, Equatable):
 
 struct VideoBeginCodingInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: VideoBeginCodingFlagsKHR
     var video_session: VideoSessionKHR
     var video_session_parameters: VideoSessionParametersKHR
     var reference_slot_count: UInt32
-    var p_reference_slots: Ptr[VideoReferenceSlotInfoKHR, ImmUntrackedOrigin]
+    var p_reference_slots: Ptr[VideoReferenceSlotInfoKHR, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_reference_slots_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_reference_slots_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_BEGIN_CODING_INFO,
@@ -27962,11 +27962,11 @@ struct VideoBeginCodingInfoKHR(Copyable, Equatable):
 
 struct VideoEndCodingInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: VideoEndCodingFlagsKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_END_CODING_INFO,
@@ -27982,11 +27982,11 @@ struct VideoEndCodingInfoKHR(Copyable, Equatable):
 
 struct VideoCodingControlInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: VideoCodingControlFlagsKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_CODING_CONTROL_INFO,
@@ -28004,13 +28004,13 @@ struct VideoCodingControlInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeUsageInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var video_usage_hints: VideoEncodeUsageFlagsKHR
     var video_content_hints: VideoEncodeContentFlagsKHR
     var tuning_mode: VideoEncodeTuningModeKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_USAGE_INFO,
@@ -28036,23 +28036,23 @@ struct VideoEncodeUsageInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: VideoEncodeFlagsKHR
     var dst_buffer: Buffer
     var dst_buffer_offset: DeviceSize
     var dst_buffer_range: DeviceSize
     var src_picture_resource: VideoPictureResourceInfoKHR
     var p_setup_reference_slot: Optional[
-        Ptr[VideoReferenceSlotInfoKHR, ImmUntrackedOrigin]
+        Ptr[VideoReferenceSlotInfoKHR, ImmUnsafeUntrackedOrigin]
     ]
     var reference_slot_count: UInt32
-    var p_reference_slots: Ptr[VideoReferenceSlotInfoKHR, ImmUntrackedOrigin]
+    var p_reference_slots: Ptr[VideoReferenceSlotInfoKHR, ImmUnsafeUntrackedOrigin]
     var preceding_externally_encoded_bytes: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_setup_reference_slot_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_reference_slots_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_setup_reference_slot_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_reference_slots_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_INFO,
@@ -28102,12 +28102,12 @@ struct VideoEncodeInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeQuantizationMapInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var quantization_map: ImageView
     var quantization_map_extent: Extent2D
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_QUANTIZATION_MAP_INFO,
@@ -28127,11 +28127,11 @@ struct VideoEncodeQuantizationMapSessionParametersCreateInfoKHR(
     Copyable, Equatable
 ):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var quantization_map_texel_size: Extent2D
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_QUANTIZATION_MAP_SESSION_PARAMETERS_CREATE_INFO,
@@ -28167,11 +28167,11 @@ struct PhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR(Copyable, Equatable):
 
 struct QueryPoolVideoEncodeFeedbackCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var encode_feedback_flags: VideoEncodeFeedbackFlagsKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.QUERY_POOL_VIDEO_ENCODE_FEEDBACK_CREATE_INFO,
@@ -28189,11 +28189,11 @@ struct QueryPoolVideoEncodeFeedbackCreateInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeQualityLevelInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var quality_level: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_QUALITY_LEVEL_INFO,
@@ -28209,13 +28209,13 @@ struct VideoEncodeQualityLevelInfoKHR(Copyable, Equatable):
 
 struct PhysicalDeviceVideoEncodeQualityLevelInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
-    var p_video_profile: Ptr[VideoProfileInfoKHR, ImmUntrackedOrigin]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
+    var p_video_profile: Ptr[VideoProfileInfoKHR, ImmUnsafeUntrackedOrigin]
     var quality_level: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_video_profile_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_video_profile_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PHYSICAL_DEVICE_VIDEO_ENCODE_QUALITY_LEVEL_INFO,
@@ -28264,17 +28264,17 @@ struct VideoEncodeQualityLevelPropertiesKHR(Copyable, Equatable):
 
 struct VideoEncodeRateControlInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: VideoEncodeRateControlFlagsKHR
     var rate_control_mode: VideoEncodeRateControlModeFlagBitsKHR
     var layer_count: UInt32
-    var p_layers: Ptr[VideoEncodeRateControlLayerInfoKHR, ImmUntrackedOrigin]
+    var p_layers: Ptr[VideoEncodeRateControlLayerInfoKHR, ImmUnsafeUntrackedOrigin]
     var virtual_buffer_size_in_ms: UInt32
     var initial_virtual_buffer_size_in_ms: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_layers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_layers_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_RATE_CONTROL_INFO,
@@ -28312,14 +28312,14 @@ struct VideoEncodeRateControlInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeRateControlLayerInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var average_bitrate: UInt64
     var max_bitrate: UInt64
     var frame_rate_numerator: UInt32
     var frame_rate_denominator: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_RATE_CONTROL_LAYER_INFO,
@@ -28501,12 +28501,12 @@ struct VideoEncodeH264QualityLevelPropertiesKHR(Copyable, Equatable):
 
 struct VideoEncodeH264SessionCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var use_max_level_idc: Bool32
     var max_level_idc: StdVideoH264LevelIdc
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_H264_SESSION_CREATE_INFO,
@@ -28524,20 +28524,20 @@ struct VideoEncodeH264SessionCreateInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeH264SessionParametersAddInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var std_sps_count: UInt32
     var p_std_sp_ss: Optional[
-        Ptr[StdVideoH264SequenceParameterSet, ImmUntrackedOrigin]
+        Ptr[StdVideoH264SequenceParameterSet, ImmUnsafeUntrackedOrigin]
     ]
     var std_pps_count: UInt32
     var p_std_pp_ss: Optional[
-        Ptr[StdVideoH264PictureParameterSet, ImmUntrackedOrigin]
+        Ptr[StdVideoH264PictureParameterSet, ImmUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_sp_ss_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_pp_ss_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_sp_ss_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_pp_ss_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_H264_SESSION_PARAMETERS_ADD_INFO,
@@ -28571,16 +28571,16 @@ struct VideoEncodeH264SessionParametersAddInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeH264SessionParametersCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var max_std_sps_count: UInt32
     var max_std_pps_count: UInt32
     var p_parameters_add_info: Optional[
-        Ptr[VideoEncodeH264SessionParametersAddInfoKHR, ImmUntrackedOrigin]
+        Ptr[VideoEncodeH264SessionParametersAddInfoKHR, ImmUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_parameters_add_info_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_parameters_add_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_H264_SESSION_PARAMETERS_CREATE_INFO,
@@ -28614,14 +28614,14 @@ struct VideoEncodeH264SessionParametersCreateInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeH264SessionParametersGetInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var write_std_sps: Bool32
     var write_std_pps: Bool32
     var std_sps_id: UInt32
     var std_pps_id: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_H264_SESSION_PARAMETERS_GET_INFO,
@@ -28666,14 +28666,14 @@ struct VideoEncodeH264SessionParametersFeedbackInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeH264DpbSlotInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var p_std_reference_info: Ptr[
-        StdVideoEncodeH264ReferenceInfo, ImmUntrackedOrigin
+        StdVideoEncodeH264ReferenceInfo, ImmUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_reference_info_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_reference_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_H264_DPB_SLOT_INFO,
@@ -28695,20 +28695,20 @@ struct VideoEncodeH264DpbSlotInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeH264PictureInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var nalu_slice_entry_count: UInt32
     var p_nalu_slice_entries: Ptr[
-        VideoEncodeH264NaluSliceInfoKHR, ImmUntrackedOrigin
+        VideoEncodeH264NaluSliceInfoKHR, ImmUnsafeUntrackedOrigin
     ]
     var p_std_picture_info: Ptr[
-        StdVideoEncodeH264PictureInfo, ImmUntrackedOrigin
+        StdVideoEncodeH264PictureInfo, ImmUnsafeUntrackedOrigin
     ]
     var generate_prefix_nalu: Bool32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_nalu_slice_entries_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_picture_info_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_nalu_slice_entries_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_picture_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_H264_PICTURE_INFO,
@@ -28742,11 +28742,11 @@ struct VideoEncodeH264PictureInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeH264ProfileInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var std_profile_idc: StdVideoH264ProfileIdc
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_H264_PROFILE_INFO,
@@ -28764,15 +28764,15 @@ struct VideoEncodeH264ProfileInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeH264NaluSliceInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var constant_qp: Int32
     var p_std_slice_header: Ptr[
-        StdVideoEncodeH264SliceHeader, ImmUntrackedOrigin
+        StdVideoEncodeH264SliceHeader, ImmUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_slice_header_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_slice_header_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_H264_NALU_SLICE_INFO,
@@ -28796,7 +28796,7 @@ struct VideoEncodeH264NaluSliceInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeH264RateControlInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: VideoEncodeH264RateControlFlagsKHR
     var gop_frame_count: UInt32
     var idr_period: UInt32
@@ -28804,7 +28804,7 @@ struct VideoEncodeH264RateControlInfoKHR(Copyable, Equatable):
     var temporal_layer_count: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_H264_RATE_CONTROL_INFO,
@@ -28862,14 +28862,14 @@ struct VideoEncodeH264FrameSizeKHR(Copyable, Equatable):
 
 struct VideoEncodeH264GopRemainingFrameInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var use_gop_remaining_frames: Bool32
     var gop_remaining_i: UInt32
     var gop_remaining_p: UInt32
     var gop_remaining_b: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_H264_GOP_REMAINING_FRAME_INFO,
@@ -28891,7 +28891,7 @@ struct VideoEncodeH264GopRemainingFrameInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeH264RateControlLayerInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var use_min_qp: Bool32
     var min_qp: VideoEncodeH264QpKHR
     var use_max_qp: Bool32
@@ -28900,7 +28900,7 @@ struct VideoEncodeH264RateControlLayerInfoKHR(Copyable, Equatable):
     var max_frame_size: VideoEncodeH264FrameSizeKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_H264_RATE_CONTROL_LAYER_INFO,
@@ -29050,12 +29050,12 @@ struct VideoEncodeH265QualityLevelPropertiesKHR(Copyable, Equatable):
 
 struct VideoEncodeH265SessionCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var use_max_level_idc: Bool32
     var max_level_idc: StdVideoH265LevelIdc
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_H265_SESSION_CREATE_INFO,
@@ -29073,25 +29073,25 @@ struct VideoEncodeH265SessionCreateInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeH265SessionParametersAddInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var std_vps_count: UInt32
     var p_std_vp_ss: Optional[
-        Ptr[StdVideoH265VideoParameterSet, ImmUntrackedOrigin]
+        Ptr[StdVideoH265VideoParameterSet, ImmUnsafeUntrackedOrigin]
     ]
     var std_sps_count: UInt32
     var p_std_sp_ss: Optional[
-        Ptr[StdVideoH265SequenceParameterSet, ImmUntrackedOrigin]
+        Ptr[StdVideoH265SequenceParameterSet, ImmUnsafeUntrackedOrigin]
     ]
     var std_pps_count: UInt32
     var p_std_pp_ss: Optional[
-        Ptr[StdVideoH265PictureParameterSet, ImmUntrackedOrigin]
+        Ptr[StdVideoH265PictureParameterSet, ImmUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_vp_ss_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_sp_ss_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_pp_ss_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_vp_ss_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_sp_ss_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_pp_ss_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_H265_SESSION_PARAMETERS_ADD_INFO,
@@ -29135,17 +29135,17 @@ struct VideoEncodeH265SessionParametersAddInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeH265SessionParametersCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var max_std_vps_count: UInt32
     var max_std_sps_count: UInt32
     var max_std_pps_count: UInt32
     var p_parameters_add_info: Optional[
-        Ptr[VideoEncodeH265SessionParametersAddInfoKHR, ImmUntrackedOrigin]
+        Ptr[VideoEncodeH265SessionParametersAddInfoKHR, ImmUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_parameters_add_info_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_parameters_add_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_H265_SESSION_PARAMETERS_CREATE_INFO,
@@ -29181,7 +29181,7 @@ struct VideoEncodeH265SessionParametersCreateInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeH265SessionParametersGetInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var write_std_vps: Bool32
     var write_std_sps: Bool32
     var write_std_pps: Bool32
@@ -29190,7 +29190,7 @@ struct VideoEncodeH265SessionParametersGetInfoKHR(Copyable, Equatable):
     var std_pps_id: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_H265_SESSION_PARAMETERS_GET_INFO,
@@ -29242,19 +29242,19 @@ struct VideoEncodeH265SessionParametersFeedbackInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeH265PictureInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var nalu_slice_segment_entry_count: UInt32
     var p_nalu_slice_segment_entries: Ptr[
-        VideoEncodeH265NaluSliceSegmentInfoKHR, ImmUntrackedOrigin
+        VideoEncodeH265NaluSliceSegmentInfoKHR, ImmUnsafeUntrackedOrigin
     ]
     var p_std_picture_info: Ptr[
-        StdVideoEncodeH265PictureInfo, ImmUntrackedOrigin
+        StdVideoEncodeH265PictureInfo, ImmUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_nalu_slice_segment_entries_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_picture_info_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_nalu_slice_segment_entries_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_picture_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_H265_PICTURE_INFO,
@@ -29290,15 +29290,15 @@ struct VideoEncodeH265PictureInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeH265NaluSliceSegmentInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var constant_qp: Int32
     var p_std_slice_segment_header: Ptr[
-        StdVideoEncodeH265SliceSegmentHeader, ImmUntrackedOrigin
+        StdVideoEncodeH265SliceSegmentHeader, ImmUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_slice_segment_header_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_slice_segment_header_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_H265_NALU_SLICE_SEGMENT_INFO,
@@ -29326,7 +29326,7 @@ struct VideoEncodeH265NaluSliceSegmentInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeH265RateControlInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: VideoEncodeH265RateControlFlagsKHR
     var gop_frame_count: UInt32
     var idr_period: UInt32
@@ -29334,7 +29334,7 @@ struct VideoEncodeH265RateControlInfoKHR(Copyable, Equatable):
     var sub_layer_count: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_H265_RATE_CONTROL_INFO,
@@ -29392,14 +29392,14 @@ struct VideoEncodeH265FrameSizeKHR(Copyable, Equatable):
 
 struct VideoEncodeH265GopRemainingFrameInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var use_gop_remaining_frames: Bool32
     var gop_remaining_i: UInt32
     var gop_remaining_p: UInt32
     var gop_remaining_b: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_H265_GOP_REMAINING_FRAME_INFO,
@@ -29421,7 +29421,7 @@ struct VideoEncodeH265GopRemainingFrameInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeH265RateControlLayerInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var use_min_qp: Bool32
     var min_qp: VideoEncodeH265QpKHR
     var use_max_qp: Bool32
@@ -29430,7 +29430,7 @@ struct VideoEncodeH265RateControlLayerInfoKHR(Copyable, Equatable):
     var max_frame_size: VideoEncodeH265FrameSizeKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_H265_RATE_CONTROL_LAYER_INFO,
@@ -29458,11 +29458,11 @@ struct VideoEncodeH265RateControlLayerInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeH265ProfileInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var std_profile_idc: StdVideoH265ProfileIdc
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_H265_PROFILE_INFO,
@@ -29480,14 +29480,14 @@ struct VideoEncodeH265ProfileInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeH265DpbSlotInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var p_std_reference_info: Ptr[
-        StdVideoEncodeH265ReferenceInfo, ImmUntrackedOrigin
+        StdVideoEncodeH265ReferenceInfo, ImmUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_reference_info_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_reference_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_H265_DPB_SLOT_INFO,
@@ -29754,12 +29754,12 @@ struct PhysicalDeviceVideoEncodeAV1FeaturesKHR(Copyable, Equatable):
 
 struct VideoEncodeAV1SessionCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var use_max_level: Bool32
     var max_level: StdVideoAV1Level
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_AV1_SESSION_CREATE_INFO,
@@ -29777,23 +29777,23 @@ struct VideoEncodeAV1SessionCreateInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeAV1SessionParametersCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var p_std_sequence_header: Ptr[
-        StdVideoAV1SequenceHeader, ImmUntrackedOrigin
+        StdVideoAV1SequenceHeader, ImmUnsafeUntrackedOrigin
     ]
     var p_std_decoder_model_info: Optional[
-        Ptr[StdVideoEncodeAV1DecoderModelInfo, ImmUntrackedOrigin]
+        Ptr[StdVideoEncodeAV1DecoderModelInfo, ImmUnsafeUntrackedOrigin]
     ]
     var std_operating_point_count: UInt32
     var p_std_operating_points: Optional[
-        Ptr[StdVideoEncodeAV1OperatingPointInfo, ImmUntrackedOrigin]
+        Ptr[StdVideoEncodeAV1OperatingPointInfo, ImmUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_sequence_header_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_decoder_model_info_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_operating_points_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_sequence_header_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_decoder_model_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_operating_points_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_AV1_SESSION_PARAMETERS_CREATE_INFO,
@@ -29849,14 +29849,14 @@ struct VideoEncodeAV1SessionParametersCreateInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeAV1DpbSlotInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var p_std_reference_info: Ptr[
-        StdVideoEncodeAV1ReferenceInfo, ImmUntrackedOrigin
+        StdVideoEncodeAV1ReferenceInfo, ImmUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_reference_info_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_reference_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_AV1_DPB_SLOT_INFO,
@@ -29878,12 +29878,12 @@ struct VideoEncodeAV1DpbSlotInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeAV1PictureInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var prediction_mode: VideoEncodeAV1PredictionModeKHR
     var rate_control_group: VideoEncodeAV1RateControlGroupKHR
     var constant_q_index: UInt32
     var p_std_picture_info: Ptr[
-        StdVideoEncodeAV1PictureInfo, ImmUntrackedOrigin
+        StdVideoEncodeAV1PictureInfo, ImmUnsafeUntrackedOrigin
     ]
     var reference_name_slot_indices: Array[
         Int32, Int(MAX_VIDEO_AV1_REFERENCES_PER_FRAME_KHR)
@@ -29892,8 +29892,8 @@ struct VideoEncodeAV1PictureInfoKHR(Copyable, Equatable):
     var generate_obu_extension_header: Bool32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_std_picture_info_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_std_picture_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_AV1_PICTURE_INFO,
@@ -29935,11 +29935,11 @@ struct VideoEncodeAV1PictureInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeAV1ProfileInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var std_profile: StdVideoAV1Profile
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_AV1_PROFILE_INFO,
@@ -29955,7 +29955,7 @@ struct VideoEncodeAV1ProfileInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeAV1RateControlInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: VideoEncodeAV1RateControlFlagsKHR
     var gop_frame_count: UInt32
     var key_frame_period: UInt32
@@ -29963,7 +29963,7 @@ struct VideoEncodeAV1RateControlInfoKHR(Copyable, Equatable):
     var temporal_layer_count: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_AV1_RATE_CONTROL_INFO,
@@ -30023,14 +30023,14 @@ struct VideoEncodeAV1FrameSizeKHR(Copyable, Equatable):
 
 struct VideoEncodeAV1GopRemainingFrameInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var use_gop_remaining_frames: Bool32
     var gop_remaining_intra: UInt32
     var gop_remaining_predictive: UInt32
     var gop_remaining_bipredictive: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_AV1_GOP_REMAINING_FRAME_INFO,
@@ -30052,7 +30052,7 @@ struct VideoEncodeAV1GopRemainingFrameInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeAV1RateControlLayerInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var use_min_q_index: Bool32
     var min_q_index: VideoEncodeAV1QIndexKHR
     var use_max_q_index: Bool32
@@ -30061,7 +30061,7 @@ struct VideoEncodeAV1RateControlLayerInfoKHR(Copyable, Equatable):
     var max_frame_size: VideoEncodeAV1FrameSizeKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_AV1_RATE_CONTROL_LAYER_INFO,
@@ -30113,14 +30113,14 @@ struct PhysicalDeviceInheritedViewportScissorFeaturesNV(Copyable, Equatable):
 
 struct CommandBufferInheritanceViewportScissorInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var viewport_scissor_2d: Bool32
     var viewport_depth_count: UInt32
-    var p_viewport_depths: Ptr[Viewport, ImmUntrackedOrigin]
+    var p_viewport_depths: Ptr[Viewport, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_viewport_depths_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_viewport_depths_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.COMMAND_BUFFER_INHERITANCE_VIEWPORT_SCISSOR_INFO,
@@ -30222,11 +30222,11 @@ struct PipelineRasterizationProvokingVertexStateCreateInfoEXT(
     Copyable, Equatable
 ):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var provoking_vertex_mode: ProvokingVertexModeEXT
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_RASTERIZATION_PROVOKING_VERTEX_STATE_CREATE_INFO,
@@ -30288,11 +30288,11 @@ struct VideoEncodeIntraRefreshCapabilitiesKHR(Copyable, Equatable):
 
 struct VideoEncodeSessionIntraRefreshCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var intra_refresh_mode: VideoEncodeIntraRefreshModeFlagBitsKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_SESSION_INTRA_REFRESH_CREATE_INFO,
@@ -30310,12 +30310,12 @@ struct VideoEncodeSessionIntraRefreshCreateInfoKHR(Copyable, Equatable):
 
 struct VideoEncodeIntraRefreshInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var intra_refresh_cycle_duration: UInt32
     var intra_refresh_index: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_INTRA_REFRESH_INFO,
@@ -30333,11 +30333,11 @@ struct VideoEncodeIntraRefreshInfoKHR(Copyable, Equatable):
 
 struct VideoReferenceIntraRefreshInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var dirty_intra_refresh_regions: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_REFERENCE_INTRA_REFRESH_INFO,
@@ -30373,13 +30373,13 @@ struct PhysicalDeviceVideoEncodeIntraRefreshFeaturesKHR(Copyable, Equatable):
 
 struct CuModuleCreateInfoNVX(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var data_size: UInt
-    var p_data: Ptr[NoneType, ImmUntrackedOrigin]
+    var p_data: Ptr[NoneType, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_data_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_data_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.CU_MODULE_CREATE_INFO,
@@ -30399,11 +30399,11 @@ struct CuModuleCreateInfoNVX(Copyable, Equatable):
 
 struct CuModuleTexturingModeCreateInfoNVX(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var use_64_bit_texturing: Bool32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.CU_MODULE_TEXTURING_MODE_CREATE_INFO,
@@ -30419,13 +30419,13 @@ struct CuModuleTexturingModeCreateInfoNVX(Copyable, Equatable):
 
 struct CuFunctionCreateInfoNVX(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var module: CuModuleNVX
-    var p_name: CStringSpan[ImmUntrackedOrigin]
+    var p_name: CStringSpan[ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_name_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_name_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.CU_FUNCTION_CREATE_INFO,
@@ -30445,7 +30445,7 @@ struct CuFunctionCreateInfoNVX(Copyable, Equatable):
 
 struct CuLaunchInfoNVX(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var function: CuFunctionNVX
     var grid_dim_x: UInt32
     var grid_dim_y: UInt32
@@ -30455,16 +30455,16 @@ struct CuLaunchInfoNVX(Copyable, Equatable):
     var block_dim_z: UInt32
     var shared_mem_bytes: UInt32
     var param_count: UInt
-    var p_params: Ptr[Ptr[NoneType, ImmUntrackedOrigin], ImmUntrackedOrigin]
+    var p_params: Ptr[Ptr[NoneType, ImmUnsafeUntrackedOrigin], ImmUnsafeUntrackedOrigin]
     var extra_count: UInt
-    var p_extras: Ptr[Ptr[NoneType, ImmUntrackedOrigin], ImmUntrackedOrigin]
+    var p_extras: Ptr[Ptr[NoneType, ImmUnsafeUntrackedOrigin], ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_params_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_params_origin_2: ImmOrigin = ImmUntrackedOrigin,
-        p_extras_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_extras_origin_2: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_params_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_params_origin_2: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_extras_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_extras_origin_2: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.CU_LAUNCH_INFO,
@@ -30779,12 +30779,12 @@ struct DescriptorAddressInfoEXT(Copyable, Equatable):
 
 struct DescriptorBufferBindingInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var address: DeviceAddress
     var usage: BufferUsageFlags
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DESCRIPTOR_BUFFER_BINDING_INFO,
@@ -30804,11 +30804,11 @@ struct DescriptorBufferBindingPushDescriptorBufferHandleEXT(
     Copyable, Equatable
 ):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var buffer: Buffer
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DESCRIPTOR_BUFFER_BINDING_PUSH_DESCRIPTOR_BUFFER_HANDLE,
@@ -30824,12 +30824,12 @@ struct DescriptorBufferBindingPushDescriptorBufferHandleEXT(
 
 struct DescriptorGetInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var type: DescriptorType
     var data: DescriptorDataEXT
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DESCRIPTOR_GET_INFO,
@@ -30847,11 +30847,11 @@ struct DescriptorGetInfoEXT(Copyable, Equatable):
 
 struct BufferCaptureDescriptorDataInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var buffer: Buffer
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.BUFFER_CAPTURE_DESCRIPTOR_DATA_INFO,
@@ -30867,11 +30867,11 @@ struct BufferCaptureDescriptorDataInfoEXT(Copyable, Equatable):
 
 struct ImageCaptureDescriptorDataInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var image: Image
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMAGE_CAPTURE_DESCRIPTOR_DATA_INFO,
@@ -30887,11 +30887,11 @@ struct ImageCaptureDescriptorDataInfoEXT(Copyable, Equatable):
 
 struct ImageViewCaptureDescriptorDataInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var image_view: ImageView
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMAGE_VIEW_CAPTURE_DESCRIPTOR_DATA_INFO,
@@ -30907,11 +30907,11 @@ struct ImageViewCaptureDescriptorDataInfoEXT(Copyable, Equatable):
 
 struct SamplerCaptureDescriptorDataInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var sampler: Sampler
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SAMPLER_CAPTURE_DESCRIPTOR_DATA_INFO,
@@ -30927,12 +30927,12 @@ struct SamplerCaptureDescriptorDataInfoEXT(Copyable, Equatable):
 
 struct AccelerationStructureCaptureDescriptorDataInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var acceleration_structure: AccelerationStructureKHR
     var acceleration_structure_nv: AccelerationStructureNV
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.ACCELERATION_STRUCTURE_CAPTURE_DESCRIPTOR_DATA_INFO,
@@ -30954,12 +30954,12 @@ struct AccelerationStructureCaptureDescriptorDataInfoEXT(Copyable, Equatable):
 
 struct OpaqueCaptureDescriptorDataCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
-    var opaque_capture_descriptor_data: Ptr[NoneType, ImmUntrackedOrigin]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
+    var opaque_capture_descriptor_data: Ptr[NoneType, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        opaque_capture_descriptor_data_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        opaque_capture_descriptor_data_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.OPAQUE_CAPTURE_DESCRIPTOR_DATA_CREATE_INFO,
@@ -31377,11 +31377,11 @@ struct PhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV(
 
 struct AccelerationStructureGeometryMotionTrianglesDataNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var vertex_data: DeviceOrHostAddressConstKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.ACCELERATION_STRUCTURE_GEOMETRY_MOTION_TRIANGLES_DATA,
@@ -31399,12 +31399,12 @@ struct AccelerationStructureGeometryMotionTrianglesDataNV(Copyable, Equatable):
 
 struct AccelerationStructureMotionInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var max_instances: UInt32
     var flags: AccelerationStructureMotionInfoFlagsNV
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.ACCELERATION_STRUCTURE_MOTION_INFO,
@@ -31617,12 +31617,12 @@ struct AccelerationStructureMotionInstanceNV(Copyable, Equatable):
 
 struct MemoryGetRemoteAddressInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var memory: DeviceMemory
     var handle_type: ExternalMemoryHandleTypeFlagBits
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.MEMORY_GET_REMOTE_ADDRESS_INFO,
@@ -31642,12 +31642,12 @@ struct MemoryGetRemoteAddressInfoNV(Copyable, Equatable):
 
 struct ImportMemoryBufferCollectionFUCHSIA(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var collection: BufferCollectionFUCHSIA
     var index: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMPORT_MEMORY_BUFFER_COLLECTION,
@@ -31667,12 +31667,12 @@ struct ImportMemoryBufferCollectionFUCHSIA(Copyable, Equatable):
 
 struct BufferCollectionImageCreateInfoFUCHSIA(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var collection: BufferCollectionFUCHSIA
     var index: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.BUFFER_COLLECTION_IMAGE_CREATE_INFO,
@@ -31692,12 +31692,12 @@ struct BufferCollectionImageCreateInfoFUCHSIA(Copyable, Equatable):
 
 struct BufferCollectionBufferCreateInfoFUCHSIA(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var collection: BufferCollectionFUCHSIA
     var index: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.BUFFER_COLLECTION_BUFFER_CREATE_INFO,
@@ -31717,11 +31717,11 @@ struct BufferCollectionBufferCreateInfoFUCHSIA(Copyable, Equatable):
 
 struct BufferCollectionCreateInfoFUCHSIA(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var collection_token: zx_handle_t
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.BUFFER_COLLECTION_CREATE_INFO,
@@ -31797,13 +31797,13 @@ struct BufferCollectionPropertiesFUCHSIA(Copyable, Equatable):
 
 struct BufferConstraintsInfoFUCHSIA(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var create_info: BufferCreateInfo
     var required_format_features: FormatFeatureFlags
     var buffer_collection_constraints: BufferCollectionConstraintsInfoFUCHSIA
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.BUFFER_CONSTRAINTS_INFO,
@@ -31829,11 +31829,11 @@ struct BufferConstraintsInfoFUCHSIA(Copyable, Equatable):
 
 struct SysmemColorSpaceFUCHSIA(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var color_space: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SYSMEM_COLOR_SPACE,
@@ -31849,17 +31849,17 @@ struct SysmemColorSpaceFUCHSIA(Copyable, Equatable):
 
 struct ImageFormatConstraintsInfoFUCHSIA(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var image_create_info: ImageCreateInfo
     var required_format_features: FormatFeatureFlags
     var flags: ImageFormatConstraintsFlagsFUCHSIA
     var sysmem_pixel_format: UInt64
     var color_space_count: UInt32
-    var p_color_spaces: Ptr[SysmemColorSpaceFUCHSIA, ImmUntrackedOrigin]
+    var p_color_spaces: Ptr[SysmemColorSpaceFUCHSIA, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_color_spaces_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_color_spaces_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.IMAGE_FORMAT_CONSTRAINTS_INFO,
@@ -31893,17 +31893,17 @@ struct ImageFormatConstraintsInfoFUCHSIA(Copyable, Equatable):
 
 struct ImageConstraintsInfoFUCHSIA(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var format_constraints_count: UInt32
     var p_format_constraints: Ptr[
-        ImageFormatConstraintsInfoFUCHSIA, ImmUntrackedOrigin
+        ImageFormatConstraintsInfoFUCHSIA, ImmUnsafeUntrackedOrigin
     ]
     var buffer_collection_constraints: BufferCollectionConstraintsInfoFUCHSIA
     var flags: ImageConstraintsInfoFlagsFUCHSIA
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_format_constraints_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_format_constraints_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.IMAGE_CONSTRAINTS_INFO,
@@ -31937,7 +31937,7 @@ struct ImageConstraintsInfoFUCHSIA(Copyable, Equatable):
 
 struct BufferCollectionConstraintsInfoFUCHSIA(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var min_buffer_count: UInt32
     var max_buffer_count: UInt32
     var min_buffer_count_for_camping: UInt32
@@ -31945,7 +31945,7 @@ struct BufferCollectionConstraintsInfoFUCHSIA(Copyable, Equatable):
     var min_buffer_count_for_shared_slack: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.BUFFER_COLLECTION_CONSTRAINTS_INFO,
@@ -31973,13 +31973,13 @@ struct BufferCollectionConstraintsInfoFUCHSIA(Copyable, Equatable):
 
 struct CudaModuleCreateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var data_size: UInt
-    var p_data: Ptr[NoneType, ImmUntrackedOrigin]
+    var p_data: Ptr[NoneType, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_data_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_data_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.CUDA_MODULE_CREATE_INFO,
@@ -31999,13 +31999,13 @@ struct CudaModuleCreateInfoNV(Copyable, Equatable):
 
 struct CudaFunctionCreateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var module: CudaModuleNV
-    var p_name: CStringSpan[ImmUntrackedOrigin]
+    var p_name: CStringSpan[ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_name_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_name_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.CUDA_FUNCTION_CREATE_INFO,
@@ -32025,7 +32025,7 @@ struct CudaFunctionCreateInfoNV(Copyable, Equatable):
 
 struct CudaLaunchInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var function: CudaFunctionNV
     var grid_dim_x: UInt32
     var grid_dim_y: UInt32
@@ -32035,16 +32035,16 @@ struct CudaLaunchInfoNV(Copyable, Equatable):
     var block_dim_z: UInt32
     var shared_mem_bytes: UInt32
     var param_count: UInt
-    var p_params: Ptr[Ptr[NoneType, ImmUntrackedOrigin], ImmUntrackedOrigin]
+    var p_params: Ptr[Ptr[NoneType, ImmUnsafeUntrackedOrigin], ImmUnsafeUntrackedOrigin]
     var extra_count: UInt
-    var p_extras: Ptr[Ptr[NoneType, ImmUntrackedOrigin], ImmUntrackedOrigin]
+    var p_extras: Ptr[Ptr[NoneType, ImmUnsafeUntrackedOrigin], ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_params_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_params_origin_2: ImmOrigin = ImmUntrackedOrigin,
-        p_extras_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_extras_origin_2: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_params_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_params_origin_2: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_extras_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_extras_origin_2: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.CUDA_LAUNCH_INFO,
@@ -32253,16 +32253,16 @@ struct AndroidHardwareBufferFormatProperties2ANDROID(Copyable, Equatable):
 
 struct PipelineRenderingCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var view_mask: UInt32
     var color_attachment_count: UInt32
-    var p_color_attachment_formats: Ptr[Format, ImmUntrackedOrigin]
+    var p_color_attachment_formats: Ptr[Format, ImmUnsafeUntrackedOrigin]
     var depth_attachment_format: Format
     var stencil_attachment_format: Format
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_color_attachment_formats_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_color_attachment_formats_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_RENDERING_CREATE_INFO,
@@ -32290,25 +32290,25 @@ struct PipelineRenderingCreateInfo(Copyable, Equatable):
 
 struct RenderingInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: RenderingFlags
     var render_area: Rect2D
     var layer_count: UInt32
     var view_mask: UInt32
     var color_attachment_count: UInt32
-    var p_color_attachments: Ptr[RenderingAttachmentInfo, ImmUntrackedOrigin]
+    var p_color_attachments: Ptr[RenderingAttachmentInfo, ImmUnsafeUntrackedOrigin]
     var p_depth_attachment: Optional[
-        Ptr[RenderingAttachmentInfo, ImmUntrackedOrigin]
+        Ptr[RenderingAttachmentInfo, ImmUnsafeUntrackedOrigin]
     ]
     var p_stencil_attachment: Optional[
-        Ptr[RenderingAttachmentInfo, ImmUntrackedOrigin]
+        Ptr[RenderingAttachmentInfo, ImmUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_color_attachments_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_depth_attachment_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_stencil_attachment_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_color_attachments_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_depth_attachment_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_stencil_attachment_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.RENDERING_INFO,
@@ -32356,10 +32356,10 @@ struct RenderingInfo(Copyable, Equatable):
 
 struct RenderingEndInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.RENDERING_END_INFO,
@@ -32373,7 +32373,7 @@ struct RenderingEndInfoKHR(Copyable, Equatable):
 
 struct RenderingAttachmentInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var image_view: ImageView
     var image_layout: ImageLayout
     var resolve_mode: ResolveModeFlagBits
@@ -32384,7 +32384,7 @@ struct RenderingAttachmentInfo(Copyable, Equatable):
     var clear_value: ClearValue
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.RENDERING_ATTACHMENT_INFO,
@@ -32414,13 +32414,13 @@ struct RenderingAttachmentInfo(Copyable, Equatable):
 
 struct RenderingFragmentShadingRateAttachmentInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var image_view: ImageView
     var image_layout: ImageLayout
     var shading_rate_attachment_texel_size: Extent2D
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_INFO,
@@ -32442,12 +32442,12 @@ struct RenderingFragmentShadingRateAttachmentInfoKHR(Copyable, Equatable):
 
 struct RenderingFragmentDensityMapAttachmentInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var image_view: ImageView
     var image_layout: ImageLayout
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_INFO,
@@ -32485,18 +32485,18 @@ struct PhysicalDeviceDynamicRenderingFeatures(Copyable, Equatable):
 
 struct CommandBufferInheritanceRenderingInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: RenderingFlags
     var view_mask: UInt32
     var color_attachment_count: UInt32
-    var p_color_attachment_formats: Ptr[Format, ImmUntrackedOrigin]
+    var p_color_attachment_formats: Ptr[Format, ImmUnsafeUntrackedOrigin]
     var depth_attachment_format: Format
     var stencil_attachment_format: Format
     var rasterization_samples: SampleCountFlagBits
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_color_attachment_formats_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_color_attachment_formats_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.COMMAND_BUFFER_INHERITANCE_RENDERING_INFO,
@@ -32530,14 +32530,14 @@ struct CommandBufferInheritanceRenderingInfo(Copyable, Equatable):
 
 struct AttachmentSampleCountInfoAMD(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var color_attachment_count: UInt32
-    var p_color_attachment_samples: Ptr[SampleCountFlagBits, ImmUntrackedOrigin]
+    var p_color_attachment_samples: Ptr[SampleCountFlagBits, ImmUnsafeUntrackedOrigin]
     var depth_stencil_attachment_samples: SampleCountFlagBits
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_color_attachment_samples_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_color_attachment_samples_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.ATTACHMENT_SAMPLE_COUNT_INFO,
@@ -32565,12 +32565,12 @@ struct AttachmentSampleCountInfoAMD(Copyable, Equatable):
 
 struct MultiviewPerViewAttributesInfoNVX(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var per_view_attributes: Bool32
     var per_view_attributes_position_x_only: Bool32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.MULTIVIEW_PER_VIEW_ATTRIBUTES_INFO,
@@ -32610,11 +32610,11 @@ struct PhysicalDeviceImageViewMinLodFeaturesEXT(Copyable, Equatable):
 
 struct ImageViewMinLodCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var min_lod: Float32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMAGE_VIEW_MIN_LOD_CREATE_INFO,
@@ -32730,11 +32730,11 @@ struct PhysicalDevicePipelineBinaryFeaturesKHR(Copyable, Equatable):
 
 struct DevicePipelineBinaryInternalCacheControlKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var disable_internal_cache: Bool32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DEVICE_PIPELINE_BINARY_INTERNAL_CACHE_CONTROL,
@@ -32819,11 +32819,11 @@ struct PhysicalDeviceGraphicsPipelineLibraryPropertiesEXT(Copyable, Equatable):
 
 struct GraphicsPipelineLibraryCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: GraphicsPipelineLibraryFlagsEXT
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.GRAPHICS_PIPELINE_LIBRARY_CREATE_INFO,
@@ -32861,12 +32861,12 @@ struct PhysicalDeviceDescriptorSetHostMappingFeaturesVALVE(Copyable, Equatable):
 
 struct DescriptorSetBindingReferenceVALVE(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var descriptor_set_layout: DescriptorSetLayout
     var binding: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DESCRIPTOR_SET_BINDING_REFERENCE,
@@ -33001,13 +33001,13 @@ struct PhysicalDeviceShaderModuleIdentifierPropertiesEXT(Copyable, Equatable):
 
 struct PipelineShaderStageModuleIdentifierCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var identifier_size: UInt32
-    var p_identifier: Ptr[UInt8, ImmUntrackedOrigin]
+    var p_identifier: Ptr[UInt8, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_identifier_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_identifier_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_SHADER_STAGE_MODULE_IDENTIFIER_CREATE_INFO,
@@ -33056,7 +33056,7 @@ struct ShaderModuleIdentifierEXT(Copyable, Equatable):
 
 struct ImageCompressionControlEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: ImageCompressionFlagsEXT
     var compression_control_plane_count: UInt32
     var p_fixed_rate_flags: Ptr[
@@ -33064,7 +33064,7 @@ struct ImageCompressionControlEXT(Copyable, Equatable):
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         p_fixed_rate_flags_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -33204,11 +33204,11 @@ struct SubresourceLayout2(Copyable, Equatable):
 
 struct RenderPassCreationControlEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var disallow_merging: Bool32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.RENDER_PASS_CREATION_CONTROL,
@@ -33233,13 +33233,13 @@ struct RenderPassCreationFeedbackInfoEXT(Copyable, Equatable):
 
 struct RenderPassCreationFeedbackCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var p_render_pass_feedback: Ptr[
         RenderPassCreationFeedbackInfoEXT, MutUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         p_render_pass_feedback_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -33289,13 +33289,13 @@ struct RenderPassSubpassFeedbackInfoEXT(Copyable, Equatable):
 
 struct RenderPassSubpassFeedbackCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var p_subpass_feedback: Ptr[
         RenderPassSubpassFeedbackInfoEXT, MutUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         p_subpass_feedback_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -33338,15 +33338,15 @@ struct PhysicalDeviceSubpassMergeFeedbackFeaturesEXT(Copyable, Equatable):
 
 struct MicromapBuildInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var type: MicromapTypeEXT
     var flags: BuildMicromapFlagsEXT
     var mode: BuildMicromapModeEXT
     var dst_micromap: MicromapEXT
     var usage_counts_count: UInt32
-    var p_usage_counts: Optional[Ptr[MicromapUsageEXT, ImmUntrackedOrigin]]
+    var p_usage_counts: Optional[Ptr[MicromapUsageEXT, ImmUnsafeUntrackedOrigin]]
     var pp_usage_counts: Optional[
-        Ptr[Ptr[MicromapUsageEXT, ImmUntrackedOrigin], ImmUntrackedOrigin]
+        Ptr[Ptr[MicromapUsageEXT, ImmUnsafeUntrackedOrigin], ImmUnsafeUntrackedOrigin]
     ]
     var data: DeviceOrHostAddressConstKHR
     var scratch_data: DeviceOrHostAddressKHR
@@ -33354,10 +33354,10 @@ struct MicromapBuildInfoEXT(Copyable, Equatable):
     var triangle_array_stride: DeviceSize
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_usage_counts_origin: ImmOrigin = ImmUntrackedOrigin,
-        pp_usage_counts_origin: ImmOrigin = ImmUntrackedOrigin,
-        pp_usage_counts_origin_2: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_usage_counts_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        pp_usage_counts_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        pp_usage_counts_origin_2: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.MICROMAP_BUILD_INFO,
@@ -33417,7 +33417,7 @@ struct MicromapBuildInfoEXT(Copyable, Equatable):
 
 struct MicromapCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var create_flags: MicromapCreateFlagsEXT
     var buffer: Buffer
     var offset: DeviceSize
@@ -33426,7 +33426,7 @@ struct MicromapCreateInfoEXT(Copyable, Equatable):
     var device_address: DeviceAddress
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.MICROMAP_CREATE_INFO,
@@ -33454,12 +33454,12 @@ struct MicromapCreateInfoEXT(Copyable, Equatable):
 
 struct MicromapVersionInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
-    var p_version_data: Ptr[UInt8, ImmUntrackedOrigin]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
+    var p_version_data: Ptr[UInt8, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_version_data_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_version_data_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.MICROMAP_VERSION_INFO,
@@ -33479,13 +33479,13 @@ struct MicromapVersionInfoEXT(Copyable, Equatable):
 
 struct CopyMicromapInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src: MicromapEXT
     var dst: MicromapEXT
     var mode: CopyMicromapModeEXT
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.COPY_MICROMAP_INFO,
@@ -33505,13 +33505,13 @@ struct CopyMicromapInfoEXT(Copyable, Equatable):
 
 struct CopyMicromapToMemoryInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src: MicromapEXT
     var dst: DeviceOrHostAddressKHR
     var mode: CopyMicromapModeEXT
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.COPY_MICROMAP_TO_MEMORY_INFO,
@@ -33531,13 +33531,13 @@ struct CopyMicromapToMemoryInfoEXT(Copyable, Equatable):
 
 struct CopyMemoryToMicromapInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src: DeviceOrHostAddressConstKHR
     var dst: MicromapEXT
     var mode: CopyMicromapModeEXT
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.COPY_MEMORY_TO_MICROMAP_INFO,
@@ -33559,13 +33559,13 @@ struct CopyMemoryToMicromapInfoEXT(Copyable, Equatable):
 
 struct MicromapBuildSizesInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var micromap_size: DeviceSize
     var build_scratch_size: DeviceSize
     var discardable: Bool32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.MICROMAP_BUILD_SIZES_INFO,
@@ -33676,17 +33676,17 @@ struct AccelerationStructureTrianglesOpacityMicromapEXT(Copyable, Equatable):
     var index_stride: DeviceSize
     var base_triangle: UInt32
     var usage_counts_count: UInt32
-    var p_usage_counts: Optional[Ptr[MicromapUsageEXT, ImmUntrackedOrigin]]
+    var p_usage_counts: Optional[Ptr[MicromapUsageEXT, ImmUnsafeUntrackedOrigin]]
     var pp_usage_counts: Optional[
-        Ptr[Ptr[MicromapUsageEXT, ImmUntrackedOrigin], ImmUntrackedOrigin]
+        Ptr[Ptr[MicromapUsageEXT, ImmUnsafeUntrackedOrigin], ImmUnsafeUntrackedOrigin]
     ]
     var micromap: MicromapEXT
 
     def __init__[
         p_next_origin: MutOrigin = MutUnsafeUntrackedOrigin,
-        p_usage_counts_origin: ImmOrigin = ImmUntrackedOrigin,
-        pp_usage_counts_origin: ImmOrigin = ImmUntrackedOrigin,
-        pp_usage_counts_origin_2: ImmOrigin = ImmUntrackedOrigin,
+        p_usage_counts_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        pp_usage_counts_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        pp_usage_counts_origin_2: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.ACCELERATION_STRUCTURE_TRIANGLES_OPACITY_MICROMAP,
@@ -33796,17 +33796,17 @@ struct AccelerationStructureTrianglesDisplacementMicromapNV(
     var index_stride: DeviceSize
     var base_triangle: UInt32
     var usage_counts_count: UInt32
-    var p_usage_counts: Optional[Ptr[MicromapUsageEXT, ImmUntrackedOrigin]]
+    var p_usage_counts: Optional[Ptr[MicromapUsageEXT, ImmUnsafeUntrackedOrigin]]
     var pp_usage_counts: Optional[
-        Ptr[Ptr[MicromapUsageEXT, ImmUntrackedOrigin], ImmUntrackedOrigin]
+        Ptr[Ptr[MicromapUsageEXT, ImmUnsafeUntrackedOrigin], ImmUnsafeUntrackedOrigin]
     ]
     var micromap: MicromapEXT
 
     def __init__[
         p_next_origin: MutOrigin = MutUnsafeUntrackedOrigin,
-        p_usage_counts_origin: ImmOrigin = ImmUntrackedOrigin,
-        pp_usage_counts_origin: ImmOrigin = ImmUntrackedOrigin,
-        pp_usage_counts_origin_2: ImmOrigin = ImmUntrackedOrigin,
+        p_usage_counts_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        pp_usage_counts_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        pp_usage_counts_origin_2: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.ACCELERATION_STRUCTURE_TRIANGLES_DISPLACEMENT_MICROMAP,
@@ -33958,11 +33958,11 @@ struct PhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD(
 
 struct ExternalMemoryAcquireUnmodifiedEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var acquire_unmodified_memory: Bool32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.EXTERNAL_MEMORY_ACQUIRE_UNMODIFIED,
@@ -33978,11 +33978,11 @@ struct ExternalMemoryAcquireUnmodifiedEXT(Copyable, Equatable):
 
 struct ExportMetalObjectCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var export_object_type: ExportMetalObjectTypeFlagBitsEXT
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.EXPORT_METAL_OBJECT_CREATE_INFO,
@@ -34000,10 +34000,10 @@ struct ExportMetalObjectCreateInfoEXT(Copyable, Equatable):
 
 struct ExportMetalObjectsInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.EXPORT_METAL_OBJECTS_INFO,
@@ -34017,11 +34017,11 @@ struct ExportMetalObjectsInfoEXT(Copyable, Equatable):
 
 struct ExportMetalDeviceInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var mtl_device: MTLDevice_id
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.EXPORT_METAL_DEVICE_INFO,
@@ -34037,12 +34037,12 @@ struct ExportMetalDeviceInfoEXT(Copyable, Equatable):
 
 struct ExportMetalCommandQueueInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var queue: Queue
     var mtl_command_queue: MTLCommandQueue_id
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.EXPORT_METAL_COMMAND_QUEUE_INFO,
@@ -34060,12 +34060,12 @@ struct ExportMetalCommandQueueInfoEXT(Copyable, Equatable):
 
 struct ExportMetalBufferInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var memory: DeviceMemory
     var mtl_buffer: MTLBuffer_id
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.EXPORT_METAL_BUFFER_INFO,
@@ -34083,11 +34083,11 @@ struct ExportMetalBufferInfoEXT(Copyable, Equatable):
 
 struct ImportMetalBufferInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var mtl_buffer: MTLBuffer_id
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMPORT_METAL_BUFFER_INFO,
@@ -34103,7 +34103,7 @@ struct ImportMetalBufferInfoEXT(Copyable, Equatable):
 
 struct ExportMetalTextureInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var image: Image
     var image_view: ImageView
     var buffer_view: BufferView
@@ -34111,7 +34111,7 @@ struct ExportMetalTextureInfoEXT(Copyable, Equatable):
     var mtl_texture: MTLTexture_id
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.EXPORT_METAL_TEXTURE_INFO,
@@ -34135,12 +34135,12 @@ struct ExportMetalTextureInfoEXT(Copyable, Equatable):
 
 struct ImportMetalTextureInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var plane: ImageAspectFlagBits
     var mtl_texture: MTLTexture_id
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMPORT_METAL_TEXTURE_INFO,
@@ -34158,12 +34158,12 @@ struct ImportMetalTextureInfoEXT(Copyable, Equatable):
 
 struct ExportMetalIOSurfaceInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var image: Image
     var io_surface: IOSurfaceRef
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.EXPORT_METAL_IO_SURFACE_INFO,
@@ -34181,11 +34181,11 @@ struct ExportMetalIOSurfaceInfoEXT(Copyable, Equatable):
 
 struct ImportMetalIOSurfaceInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var io_surface: IOSurfaceRef
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMPORT_METAL_IO_SURFACE_INFO,
@@ -34201,13 +34201,13 @@ struct ImportMetalIOSurfaceInfoEXT(Copyable, Equatable):
 
 struct ExportMetalSharedEventInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var semaphore: Semaphore
     var event: Event
     var mtl_shared_event: MTLSharedEvent_id
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.EXPORT_METAL_SHARED_EVENT_INFO,
@@ -34227,11 +34227,11 @@ struct ExportMetalSharedEventInfoEXT(Copyable, Equatable):
 
 struct ImportMetalSharedEventInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var mtl_shared_event: MTLSharedEvent_id
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMPORT_METAL_SHARED_EVENT_INFO,
@@ -34287,14 +34287,14 @@ struct PhysicalDevicePipelineRobustnessFeatures(Copyable, Equatable):
 
 struct PipelineRobustnessCreateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var storage_buffers: PipelineRobustnessBufferBehavior
     var uniform_buffers: PipelineRobustnessBufferBehavior
     var vertex_inputs: PipelineRobustnessBufferBehavior
     var images: PipelineRobustnessImageBehavior
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_ROBUSTNESS_CREATE_INFO,
@@ -34365,13 +34365,13 @@ struct PhysicalDevicePipelineRobustnessProperties(Copyable, Equatable):
 
 struct ImageViewSampleWeightCreateInfoQCOM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var filter_center: Offset2D
     var filter_size: Extent2D
     var num_phases: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMAGE_VIEW_SAMPLE_WEIGHT_CREATE_INFO,
@@ -34492,11 +34492,11 @@ struct TilePropertiesQCOM(Copyable, Equatable):
 
 struct TileMemoryBindInfoQCOM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var memory: DeviceMemory
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.TILE_MEMORY_BIND_INFO,
@@ -34532,12 +34532,12 @@ struct PhysicalDeviceAmigoProfilingFeaturesSEC(Copyable, Equatable):
 
 struct AmigoProfilingSubmitInfoSEC(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var first_draw_timestamp: UInt64
     var swap_buffer_timestamp: UInt64
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.AMIGO_PROFILING_SUBMIT_INFO,
@@ -34577,11 +34577,11 @@ struct PhysicalDeviceAttachmentFeedbackLoopLayoutFeaturesEXT(
 
 struct AttachmentFeedbackLoopInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var feedback_loop_enable: Bool32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.ATTACHMENT_FEEDBACK_LOOP_INFO,
@@ -34617,11 +34617,11 @@ struct PhysicalDeviceAddressBindingReportFeaturesEXT(Copyable, Equatable):
 
 struct RenderingAttachmentFlagsInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: RenderingAttachmentFlagsKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.RENDERING_ATTACHMENT_FLAGS_INFO,
@@ -34639,13 +34639,13 @@ struct RenderingAttachmentFlagsInfoKHR(Copyable, Equatable):
 
 struct ResolveImageModeInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: ResolveImageFlagsKHR
     var resolve_mode: ResolveModeFlagBits
     var stencil_resolve_mode: ResolveModeFlagBits
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.RESOLVE_IMAGE_MODE_INFO,
@@ -34774,11 +34774,11 @@ struct PhysicalDeviceOpticalFlowPropertiesNV(Copyable, Equatable):
 
 struct OpticalFlowImageFormatInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var usage: OpticalFlowUsageFlagsNV
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.OPTICAL_FLOW_IMAGE_FORMAT_INFO,
@@ -34869,11 +34869,11 @@ struct OpticalFlowSessionCreatePrivateDataInfoNV(Copyable, Equatable):
     var p_next: Optional[Ptr[NoneType, MutUnsafeUntrackedOrigin]]
     var id: UInt32
     var size: UInt32
-    var p_private_data: Ptr[NoneType, ImmUntrackedOrigin]
+    var p_private_data: Ptr[NoneType, ImmUnsafeUntrackedOrigin]
 
     def __init__[
         p_next_origin: MutOrigin = MutUnsafeUntrackedOrigin,
-        p_private_data_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_private_data_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.OPTICAL_FLOW_SESSION_CREATE_PRIVATE_DATA_INFO,
@@ -34900,11 +34900,11 @@ struct OpticalFlowExecuteInfoNV(Copyable, Equatable):
     var p_next: Optional[Ptr[NoneType, MutUnsafeUntrackedOrigin]]
     var flags: OpticalFlowExecuteFlagsNV
     var region_count: UInt32
-    var p_regions: Ptr[Rect2D, ImmUntrackedOrigin]
+    var p_regions: Ptr[Rect2D, ImmUnsafeUntrackedOrigin]
 
     def __init__[
         p_next_origin: MutOrigin = MutUnsafeUntrackedOrigin,
-        p_regions_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_regions_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.OPTICAL_FLOW_EXECUTE_INFO,
@@ -35145,13 +35145,13 @@ struct PhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT(
 
 struct DepthBiasInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var depth_bias_constant_factor: Float32
     var depth_bias_clamp: Float32
     var depth_bias_slope_factor: Float32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DEPTH_BIAS_INFO,
@@ -35171,12 +35171,12 @@ struct DepthBiasInfoEXT(Copyable, Equatable):
 
 struct DepthBiasRepresentationInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var depth_bias_representation: DepthBiasRepresentationEXT
     var depth_bias_exact: Bool32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DEPTH_BIAS_REPRESENTATION_INFO,
@@ -35239,14 +35239,14 @@ struct DecompressMemoryRegionEXT(Copyable, Equatable):
 
 struct DecompressMemoryInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var decompression_method: MemoryDecompressionMethodFlagsEXT
     var region_count: UInt32
-    var p_regions: Ptr[DecompressMemoryRegionEXT, ImmUntrackedOrigin]
+    var p_regions: Ptr[DecompressMemoryRegionEXT, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_regions_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_regions_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DECOMPRESS_MEMORY_INFO,
@@ -35318,22 +35318,22 @@ struct PhysicalDeviceShaderCoreBuiltinsFeaturesARM(Copyable, Equatable):
 
 struct FrameBoundaryEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: FrameBoundaryFlagsEXT
     var frame_id: UInt64
     var image_count: UInt32
-    var p_images: Optional[Ptr[Image, ImmUntrackedOrigin]]
+    var p_images: Optional[Ptr[Image, ImmUnsafeUntrackedOrigin]]
     var buffer_count: UInt32
-    var p_buffers: Optional[Ptr[Buffer, ImmUntrackedOrigin]]
+    var p_buffers: Optional[Ptr[Buffer, ImmUnsafeUntrackedOrigin]]
     var tag_name: UInt64
     var tag_size: UInt
-    var p_tag: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_tag: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_images_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_buffers_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_tag_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_images_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_buffers_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_tag_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.FRAME_BOUNDARY,
@@ -35547,13 +35547,13 @@ struct PhysicalDeviceSwapchainMaintenance1FeaturesKHR(Copyable, Equatable):
 
 struct SwapchainPresentFenceInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var swapchain_count: UInt32
-    var p_fences: Ptr[Fence, ImmUntrackedOrigin]
+    var p_fences: Ptr[Fence, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_fences_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_fences_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.SWAPCHAIN_PRESENT_FENCE_INFO,
@@ -35575,13 +35575,13 @@ struct SwapchainPresentFenceInfoKHR(Copyable, Equatable):
 
 struct SwapchainPresentModesCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var present_mode_count: UInt32
-    var p_present_modes: Ptr[PresentModeKHR, ImmUntrackedOrigin]
+    var p_present_modes: Ptr[PresentModeKHR, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_present_modes_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_present_modes_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.SWAPCHAIN_PRESENT_MODES_CREATE_INFO,
@@ -35603,13 +35603,13 @@ struct SwapchainPresentModesCreateInfoKHR(Copyable, Equatable):
 
 struct SwapchainPresentModeInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var swapchain_count: UInt32
-    var p_present_modes: Ptr[PresentModeKHR, ImmUntrackedOrigin]
+    var p_present_modes: Ptr[PresentModeKHR, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_present_modes_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_present_modes_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.SWAPCHAIN_PRESENT_MODE_INFO,
@@ -35631,13 +35631,13 @@ struct SwapchainPresentModeInfoKHR(Copyable, Equatable):
 
 struct SwapchainPresentScalingCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var scaling_behavior: PresentScalingFlagsKHR
     var present_gravity_x: PresentGravityFlagsKHR
     var present_gravity_y: PresentGravityFlagsKHR
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SWAPCHAIN_PRESENT_SCALING_CREATE_INFO,
@@ -35663,14 +35663,14 @@ struct SwapchainPresentScalingCreateInfoKHR(Copyable, Equatable):
 
 struct ReleaseSwapchainImagesInfoKHR(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var swapchain: SwapchainKHR
     var image_index_count: UInt32
-    var p_image_indices: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_image_indices: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_image_indices_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_image_indices_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.RELEASE_SWAPCHAIN_IMAGES_INFO,
@@ -35913,14 +35913,14 @@ struct DirectDriverLoadingInfoLUNARG(Copyable, Equatable):
 
 struct DirectDriverLoadingListLUNARG(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var mode: DirectDriverLoadingModeLUNARG
     var driver_count: UInt32
-    var p_drivers: Ptr[DirectDriverLoadingInfoLUNARG, ImmUntrackedOrigin]
+    var p_drivers: Ptr[DirectDriverLoadingInfoLUNARG, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_drivers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_drivers_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DIRECT_DRIVER_LOADING_LIST,
@@ -35986,14 +35986,14 @@ struct PhysicalDeviceRayTracingPositionFetchFeaturesKHR(Copyable, Equatable):
 
 struct DeviceImageSubresourceInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
-    var p_create_info: Ptr[ImageCreateInfo, ImmUntrackedOrigin]
-    var p_subresource: Ptr[ImageSubresource2, ImmUntrackedOrigin]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
+    var p_create_info: Ptr[ImageCreateInfo, ImmUnsafeUntrackedOrigin]
+    var p_subresource: Ptr[ImageSubresource2, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_create_info_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_subresource_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_create_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_subresource_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DEVICE_IMAGE_SUBRESOURCE_INFO,
@@ -36067,13 +36067,13 @@ struct PhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM(
 
 struct MultiviewPerViewRenderAreasRenderPassBeginInfoQCOM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var per_view_render_area_count: UInt32
-    var p_per_view_render_areas: Ptr[Rect2D, ImmUntrackedOrigin]
+    var p_per_view_render_areas: Ptr[Rect2D, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_per_view_render_areas_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_per_view_render_areas_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.MULTIVIEW_PER_VIEW_RENDER_AREAS_RENDER_PASS_BEGIN_INFO,
@@ -36095,11 +36095,11 @@ struct MultiviewPerViewRenderAreasRenderPassBeginInfoQCOM(Copyable, Equatable):
 
 struct QueryLowLatencySupportNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var p_queried_low_latency_data: Ptr[NoneType, MutUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         p_queried_low_latency_data_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -36120,14 +36120,14 @@ struct QueryLowLatencySupportNV(Copyable, Equatable):
 
 struct MemoryMapInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: MemoryMapFlags
     var memory: DeviceMemory
     var offset: DeviceSize
     var size: DeviceSize
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.MEMORY_MAP_INFO,
@@ -36149,12 +36149,12 @@ struct MemoryMapInfo(Copyable, Equatable):
 
 struct MemoryUnmapInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: MemoryUnmapFlags
     var memory: DeviceMemory
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.MEMORY_UNMAP_INFO,
@@ -36217,31 +36217,31 @@ struct PhysicalDeviceShaderObjectPropertiesEXT(Copyable, Equatable):
 
 struct ShaderCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: ShaderCreateFlagsEXT
     var stage: ShaderStageFlagBits
     var next_stage: ShaderStageFlags
     var code_type: ShaderCodeTypeEXT
     var code_size: UInt
-    var p_code: Ptr[NoneType, ImmUntrackedOrigin]
-    var p_name: CStringSpan[ImmUntrackedOrigin]
+    var p_code: Ptr[NoneType, ImmUnsafeUntrackedOrigin]
+    var p_name: CStringSpan[ImmUnsafeUntrackedOrigin]
     var set_layout_count: UInt32
-    var p_set_layouts: Optional[Ptr[DescriptorSetLayout, ImmUntrackedOrigin]]
+    var p_set_layouts: Optional[Ptr[DescriptorSetLayout, ImmUnsafeUntrackedOrigin]]
     var push_constant_range_count: UInt32
     var p_push_constant_ranges: Optional[
-        Ptr[PushConstantRange, ImmUntrackedOrigin]
+        Ptr[PushConstantRange, ImmUnsafeUntrackedOrigin]
     ]
     var p_specialization_info: Optional[
-        Ptr[SpecializationInfo, ImmUntrackedOrigin]
+        Ptr[SpecializationInfo, ImmUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_code_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_name_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_set_layouts_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_push_constant_ranges_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_specialization_info_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_code_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_name_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_set_layouts_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_push_constant_ranges_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_specialization_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.SHADER_CREATE_INFO,
@@ -36371,11 +36371,11 @@ struct PhysicalDeviceShaderTileImagePropertiesEXT(Copyable, Equatable):
 
 struct ImportScreenBufferInfoQNX(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var buffer: screen_buffer_t
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMPORT_SCREEN_BUFFER_INFO,
@@ -36674,23 +36674,23 @@ struct PhysicalDeviceShaderEnqueueFeaturesAMDX(Copyable, Equatable):
 
 struct ExecutionGraphPipelineCreateInfoAMDX(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PipelineCreateFlags
     var stage_count: UInt32
     var p_stages: Optional[
-        Ptr[PipelineShaderStageCreateInfo, ImmUntrackedOrigin]
+        Ptr[PipelineShaderStageCreateInfo, ImmUnsafeUntrackedOrigin]
     ]
     var p_library_info: Optional[
-        Ptr[PipelineLibraryCreateInfoKHR, ImmUntrackedOrigin]
+        Ptr[PipelineLibraryCreateInfoKHR, ImmUnsafeUntrackedOrigin]
     ]
     var layout: PipelineLayout
     var base_pipeline_handle: Pipeline
     var base_pipeline_index: Int32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_stages_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_library_info_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_stages_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_library_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.EXECUTION_GRAPH_PIPELINE_CREATE_INFO,
@@ -36730,13 +36730,13 @@ struct ExecutionGraphPipelineCreateInfoAMDX(Copyable, Equatable):
 
 struct PipelineShaderStageNodeCreateInfoAMDX(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
-    var p_name: CStringSpan[ImmUntrackedOrigin]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
+    var p_name: CStringSpan[ImmUnsafeUntrackedOrigin]
     var index: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_name_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_name_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_SHADER_STAGE_NODE_CREATE_INFO,
@@ -36841,16 +36841,16 @@ struct PhysicalDeviceAntiLagFeaturesAMD(Copyable, Equatable):
 
 struct AntiLagDataAMD(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var mode: AntiLagModeAMD
     var max_fps: UInt32
     var p_presentation_info: Optional[
-        Ptr[AntiLagPresentationInfoAMD, ImmUntrackedOrigin]
+        Ptr[AntiLagPresentationInfoAMD, ImmUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_presentation_info_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_presentation_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.ANTI_LAG_DATA,
@@ -36901,11 +36901,11 @@ struct AntiLagPresentationInfoAMD(Copyable, Equatable):
 
 struct BindMemoryStatus(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var p_result: Ptr[Result, MutUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         p_result_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -36969,11 +36969,11 @@ struct PhysicalDeviceTileMemoryHeapPropertiesQCOM(Copyable, Equatable):
 
 struct TileMemorySizeInfoQCOM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var size: DeviceSize
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.TILE_MEMORY_SIZE_INFO,
@@ -37012,19 +37012,19 @@ struct TileMemoryRequirementsQCOM(Copyable, Equatable):
 
 struct BindDescriptorSetsInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var stage_flags: ShaderStageFlags
     var layout: PipelineLayout
     var first_set: UInt32
     var descriptor_set_count: UInt32
-    var p_descriptor_sets: Ptr[DescriptorSet, ImmUntrackedOrigin]
+    var p_descriptor_sets: Ptr[DescriptorSet, ImmUnsafeUntrackedOrigin]
     var dynamic_offset_count: UInt32
-    var p_dynamic_offsets: Optional[Ptr[UInt32, ImmUntrackedOrigin]]
+    var p_dynamic_offsets: Optional[Ptr[UInt32, ImmUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_descriptor_sets_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_dynamic_offsets_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_descriptor_sets_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_dynamic_offsets_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.BIND_DESCRIPTOR_SETS_INFO,
@@ -37060,16 +37060,16 @@ struct BindDescriptorSetsInfo(Copyable, Equatable):
 
 struct PushConstantsInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var layout: PipelineLayout
     var stage_flags: ShaderStageFlags
     var offset: UInt32
     var size: UInt32
-    var p_values: Ptr[NoneType, ImmUntrackedOrigin]
+    var p_values: Ptr[NoneType, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_values_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_values_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PUSH_CONSTANTS_INFO,
@@ -37097,16 +37097,16 @@ struct PushConstantsInfo(Copyable, Equatable):
 
 struct PushDescriptorSetInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var stage_flags: ShaderStageFlags
     var layout: PipelineLayout
     var set: UInt32
     var descriptor_write_count: UInt32
-    var p_descriptor_writes: Ptr[WriteDescriptorSet, ImmUntrackedOrigin]
+    var p_descriptor_writes: Ptr[WriteDescriptorSet, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_descriptor_writes_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_descriptor_writes_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PUSH_DESCRIPTOR_SET_INFO,
@@ -37134,15 +37134,15 @@ struct PushDescriptorSetInfo(Copyable, Equatable):
 
 struct PushDescriptorSetWithTemplateInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var descriptor_update_template: DescriptorUpdateTemplate
     var layout: PipelineLayout
     var set: UInt32
-    var p_data: Ptr[NoneType, ImmUntrackedOrigin]
+    var p_data: Ptr[NoneType, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_data_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_data_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PUSH_DESCRIPTOR_SET_WITH_TEMPLATE_INFO,
@@ -37168,18 +37168,18 @@ struct PushDescriptorSetWithTemplateInfo(Copyable, Equatable):
 
 struct SetDescriptorBufferOffsetsInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var stage_flags: ShaderStageFlags
     var layout: PipelineLayout
     var first_set: UInt32
     var set_count: UInt32
-    var p_buffer_indices: Ptr[UInt32, ImmUntrackedOrigin]
-    var p_offsets: Ptr[DeviceSize, ImmUntrackedOrigin]
+    var p_buffer_indices: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
+    var p_offsets: Ptr[DeviceSize, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_buffer_indices_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_offsets_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_buffer_indices_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_offsets_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.SET_DESCRIPTOR_BUFFER_OFFSETS_INFO,
@@ -37213,13 +37213,13 @@ struct SetDescriptorBufferOffsetsInfoEXT(Copyable, Equatable):
 
 struct BindDescriptorBufferEmbeddedSamplersInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var stage_flags: ShaderStageFlags
     var layout: PipelineLayout
     var set: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.BIND_DESCRIPTOR_BUFFER_EMBEDDED_SAMPLERS_INFO,
@@ -37322,11 +37322,11 @@ struct PhysicalDeviceCubicWeightsFeaturesQCOM(Copyable, Equatable):
 
 struct SamplerCubicWeightsCreateInfoQCOM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var cubic_weights: CubicFilterWeightsQCOM
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SAMPLER_CUBIC_WEIGHTS_CREATE_INFO,
@@ -37344,11 +37344,11 @@ struct SamplerCubicWeightsCreateInfoQCOM(Copyable, Equatable):
 
 struct BlitImageCubicWeightsInfoQCOM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var cubic_weights: CubicFilterWeightsQCOM
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.BLIT_IMAGE_CUBIC_WEIGHTS_INFO,
@@ -37406,12 +37406,12 @@ struct PhysicalDeviceImageProcessing2PropertiesQCOM(Copyable, Equatable):
 
 struct SamplerBlockMatchWindowCreateInfoQCOM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var window_extent: Extent2D
     var window_compare_mode: BlockMatchWindowCompareModeQCOM
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SAMPLER_BLOCK_MATCH_WINDOW_CREATE_INFO,
@@ -37578,13 +37578,13 @@ struct AndroidHardwareBufferFormatResolvePropertiesANDROID(Copyable, Equatable):
 
 struct LatencySleepModeInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var low_latency_mode: Bool32
     var low_latency_boost: Bool32
     var minimum_interval_us: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.LATENCY_SLEEP_MODE_INFO,
@@ -37604,12 +37604,12 @@ struct LatencySleepModeInfoNV(Copyable, Equatable):
 
 struct LatencySleepInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var signal_semaphore: Semaphore
     var value: UInt64
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.LATENCY_SLEEP_INFO,
@@ -37627,12 +37627,12 @@ struct LatencySleepInfoNV(Copyable, Equatable):
 
 struct SetLatencyMarkerInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var present_id: UInt64
     var marker: LatencyMarkerNV
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SET_LATENCY_MARKER_INFO,
@@ -37650,14 +37650,14 @@ struct SetLatencyMarkerInfoNV(Copyable, Equatable):
 
 struct GetLatencyMarkerInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var timing_count: UInt32
     var p_timings: Optional[
         Ptr[LatencyTimingsFrameReportNV, MutUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         p_timings_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -37741,11 +37741,11 @@ struct LatencyTimingsFrameReportNV(Copyable, Equatable):
 
 struct OutOfBandQueueTypeInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var queue_type: OutOfBandQueueTypeNV
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.OUT_OF_BAND_QUEUE_TYPE_INFO,
@@ -37761,11 +37761,11 @@ struct OutOfBandQueueTypeInfoNV(Copyable, Equatable):
 
 struct LatencySubmissionPresentIdNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var present_id: UInt64
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.LATENCY_SUBMISSION_PRESENT_ID,
@@ -37781,11 +37781,11 @@ struct LatencySubmissionPresentIdNV(Copyable, Equatable):
 
 struct SwapchainLatencyCreateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var latency_mode_enable: Bool32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SWAPCHAIN_LATENCY_CREATE_INFO,
@@ -37801,12 +37801,12 @@ struct SwapchainLatencyCreateInfoNV(Copyable, Equatable):
 
 struct LatencySurfaceCapabilitiesNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var present_mode_count: UInt32
     var p_present_modes: Optional[Ptr[PresentModeKHR, MutUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         p_present_modes_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -37999,11 +37999,11 @@ struct PhysicalDeviceRenderPassStripedPropertiesARM(Copyable, Equatable):
 
 struct RenderPassStripeInfoARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var stripe_area: Rect2D
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.RENDER_PASS_STRIPE_INFO,
@@ -38019,13 +38019,13 @@ struct RenderPassStripeInfoARM(Copyable, Equatable):
 
 struct RenderPassStripeBeginInfoARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var stripe_info_count: UInt32
-    var p_stripe_infos: Ptr[RenderPassStripeInfoARM, ImmUntrackedOrigin]
+    var p_stripe_infos: Ptr[RenderPassStripeInfoARM, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_stripe_infos_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_stripe_infos_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.RENDER_PASS_STRIPE_BEGIN_INFO,
@@ -38047,13 +38047,13 @@ struct RenderPassStripeBeginInfoARM(Copyable, Equatable):
 
 struct RenderPassStripeSubmitInfoARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var stripe_semaphore_info_count: UInt32
-    var p_stripe_semaphore_infos: Ptr[SemaphoreSubmitInfo, ImmUntrackedOrigin]
+    var p_stripe_semaphore_infos: Ptr[SemaphoreSubmitInfo, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_stripe_semaphore_infos_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_stripe_semaphore_infos_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.RENDER_PASS_STRIPE_SUBMIT_INFO,
@@ -38200,13 +38200,13 @@ struct PhysicalDeviceDynamicRenderingLocalReadFeatures(Copyable, Equatable):
 
 struct RenderingAttachmentLocationInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var color_attachment_count: UInt32
-    var p_color_attachment_locations: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_color_attachment_locations: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_color_attachment_locations_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_color_attachment_locations_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.RENDERING_ATTACHMENT_LOCATION_INFO,
@@ -38228,23 +38228,23 @@ struct RenderingAttachmentLocationInfo(Copyable, Equatable):
 
 struct RenderingInputAttachmentIndexInfo(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var color_attachment_count: UInt32
     var p_color_attachment_input_indices: Optional[
-        Ptr[UInt32, ImmUntrackedOrigin]
+        Ptr[UInt32, ImmUnsafeUntrackedOrigin]
     ]
     var p_depth_input_attachment_index: Optional[
-        Ptr[UInt32, ImmUntrackedOrigin]
+        Ptr[UInt32, ImmUnsafeUntrackedOrigin]
     ]
     var p_stencil_input_attachment_index: Optional[
-        Ptr[UInt32, ImmUntrackedOrigin]
+        Ptr[UInt32, ImmUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_color_attachment_input_indices_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_depth_input_attachment_index_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_stencil_input_attachment_index_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_color_attachment_input_indices_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_depth_input_attachment_index_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_stencil_input_attachment_index_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.RENDERING_INPUT_ATTACHMENT_INDEX_INFO,
@@ -38370,11 +38370,11 @@ struct PhysicalDeviceMapMemoryPlacedPropertiesEXT(Copyable, Equatable):
 
 struct MemoryMapPlacedInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var p_placed_address: Ptr[NoneType, MutUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         p_placed_address_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -38503,11 +38503,11 @@ struct PhysicalDeviceImageAlignmentControlPropertiesMESA(Copyable, Equatable):
 
 struct ImageAlignmentControlCreateInfoMESA(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var maximum_requested_alignment: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.IMAGE_ALIGNMENT_CONTROL_CREATE_INFO,
@@ -38769,7 +38769,7 @@ struct AccelerationStructureDenseGeometryFormatTrianglesDataAMDX(
     Copyable, Equatable
 ):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var compressed_data: DeviceOrHostAddressConstKHR
     var data_size: DeviceSize
     var num_triangles: UInt32
@@ -38779,7 +38779,7 @@ struct AccelerationStructureDenseGeometryFormatTrianglesDataAMDX(
     var format: CompressedTriangleFormatAMDX
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.ACCELERATION_STRUCTURE_DENSE_GEOMETRY_FORMAT_TRIANGLES_DATA,
@@ -38932,7 +38932,7 @@ struct PhysicalDeviceCooperativeVectorPropertiesNV(Copyable, Equatable):
 
 struct ConvertCooperativeVectorMatrixInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src_size: UInt
     var src_data: DeviceOrHostAddressConstKHR
     var p_dst_size: Ptr[UInt, MutUnsafeUntrackedOrigin]
@@ -38947,7 +38947,7 @@ struct ConvertCooperativeVectorMatrixInfoNV(Copyable, Equatable):
     var dst_stride: UInt
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         p_dst_size_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -39084,12 +39084,12 @@ struct PhysicalDeviceTileShadingPropertiesQCOM(Copyable, Equatable):
 
 struct RenderPassTileShadingCreateInfoQCOM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: TileShadingRenderPassFlagsQCOM
     var tile_apron_size: Extent2D
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.RENDER_PASS_TILE_SHADING_CREATE_INFO,
@@ -39109,10 +39109,10 @@ struct RenderPassTileShadingCreateInfoQCOM(Copyable, Equatable):
 
 struct PerTileBeginInfoQCOM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PER_TILE_BEGIN_INFO,
@@ -39126,10 +39126,10 @@ struct PerTileBeginInfoQCOM(Copyable, Equatable):
 
 struct PerTileEndInfoQCOM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PER_TILE_END_INFO,
@@ -39143,10 +39143,10 @@ struct PerTileEndInfoQCOM(Copyable, Equatable):
 
 struct DispatchTileInfoQCOM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DISPATCH_TILE_INFO,
@@ -39204,11 +39204,11 @@ struct PhysicalDeviceFragmentDensityMapLayeredFeaturesVALVE(
 
 struct PipelineFragmentDensityMapLayeredCreateInfoVALVE(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var max_fragment_density_map_layers: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PIPELINE_FRAGMENT_DENSITY_MAP_LAYERED_CREATE_INFO,
@@ -39224,12 +39224,12 @@ struct PipelineFragmentDensityMapLayeredCreateInfoVALVE(Copyable, Equatable):
 
 struct SetPresentConfigNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var num_frames_per_batch: UInt32
     var present_config_feedback: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SET_PRESENT_CONFIG,
@@ -39267,11 +39267,11 @@ struct PhysicalDevicePresentMeteringFeaturesNV(Copyable, Equatable):
 
 struct ExternalComputeQueueDeviceCreateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var reserved_external_queues: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.EXTERNAL_COMPUTE_QUEUE_DEVICE_CREATE_INFO,
@@ -39287,11 +39287,11 @@ struct ExternalComputeQueueDeviceCreateInfoNV(Copyable, Equatable):
 
 struct ExternalComputeQueueCreateInfoNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var preferred_queue: Queue
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.EXTERNAL_COMPUTE_QUEUE_CREATE_INFO,
@@ -39307,11 +39307,11 @@ struct ExternalComputeQueueCreateInfoNV(Copyable, Equatable):
 
 struct ExternalComputeQueueDataParamsNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var device_index: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.EXTERNAL_COMPUTE_QUEUE_DATA_PARAMS,
@@ -39394,18 +39394,18 @@ struct PhysicalDeviceFormatPackFeaturesARM(Copyable, Equatable):
 
 struct TensorDescriptionARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var tiling: TensorTilingARM
     var format: Format
     var dimension_count: UInt32
-    var p_dimensions: Ptr[Int64, ImmUntrackedOrigin]
-    var p_strides: Optional[Ptr[Int64, ImmUntrackedOrigin]]
+    var p_dimensions: Ptr[Int64, ImmUnsafeUntrackedOrigin]
+    var p_strides: Optional[Ptr[Int64, ImmUnsafeUntrackedOrigin]]
     var usage: TensorUsageFlagsARM
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_dimensions_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_strides_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_dimensions_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_strides_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.TENSOR_DESCRIPTION,
@@ -39439,17 +39439,17 @@ struct TensorDescriptionARM(Copyable, Equatable):
 
 struct TensorCreateInfoARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: TensorCreateFlagsARM
-    var p_description: Ptr[TensorDescriptionARM, ImmUntrackedOrigin]
+    var p_description: Ptr[TensorDescriptionARM, ImmUnsafeUntrackedOrigin]
     var sharing_mode: SharingMode
     var queue_family_index_count: UInt32
-    var p_queue_family_indices: Ptr[UInt32, ImmUntrackedOrigin]
+    var p_queue_family_indices: Ptr[UInt32, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_description_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_queue_family_indices_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_description_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_queue_family_indices_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.TENSOR_CREATE_INFO,
@@ -39481,13 +39481,13 @@ struct TensorCreateInfoARM(Copyable, Equatable):
 
 struct TensorViewCreateInfoARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: TensorViewCreateFlagsARM
     var tensor: TensorARM
     var format: Format
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.TENSOR_VIEW_CREATE_INFO,
@@ -39507,11 +39507,11 @@ struct TensorViewCreateInfoARM(Copyable, Equatable):
 
 struct TensorMemoryRequirementsInfoARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var tensor: TensorARM
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.TENSOR_MEMORY_REQUIREMENTS_INFO,
@@ -39527,13 +39527,13 @@ struct TensorMemoryRequirementsInfoARM(Copyable, Equatable):
 
 struct BindTensorMemoryInfoARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var tensor: TensorARM
     var memory: DeviceMemory
     var memory_offset: DeviceSize
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.BIND_TENSOR_MEMORY_INFO,
@@ -39553,13 +39553,13 @@ struct BindTensorMemoryInfoARM(Copyable, Equatable):
 
 struct WriteDescriptorSetTensorARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var tensor_view_count: UInt32
-    var p_tensor_views: Ptr[TensorViewARM, ImmUntrackedOrigin]
+    var p_tensor_views: Ptr[TensorViewARM, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_tensor_views_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_tensor_views_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.WRITE_DESCRIPTOR_SET_TENSOR,
@@ -39688,7 +39688,7 @@ struct PhysicalDeviceTensorPropertiesARM(Copyable, Equatable):
 
 struct TensorMemoryBarrierARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src_stage_mask: PipelineStageFlags2
     var src_access_mask: AccessFlags2
     var dst_stage_mask: PipelineStageFlags2
@@ -39698,7 +39698,7 @@ struct TensorMemoryBarrierARM(Copyable, Equatable):
     var tensor: TensorARM
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.TENSOR_MEMORY_BARRIER,
@@ -39726,15 +39726,15 @@ struct TensorMemoryBarrierARM(Copyable, Equatable):
 
 struct TensorDependencyInfoARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var tensor_memory_barrier_count: UInt32
     var p_tensor_memory_barriers: Ptr[
-        TensorMemoryBarrierARM, ImmUntrackedOrigin
+        TensorMemoryBarrierARM, ImmUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_tensor_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_tensor_memory_barriers_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.TENSOR_DEPENDENCY_INFO,
@@ -39805,12 +39805,12 @@ struct PhysicalDeviceTensorFeaturesARM(Copyable, Equatable):
 
 struct DeviceTensorMemoryRequirementsARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
-    var p_create_info: Ptr[TensorCreateInfoARM, ImmUntrackedOrigin]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
+    var p_create_info: Ptr[TensorCreateInfoARM, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_create_info_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_create_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DEVICE_TENSOR_MEMORY_REQUIREMENTS,
@@ -39830,15 +39830,15 @@ struct DeviceTensorMemoryRequirementsARM(Copyable, Equatable):
 
 struct CopyTensorInfoARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var src_tensor: TensorARM
     var dst_tensor: TensorARM
     var region_count: UInt32
-    var p_regions: Ptr[TensorCopyARM, ImmUntrackedOrigin]
+    var p_regions: Ptr[TensorCopyARM, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_regions_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_regions_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.COPY_TENSOR_INFO,
@@ -39864,17 +39864,17 @@ struct CopyTensorInfoARM(Copyable, Equatable):
 
 struct TensorCopyARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var dimension_count: UInt32
-    var p_src_offset: Optional[Ptr[UInt64, ImmUntrackedOrigin]]
-    var p_dst_offset: Optional[Ptr[UInt64, ImmUntrackedOrigin]]
-    var p_extent: Optional[Ptr[UInt64, ImmUntrackedOrigin]]
+    var p_src_offset: Optional[Ptr[UInt64, ImmUnsafeUntrackedOrigin]]
+    var p_dst_offset: Optional[Ptr[UInt64, ImmUnsafeUntrackedOrigin]]
+    var p_extent: Optional[Ptr[UInt64, ImmUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_src_offset_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_dst_offset_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_extent_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_src_offset_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_dst_offset_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_extent_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.TENSOR_COPY,
@@ -39908,11 +39908,11 @@ struct TensorCopyARM(Copyable, Equatable):
 
 struct MemoryDedicatedAllocateInfoTensorARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var tensor: TensorARM
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.MEMORY_DEDICATED_ALLOCATE_INFO_TENSOR,
@@ -39982,11 +39982,11 @@ struct PhysicalDeviceDescriptorBufferTensorFeaturesARM(Copyable, Equatable):
 
 struct TensorCaptureDescriptorDataInfoARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var tensor: TensorARM
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.TENSOR_CAPTURE_DESCRIPTOR_DATA_INFO,
@@ -40002,11 +40002,11 @@ struct TensorCaptureDescriptorDataInfoARM(Copyable, Equatable):
 
 struct TensorViewCaptureDescriptorDataInfoARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var tensor_view: TensorViewARM
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.TENSOR_VIEW_CAPTURE_DESCRIPTOR_DATA_INFO,
@@ -40022,11 +40022,11 @@ struct TensorViewCaptureDescriptorDataInfoARM(Copyable, Equatable):
 
 struct DescriptorGetTensorInfoARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var tensor_view: TensorViewARM
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DESCRIPTOR_GET_TENSOR_INFO,
@@ -40042,13 +40042,13 @@ struct DescriptorGetTensorInfoARM(Copyable, Equatable):
 
 struct FrameBoundaryTensorsARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var tensor_count: UInt32
-    var p_tensors: Ptr[TensorARM, ImmUntrackedOrigin]
+    var p_tensors: Ptr[TensorARM, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_tensors_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_tensors_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.FRAME_BOUNDARY_TENSORS,
@@ -40070,14 +40070,14 @@ struct FrameBoundaryTensorsARM(Copyable, Equatable):
 
 struct PhysicalDeviceExternalTensorInfoARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: TensorCreateFlagsARM
-    var p_description: Ptr[TensorDescriptionARM, ImmUntrackedOrigin]
+    var p_description: Ptr[TensorDescriptionARM, ImmUnsafeUntrackedOrigin]
     var handle_type: ExternalMemoryHandleTypeFlagBits
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_description_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_description_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.PHYSICAL_DEVICE_EXTERNAL_TENSOR_INFO,
@@ -40103,11 +40103,11 @@ struct PhysicalDeviceExternalTensorInfoARM(Copyable, Equatable):
 
 struct ExternalTensorPropertiesARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var external_memory_properties: ExternalMemoryProperties
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.EXTERNAL_TENSOR_PROPERTIES,
@@ -40125,11 +40125,11 @@ struct ExternalTensorPropertiesARM(Copyable, Equatable):
 
 struct ExternalMemoryTensorCreateInfoARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var handle_types: ExternalMemoryHandleTypeFlags
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.EXTERNAL_MEMORY_TENSOR_CREATE_INFO,
@@ -40172,12 +40172,12 @@ struct PhysicalDeviceShaderFloat8FeaturesEXT(Copyable, Equatable):
 
 struct SurfaceCreateInfoOHOS(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: SurfaceCreateFlagsOHOS
     var window: Ptr[OHNativeWindow, MutUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         window_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -40234,13 +40234,13 @@ struct DataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM(
     Copyable, Equatable
 ):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var dimension: UInt32
     var zero_count: UInt32
     var group_size: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DATA_GRAPH_PIPELINE_CONSTANT_TENSOR_SEMI_STRUCTURED_SPARSITY_INFO,
@@ -40260,13 +40260,13 @@ struct DataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM(
 
 struct DataGraphPipelineConstantARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var id: UInt32
-    var p_constant_data: Ptr[NoneType, ImmUntrackedOrigin]
+    var p_constant_data: Ptr[NoneType, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_constant_data_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_constant_data_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DATA_GRAPH_PIPELINE_CONSTANT,
@@ -40288,13 +40288,13 @@ struct DataGraphPipelineConstantARM(Copyable, Equatable):
 
 struct DataGraphPipelineResourceInfoARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var descriptor_set: UInt32
     var binding: UInt32
     var array_element: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DATA_GRAPH_PIPELINE_RESOURCE_INFO,
@@ -40314,12 +40314,12 @@ struct DataGraphPipelineResourceInfoARM(Copyable, Equatable):
 
 struct DataGraphPipelineCompilerControlCreateInfoARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
-    var p_vendor_options: CStringSpan[ImmUntrackedOrigin]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
+    var p_vendor_options: CStringSpan[ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_vendor_options_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_vendor_options_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DATA_GRAPH_PIPELINE_COMPILER_CONTROL_CREATE_INFO,
@@ -40339,17 +40339,17 @@ struct DataGraphPipelineCompilerControlCreateInfoARM(Copyable, Equatable):
 
 struct DataGraphPipelineCreateInfoARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: PipelineCreateFlags2KHR
     var layout: PipelineLayout
     var resource_info_count: UInt32
     var p_resource_infos: Ptr[
-        DataGraphPipelineResourceInfoARM, ImmUntrackedOrigin
+        DataGraphPipelineResourceInfoARM, ImmUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_resource_infos_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_resource_infos_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DATA_GRAPH_PIPELINE_CREATE_INFO,
@@ -40377,22 +40377,22 @@ struct DataGraphPipelineCreateInfoARM(Copyable, Equatable):
 
 struct DataGraphPipelineShaderModuleCreateInfoARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var module: ShaderModule
-    var p_name: CStringSpan[ImmUntrackedOrigin]
+    var p_name: CStringSpan[ImmUnsafeUntrackedOrigin]
     var p_specialization_info: Optional[
-        Ptr[SpecializationInfo, ImmUntrackedOrigin]
+        Ptr[SpecializationInfo, ImmUnsafeUntrackedOrigin]
     ]
     var constant_count: UInt32
     var p_constants: Optional[
-        Ptr[DataGraphPipelineConstantARM, ImmUntrackedOrigin]
+        Ptr[DataGraphPipelineConstantARM, ImmUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_name_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_specialization_info_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_constants_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_name_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_specialization_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_constants_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DATA_GRAPH_PIPELINE_SHADER_MODULE_CREATE_INFO,
@@ -40430,12 +40430,12 @@ struct DataGraphPipelineShaderModuleCreateInfoARM(Copyable, Equatable):
 
 struct DataGraphPipelineSessionCreateInfoARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var flags: DataGraphPipelineSessionCreateFlagsARM
     var data_graph_pipeline: Pipeline
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DATA_GRAPH_PIPELINE_SESSION_CREATE_INFO,
@@ -40457,11 +40457,11 @@ struct DataGraphPipelineSessionBindPointRequirementsInfoARM(
     Copyable, Equatable
 ):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var session: DataGraphPipelineSessionARM
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_REQUIREMENTS_INFO,
@@ -40509,13 +40509,13 @@ struct DataGraphPipelineSessionBindPointRequirementARM(Copyable, Equatable):
 
 struct DataGraphPipelineSessionMemoryRequirementsInfoARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var session: DataGraphPipelineSessionARM
     var bind_point: DataGraphPipelineSessionBindPointARM
     var object_index: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DATA_GRAPH_PIPELINE_SESSION_MEMORY_REQUIREMENTS_INFO,
@@ -40539,7 +40539,7 @@ struct DataGraphPipelineSessionMemoryRequirementsInfoARM(Copyable, Equatable):
 
 struct BindDataGraphPipelineSessionMemoryInfoARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var session: DataGraphPipelineSessionARM
     var bind_point: DataGraphPipelineSessionBindPointARM
     var object_index: UInt32
@@ -40547,7 +40547,7 @@ struct BindDataGraphPipelineSessionMemoryInfoARM(Copyable, Equatable):
     var memory_offset: DeviceSize
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.BIND_DATA_GRAPH_PIPELINE_SESSION_MEMORY_INFO,
@@ -40575,11 +40575,11 @@ struct BindDataGraphPipelineSessionMemoryInfoARM(Copyable, Equatable):
 
 struct DataGraphPipelineInfoARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var data_graph_pipeline: Pipeline
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DATA_GRAPH_PIPELINE_INFO,
@@ -40629,13 +40629,13 @@ struct DataGraphPipelinePropertyQueryResultARM(Copyable, Equatable):
 
 struct DataGraphPipelineIdentifierCreateInfoARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var identifier_size: UInt32
-    var p_identifier: Ptr[UInt8, ImmUntrackedOrigin]
+    var p_identifier: Ptr[UInt8, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_identifier_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_identifier_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DATA_GRAPH_PIPELINE_IDENTIFIER_CREATE_INFO,
@@ -40756,12 +40756,12 @@ struct PhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM(
     Copyable, Equatable
 ):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var queue_family_index: UInt32
     var engine_type: PhysicalDeviceDataGraphProcessingEngineTypeARM
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PHYSICAL_DEVICE_QUEUE_FAMILY_DATA_GRAPH_PROCESSING_ENGINE_INFO,
@@ -40808,14 +40808,14 @@ struct QueueFamilyDataGraphProcessingEnginePropertiesARM(Copyable, Equatable):
 
 struct DataGraphProcessingEngineCreateInfoARM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var processing_engine_count: UInt32
     var p_processing_engines: Ptr[
         PhysicalDeviceDataGraphProcessingEngineARM, MutUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         p_processing_engines_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -40866,14 +40866,14 @@ struct PhysicalDevicePipelineCacheIncrementalModeFeaturesSEC(
 
 struct DataGraphPipelineBuiltinModelCreateInfoQCOM(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var p_operation: Ptr[
-        PhysicalDeviceDataGraphOperationSupportARM, ImmUntrackedOrigin
+        PhysicalDeviceDataGraphOperationSupportARM, ImmUnsafeUntrackedOrigin
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_operation_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_operation_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.DATA_GRAPH_PIPELINE_BUILTIN_MODEL_CREATE_INFO,
@@ -40992,11 +40992,11 @@ struct VideoEncodeRgbConversionCapabilitiesVALVE(Copyable, Equatable):
 
 struct VideoEncodeProfileRgbConversionInfoVALVE(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var perform_encode_rgb_conversion: Bool32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_PROFILE_RGB_CONVERSION_INFO,
@@ -41012,14 +41012,14 @@ struct VideoEncodeProfileRgbConversionInfoVALVE(Copyable, Equatable):
 
 struct VideoEncodeSessionRgbConversionCreateInfoVALVE(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var rgb_model: VideoEncodeRgbModelConversionFlagBitsVALVE
     var rgb_range: VideoEncodeRgbRangeCompressionFlagBitsVALVE
     var x_chroma_offset: VideoEncodeRgbChromaOffsetFlagBitsVALVE
     var y_chroma_offset: VideoEncodeRgbChromaOffsetFlagBitsVALVE
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.VIDEO_ENCODE_SESSION_RGB_CONVERSION_CREATE_INFO,
@@ -41161,11 +41161,11 @@ struct NativeBufferFormatPropertiesOHOS(Copyable, Equatable):
 
 struct ImportNativeBufferInfoOHOS(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var buffer: Ptr[OH_NativeBuffer, MutUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         buffer_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -41184,11 +41184,11 @@ struct ImportNativeBufferInfoOHOS(Copyable, Equatable):
 
 struct MemoryGetNativeBufferInfoOHOS(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var memory: DeviceMemory
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.MEMORY_GET_NATIVE_BUFFER_INFO,
@@ -41338,14 +41338,14 @@ struct RenderPassPerformanceCountersByRegionBeginInfoARM(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUnsafeUntrackedOrigin]]
     var counter_address_count: UInt32
-    var p_counter_addresses: Ptr[DeviceAddress, ImmUntrackedOrigin]
+    var p_counter_addresses: Ptr[DeviceAddress, ImmUnsafeUntrackedOrigin]
     var serialize_regions: Bool32
     var counter_index_count: UInt32
     var p_counter_indices: Ptr[UInt32, MutUnsafeUntrackedOrigin]
 
     def __init__[
         p_next_origin: MutOrigin = MutUnsafeUntrackedOrigin,
-        p_counter_addresses_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_counter_addresses_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         p_counter_indices_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         out self,
@@ -41378,12 +41378,12 @@ struct RenderPassPerformanceCountersByRegionBeginInfoARM(Copyable, Equatable):
 
 struct ComputeOccupancyPriorityParametersNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var occupancy_priority: Float32
     var occupancy_throttling: Float32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.COMPUTE_OCCUPANCY_PRIORITY_PARAMETERS,
@@ -41517,11 +41517,11 @@ struct HostAddressRangeEXT(Copyable, Equatable):
 
 
 struct HostAddressRangeConstEXT(Copyable, Equatable):
-    var address: Ptr[NoneType, ImmUntrackedOrigin]
+    var address: Ptr[NoneType, ImmUnsafeUntrackedOrigin]
     var size: UInt
 
     def __init__[
-        address_origin: ImmOrigin = ImmUntrackedOrigin
+        address_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         address: Ptr[NoneType, address_origin] = zero_init[
@@ -41548,12 +41548,12 @@ struct DeviceAddressRangeEXT(Copyable, Equatable):
 
 struct TexelBufferDescriptorInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var format: Format
     var address_range: DeviceAddressRangeEXT
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.TEXEL_BUFFER_DESCRIPTOR_INFO,
@@ -41573,13 +41573,13 @@ struct TexelBufferDescriptorInfoEXT(Copyable, Equatable):
 
 struct ImageDescriptorInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
-    var p_view: Ptr[ImageViewCreateInfo, ImmUntrackedOrigin]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
+    var p_view: Ptr[ImageViewCreateInfo, ImmUnsafeUntrackedOrigin]
     var layout: ImageLayout
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_view_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_view_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.IMAGE_DESCRIPTOR_INFO,
@@ -41599,12 +41599,12 @@ struct ImageDescriptorInfoEXT(Copyable, Equatable):
 
 struct ResourceDescriptorInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var type: DescriptorType
     var data: ResourceDescriptorDataEXT
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.RESOURCE_DESCRIPTOR_INFO,
@@ -41624,13 +41624,13 @@ struct ResourceDescriptorInfoEXT(Copyable, Equatable):
 
 struct BindHeapInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var heap_range: DeviceAddressRangeEXT
     var reserved_range_offset: DeviceSize
     var reserved_range_size: DeviceSize
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.BIND_HEAP_INFO,
@@ -41650,12 +41650,12 @@ struct BindHeapInfoEXT(Copyable, Equatable):
 
 struct PushDataInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var offset: UInt32
     var data: HostAddressRangeConstEXT
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.PUSH_DATA_INFO,
@@ -41674,12 +41674,12 @@ struct PushDataInfoEXT(Copyable, Equatable):
 struct DescriptorMappingSourceConstantOffsetEXT(Copyable, Equatable):
     var heap_offset: UInt32
     var heap_array_stride: UInt32
-    var p_embedded_sampler: Optional[Ptr[SamplerCreateInfo, ImmUntrackedOrigin]]
+    var p_embedded_sampler: Optional[Ptr[SamplerCreateInfo, ImmUnsafeUntrackedOrigin]]
     var sampler_heap_offset: UInt32
     var sampler_heap_array_stride: UInt32
 
     def __init__[
-        p_embedded_sampler_origin: ImmOrigin = ImmUntrackedOrigin
+        p_embedded_sampler_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         heap_offset: UInt32 = zero_init[UInt32](),
@@ -41706,7 +41706,7 @@ struct DescriptorMappingSourcePushIndexEXT(Copyable, Equatable):
     var push_offset: UInt32
     var heap_index_stride: UInt32
     var heap_array_stride: UInt32
-    var p_embedded_sampler: Optional[Ptr[SamplerCreateInfo, ImmUntrackedOrigin]]
+    var p_embedded_sampler: Optional[Ptr[SamplerCreateInfo, ImmUnsafeUntrackedOrigin]]
     var use_combined_image_sampler_index: Bool32
     var sampler_heap_offset: UInt32
     var sampler_push_offset: UInt32
@@ -41714,7 +41714,7 @@ struct DescriptorMappingSourcePushIndexEXT(Copyable, Equatable):
     var sampler_heap_array_stride: UInt32
 
     def __init__[
-        p_embedded_sampler_origin: ImmOrigin = ImmUntrackedOrigin
+        p_embedded_sampler_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         heap_offset: UInt32 = zero_init[UInt32](),
@@ -41752,7 +41752,7 @@ struct DescriptorMappingSourceIndirectIndexEXT(Copyable, Equatable):
     var address_offset: UInt32
     var heap_index_stride: UInt32
     var heap_array_stride: UInt32
-    var p_embedded_sampler: Optional[Ptr[SamplerCreateInfo, ImmUntrackedOrigin]]
+    var p_embedded_sampler: Optional[Ptr[SamplerCreateInfo, ImmUnsafeUntrackedOrigin]]
     var use_combined_image_sampler_index: Bool32
     var sampler_heap_offset: UInt32
     var sampler_push_offset: UInt32
@@ -41761,7 +41761,7 @@ struct DescriptorMappingSourceIndirectIndexEXT(Copyable, Equatable):
     var sampler_heap_array_stride: UInt32
 
     def __init__[
-        p_embedded_sampler_origin: ImmOrigin = ImmUntrackedOrigin
+        p_embedded_sampler_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         heap_offset: UInt32 = zero_init[UInt32](),
@@ -41802,7 +41802,7 @@ struct DescriptorMappingSourceIndirectIndexArrayEXT(Copyable, Equatable):
     var push_offset: UInt32
     var address_offset: UInt32
     var heap_index_stride: UInt32
-    var p_embedded_sampler: Optional[Ptr[SamplerCreateInfo, ImmUntrackedOrigin]]
+    var p_embedded_sampler: Optional[Ptr[SamplerCreateInfo, ImmUnsafeUntrackedOrigin]]
     var use_combined_image_sampler_index: Bool32
     var sampler_heap_offset: UInt32
     var sampler_push_offset: UInt32
@@ -41810,7 +41810,7 @@ struct DescriptorMappingSourceIndirectIndexArrayEXT(Copyable, Equatable):
     var sampler_heap_index_stride: UInt32
 
     def __init__[
-        p_embedded_sampler_origin: ImmOrigin = ImmUntrackedOrigin
+        p_embedded_sampler_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         heap_offset: UInt32 = zero_init[UInt32](),
@@ -41860,7 +41860,7 @@ struct DescriptorMappingSourceShaderRecordIndexEXT(Copyable, Equatable):
     var shader_record_offset: UInt32
     var heap_index_stride: UInt32
     var heap_array_stride: UInt32
-    var p_embedded_sampler: Optional[Ptr[SamplerCreateInfo, ImmUntrackedOrigin]]
+    var p_embedded_sampler: Optional[Ptr[SamplerCreateInfo, ImmUnsafeUntrackedOrigin]]
     var use_combined_image_sampler_index: Bool32
     var sampler_heap_offset: UInt32
     var sampler_shader_record_offset: UInt32
@@ -41868,7 +41868,7 @@ struct DescriptorMappingSourceShaderRecordIndexEXT(Copyable, Equatable):
     var sampler_heap_array_stride: UInt32
 
     def __init__[
-        p_embedded_sampler_origin: ImmOrigin = ImmUntrackedOrigin
+        p_embedded_sampler_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         heap_offset: UInt32 = zero_init[UInt32](),
@@ -41915,7 +41915,7 @@ struct DescriptorMappingSourceIndirectAddressEXT(Copyable, Equatable):
 
 struct DescriptorSetAndBindingMappingEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var descriptor_set: UInt32
     var first_binding: UInt32
     var binding_count: UInt32
@@ -41924,7 +41924,7 @@ struct DescriptorSetAndBindingMappingEXT(Copyable, Equatable):
     var source_data: DescriptorMappingSourceDataEXT
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.DESCRIPTOR_SET_AND_BINDING_MAPPING,
@@ -41956,13 +41956,13 @@ struct DescriptorSetAndBindingMappingEXT(Copyable, Equatable):
 
 struct ShaderDescriptorSetAndBindingMappingInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var mapping_count: UInt32
-    var p_mappings: Ptr[DescriptorSetAndBindingMappingEXT, ImmUntrackedOrigin]
+    var p_mappings: Ptr[DescriptorSetAndBindingMappingEXT, ImmUnsafeUntrackedOrigin]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_mappings_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_mappings_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.SHADER_DESCRIPTOR_SET_AND_BINDING_MAPPING_INFO,
@@ -41986,11 +41986,11 @@ struct ShaderDescriptorSetAndBindingMappingInfoEXT(Copyable, Equatable):
 
 struct SamplerCustomBorderColorIndexCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var index: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SAMPLER_CUSTOM_BORDER_COLOR_INDEX_CREATE_INFO,
@@ -42006,12 +42006,12 @@ struct SamplerCustomBorderColorIndexCreateInfoEXT(Copyable, Equatable):
 
 struct OpaqueCaptureDataCreateInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
-    var p_data: Optional[Ptr[HostAddressRangeConstEXT, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
+    var p_data: Optional[Ptr[HostAddressRangeConstEXT, ImmUnsafeUntrackedOrigin]]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_data_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_data_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.OPAQUE_CAPTURE_DATA_CREATE_INFO,
@@ -42029,12 +42029,12 @@ struct OpaqueCaptureDataCreateInfoEXT(Copyable, Equatable):
 
 struct IndirectCommandsLayoutPushDataTokenNV(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var push_data_offset: UInt32
     var push_data_size: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.INDIRECT_COMMANDS_LAYOUT_PUSH_DATA_TOKEN,
@@ -42052,11 +42052,11 @@ struct IndirectCommandsLayoutPushDataTokenNV(Copyable, Equatable):
 
 struct SubsampledImageFormatPropertiesEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var subsampled_image_descriptor_count: UInt32
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         out self,
         s_type: StructureType = StructureType.SUBSAMPLED_IMAGE_FORMAT_PROPERTIES,
@@ -42179,18 +42179,18 @@ struct PhysicalDeviceDescriptorHeapPropertiesEXT(Copyable, Equatable):
 
 struct CommandBufferInheritanceDescriptorHeapInfoEXT(Copyable, Equatable):
     var s_type: StructureType
-    var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
+    var p_next: Optional[Ptr[NoneType, ImmUnsafeUntrackedOrigin]]
     var p_sampler_heap_bind_info: Optional[
-        Ptr[BindHeapInfoEXT, ImmUntrackedOrigin]
+        Ptr[BindHeapInfoEXT, ImmUnsafeUntrackedOrigin]
     ]
     var p_resource_heap_bind_info: Optional[
-        Ptr[BindHeapInfoEXT, ImmUntrackedOrigin]
+        Ptr[BindHeapInfoEXT, ImmUnsafeUntrackedOrigin]
     ]
 
     def __init__[
-        p_next_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_sampler_heap_bind_info_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_resource_heap_bind_info_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_next_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_sampler_heap_bind_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_resource_heap_bind_info_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
     ](
         out self,
         s_type: StructureType = StructureType.COMMAND_BUFFER_INHERITANCE_DESCRIPTOR_HEAP_INFO,

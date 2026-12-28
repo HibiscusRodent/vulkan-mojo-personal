@@ -9,9 +9,9 @@ struct StreamDescriptorSurface(Copyable):
     var _create_stream_descriptor_surface: def(
         instance: Instance,
         p_create_info: Ptr[
-            StreamDescriptorSurfaceCreateInfoGGP, ImmUntrackedOrigin
+            StreamDescriptorSurfaceCreateInfoGGP, ImmUnsafeUntrackedOrigin
         ],
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUnsafeUntrackedOrigin]],
         p_surface: Ptr[SurfaceKHR, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
 
@@ -35,7 +35,7 @@ struct StreamDescriptorSurface(Copyable):
         ).unsafe_bitcast[type_of(self._create_stream_descriptor_surface)]()[]
 
     def create_stream_descriptor_surface[
-        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         self,
         instance: Instance,
@@ -51,9 +51,9 @@ struct StreamDescriptorSurface(Copyable):
             instance,
             Ptr(to=create_info)
             .unsafe_bitcast[StreamDescriptorSurfaceCreateInfoGGP]()
-            .unsafe_origin_cast[ImmUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUnsafeUntrackedOrigin](),
             Ptr(to=p_allocator).unsafe_bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUnsafeUntrackedOrigin]]
             ]()[],
             Ptr(to=surface)
             .unsafe_bitcast[SurfaceKHR]()

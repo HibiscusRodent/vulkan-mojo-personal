@@ -9,28 +9,28 @@ struct PerformanceQuery(Copyable):
     var _initialize_performance_api: def(
         device: Device,
         p_initialize_info: Ptr[
-            InitializePerformanceApiInfoINTEL, ImmUntrackedOrigin
+            InitializePerformanceApiInfoINTEL, ImmUnsafeUntrackedOrigin
         ],
     ) thin abi("C") -> Result
     var _uninitialize_performance_api: def(device: Device) thin abi("C")
     var _cmd_set_performance_marker: def(
         command_buffer: CommandBuffer,
-        p_marker_info: Ptr[PerformanceMarkerInfoINTEL, ImmUntrackedOrigin],
+        p_marker_info: Ptr[PerformanceMarkerInfoINTEL, ImmUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
     var _cmd_set_performance_stream_marker: def(
         command_buffer: CommandBuffer,
         p_marker_info: Ptr[
-            PerformanceStreamMarkerInfoINTEL, ImmUntrackedOrigin
+            PerformanceStreamMarkerInfoINTEL, ImmUnsafeUntrackedOrigin
         ],
     ) thin abi("C") -> Result
     var _cmd_set_performance_override: def(
         command_buffer: CommandBuffer,
-        p_override_info: Ptr[PerformanceOverrideInfoINTEL, ImmUntrackedOrigin],
+        p_override_info: Ptr[PerformanceOverrideInfoINTEL, ImmUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
     var _acquire_performance_configuration: def(
         device: Device,
         p_acquire_info: Ptr[
-            PerformanceConfigurationAcquireInfoINTEL, ImmUntrackedOrigin
+            PerformanceConfigurationAcquireInfoINTEL, ImmUnsafeUntrackedOrigin
         ],
         p_configuration: Ptr[
             PerformanceConfigurationINTEL, MutUnsafeUntrackedOrigin
@@ -120,7 +120,7 @@ struct PerformanceQuery(Copyable):
             device,
             Ptr(to=initialize_info)
             .unsafe_bitcast[InitializePerformanceApiInfoINTEL]()
-            .unsafe_origin_cast[ImmUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUnsafeUntrackedOrigin](),
         )
 
     def uninitialize_performance_api(self, device: Device):
@@ -143,7 +143,7 @@ struct PerformanceQuery(Copyable):
             command_buffer,
             Ptr(to=marker_info)
             .unsafe_bitcast[PerformanceMarkerInfoINTEL]()
-            .unsafe_origin_cast[ImmUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUnsafeUntrackedOrigin](),
         )
 
     def cmd_set_performance_stream_marker(
@@ -159,7 +159,7 @@ struct PerformanceQuery(Copyable):
             command_buffer,
             Ptr(to=marker_info)
             .unsafe_bitcast[PerformanceStreamMarkerInfoINTEL]()
-            .unsafe_origin_cast[ImmUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUnsafeUntrackedOrigin](),
         )
 
     def cmd_set_performance_override(
@@ -175,7 +175,7 @@ struct PerformanceQuery(Copyable):
             command_buffer,
             Ptr(to=override_info)
             .unsafe_bitcast[PerformanceOverrideInfoINTEL]()
-            .unsafe_origin_cast[ImmUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUnsafeUntrackedOrigin](),
         )
 
     def acquire_performance_configuration(
@@ -192,7 +192,7 @@ struct PerformanceQuery(Copyable):
             device,
             Ptr(to=acquire_info)
             .unsafe_bitcast[PerformanceConfigurationAcquireInfoINTEL]()
-            .unsafe_origin_cast[ImmUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUnsafeUntrackedOrigin](),
             Ptr(to=configuration)
             .unsafe_bitcast[PerformanceConfigurationINTEL]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),

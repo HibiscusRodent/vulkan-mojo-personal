@@ -11,9 +11,9 @@ struct ShaderEnqueue(Copyable):
         pipeline_cache: PipelineCache,
         create_info_count: UInt32,
         p_create_infos: Ptr[
-            ExecutionGraphPipelineCreateInfoAMDX, ImmUntrackedOrigin
+            ExecutionGraphPipelineCreateInfoAMDX, ImmUnsafeUntrackedOrigin
         ],
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUnsafeUntrackedOrigin]],
         p_pipelines: Ptr[Pipeline, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
     var _get_execution_graph_pipeline_scratch_size: def(
@@ -27,7 +27,7 @@ struct ShaderEnqueue(Copyable):
         device: Device,
         execution_graph: Pipeline,
         p_node_info: Ptr[
-            PipelineShaderStageNodeCreateInfoAMDX, ImmUntrackedOrigin
+            PipelineShaderStageNodeCreateInfoAMDX, ImmUnsafeUntrackedOrigin
         ],
         p_node_index: Ptr[UInt32, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
@@ -41,13 +41,13 @@ struct ShaderEnqueue(Copyable):
         command_buffer: CommandBuffer,
         scratch: DeviceAddress,
         scratch_size: DeviceSize,
-        p_count_info: Ptr[DispatchGraphCountInfoAMDX, ImmUntrackedOrigin],
+        p_count_info: Ptr[DispatchGraphCountInfoAMDX, ImmUnsafeUntrackedOrigin],
     ) thin abi("C")
     var _cmd_dispatch_graph_indirect: def(
         command_buffer: CommandBuffer,
         scratch: DeviceAddress,
         scratch_size: DeviceSize,
-        p_count_info: Ptr[DispatchGraphCountInfoAMDX, ImmUntrackedOrigin],
+        p_count_info: Ptr[DispatchGraphCountInfoAMDX, ImmUnsafeUntrackedOrigin],
     ) thin abi("C")
     var _cmd_dispatch_graph_indirect_count: def(
         command_buffer: CommandBuffer,
@@ -113,8 +113,8 @@ struct ShaderEnqueue(Copyable):
         ).unsafe_bitcast[type_of(self._cmd_dispatch_graph_indirect_count)]()[]
 
     def create_execution_graph_pipelines[
-        p_create_infos_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_create_infos_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
+        p_allocator_origin: ImmOrigin = ImmUnsafeUntrackedOrigin,
         p_pipelines_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         self,
@@ -136,10 +136,10 @@ struct ShaderEnqueue(Copyable):
             pipeline_cache,
             create_info_count,
             Ptr(to=p_create_infos).unsafe_bitcast[
-                Ptr[ExecutionGraphPipelineCreateInfoAMDX, ImmUntrackedOrigin]
+                Ptr[ExecutionGraphPipelineCreateInfoAMDX, ImmUnsafeUntrackedOrigin]
             ]()[],
             Ptr(to=p_allocator).unsafe_bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUnsafeUntrackedOrigin]]
             ]()[],
             Ptr(to=p_pipelines).unsafe_bitcast[
                 Ptr[Pipeline, MutUnsafeUntrackedOrigin]
@@ -180,7 +180,7 @@ struct ShaderEnqueue(Copyable):
             execution_graph,
             Ptr(to=node_info)
             .unsafe_bitcast[PipelineShaderStageNodeCreateInfoAMDX]()
-            .unsafe_origin_cast[ImmUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUnsafeUntrackedOrigin](),
             Ptr(to=node_index)
             .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
@@ -218,7 +218,7 @@ struct ShaderEnqueue(Copyable):
             scratch_size,
             Ptr(to=count_info)
             .unsafe_bitcast[DispatchGraphCountInfoAMDX]()
-            .unsafe_origin_cast[ImmUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUnsafeUntrackedOrigin](),
         )
 
     def cmd_dispatch_graph_indirect(
@@ -238,7 +238,7 @@ struct ShaderEnqueue(Copyable):
             scratch_size,
             Ptr(to=count_info)
             .unsafe_bitcast[DispatchGraphCountInfoAMDX]()
-            .unsafe_origin_cast[ImmUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUnsafeUntrackedOrigin](),
         )
 
     def cmd_dispatch_graph_indirect_count(

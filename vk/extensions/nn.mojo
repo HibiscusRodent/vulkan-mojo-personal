@@ -8,8 +8,8 @@ struct ViSurface(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _create_vi_surface: def(
         instance: Instance,
-        p_create_info: Ptr[ViSurfaceCreateInfoNN, ImmUntrackedOrigin],
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
+        p_create_info: Ptr[ViSurfaceCreateInfoNN, ImmUnsafeUntrackedOrigin],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUnsafeUntrackedOrigin]],
         p_surface: Ptr[SurfaceKHR, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
 
@@ -32,7 +32,7 @@ struct ViSurface(Copyable):
         ).unsafe_bitcast[type_of(self._create_vi_surface)]()[]
 
     def create_vi_surface[
-        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUnsafeUntrackedOrigin
     ](
         self,
         instance: Instance,
@@ -48,9 +48,9 @@ struct ViSurface(Copyable):
             instance,
             Ptr(to=create_info)
             .unsafe_bitcast[ViSurfaceCreateInfoNN]()
-            .unsafe_origin_cast[ImmUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUnsafeUntrackedOrigin](),
             Ptr(to=p_allocator).unsafe_bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUnsafeUntrackedOrigin]]
             ]()[],
             Ptr(to=surface)
             .unsafe_bitcast[SurfaceKHR]()
