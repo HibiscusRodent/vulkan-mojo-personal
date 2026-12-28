@@ -1,0 +1,747 @@
+Imported from vk/__init__.mojo:10:
+Imported from vk/unions.mojo:4:
+Imported from vk/structs.mojo:3:
+vk/basetypes.mojo:1:16: error: use of unknown declaration 'UnsafePointer'
+comptime Ptr = UnsafePointer
+               ^~~~~~~~~~~~~
+vk/core_functions.mojo:9:16: error: use of unknown declaration 'UnsafePointer'
+comptime Ptr = UnsafePointer
+               ^~~~~~~~~~~~~
+Imported from vk/__init__.mojo:10:
+Imported from vk/unions.mojo:4:
+vk/structs.mojo:13:16: error: use of unknown declaration 'UnsafePointer'
+comptime Ptr = UnsafePointer
+               ^~~~~~~~~~~~~
+Imported from vk/__init__.mojo:10:
+Imported from vk/unions.mojo:4:
+Imported from vk/structs.mojo:10:
+vk/misc.mojo:1:24: error: package 'memory' does not contain 'memset_zero'
+from std.memory import memset_zero, memcpy
+                       ^
+Imported from vk/__init__.mojo:10:
+Imported from vk/unions.mojo:4:
+Imported from vk/structs.mojo:10:
+vk/misc.mojo:1:37: error: package 'memory' does not contain 'memcpy'
+from std.memory import memset_zero, memcpy
+                                    ^
+Imported from vk/__init__.mojo:10:
+Imported from vk/unions.mojo:4:
+Imported from vk/structs.mojo:10:
+vk/misc.mojo:96:33: error: use of unknown declaration 'ImplicitlyDeletable'
+struct ListResult[T: Copyable & ImplicitlyDeletable](Copyable):
+                                ^~~~~~~~~~~~~~~~~~~
+Imported from vk/__init__.mojo:10:
+vk/unions.mojo:7:16: error: use of unknown declaration 'UnsafePointer'
+comptime Ptr = UnsafePointer
+               ^~~~~~~~~~~~~
+Imported from vk/__init__.mojo:10:
+vk/unions.mojo:1:24: error: package 'memory' does not contain 'memcpy'
+from std.memory import memcpy
+                       ^
+vk/core_functions.mojo:20764:57: error: use of unknown declaration 'StaticConstantOrigin'
+                instance: Instance, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/core_functions.mojo:20794:57: error: use of unknown declaration 'StaticConstantOrigin'
+                instance: Instance, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/core_functions.mojo:20889:57: error: use of unknown declaration 'StaticConstantOrigin'
+                instance: Instance, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/core_functions.mojo:21054:57: error: use of unknown declaration 'StaticConstantOrigin'
+                instance: Instance, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/core_functions.mojo:21150:57: error: use of unknown declaration 'StaticConstantOrigin'
+                instance: Instance, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/core_functions.mojo:21853:53: error: use of unknown declaration 'StaticConstantOrigin'
+                device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                    ^~~~~~~~~~~~~~~~~~~~
+vk/core_functions.mojo:22522:53: error: use of unknown declaration 'StaticConstantOrigin'
+                device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                    ^~~~~~~~~~~~~~~~~~~~
+vk/core_functions.mojo:22683:53: error: use of unknown declaration 'StaticConstantOrigin'
+                device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                    ^~~~~~~~~~~~~~~~~~~~
+vk/core_functions.mojo:22927:53: error: use of unknown declaration 'StaticConstantOrigin'
+                device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                    ^~~~~~~~~~~~~~~~~~~~
+vk/core_functions.mojo:23224:53: error: use of unknown declaration 'StaticConstantOrigin'
+                device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                    ^~~~~~~~~~~~~~~~~~~~
+Imported from vk/__init__.mojo:10:
+Imported from vk/unions.mojo:4:
+Imported from vk/structs.mojo:5:
+vk/enums.mojo:3666:22: error: no matching function in call to 'write'
+        return String.write(self)
+               ~~~~~~^~~~~~
+Mojo/stdlib/std/collections/string/string.mojo:527:1: note: candidate not viable: value passed to mutable argument 'self' must be mutable
+def write[*Ts: Writable](mut self, *args: *Ts.values)    # note - synthetic signature
+^
+Mojo/stdlib/std/collections/string/string.mojo:550:1: note: candidate not viable: missing required argument: 'value'
+def write[T: Writable](mut self, value: T)    # note - synthetic signature
+^
+Imported from vk/__init__.mojo:10:
+vk/unions.mojo:127:9: error: redefinition of function '__init__' with identical signature
+    def __init__(
+        ^
+Imported from vk/__init__.mojo:10:
+vk/unions.mojo:108:9: note: previous definition here
+    def __init__(
+        ^
+Imported from vk/__init__.mojo:10:
+vk/unions.mojo:146:9: error: redefinition of function '__init__' with identical signature
+    def __init__(
+        ^
+Imported from vk/__init__.mojo:10:
+vk/unions.mojo:108:9: note: previous definition here
+    def __init__(
+        ^
+Imported from vk/__init__.mojo:10:
+vk/unions.mojo:503:9: error: redefinition of function '__init__' with identical signature
+    def __init__(
+        ^
+Imported from vk/__init__.mojo:10:
+vk/unions.mojo:490:9: note: previous definition here
+    def __init__(
+        ^
+Imported from vk/__init__.mojo:10:
+vk/unions.mojo:552:9: error: redefinition of function '__init__' with identical signature
+    def __init__(
+        ^
+Imported from vk/__init__.mojo:10:
+vk/unions.mojo:539:9: note: previous definition here
+    def __init__(
+        ^
+Imported from vk/__init__.mojo:10:
+vk/unions.mojo:565:9: error: redefinition of function '__init__' with identical signature
+    def __init__(
+        ^
+Imported from vk/__init__.mojo:10:
+vk/unions.mojo:539:9: note: previous definition here
+    def __init__(
+        ^
+Imported from vk/__init__.mojo:10:
+vk/unions.mojo:578:9: error: redefinition of function '__init__' with identical signature
+    def __init__(
+        ^
+Imported from vk/__init__.mojo:10:
+vk/unions.mojo:539:9: note: previous definition here
+    def __init__(
+        ^
+Imported from vk/__init__.mojo:10:
+vk/unions.mojo:616:9: error: redefinition of function '__init__' with identical signature
+    def __init__(out self, value: Ptr[DescriptorImageInfo, ImmUntrackedOrigin]):
+        ^
+Imported from vk/__init__.mojo:10:
+vk/unions.mojo:608:9: note: previous definition here
+    def __init__(out self, value: Ptr[Sampler, ImmUntrackedOrigin]):
+        ^
+Imported from vk/__init__.mojo:10:
+vk/unions.mojo:624:9: error: redefinition of function '__init__' with identical signature
+    def __init__(
+        ^
+Imported from vk/__init__.mojo:10:
+vk/unions.mojo:608:9: note: previous definition here
+    def __init__(out self, value: Ptr[Sampler, ImmUntrackedOrigin]):
+        ^
+Imported from vk/__init__.mojo:10:
+vk/unions.mojo:709:9: error: redefinition of function '__init__' with identical signature
+    def __init__(
+        ^
+Imported from vk/__init__.mojo:10:
+vk/unions.mojo:699:9: note: previous definition here
+    def __init__(
+        ^
+Imported from vk/__init__.mojo:10:
+vk/unions.mojo:721:9: error: redefinition of function '__init__' with identical signature
+    def __init__(
+        ^
+Imported from vk/__init__.mojo:10:
+vk/unions.mojo:699:9: note: previous definition here
+    def __init__(
+        ^
+Imported from vk/__init__.mojo:10:
+vk/unions.mojo:731:9: error: redefinition of function '__init__' with identical signature
+    def __init__(
+        ^
+Imported from vk/__init__.mojo:10:
+vk/unions.mojo:699:9: note: previous definition here
+    def __init__(
+        ^
+vk/extensions/amd.mojo:35:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/amd.mojo:117:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/amd.mojo:224:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/amd.mojo:285:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/amd.mojo:321:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/amdx.mojo:66:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/android.mojo:33:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/arm.mojo:78:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/arm.mojo:85:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/arm.mojo:490:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/arm.mojo:497:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/arm.mojo:1031:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:41:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:166:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:318:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:515:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:568:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:610:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:684:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:748:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:889:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:972:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:1068:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:1075:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:1361:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:1368:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:1627:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:1634:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:1702:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:1765:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:1937:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:1996:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:2003:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:2144:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:2272:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:2323:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:2366:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:2464:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:2471:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:2624:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:2676:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:2717:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:2804:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:3084:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:3213:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:3252:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:3297:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:3380:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:3506:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:3608:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:3943:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:4035:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:4083:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:4138:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:4223:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:4282:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:4338:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:4437:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:4495:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:4657:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:5028:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:5178:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:5807:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:6100:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:7249:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:7296:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:7428:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:7696:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:7754:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:7831:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ext.mojo:7878:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/fuchsia.mojo:26:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/fuchsia.mojo:88:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/fuchsia.mojo:168:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/fuchsia.mojo:265:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ggp.mojo:26:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/google.mojo:32:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/huawei.mojo:23:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/huawei.mojo:85:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/huawei.mojo:129:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/intel.mojo:56:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:46:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:318:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:325:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:687:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:1052:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:1116:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:1205:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:1292:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:1373:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:1430:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:1576:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:1583:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:2000:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:2040:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:2133:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:2440:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:2447:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:2671:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:2712:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:2802:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:2861:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:2939:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:3012:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:3070:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:3143:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:3215:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:3319:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:3463:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:3582:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:3622:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:3679:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:3750:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:3829:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:3836:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:3972:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:4114:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:4364:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:4636:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:5218:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:5461:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:5543:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:5614:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:5673:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:5761:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:5849:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:5856:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:5980:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:6046:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:6092:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:6185:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:6320:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:6585:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:6668:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:6675:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:6885:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:7057:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:7196:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:7248:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:7414:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:7533:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:7602:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:7820:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:7863:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:7957:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:8005:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:8012:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:8157:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:8317:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/khr.mojo:8381:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/mvk.mojo:24:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/mvk.mojo:78:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nn.mojo:24:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:30:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:89:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:136:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:200:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:392:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:782:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:877:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:963:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:1122:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:1219:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:1351:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:1545:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:1760:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:1804:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:1864:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:1920:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:2004:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:2085:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:2201:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:2208:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:2424:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:2431:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:2587:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:2733:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:2740:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:2852:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:2938:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:3021:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nv.mojo:3123:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nvx.mojo:43:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/nvx.mojo:206:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ohos.mojo:29:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/ohos.mojo:104:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/qcom.mojo:29:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/qcom.mojo:119:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/qcom.mojo:230:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/qnx.mojo:29:41: error: use of unknown declaration 'StaticConstantOrigin'
+                    p_name: CStringSpan[StaticConstantOrigin],
+                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/qnx.mojo:104:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+vk/extensions/valve.mojo:31:57: error: use of unknown declaration 'StaticConstantOrigin'
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                                                        ^~~~~~~~~~~~~~~~~~~~
+/home/hibiscusrodent/Documents/WorkStuffs/vulkan-mojo-personal/.pixi/envs/default/bin/mojo: error: failed to parse the provided Mojo source module
