@@ -6725,7 +6725,7 @@ struct DeviceFunctionsV1_0(Copyable):
     def cmd_set_blend_constants(
         self,
         command_buffer: CommandBuffer,
-        blend_constants: InlineArray[Float32, Int(4)],
+        blend_constants: Array[Float32, Int(4)],
     ):
         """See official vulkan docs for details.
 
@@ -9233,7 +9233,7 @@ struct DeviceFunctionsV1_1(Copyable):
     def cmd_set_blend_constants(
         self,
         command_buffer: CommandBuffer,
-        blend_constants: InlineArray[Float32, Int(4)],
+        blend_constants: Array[Float32, Int(4)],
     ):
         """See official vulkan docs for details.
 
@@ -12107,7 +12107,7 @@ struct DeviceFunctionsV1_2(Copyable):
     def cmd_set_blend_constants(
         self,
         command_buffer: CommandBuffer,
-        blend_constants: InlineArray[Float32, Int(4)],
+        blend_constants: Array[Float32, Int(4)],
     ):
         """See official vulkan docs for details.
 
@@ -15212,7 +15212,7 @@ struct DeviceFunctionsV1_3(Copyable):
     def cmd_set_blend_constants(
         self,
         command_buffer: CommandBuffer,
-        blend_constants: InlineArray[Float32, Int(4)],
+        blend_constants: Array[Float32, Int(4)],
     ):
         """See official vulkan docs for details.
 
@@ -18940,7 +18940,7 @@ struct DeviceFunctionsV1_4(Copyable):
     def cmd_set_blend_constants(
         self,
         command_buffer: CommandBuffer,
-        blend_constants: InlineArray[Float32, Int(4)],
+        blend_constants: Array[Float32, Int(4)],
     ):
         """See official vulkan docs for details.
 
@@ -21815,7 +21815,7 @@ struct DeviceFunctionsAdditionsV1_0(Copyable):
     ) thin abi("C")
     var cmd_set_blend_constants: def(
         command_buffer: CommandBuffer,
-        blend_constants: InlineArray[Float32, Int(4)],
+        blend_constants: Array[Float32, Int(4)],
     ) thin abi("C")
     var cmd_set_depth_bounds: def(
         command_buffer: CommandBuffer,

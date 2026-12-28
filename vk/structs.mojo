@@ -447,8 +447,8 @@ struct PhysicalDeviceProperties(Copyable, Equatable):
     var vendor_id: UInt32
     var device_id: UInt32
     var device_type: PhysicalDeviceType
-    var device_name: InlineArray[c_char, Int(MAX_PHYSICAL_DEVICE_NAME_SIZE)]
-    var pipeline_cache_uuid: InlineArray[UInt8, Int(UUID_SIZE)]
+    var device_name: Array[c_char, Int(MAX_PHYSICAL_DEVICE_NAME_SIZE)]
+    var pipeline_cache_uuid: Array[UInt8, Int(UUID_SIZE)]
     var limits: PhysicalDeviceLimits
     var sparse_properties: PhysicalDeviceSparseProperties
 
@@ -459,13 +459,13 @@ struct PhysicalDeviceProperties(Copyable, Equatable):
         vendor_id: UInt32 = zero_init[UInt32](),
         device_id: UInt32 = zero_init[UInt32](),
         device_type: PhysicalDeviceType = zero_init[PhysicalDeviceType](),
-        device_name: InlineArray[
+        device_name: Array[
             c_char, Int(MAX_PHYSICAL_DEVICE_NAME_SIZE)
         ] = zero_init[
-            InlineArray[c_char, Int(MAX_PHYSICAL_DEVICE_NAME_SIZE)]
+            Array[c_char, Int(MAX_PHYSICAL_DEVICE_NAME_SIZE)]
         ](),
-        pipeline_cache_uuid: InlineArray[UInt8, Int(UUID_SIZE)] = zero_init[
-            InlineArray[UInt8, Int(UUID_SIZE)]
+        pipeline_cache_uuid: Array[UInt8, Int(UUID_SIZE)] = zero_init[
+            Array[UInt8, Int(UUID_SIZE)]
         ](),
         limits: PhysicalDeviceLimits = zero_init[PhysicalDeviceLimits](),
         sparse_properties: PhysicalDeviceSparseProperties = zero_init[
@@ -489,14 +489,14 @@ struct PhysicalDeviceProperties(Copyable, Equatable):
 
 
 struct ExtensionProperties(Copyable, Equatable):
-    var extension_name: InlineArray[c_char, Int(MAX_EXTENSION_NAME_SIZE)]
+    var extension_name: Array[c_char, Int(MAX_EXTENSION_NAME_SIZE)]
     var spec_version: Version
 
     def __init__(
         out self,
-        extension_name: InlineArray[
+        extension_name: Array[
             c_char, Int(MAX_EXTENSION_NAME_SIZE)
-        ] = zero_init[InlineArray[c_char, Int(MAX_EXTENSION_NAME_SIZE)]](),
+        ] = zero_init[Array[c_char, Int(MAX_EXTENSION_NAME_SIZE)]](),
         spec_version: Version = zero_init[Version](),
     ):
         self.extension_name = extension_name.copy()
@@ -511,20 +511,20 @@ struct ExtensionProperties(Copyable, Equatable):
 
 
 struct LayerProperties(Copyable, Equatable):
-    var layer_name: InlineArray[c_char, Int(MAX_EXTENSION_NAME_SIZE)]
+    var layer_name: Array[c_char, Int(MAX_EXTENSION_NAME_SIZE)]
     var spec_version: Version
     var implementation_version: Version
-    var description: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
+    var description: Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
 
     def __init__(
         out self,
-        layer_name: InlineArray[
+        layer_name: Array[
             c_char, Int(MAX_EXTENSION_NAME_SIZE)
-        ] = zero_init[InlineArray[c_char, Int(MAX_EXTENSION_NAME_SIZE)]](),
+        ] = zero_init[Array[c_char, Int(MAX_EXTENSION_NAME_SIZE)]](),
         spec_version: Version = zero_init[Version](),
         implementation_version: Version = zero_init[Version](),
-        description: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
-            InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
+        description: Array[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
+            Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
         ](),
     ):
         self.layer_name = layer_name.copy()
@@ -836,20 +836,20 @@ struct QueueFamilyProperties(Copyable, Equatable):
 
 struct PhysicalDeviceMemoryProperties(Copyable, Equatable):
     var memory_type_count: UInt32
-    var memory_types: InlineArray[MemoryType, Int(MAX_MEMORY_TYPES)]
+    var memory_types: Array[MemoryType, Int(MAX_MEMORY_TYPES)]
     var memory_heap_count: UInt32
-    var memory_heaps: InlineArray[MemoryHeap, Int(MAX_MEMORY_HEAPS)]
+    var memory_heaps: Array[MemoryHeap, Int(MAX_MEMORY_HEAPS)]
 
     def __init__(
         out self,
         memory_type_count: UInt32 = zero_init[UInt32](),
-        memory_types: InlineArray[
+        memory_types: Array[
             MemoryType, Int(MAX_MEMORY_TYPES)
-        ] = zero_init[InlineArray[MemoryType, Int(MAX_MEMORY_TYPES)]](),
+        ] = zero_init[Array[MemoryType, Int(MAX_MEMORY_TYPES)]](),
         memory_heap_count: UInt32 = zero_init[UInt32](),
-        memory_heaps: InlineArray[
+        memory_heaps: Array[
             MemoryHeap, Int(MAX_MEMORY_HEAPS)
-        ] = zero_init[InlineArray[MemoryHeap, Int(MAX_MEMORY_HEAPS)]](),
+        ] = zero_init[Array[MemoryHeap, Int(MAX_MEMORY_HEAPS)]](),
     ):
         self.memory_type_count = memory_type_count
         self.memory_types = memory_types.copy()
@@ -1756,23 +1756,23 @@ struct ImageCopy(Copyable, Equatable):
 
 struct ImageBlit(Copyable, Equatable):
     var src_subresource: ImageSubresourceLayers
-    var src_offsets: InlineArray[Offset3D, Int(2)]
+    var src_offsets: Array[Offset3D, Int(2)]
     var dst_subresource: ImageSubresourceLayers
-    var dst_offsets: InlineArray[Offset3D, Int(2)]
+    var dst_offsets: Array[Offset3D, Int(2)]
 
     def __init__(
         out self,
         src_subresource: ImageSubresourceLayers = zero_init[
             ImageSubresourceLayers
         ](),
-        src_offsets: InlineArray[Offset3D, Int(2)] = zero_init[
-            InlineArray[Offset3D, Int(2)]
+        src_offsets: Array[Offset3D, Int(2)] = zero_init[
+            Array[Offset3D, Int(2)]
         ](),
         dst_subresource: ImageSubresourceLayers = zero_init[
             ImageSubresourceLayers
         ](),
-        dst_offsets: InlineArray[Offset3D, Int(2)] = zero_init[
-            InlineArray[Offset3D, Int(2)]
+        dst_offsets: Array[Offset3D, Int(2)] = zero_init[
+            Array[Offset3D, Int(2)]
         ](),
     ):
         self.src_subresource = src_subresource.copy()
@@ -2647,7 +2647,7 @@ struct PipelineColorBlendStateCreateInfo(Copyable, Equatable):
     var p_attachments: Optional[
         Ptr[PipelineColorBlendAttachmentState, ImmUntrackedOrigin]
     ]
-    var blend_constants: InlineArray[Float32, Int(4)]
+    var blend_constants: Array[Float32, Int(4)]
 
     def __init__[
         p_next_origin: ImmOrigin = ImmUntrackedOrigin,
@@ -2671,8 +2671,8 @@ struct PipelineColorBlendStateCreateInfo(Copyable, Equatable):
                 Ptr[PipelineColorBlendAttachmentState, p_attachments_origin]
             ]
         ](),
-        blend_constants: InlineArray[Float32, Int(4)] = zero_init[
-            InlineArray[Float32, Int(4)]
+        blend_constants: Array[Float32, Int(4)] = zero_init[
+            Array[Float32, Int(4)]
         ](),
     ):
         self.s_type = s_type
@@ -3039,7 +3039,7 @@ struct PipelineCacheHeaderVersionOne(Copyable, Equatable):
     var header_version: PipelineCacheHeaderVersion
     var vendor_id: UInt32
     var device_id: UInt32
-    var pipeline_cache_uuid: InlineArray[UInt8, Int(UUID_SIZE)]
+    var pipeline_cache_uuid: Array[UInt8, Int(UUID_SIZE)]
 
     def __init__(
         out self,
@@ -3049,8 +3049,8 @@ struct PipelineCacheHeaderVersionOne(Copyable, Equatable):
         ](),
         vendor_id: UInt32 = zero_init[UInt32](),
         device_id: UInt32 = zero_init[UInt32](),
-        pipeline_cache_uuid: InlineArray[UInt8, Int(UUID_SIZE)] = zero_init[
-            InlineArray[UInt8, Int(UUID_SIZE)]
+        pipeline_cache_uuid: Array[UInt8, Int(UUID_SIZE)] = zero_init[
+            Array[UInt8, Int(UUID_SIZE)]
         ](),
     ):
         self.header_size = header_size
@@ -3074,7 +3074,7 @@ struct PipelineCacheStageValidationIndexEntry(Copyable, Equatable):
 
 
 struct PipelineCacheSafetyCriticalIndexEntry(Copyable, Equatable):
-    var pipeline_identifier: InlineArray[UInt8, Int(UUID_SIZE)]
+    var pipeline_identifier: Array[UInt8, Int(UUID_SIZE)]
     var pipeline_memory_size: UInt64
     var json_size: UInt64
     var json_offset: UInt64
@@ -3084,8 +3084,8 @@ struct PipelineCacheSafetyCriticalIndexEntry(Copyable, Equatable):
 
     def __init__(
         out self,
-        pipeline_identifier: InlineArray[UInt8, Int(UUID_SIZE)] = zero_init[
-            InlineArray[UInt8, Int(UUID_SIZE)]
+        pipeline_identifier: Array[UInt8, Int(UUID_SIZE)] = zero_init[
+            Array[UInt8, Int(UUID_SIZE)]
         ](),
         pipeline_memory_size: UInt64 = zero_init[UInt64](),
         json_size: UInt64 = zero_init[UInt64](),
@@ -3137,7 +3137,7 @@ struct PipelineCacheHeaderVersionDataGraphQCOM(Copyable, Equatable):
     var header_version: PipelineCacheHeaderVersion
     var cache_type: DataGraphModelCacheTypeQCOM
     var cache_version: Version
-    var toolchain_version: InlineArray[
+    var toolchain_version: Array[
         UInt32, Int(DATA_GRAPH_MODEL_TOOLCHAIN_VERSION_LENGTH_QCOM)
     ]
 
@@ -3151,10 +3151,10 @@ struct PipelineCacheHeaderVersionDataGraphQCOM(Copyable, Equatable):
             DataGraphModelCacheTypeQCOM
         ](),
         cache_version: Version = zero_init[Version](),
-        toolchain_version: InlineArray[
+        toolchain_version: Array[
             UInt32, Int(DATA_GRAPH_MODEL_TOOLCHAIN_VERSION_LENGTH_QCOM)
         ] = zero_init[
-            InlineArray[
+            Array[
                 UInt32, Int(DATA_GRAPH_MODEL_TOOLCHAIN_VERSION_LENGTH_QCOM)
             ]
         ](),
@@ -3312,7 +3312,7 @@ struct PipelineBinaryKeyKHR(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
     var key_size: UInt32
-    var key: InlineArray[UInt8, Int(MAX_PIPELINE_BINARY_KEY_SIZE_KHR)]
+    var key: Array[UInt8, Int(MAX_PIPELINE_BINARY_KEY_SIZE_KHR)]
 
     def __init__[
         p_next_origin: MutOrigin = MutUntrackedOrigin
@@ -3323,10 +3323,10 @@ struct PipelineBinaryKeyKHR(Copyable, Equatable):
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
         key_size: UInt32 = zero_init[UInt32](),
-        key: InlineArray[
+        key: Array[
             UInt8, Int(MAX_PIPELINE_BINARY_KEY_SIZE_KHR)
         ] = zero_init[
-            InlineArray[UInt8, Int(MAX_PIPELINE_BINARY_KEY_SIZE_KHR)]
+            Array[UInt8, Int(MAX_PIPELINE_BINARY_KEY_SIZE_KHR)]
         ](),
     ):
         self.s_type = s_type
@@ -4241,9 +4241,9 @@ struct PhysicalDeviceLimits(Copyable, Equatable):
     var max_fragment_dual_src_attachments: UInt32
     var max_fragment_combined_output_resources: UInt32
     var max_compute_shared_memory_size: UInt32
-    var max_compute_work_group_count: InlineArray[UInt32, Int(3)]
+    var max_compute_work_group_count: Array[UInt32, Int(3)]
     var max_compute_work_group_invocations: UInt32
-    var max_compute_work_group_size: InlineArray[UInt32, Int(3)]
+    var max_compute_work_group_size: Array[UInt32, Int(3)]
     var sub_pixel_precision_bits: UInt32
     var sub_texel_precision_bits: UInt32
     var mipmap_precision_bits: UInt32
@@ -4252,8 +4252,8 @@ struct PhysicalDeviceLimits(Copyable, Equatable):
     var max_sampler_lod_bias: Float32
     var max_sampler_anisotropy: Float32
     var max_viewports: UInt32
-    var max_viewport_dimensions: InlineArray[UInt32, Int(2)]
-    var viewport_bounds_range: InlineArray[Float32, Int(2)]
+    var max_viewport_dimensions: Array[UInt32, Int(2)]
+    var viewport_bounds_range: Array[Float32, Int(2)]
     var viewport_sub_pixel_bits: UInt32
     var min_memory_map_alignment: UInt
     var min_texel_buffer_offset_alignment: DeviceSize
@@ -4286,8 +4286,8 @@ struct PhysicalDeviceLimits(Copyable, Equatable):
     var max_cull_distances: UInt32
     var max_combined_clip_and_cull_distances: UInt32
     var discrete_queue_priorities: UInt32
-    var point_size_range: InlineArray[Float32, Int(2)]
-    var line_width_range: InlineArray[Float32, Int(2)]
+    var point_size_range: Array[Float32, Int(2)]
+    var line_width_range: Array[Float32, Int(2)]
     var point_size_granularity: Float32
     var line_width_granularity: Float32
     var strict_lines: Bool32
@@ -4368,12 +4368,12 @@ struct PhysicalDeviceLimits(Copyable, Equatable):
         max_fragment_dual_src_attachments: UInt32 = zero_init[UInt32](),
         max_fragment_combined_output_resources: UInt32 = zero_init[UInt32](),
         max_compute_shared_memory_size: UInt32 = zero_init[UInt32](),
-        max_compute_work_group_count: InlineArray[UInt32, Int(3)] = zero_init[
-            InlineArray[UInt32, Int(3)]
+        max_compute_work_group_count: Array[UInt32, Int(3)] = zero_init[
+            Array[UInt32, Int(3)]
         ](),
         max_compute_work_group_invocations: UInt32 = zero_init[UInt32](),
-        max_compute_work_group_size: InlineArray[UInt32, Int(3)] = zero_init[
-            InlineArray[UInt32, Int(3)]
+        max_compute_work_group_size: Array[UInt32, Int(3)] = zero_init[
+            Array[UInt32, Int(3)]
         ](),
         sub_pixel_precision_bits: UInt32 = zero_init[UInt32](),
         sub_texel_precision_bits: UInt32 = zero_init[UInt32](),
@@ -4383,11 +4383,11 @@ struct PhysicalDeviceLimits(Copyable, Equatable):
         max_sampler_lod_bias: Float32 = zero_init[Float32](),
         max_sampler_anisotropy: Float32 = zero_init[Float32](),
         max_viewports: UInt32 = zero_init[UInt32](),
-        max_viewport_dimensions: InlineArray[UInt32, Int(2)] = zero_init[
-            InlineArray[UInt32, Int(2)]
+        max_viewport_dimensions: Array[UInt32, Int(2)] = zero_init[
+            Array[UInt32, Int(2)]
         ](),
-        viewport_bounds_range: InlineArray[Float32, Int(2)] = zero_init[
-            InlineArray[Float32, Int(2)]
+        viewport_bounds_range: Array[Float32, Int(2)] = zero_init[
+            Array[Float32, Int(2)]
         ](),
         viewport_sub_pixel_bits: UInt32 = zero_init[UInt32](),
         min_memory_map_alignment: UInt = zero_init[UInt](),
@@ -4443,11 +4443,11 @@ struct PhysicalDeviceLimits(Copyable, Equatable):
         max_cull_distances: UInt32 = zero_init[UInt32](),
         max_combined_clip_and_cull_distances: UInt32 = zero_init[UInt32](),
         discrete_queue_priorities: UInt32 = zero_init[UInt32](),
-        point_size_range: InlineArray[Float32, Int(2)] = zero_init[
-            InlineArray[Float32, Int(2)]
+        point_size_range: Array[Float32, Int(2)] = zero_init[
+            Array[Float32, Int(2)]
         ](),
-        line_width_range: InlineArray[Float32, Int(2)] = zero_init[
-            InlineArray[Float32, Int(2)]
+        line_width_range: Array[Float32, Int(2)] = zero_init[
+            Array[Float32, Int(2)]
         ](),
         point_size_granularity: Float32 = zero_init[Float32](),
         line_width_granularity: Float32 = zero_init[Float32](),
@@ -5870,7 +5870,7 @@ struct DebugMarkerMarkerInfoEXT(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
     var p_marker_name: CStringSlice[ImmUntrackedOrigin]
-    var color: InlineArray[Float32, Int(4)]
+    var color: Array[Float32, Int(4)]
 
     def __init__[
         p_next_origin: ImmOrigin = ImmUntrackedOrigin,
@@ -5884,8 +5884,8 @@ struct DebugMarkerMarkerInfoEXT(Copyable, Equatable):
         p_marker_name: CStringSlice[p_marker_name_origin] = zero_init[
             CStringSlice[p_marker_name_origin]
         ](),
-        color: InlineArray[Float32, Int(4)] = zero_init[
-            InlineArray[Float32, Int(4)]
+        color: Array[Float32, Int(4)] = zero_init[
+            Array[Float32, Int(4)]
         ](),
     ):
         self.s_type = s_type
@@ -7692,8 +7692,8 @@ struct PhysicalDeviceDriverProperties(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
     var driver_id: DriverId
-    var driver_name: InlineArray[c_char, Int(MAX_DRIVER_NAME_SIZE)]
-    var driver_info: InlineArray[c_char, Int(MAX_DRIVER_INFO_SIZE)]
+    var driver_name: Array[c_char, Int(MAX_DRIVER_NAME_SIZE)]
+    var driver_info: Array[c_char, Int(MAX_DRIVER_INFO_SIZE)]
     var conformance_version: ConformanceVersion
 
     def __init__[
@@ -7705,11 +7705,11 @@ struct PhysicalDeviceDriverProperties(Copyable, Equatable):
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
         driver_id: DriverId = zero_init[DriverId](),
-        driver_name: InlineArray[c_char, Int(MAX_DRIVER_NAME_SIZE)] = zero_init[
-            InlineArray[c_char, Int(MAX_DRIVER_NAME_SIZE)]
+        driver_name: Array[c_char, Int(MAX_DRIVER_NAME_SIZE)] = zero_init[
+            Array[c_char, Int(MAX_DRIVER_NAME_SIZE)]
         ](),
-        driver_info: InlineArray[c_char, Int(MAX_DRIVER_INFO_SIZE)] = zero_init[
-            InlineArray[c_char, Int(MAX_DRIVER_INFO_SIZE)]
+        driver_info: Array[c_char, Int(MAX_DRIVER_INFO_SIZE)] = zero_init[
+            Array[c_char, Int(MAX_DRIVER_INFO_SIZE)]
         ](),
         conformance_version: ConformanceVersion = zero_init[
             ConformanceVersion
@@ -7938,9 +7938,9 @@ struct ExternalBufferProperties(Copyable, Equatable):
 struct PhysicalDeviceIDProperties(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
-    var device_uuid: InlineArray[UInt8, Int(UUID_SIZE)]
-    var driver_uuid: InlineArray[UInt8, Int(UUID_SIZE)]
-    var device_luid: InlineArray[UInt8, Int(LUID_SIZE)]
+    var device_uuid: Array[UInt8, Int(UUID_SIZE)]
+    var driver_uuid: Array[UInt8, Int(UUID_SIZE)]
+    var device_luid: Array[UInt8, Int(LUID_SIZE)]
     var device_node_mask: UInt32
     var device_luid_valid: Bool32
 
@@ -7952,14 +7952,14 @@ struct PhysicalDeviceIDProperties(Copyable, Equatable):
         p_next: Optional[Ptr[NoneType, p_next_origin]] = zero_init[
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
-        device_uuid: InlineArray[UInt8, Int(UUID_SIZE)] = zero_init[
-            InlineArray[UInt8, Int(UUID_SIZE)]
+        device_uuid: Array[UInt8, Int(UUID_SIZE)] = zero_init[
+            Array[UInt8, Int(UUID_SIZE)]
         ](),
-        driver_uuid: InlineArray[UInt8, Int(UUID_SIZE)] = zero_init[
-            InlineArray[UInt8, Int(UUID_SIZE)]
+        driver_uuid: Array[UInt8, Int(UUID_SIZE)] = zero_init[
+            Array[UInt8, Int(UUID_SIZE)]
         ](),
-        device_luid: InlineArray[UInt8, Int(LUID_SIZE)] = zero_init[
-            InlineArray[UInt8, Int(LUID_SIZE)]
+        device_luid: Array[UInt8, Int(LUID_SIZE)] = zero_init[
+            Array[UInt8, Int(LUID_SIZE)]
         ](),
         device_node_mask: UInt32 = zero_init[UInt32](),
         device_luid_valid: Bool32 = zero_init[Bool32](),
@@ -9213,7 +9213,7 @@ struct PhysicalDeviceGroupProperties(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
     var physical_device_count: UInt32
-    var physical_devices: InlineArray[
+    var physical_devices: Array[
         PhysicalDevice, Int(MAX_DEVICE_GROUP_SIZE)
     ]
     var subset_allocation: Bool32
@@ -9227,10 +9227,10 @@ struct PhysicalDeviceGroupProperties(Copyable, Equatable):
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
         physical_device_count: UInt32 = zero_init[UInt32](),
-        physical_devices: InlineArray[
+        physical_devices: Array[
             PhysicalDevice, Int(MAX_DEVICE_GROUP_SIZE)
         ] = zero_init[
-            InlineArray[PhysicalDevice, Int(MAX_DEVICE_GROUP_SIZE)]
+            Array[PhysicalDevice, Int(MAX_DEVICE_GROUP_SIZE)]
         ](),
         subset_allocation: Bool32 = zero_init[Bool32](),
     ):
@@ -9510,7 +9510,7 @@ struct DeviceGroupBindSparseInfo(Copyable, Equatable):
 struct DeviceGroupPresentCapabilitiesKHR(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
-    var present_mask: InlineArray[UInt32, Int(MAX_DEVICE_GROUP_SIZE)]
+    var present_mask: Array[UInt32, Int(MAX_DEVICE_GROUP_SIZE)]
     var modes: DeviceGroupPresentModeFlagsKHR
 
     def __init__[
@@ -9521,9 +9521,9 @@ struct DeviceGroupPresentCapabilitiesKHR(Copyable, Equatable):
         p_next: Optional[Ptr[NoneType, p_next_origin]] = zero_init[
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
-        present_mask: InlineArray[
+        present_mask: Array[
             UInt32, Int(MAX_DEVICE_GROUP_SIZE)
-        ] = zero_init[InlineArray[UInt32, Int(MAX_DEVICE_GROUP_SIZE)]](),
+        ] = zero_init[Array[UInt32, Int(MAX_DEVICE_GROUP_SIZE)]](),
         modes: DeviceGroupPresentModeFlagsKHR = zero_init[
             DeviceGroupPresentModeFlagsKHR
         ](),
@@ -11872,7 +11872,7 @@ struct PhysicalDeviceSampleLocationsPropertiesEXT(Copyable, Equatable):
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
     var sample_location_sample_counts: SampleCountFlags
     var max_sample_location_grid_size: Extent2D
-    var sample_location_coordinate_range: InlineArray[Float32, Int(2)]
+    var sample_location_coordinate_range: Array[Float32, Int(2)]
     var sample_location_sub_pixel_bits: UInt32
     var variable_sample_locations: Bool32
 
@@ -11888,9 +11888,9 @@ struct PhysicalDeviceSampleLocationsPropertiesEXT(Copyable, Equatable):
             SampleCountFlags
         ](),
         max_sample_location_grid_size: Extent2D = zero_init[Extent2D](),
-        sample_location_coordinate_range: InlineArray[
+        sample_location_coordinate_range: Array[
             Float32, Int(2)
-        ] = zero_init[InlineArray[Float32, Int(2)]](),
+        ] = zero_init[Array[Float32, Int(2)]](),
         sample_location_sub_pixel_bits: UInt32 = zero_init[UInt32](),
         variable_sample_locations: Bool32 = zero_init[Bool32](),
     ):
@@ -12636,7 +12636,7 @@ struct PhysicalDeviceLayeredApiPropertiesKHR(Copyable, Equatable):
     var vendor_id: UInt32
     var device_id: UInt32
     var layered_api: PhysicalDeviceLayeredApiKHR
-    var device_name: InlineArray[c_char, Int(MAX_PHYSICAL_DEVICE_NAME_SIZE)]
+    var device_name: Array[c_char, Int(MAX_PHYSICAL_DEVICE_NAME_SIZE)]
 
     def __init__[
         p_next_origin: MutOrigin = MutUntrackedOrigin
@@ -12651,10 +12651,10 @@ struct PhysicalDeviceLayeredApiPropertiesKHR(Copyable, Equatable):
         layered_api: PhysicalDeviceLayeredApiKHR = zero_init[
             PhysicalDeviceLayeredApiKHR
         ](),
-        device_name: InlineArray[
+        device_name: Array[
             c_char, Int(MAX_PHYSICAL_DEVICE_NAME_SIZE)
         ] = zero_init[
-            InlineArray[c_char, Int(MAX_PHYSICAL_DEVICE_NAME_SIZE)]
+            Array[c_char, Int(MAX_PHYSICAL_DEVICE_NAME_SIZE)]
         ](),
     ):
         self.s_type = s_type
@@ -13084,7 +13084,7 @@ struct ShaderStatisticsInfoAMD(Copyable, Equatable):
     var num_physical_sgprs: UInt32
     var num_available_vgprs: UInt32
     var num_available_sgprs: UInt32
-    var compute_work_group_size: InlineArray[UInt32, Int(3)]
+    var compute_work_group_size: Array[UInt32, Int(3)]
 
     def __init__(
         out self,
@@ -13096,8 +13096,8 @@ struct ShaderStatisticsInfoAMD(Copyable, Equatable):
         num_physical_sgprs: UInt32 = zero_init[UInt32](),
         num_available_vgprs: UInt32 = zero_init[UInt32](),
         num_available_sgprs: UInt32 = zero_init[UInt32](),
-        compute_work_group_size: InlineArray[UInt32, Int(3)] = zero_init[
-            InlineArray[UInt32, Int(3)]
+        compute_work_group_size: Array[UInt32, Int(3)] = zero_init[
+            Array[UInt32, Int(3)]
         ](),
     ):
         self.shader_stage_mask = shader_stage_mask
@@ -13153,7 +13153,7 @@ struct QueueFamilyGlobalPriorityProperties(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
     var priority_count: UInt32
-    var priorities: InlineArray[
+    var priorities: Array[
         QueueGlobalPriority, Int(MAX_GLOBAL_PRIORITY_SIZE)
     ]
 
@@ -13166,10 +13166,10 @@ struct QueueFamilyGlobalPriorityProperties(Copyable, Equatable):
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
         priority_count: UInt32 = zero_init[UInt32](),
-        priorities: InlineArray[
+        priorities: Array[
             QueueGlobalPriority, Int(MAX_GLOBAL_PRIORITY_SIZE)
         ] = zero_init[
-            InlineArray[QueueGlobalPriority, Int(MAX_GLOBAL_PRIORITY_SIZE)]
+            Array[QueueGlobalPriority, Int(MAX_GLOBAL_PRIORITY_SIZE)]
         ](),
     ):
         self.s_type = s_type
@@ -13248,7 +13248,7 @@ struct DebugUtilsLabelEXT(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
     var p_label_name: CStringSlice[ImmUntrackedOrigin]
-    var color: InlineArray[Float32, Int(4)]
+    var color: Array[Float32, Int(4)]
 
     def __init__[
         p_next_origin: ImmOrigin = ImmUntrackedOrigin,
@@ -13262,8 +13262,8 @@ struct DebugUtilsLabelEXT(Copyable, Equatable):
         p_label_name: CStringSlice[p_label_name_origin] = zero_init[
             CStringSlice[p_label_name_origin]
         ](),
-        color: InlineArray[Float32, Int(4)] = zero_init[
-            InlineArray[Float32, Int(4)]
+        color: Array[Float32, Int(4)] = zero_init[
+            Array[Float32, Int(4)]
         ](),
     ):
         self.s_type = s_type
@@ -16003,11 +16003,11 @@ struct PhysicalDeviceMeshShaderPropertiesNV(Copyable, Equatable):
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
     var max_draw_mesh_tasks_count: UInt32
     var max_task_work_group_invocations: UInt32
-    var max_task_work_group_size: InlineArray[UInt32, Int(3)]
+    var max_task_work_group_size: Array[UInt32, Int(3)]
     var max_task_total_memory_size: UInt32
     var max_task_output_count: UInt32
     var max_mesh_work_group_invocations: UInt32
-    var max_mesh_work_group_size: InlineArray[UInt32, Int(3)]
+    var max_mesh_work_group_size: Array[UInt32, Int(3)]
     var max_mesh_total_memory_size: UInt32
     var max_mesh_output_vertices: UInt32
     var max_mesh_output_primitives: UInt32
@@ -16025,14 +16025,14 @@ struct PhysicalDeviceMeshShaderPropertiesNV(Copyable, Equatable):
         ](),
         max_draw_mesh_tasks_count: UInt32 = zero_init[UInt32](),
         max_task_work_group_invocations: UInt32 = zero_init[UInt32](),
-        max_task_work_group_size: InlineArray[UInt32, Int(3)] = zero_init[
-            InlineArray[UInt32, Int(3)]
+        max_task_work_group_size: Array[UInt32, Int(3)] = zero_init[
+            Array[UInt32, Int(3)]
         ](),
         max_task_total_memory_size: UInt32 = zero_init[UInt32](),
         max_task_output_count: UInt32 = zero_init[UInt32](),
         max_mesh_work_group_invocations: UInt32 = zero_init[UInt32](),
-        max_mesh_work_group_size: InlineArray[UInt32, Int(3)] = zero_init[
-            InlineArray[UInt32, Int(3)]
+        max_mesh_work_group_size: Array[UInt32, Int(3)] = zero_init[
+            Array[UInt32, Int(3)]
         ](),
         max_mesh_total_memory_size: UInt32 = zero_init[UInt32](),
         max_mesh_output_vertices: UInt32 = zero_init[UInt32](),
@@ -16115,16 +16115,16 @@ struct PhysicalDeviceMeshShaderPropertiesEXT(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
     var max_task_work_group_total_count: UInt32
-    var max_task_work_group_count: InlineArray[UInt32, Int(3)]
+    var max_task_work_group_count: Array[UInt32, Int(3)]
     var max_task_work_group_invocations: UInt32
-    var max_task_work_group_size: InlineArray[UInt32, Int(3)]
+    var max_task_work_group_size: Array[UInt32, Int(3)]
     var max_task_payload_size: UInt32
     var max_task_shared_memory_size: UInt32
     var max_task_payload_and_shared_memory_size: UInt32
     var max_mesh_work_group_total_count: UInt32
-    var max_mesh_work_group_count: InlineArray[UInt32, Int(3)]
+    var max_mesh_work_group_count: Array[UInt32, Int(3)]
     var max_mesh_work_group_invocations: UInt32
-    var max_mesh_work_group_size: InlineArray[UInt32, Int(3)]
+    var max_mesh_work_group_size: Array[UInt32, Int(3)]
     var max_mesh_shared_memory_size: UInt32
     var max_mesh_payload_and_shared_memory_size: UInt32
     var max_mesh_output_memory_size: UInt32
@@ -16152,23 +16152,23 @@ struct PhysicalDeviceMeshShaderPropertiesEXT(Copyable, Equatable):
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
         max_task_work_group_total_count: UInt32 = zero_init[UInt32](),
-        max_task_work_group_count: InlineArray[UInt32, Int(3)] = zero_init[
-            InlineArray[UInt32, Int(3)]
+        max_task_work_group_count: Array[UInt32, Int(3)] = zero_init[
+            Array[UInt32, Int(3)]
         ](),
         max_task_work_group_invocations: UInt32 = zero_init[UInt32](),
-        max_task_work_group_size: InlineArray[UInt32, Int(3)] = zero_init[
-            InlineArray[UInt32, Int(3)]
+        max_task_work_group_size: Array[UInt32, Int(3)] = zero_init[
+            Array[UInt32, Int(3)]
         ](),
         max_task_payload_size: UInt32 = zero_init[UInt32](),
         max_task_shared_memory_size: UInt32 = zero_init[UInt32](),
         max_task_payload_and_shared_memory_size: UInt32 = zero_init[UInt32](),
         max_mesh_work_group_total_count: UInt32 = zero_init[UInt32](),
-        max_mesh_work_group_count: InlineArray[UInt32, Int(3)] = zero_init[
-            InlineArray[UInt32, Int(3)]
+        max_mesh_work_group_count: Array[UInt32, Int(3)] = zero_init[
+            Array[UInt32, Int(3)]
         ](),
         max_mesh_work_group_invocations: UInt32 = zero_init[UInt32](),
-        max_mesh_work_group_size: InlineArray[UInt32, Int(3)] = zero_init[
-            InlineArray[UInt32, Int(3)]
+        max_mesh_work_group_size: Array[UInt32, Int(3)] = zero_init[
+            Array[UInt32, Int(3)]
         ](),
         max_mesh_shared_memory_size: UInt32 = zero_init[UInt32](),
         max_mesh_payload_and_shared_memory_size: UInt32 = zero_init[UInt32](),
@@ -17713,8 +17713,8 @@ struct PipelineRasterizationDepthClipStateCreateInfoEXT(Copyable, Equatable):
 struct PhysicalDeviceMemoryBudgetPropertiesEXT(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
-    var heap_budget: InlineArray[DeviceSize, Int(MAX_MEMORY_HEAPS)]
-    var heap_usage: InlineArray[DeviceSize, Int(MAX_MEMORY_HEAPS)]
+    var heap_budget: Array[DeviceSize, Int(MAX_MEMORY_HEAPS)]
+    var heap_usage: Array[DeviceSize, Int(MAX_MEMORY_HEAPS)]
 
     def __init__[
         p_next_origin: MutOrigin = MutUntrackedOrigin
@@ -17724,11 +17724,11 @@ struct PhysicalDeviceMemoryBudgetPropertiesEXT(Copyable, Equatable):
         p_next: Optional[Ptr[NoneType, p_next_origin]] = zero_init[
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
-        heap_budget: InlineArray[DeviceSize, Int(MAX_MEMORY_HEAPS)] = zero_init[
-            InlineArray[DeviceSize, Int(MAX_MEMORY_HEAPS)]
+        heap_budget: Array[DeviceSize, Int(MAX_MEMORY_HEAPS)] = zero_init[
+            Array[DeviceSize, Int(MAX_MEMORY_HEAPS)]
         ](),
-        heap_usage: InlineArray[DeviceSize, Int(MAX_MEMORY_HEAPS)] = zero_init[
-            InlineArray[DeviceSize, Int(MAX_MEMORY_HEAPS)]
+        heap_usage: Array[DeviceSize, Int(MAX_MEMORY_HEAPS)] = zero_init[
+            Array[DeviceSize, Int(MAX_MEMORY_HEAPS)]
         ](),
     ):
         self.s_type = s_type
@@ -18521,7 +18521,7 @@ struct PerformanceCounterKHR(Copyable, Equatable):
     var unit: PerformanceCounterUnitKHR
     var scope: PerformanceCounterScopeKHR
     var storage: PerformanceCounterStorageKHR
-    var uuid: InlineArray[UInt8, Int(UUID_SIZE)]
+    var uuid: Array[UInt8, Int(UUID_SIZE)]
 
     def __init__[
         p_next_origin: MutOrigin = MutUntrackedOrigin
@@ -18540,8 +18540,8 @@ struct PerformanceCounterKHR(Copyable, Equatable):
         storage: PerformanceCounterStorageKHR = zero_init[
             PerformanceCounterStorageKHR
         ](),
-        uuid: InlineArray[UInt8, Int(UUID_SIZE)] = zero_init[
-            InlineArray[UInt8, Int(UUID_SIZE)]
+        uuid: Array[UInt8, Int(UUID_SIZE)] = zero_init[
+            Array[UInt8, Int(UUID_SIZE)]
         ](),
     ):
         self.s_type = s_type
@@ -18556,9 +18556,9 @@ struct PerformanceCounterDescriptionKHR(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
     var flags: PerformanceCounterDescriptionFlagsKHR
-    var name: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
-    var category: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
-    var description: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
+    var name: Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
+    var category: Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
+    var description: Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
 
     def __init__[
         p_next_origin: MutOrigin = MutUntrackedOrigin
@@ -18571,14 +18571,14 @@ struct PerformanceCounterDescriptionKHR(Copyable, Equatable):
         flags: PerformanceCounterDescriptionFlagsKHR = zero_init[
             PerformanceCounterDescriptionFlagsKHR
         ](),
-        name: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
-            InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
+        name: Array[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
+            Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
         ](),
-        category: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
-            InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
+        category: Array[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
+            Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
         ](),
-        description: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
-            InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
+        description: Array[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
+            Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
         ](),
     ):
         self.s_type = s_type
@@ -19226,8 +19226,8 @@ struct PipelineExecutablePropertiesKHR(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
     var stages: ShaderStageFlags
-    var name: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
-    var description: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
+    var name: Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
+    var description: Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
     var subgroup_size: UInt32
 
     def __init__[
@@ -19239,11 +19239,11 @@ struct PipelineExecutablePropertiesKHR(Copyable, Equatable):
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
         stages: ShaderStageFlags = zero_init[ShaderStageFlags](),
-        name: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
-            InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
+        name: Array[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
+            Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
         ](),
-        description: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
-            InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
+        description: Array[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
+            Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
         ](),
         subgroup_size: UInt32 = zero_init[UInt32](),
     ):
@@ -19291,8 +19291,8 @@ struct PipelineExecutableInfoKHR(Copyable, Equatable):
 struct PipelineExecutableStatisticKHR(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
-    var name: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
-    var description: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
+    var name: Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
+    var description: Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
     var format: PipelineExecutableStatisticFormatKHR
     var value: PipelineExecutableStatisticValueKHR
 
@@ -19304,11 +19304,11 @@ struct PipelineExecutableStatisticKHR(Copyable, Equatable):
         p_next: Optional[Ptr[NoneType, p_next_origin]] = zero_init[
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
-        name: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
-            InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
+        name: Array[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
+            Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
         ](),
-        description: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
-            InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
+        description: Array[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
+            Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
         ](),
         format: PipelineExecutableStatisticFormatKHR = zero_init[
             PipelineExecutableStatisticFormatKHR
@@ -19338,8 +19338,8 @@ struct PipelineExecutableStatisticKHR(Copyable, Equatable):
 struct PipelineExecutableInternalRepresentationKHR(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
-    var name: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
-    var description: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
+    var name: Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
+    var description: Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
     var is_text: Bool32
     var data_size: UInt
     var p_data: Optional[Ptr[NoneType, MutUntrackedOrigin]]
@@ -19353,11 +19353,11 @@ struct PipelineExecutableInternalRepresentationKHR(Copyable, Equatable):
         p_next: Optional[Ptr[NoneType, p_next_origin]] = zero_init[
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
-        name: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
-            InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
+        name: Array[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
+            Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
         ](),
-        description: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
-            InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
+        description: Array[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
+            Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
         ](),
         is_text: Bool32 = zero_init[Bool32](),
         data_size: UInt = zero_init[UInt](),
@@ -19597,8 +19597,8 @@ struct PhysicalDeviceSubpassShadingPropertiesHUAWEI(Copyable, Equatable):
 struct PhysicalDeviceClusterCullingShaderPropertiesHUAWEI(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
-    var max_work_group_count: InlineArray[UInt32, Int(3)]
-    var max_work_group_size: InlineArray[UInt32, Int(3)]
+    var max_work_group_count: Array[UInt32, Int(3)]
+    var max_work_group_size: Array[UInt32, Int(3)]
     var max_output_cluster_count: UInt32
     var indirect_buffer_offset_alignment: DeviceSize
 
@@ -19610,11 +19610,11 @@ struct PhysicalDeviceClusterCullingShaderPropertiesHUAWEI(Copyable, Equatable):
         p_next: Optional[Ptr[NoneType, p_next_origin]] = zero_init[
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
-        max_work_group_count: InlineArray[UInt32, Int(3)] = zero_init[
-            InlineArray[UInt32, Int(3)]
+        max_work_group_count: Array[UInt32, Int(3)] = zero_init[
+            Array[UInt32, Int(3)]
         ](),
-        max_work_group_size: InlineArray[UInt32, Int(3)] = zero_init[
-            InlineArray[UInt32, Int(3)]
+        max_work_group_size: Array[UInt32, Int(3)] = zero_init[
+            Array[UInt32, Int(3)]
         ](),
         max_output_cluster_count: UInt32 = zero_init[UInt32](),
         indirect_buffer_offset_alignment: DeviceSize = zero_init[DeviceSize](),
@@ -19831,9 +19831,9 @@ struct PhysicalDeviceVulkan11Features(Copyable, Equatable):
 struct PhysicalDeviceVulkan11Properties(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
-    var device_uuid: InlineArray[UInt8, Int(UUID_SIZE)]
-    var driver_uuid: InlineArray[UInt8, Int(UUID_SIZE)]
-    var device_luid: InlineArray[UInt8, Int(LUID_SIZE)]
+    var device_uuid: Array[UInt8, Int(UUID_SIZE)]
+    var driver_uuid: Array[UInt8, Int(UUID_SIZE)]
+    var device_luid: Array[UInt8, Int(LUID_SIZE)]
     var device_node_mask: UInt32
     var device_luid_valid: Bool32
     var subgroup_size: UInt32
@@ -19855,14 +19855,14 @@ struct PhysicalDeviceVulkan11Properties(Copyable, Equatable):
         p_next: Optional[Ptr[NoneType, p_next_origin]] = zero_init[
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
-        device_uuid: InlineArray[UInt8, Int(UUID_SIZE)] = zero_init[
-            InlineArray[UInt8, Int(UUID_SIZE)]
+        device_uuid: Array[UInt8, Int(UUID_SIZE)] = zero_init[
+            Array[UInt8, Int(UUID_SIZE)]
         ](),
-        driver_uuid: InlineArray[UInt8, Int(UUID_SIZE)] = zero_init[
-            InlineArray[UInt8, Int(UUID_SIZE)]
+        driver_uuid: Array[UInt8, Int(UUID_SIZE)] = zero_init[
+            Array[UInt8, Int(UUID_SIZE)]
         ](),
-        device_luid: InlineArray[UInt8, Int(LUID_SIZE)] = zero_init[
-            InlineArray[UInt8, Int(LUID_SIZE)]
+        device_luid: Array[UInt8, Int(LUID_SIZE)] = zero_init[
+            Array[UInt8, Int(LUID_SIZE)]
         ](),
         device_node_mask: UInt32 = zero_init[UInt32](),
         device_luid_valid: Bool32 = zero_init[Bool32](),
@@ -20150,8 +20150,8 @@ struct PhysicalDeviceVulkan12Properties(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
     var driver_id: DriverId
-    var driver_name: InlineArray[c_char, Int(MAX_DRIVER_NAME_SIZE)]
-    var driver_info: InlineArray[c_char, Int(MAX_DRIVER_INFO_SIZE)]
+    var driver_name: Array[c_char, Int(MAX_DRIVER_NAME_SIZE)]
+    var driver_info: Array[c_char, Int(MAX_DRIVER_INFO_SIZE)]
     var conformance_version: ConformanceVersion
     var denorm_behavior_independence: ShaderFloatControlsIndependence
     var rounding_mode_independence: ShaderFloatControlsIndependence
@@ -20211,11 +20211,11 @@ struct PhysicalDeviceVulkan12Properties(Copyable, Equatable):
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
         driver_id: DriverId = zero_init[DriverId](),
-        driver_name: InlineArray[c_char, Int(MAX_DRIVER_NAME_SIZE)] = zero_init[
-            InlineArray[c_char, Int(MAX_DRIVER_NAME_SIZE)]
+        driver_name: Array[c_char, Int(MAX_DRIVER_NAME_SIZE)] = zero_init[
+            Array[c_char, Int(MAX_DRIVER_NAME_SIZE)]
         ](),
-        driver_info: InlineArray[c_char, Int(MAX_DRIVER_INFO_SIZE)] = zero_init[
-            InlineArray[c_char, Int(MAX_DRIVER_INFO_SIZE)]
+        driver_info: Array[c_char, Int(MAX_DRIVER_INFO_SIZE)] = zero_init[
+            Array[c_char, Int(MAX_DRIVER_INFO_SIZE)]
         ](),
         conformance_version: ConformanceVersion = zero_init[
             ConformanceVersion
@@ -20925,7 +20925,7 @@ struct PhysicalDeviceVulkan14Properties(Copyable, Equatable):
     var p_copy_src_layouts: Optional[Ptr[ImageLayout, MutUntrackedOrigin]]
     var copy_dst_layout_count: UInt32
     var p_copy_dst_layouts: Optional[Ptr[ImageLayout, MutUntrackedOrigin]]
-    var optimal_tiling_layout_uuid: InlineArray[UInt8, Int(UUID_SIZE)]
+    var optimal_tiling_layout_uuid: Array[UInt8, Int(UUID_SIZE)]
     var identical_memory_type_requirements: Bool32
 
     def __init__[
@@ -20989,9 +20989,9 @@ struct PhysicalDeviceVulkan14Properties(Copyable, Equatable):
         p_copy_dst_layouts: Optional[
             Ptr[ImageLayout, p_copy_dst_layouts_origin]
         ] = zero_init[Optional[Ptr[ImageLayout, p_copy_dst_layouts_origin]]](),
-        optimal_tiling_layout_uuid: InlineArray[
+        optimal_tiling_layout_uuid: Array[
             UInt8, Int(UUID_SIZE)
-        ] = zero_init[InlineArray[UInt8, Int(UUID_SIZE)]](),
+        ] = zero_init[Array[UInt8, Int(UUID_SIZE)]](),
         identical_memory_type_requirements: Bool32 = zero_init[Bool32](),
     ):
         self.s_type = s_type
@@ -21152,11 +21152,11 @@ struct FaultCallbackInfo(Copyable, Equatable):
 struct PhysicalDeviceToolProperties(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
-    var name: InlineArray[c_char, Int(MAX_EXTENSION_NAME_SIZE)]
-    var version: InlineArray[c_char, Int(MAX_EXTENSION_NAME_SIZE)]
+    var name: Array[c_char, Int(MAX_EXTENSION_NAME_SIZE)]
+    var version: Array[c_char, Int(MAX_EXTENSION_NAME_SIZE)]
     var purposes: ToolPurposeFlags
-    var description: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
-    var layer: InlineArray[c_char, Int(MAX_EXTENSION_NAME_SIZE)]
+    var description: Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
+    var layer: Array[c_char, Int(MAX_EXTENSION_NAME_SIZE)]
 
     def __init__[
         p_next_origin: MutOrigin = MutUntrackedOrigin
@@ -21166,18 +21166,18 @@ struct PhysicalDeviceToolProperties(Copyable, Equatable):
         p_next: Optional[Ptr[NoneType, p_next_origin]] = zero_init[
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
-        name: InlineArray[c_char, Int(MAX_EXTENSION_NAME_SIZE)] = zero_init[
-            InlineArray[c_char, Int(MAX_EXTENSION_NAME_SIZE)]
+        name: Array[c_char, Int(MAX_EXTENSION_NAME_SIZE)] = zero_init[
+            Array[c_char, Int(MAX_EXTENSION_NAME_SIZE)]
         ](),
-        version: InlineArray[c_char, Int(MAX_EXTENSION_NAME_SIZE)] = zero_init[
-            InlineArray[c_char, Int(MAX_EXTENSION_NAME_SIZE)]
+        version: Array[c_char, Int(MAX_EXTENSION_NAME_SIZE)] = zero_init[
+            Array[c_char, Int(MAX_EXTENSION_NAME_SIZE)]
         ](),
         purposes: ToolPurposeFlags = zero_init[ToolPurposeFlags](),
-        description: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
-            InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
+        description: Array[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
+            Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
         ](),
-        layer: InlineArray[c_char, Int(MAX_EXTENSION_NAME_SIZE)] = zero_init[
-            InlineArray[c_char, Int(MAX_EXTENSION_NAME_SIZE)]
+        layer: Array[c_char, Int(MAX_EXTENSION_NAME_SIZE)] = zero_init[
+            Array[c_char, Int(MAX_EXTENSION_NAME_SIZE)]
         ](),
     ):
         self.s_type = s_type
@@ -21729,12 +21729,12 @@ struct AabbPositionsKHR(Copyable, Equatable):
 
 
 struct TransformMatrixKHR(Copyable, Equatable):
-    var matrix: InlineArray[InlineArray[Float32, Int(4)], Int(3)]
+    var matrix: Array[Array[Float32, Int(4)], Int(3)]
 
     def __init__(
         out self,
-        matrix: InlineArray[InlineArray[Float32, Int(4)], Int(3)] = zero_init[
-            InlineArray[InlineArray[Float32, Int(4)], Int(3)]
+        matrix: Array[Array[Float32, Int(4)], Int(3)] = zero_init[
+            Array[Array[Float32, Int(4)], Int(3)]
         ](),
     ):
         self.matrix = matrix.copy()
@@ -22481,7 +22481,7 @@ struct PartitionedAccelerationStructureFlagsNV(Copyable, Equatable):
 
 struct PartitionedAccelerationStructureWriteInstanceDataNV(Copyable, Equatable):
     var transform: TransformMatrixKHR
-    var explicit_aabb: InlineArray[Float32, Int(6)]
+    var explicit_aabb: Array[Float32, Int(6)]
     var instance_id: UInt32
     var instance_mask: UInt32
     var instance_contribution_to_hit_group_index: UInt32
@@ -22493,8 +22493,8 @@ struct PartitionedAccelerationStructureWriteInstanceDataNV(Copyable, Equatable):
     def __init__(
         out self,
         transform: TransformMatrixKHR = zero_init[TransformMatrixKHR](),
-        explicit_aabb: InlineArray[Float32, Int(6)] = zero_init[
-            InlineArray[Float32, Int(6)]
+        explicit_aabb: Array[Float32, Int(6)] = zero_init[
+            Array[Float32, Int(6)]
         ](),
         instance_id: UInt32 = zero_init[UInt32](),
         instance_mask: UInt32 = zero_init[UInt32](),
@@ -22543,13 +22543,13 @@ struct PartitionedAccelerationStructureWritePartitionTranslationDataNV(
     Copyable, Equatable
 ):
     var partition_index: UInt32
-    var partition_translation: InlineArray[Float32, Int(3)]
+    var partition_translation: Array[Float32, Int(3)]
 
     def __init__(
         out self,
         partition_index: UInt32 = zero_init[UInt32](),
-        partition_translation: InlineArray[Float32, Int(3)] = zero_init[
-            InlineArray[Float32, Int(3)]
+        partition_translation: Array[Float32, Int(3)] = zero_init[
+            Array[Float32, Int(3)]
         ](),
     ):
         self.partition_index = partition_index
@@ -22708,7 +22708,7 @@ struct DeviceDiagnosticsConfigCreateInfoNV(Copyable, Equatable):
 struct PipelineOfflineCreateInfo(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
-    var pipeline_identifier: InlineArray[UInt8, Int(UUID_SIZE)]
+    var pipeline_identifier: Array[UInt8, Int(UUID_SIZE)]
     var match_control: PipelineMatchControl
     var pool_entry_size: DeviceSize
 
@@ -22720,8 +22720,8 @@ struct PipelineOfflineCreateInfo(Copyable, Equatable):
         p_next: Optional[Ptr[NoneType, p_next_origin]] = zero_init[
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
-        pipeline_identifier: InlineArray[UInt8, Int(UUID_SIZE)] = zero_init[
-            InlineArray[UInt8, Int(UUID_SIZE)]
+        pipeline_identifier: Array[UInt8, Int(UUID_SIZE)] = zero_init[
+            Array[UInt8, Int(UUID_SIZE)]
         ](),
         match_control: PipelineMatchControl = zero_init[PipelineMatchControl](),
         pool_entry_size: DeviceSize = zero_init[DeviceSize](),
@@ -23145,9 +23145,9 @@ struct ImageBlit2(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
     var src_subresource: ImageSubresourceLayers
-    var src_offsets: InlineArray[Offset3D, Int(2)]
+    var src_offsets: Array[Offset3D, Int(2)]
     var dst_subresource: ImageSubresourceLayers
-    var dst_offsets: InlineArray[Offset3D, Int(2)]
+    var dst_offsets: Array[Offset3D, Int(2)]
 
     def __init__[
         p_next_origin: ImmOrigin = ImmUntrackedOrigin
@@ -23160,14 +23160,14 @@ struct ImageBlit2(Copyable, Equatable):
         src_subresource: ImageSubresourceLayers = zero_init[
             ImageSubresourceLayers
         ](),
-        src_offsets: InlineArray[Offset3D, Int(2)] = zero_init[
-            InlineArray[Offset3D, Int(2)]
+        src_offsets: Array[Offset3D, Int(2)] = zero_init[
+            Array[Offset3D, Int(2)]
         ](),
         dst_subresource: ImageSubresourceLayers = zero_init[
             ImageSubresourceLayers
         ](),
-        dst_offsets: InlineArray[Offset3D, Int(2)] = zero_init[
-            InlineArray[Offset3D, Int(2)]
+        dst_offsets: Array[Offset3D, Int(2)] = zero_init[
+            Array[Offset3D, Int(2)]
         ](),
     ):
         self.s_type = s_type
@@ -23536,7 +23536,7 @@ struct PipelineFragmentShadingRateStateCreateInfoKHR(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
     var fragment_size: Extent2D
-    var combiner_ops: InlineArray[FragmentShadingRateCombinerOpKHR, Int(2)]
+    var combiner_ops: Array[FragmentShadingRateCombinerOpKHR, Int(2)]
 
     def __init__[
         p_next_origin: ImmOrigin = ImmUntrackedOrigin
@@ -23547,9 +23547,9 @@ struct PipelineFragmentShadingRateStateCreateInfoKHR(Copyable, Equatable):
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
         fragment_size: Extent2D = zero_init[Extent2D](),
-        combiner_ops: InlineArray[
+        combiner_ops: Array[
             FragmentShadingRateCombinerOpKHR, Int(2)
-        ] = zero_init[InlineArray[FragmentShadingRateCombinerOpKHR, Int(2)]](),
+        ] = zero_init[Array[FragmentShadingRateCombinerOpKHR, Int(2)]](),
     ):
         self.s_type = s_type
         self.p_next = Ptr(to=p_next).bitcast[type_of(self.p_next)]()[]
@@ -23807,7 +23807,7 @@ struct PipelineFragmentShadingRateEnumStateCreateInfoNV(Copyable, Equatable):
     var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
     var shading_rate_type: FragmentShadingRateTypeNV
     var shading_rate: FragmentShadingRateNV
-    var combiner_ops: InlineArray[FragmentShadingRateCombinerOpKHR, Int(2)]
+    var combiner_ops: Array[FragmentShadingRateCombinerOpKHR, Int(2)]
 
     def __init__[
         p_next_origin: ImmOrigin = ImmUntrackedOrigin
@@ -23823,9 +23823,9 @@ struct PipelineFragmentShadingRateEnumStateCreateInfoNV(Copyable, Equatable):
         shading_rate: FragmentShadingRateNV = zero_init[
             FragmentShadingRateNV
         ](),
-        combiner_ops: InlineArray[
+        combiner_ops: Array[
             FragmentShadingRateCombinerOpKHR, Int(2)
-        ] = zero_init[InlineArray[FragmentShadingRateCombinerOpKHR, Int(2)]](),
+        ] = zero_init[Array[FragmentShadingRateCombinerOpKHR, Int(2)]](),
     ):
         self.s_type = s_type
         self.p_next = Ptr(to=p_next).bitcast[type_of(self.p_next)]()[]
@@ -25422,7 +25422,7 @@ struct PhysicalDeviceHostImageCopyProperties(Copyable, Equatable):
     var p_copy_src_layouts: Optional[Ptr[ImageLayout, MutUntrackedOrigin]]
     var copy_dst_layout_count: UInt32
     var p_copy_dst_layouts: Optional[Ptr[ImageLayout, MutUntrackedOrigin]]
-    var optimal_tiling_layout_uuid: InlineArray[UInt8, Int(UUID_SIZE)]
+    var optimal_tiling_layout_uuid: Array[UInt8, Int(UUID_SIZE)]
     var identical_memory_type_requirements: Bool32
 
     def __init__[
@@ -25443,9 +25443,9 @@ struct PhysicalDeviceHostImageCopyProperties(Copyable, Equatable):
         p_copy_dst_layouts: Optional[
             Ptr[ImageLayout, p_copy_dst_layouts_origin]
         ] = zero_init[Optional[Ptr[ImageLayout, p_copy_dst_layouts_origin]]](),
-        optimal_tiling_layout_uuid: InlineArray[
+        optimal_tiling_layout_uuid: Array[
             UInt8, Int(UUID_SIZE)
-        ] = zero_init[InlineArray[UInt8, Int(UUID_SIZE)]](),
+        ] = zero_init[Array[UInt8, Int(UUID_SIZE)]](),
         identical_memory_type_requirements: Bool32 = zero_init[Bool32](),
     ):
         self.s_type = s_type
@@ -27496,7 +27496,7 @@ struct VideoDecodeVP9PictureInfoKHR(Copyable, Equatable):
     var p_std_picture_info: Ptr[
         StdVideoDecodeVP9PictureInfo, ImmUntrackedOrigin
     ]
-    var reference_name_slot_indices: InlineArray[
+    var reference_name_slot_indices: Array[
         Int32, Int(MAX_VIDEO_VP9_REFERENCES_PER_FRAME_KHR)
     ]
     var uncompressed_header_offset: UInt32
@@ -27517,10 +27517,10 @@ struct VideoDecodeVP9PictureInfoKHR(Copyable, Equatable):
         ] = zero_init[
             Ptr[StdVideoDecodeVP9PictureInfo, p_std_picture_info_origin]
         ](),
-        reference_name_slot_indices: InlineArray[
+        reference_name_slot_indices: Array[
             Int32, Int(MAX_VIDEO_VP9_REFERENCES_PER_FRAME_KHR)
         ] = zero_init[
-            InlineArray[Int32, Int(MAX_VIDEO_VP9_REFERENCES_PER_FRAME_KHR)]
+            Array[Int32, Int(MAX_VIDEO_VP9_REFERENCES_PER_FRAME_KHR)]
         ](),
         uncompressed_header_offset: UInt32 = zero_init[UInt32](),
         compressed_header_offset: UInt32 = zero_init[UInt32](),
@@ -27646,7 +27646,7 @@ struct VideoDecodeAV1PictureInfoKHR(Copyable, Equatable):
     var p_std_picture_info: Ptr[
         StdVideoDecodeAV1PictureInfo, ImmUntrackedOrigin
     ]
-    var reference_name_slot_indices: InlineArray[
+    var reference_name_slot_indices: Array[
         Int32, Int(MAX_VIDEO_AV1_REFERENCES_PER_FRAME_KHR)
     ]
     var frame_header_offset: UInt32
@@ -27670,10 +27670,10 @@ struct VideoDecodeAV1PictureInfoKHR(Copyable, Equatable):
         ] = zero_init[
             Ptr[StdVideoDecodeAV1PictureInfo, p_std_picture_info_origin]
         ](),
-        reference_name_slot_indices: InlineArray[
+        reference_name_slot_indices: Array[
             Int32, Int(MAX_VIDEO_AV1_REFERENCES_PER_FRAME_KHR)
         ] = zero_init[
-            InlineArray[Int32, Int(MAX_VIDEO_AV1_REFERENCES_PER_FRAME_KHR)]
+            Array[Int32, Int(MAX_VIDEO_AV1_REFERENCES_PER_FRAME_KHR)]
         ](),
         frame_header_offset: UInt32 = zero_init[UInt32](),
         tile_count: UInt32 = zero_init[UInt32](),
@@ -29843,7 +29843,7 @@ struct VideoEncodeAV1PictureInfoKHR(Copyable, Equatable):
     var p_std_picture_info: Ptr[
         StdVideoEncodeAV1PictureInfo, ImmUntrackedOrigin
     ]
-    var reference_name_slot_indices: InlineArray[
+    var reference_name_slot_indices: Array[
         Int32, Int(MAX_VIDEO_AV1_REFERENCES_PER_FRAME_KHR)
     ]
     var primary_reference_cdf_only: Bool32
@@ -29870,10 +29870,10 @@ struct VideoEncodeAV1PictureInfoKHR(Copyable, Equatable):
         ] = zero_init[
             Ptr[StdVideoEncodeAV1PictureInfo, p_std_picture_info_origin]
         ](),
-        reference_name_slot_indices: InlineArray[
+        reference_name_slot_indices: Array[
             Int32, Int(MAX_VIDEO_AV1_REFERENCES_PER_FRAME_KHR)
         ] = zero_init[
-            InlineArray[Int32, Int(MAX_VIDEO_AV1_REFERENCES_PER_FRAME_KHR)]
+            Array[Int32, Int(MAX_VIDEO_AV1_REFERENCES_PER_FRAME_KHR)]
         ](),
         primary_reference_cdf_only: Bool32 = zero_init[Bool32](),
         generate_obu_extension_header: Bool32 = zero_init[Bool32](),
@@ -32930,7 +32930,7 @@ struct PhysicalDeviceShaderModuleIdentifierFeaturesEXT(Copyable, Equatable):
 struct PhysicalDeviceShaderModuleIdentifierPropertiesEXT(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
-    var shader_module_identifier_algorithm_uuid: InlineArray[
+    var shader_module_identifier_algorithm_uuid: Array[
         UInt8, Int(UUID_SIZE)
     ]
 
@@ -32942,9 +32942,9 @@ struct PhysicalDeviceShaderModuleIdentifierPropertiesEXT(Copyable, Equatable):
         p_next: Optional[Ptr[NoneType, p_next_origin]] = zero_init[
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
-        shader_module_identifier_algorithm_uuid: InlineArray[
+        shader_module_identifier_algorithm_uuid: Array[
             UInt8, Int(UUID_SIZE)
-        ] = zero_init[InlineArray[UInt8, Int(UUID_SIZE)]](),
+        ] = zero_init[Array[UInt8, Int(UUID_SIZE)]](),
     ):
         self.s_type = s_type
         self.p_next = Ptr(to=p_next).bitcast[type_of(self.p_next)]()[]
@@ -32985,7 +32985,7 @@ struct ShaderModuleIdentifierEXT(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
     var identifier_size: UInt32
-    var identifier: InlineArray[
+    var identifier: Array[
         UInt8, Int(MAX_SHADER_MODULE_IDENTIFIER_SIZE_EXT)
     ]
 
@@ -32998,10 +32998,10 @@ struct ShaderModuleIdentifierEXT(Copyable, Equatable):
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
         identifier_size: UInt32 = zero_init[UInt32](),
-        identifier: InlineArray[
+        identifier: Array[
             UInt8, Int(MAX_SHADER_MODULE_IDENTIFIER_SIZE_EXT)
         ] = zero_init[
-            InlineArray[UInt8, Int(MAX_SHADER_MODULE_IDENTIFIER_SIZE_EXT)]
+            Array[UInt8, Int(MAX_SHADER_MODULE_IDENTIFIER_SIZE_EXT)]
         ](),
     ):
         self.s_type = s_type
@@ -33220,7 +33220,7 @@ struct RenderPassCreationFeedbackCreateInfoEXT(Copyable, Equatable):
 
 struct RenderPassSubpassFeedbackInfoEXT(Copyable, Equatable):
     var subpass_merge_status: SubpassMergeStatusEXT
-    var description: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
+    var description: Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
     var post_merge_index: UInt32
 
     def __init__(
@@ -33228,8 +33228,8 @@ struct RenderPassSubpassFeedbackInfoEXT(Copyable, Equatable):
         subpass_merge_status: SubpassMergeStatusEXT = zero_init[
             SubpassMergeStatusEXT
         ](),
-        description: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
-            InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
+        description: Array[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
+            Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
         ](),
         post_merge_index: UInt32 = zero_init[UInt32](),
     ):
@@ -33849,7 +33849,7 @@ struct AccelerationStructureTrianglesDisplacementMicromapNV(
 struct PipelinePropertiesIdentifierEXT(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
-    var pipeline_identifier: InlineArray[UInt8, Int(UUID_SIZE)]
+    var pipeline_identifier: Array[UInt8, Int(UUID_SIZE)]
 
     def __init__[
         p_next_origin: MutOrigin = MutUntrackedOrigin
@@ -33859,8 +33859,8 @@ struct PipelinePropertiesIdentifierEXT(Copyable, Equatable):
         p_next: Optional[Ptr[NoneType, p_next_origin]] = zero_init[
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
-        pipeline_identifier: InlineArray[UInt8, Int(UUID_SIZE)] = zero_init[
-            InlineArray[UInt8, Int(UUID_SIZE)]
+        pipeline_identifier: Array[UInt8, Int(UUID_SIZE)] = zero_init[
+            Array[UInt8, Int(UUID_SIZE)]
         ](),
     ):
         self.s_type = s_type
@@ -34924,14 +34924,14 @@ struct DeviceFaultAddressInfoEXT(Copyable, Equatable):
 
 
 struct DeviceFaultVendorInfoEXT(Copyable, Equatable):
-    var description: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
+    var description: Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
     var vendor_fault_code: UInt64
     var vendor_fault_data: UInt64
 
     def __init__(
         out self,
-        description: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
-            InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
+        description: Array[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
+            Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
         ](),
         vendor_fault_code: UInt64 = zero_init[UInt64](),
         vendor_fault_data: UInt64 = zero_init[UInt64](),
@@ -34975,7 +34975,7 @@ struct DeviceFaultCountsEXT(Copyable, Equatable):
 struct DeviceFaultInfoEXT(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
-    var description: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
+    var description: Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
     var p_address_infos: Optional[
         Ptr[DeviceFaultAddressInfoEXT, MutUntrackedOrigin]
     ]
@@ -34995,8 +34995,8 @@ struct DeviceFaultInfoEXT(Copyable, Equatable):
         p_next: Optional[Ptr[NoneType, p_next_origin]] = zero_init[
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
-        description: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
-            InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
+        description: Array[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
+            Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
         ](),
         p_address_infos: Optional[
             Ptr[DeviceFaultAddressInfoEXT, p_address_infos_origin]
@@ -35037,7 +35037,7 @@ struct DeviceFaultVendorBinaryHeaderVersionOneEXT(Copyable, Equatable):
     var vendor_id: UInt32
     var device_id: UInt32
     var driver_version: Version
-    var pipeline_cache_uuid: InlineArray[UInt8, Int(UUID_SIZE)]
+    var pipeline_cache_uuid: Array[UInt8, Int(UUID_SIZE)]
     var application_name_offset: UInt32
     var application_version: Version
     var engine_name_offset: UInt32
@@ -35053,8 +35053,8 @@ struct DeviceFaultVendorBinaryHeaderVersionOneEXT(Copyable, Equatable):
         vendor_id: UInt32 = zero_init[UInt32](),
         device_id: UInt32 = zero_init[UInt32](),
         driver_version: Version = zero_init[Version](),
-        pipeline_cache_uuid: InlineArray[UInt8, Int(UUID_SIZE)] = zero_init[
-            InlineArray[UInt8, Int(UUID_SIZE)]
+        pipeline_cache_uuid: Array[UInt8, Int(UUID_SIZE)] = zero_init[
+            Array[UInt8, Int(UUID_SIZE)]
         ](),
         application_name_offset: UInt32 = zero_init[UInt32](),
         application_version: Version = zero_init[Version](),
@@ -36137,7 +36137,7 @@ struct PhysicalDeviceShaderObjectFeaturesEXT(Copyable, Equatable):
 struct PhysicalDeviceShaderObjectPropertiesEXT(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
-    var shader_binary_uuid: InlineArray[UInt8, Int(UUID_SIZE)]
+    var shader_binary_uuid: Array[UInt8, Int(UUID_SIZE)]
     var shader_binary_version: Version
 
     def __init__[
@@ -36148,8 +36148,8 @@ struct PhysicalDeviceShaderObjectPropertiesEXT(Copyable, Equatable):
         p_next: Optional[Ptr[NoneType, p_next_origin]] = zero_init[
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
-        shader_binary_uuid: InlineArray[UInt8, Int(UUID_SIZE)] = zero_init[
-            InlineArray[UInt8, Int(UUID_SIZE)]
+        shader_binary_uuid: Array[UInt8, Int(UUID_SIZE)] = zero_init[
+            Array[UInt8, Int(UUID_SIZE)]
         ](),
         shader_binary_version: Version = zero_init[Version](),
     ):
@@ -36549,7 +36549,7 @@ struct PhysicalDeviceShaderEnqueuePropertiesAMDX(Copyable, Equatable):
     var max_execution_graph_shader_payload_size: UInt32
     var max_execution_graph_shader_payload_count: UInt32
     var execution_graph_dispatch_address_alignment: UInt32
-    var max_execution_graph_workgroup_count: InlineArray[UInt32, Int(3)]
+    var max_execution_graph_workgroup_count: Array[UInt32, Int(3)]
     var max_execution_graph_workgroups: UInt32
 
     def __init__[
@@ -36567,9 +36567,9 @@ struct PhysicalDeviceShaderEnqueuePropertiesAMDX(Copyable, Equatable):
         execution_graph_dispatch_address_alignment: UInt32 = zero_init[
             UInt32
         ](),
-        max_execution_graph_workgroup_count: InlineArray[
+        max_execution_graph_workgroup_count: Array[
             UInt32, Int(3)
-        ] = zero_init[InlineArray[UInt32, Int(3)]](),
+        ] = zero_init[Array[UInt32, Int(3)]](),
         max_execution_graph_workgroups: UInt32 = zero_init[UInt32](),
     ):
         self.s_type = s_type
@@ -40620,7 +40620,7 @@ struct PhysicalDeviceDataGraphProcessingEngineARM(Copyable, Equatable):
 
 struct PhysicalDeviceDataGraphOperationSupportARM(Copyable, Equatable):
     var operation_type: PhysicalDeviceDataGraphOperationTypeARM
-    var name: InlineArray[
+    var name: Array[
         c_char, Int(MAX_PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_SET_NAME_SIZE_ARM)
     ]
     var version: Version
@@ -40630,11 +40630,11 @@ struct PhysicalDeviceDataGraphOperationSupportARM(Copyable, Equatable):
         operation_type: PhysicalDeviceDataGraphOperationTypeARM = zero_init[
             PhysicalDeviceDataGraphOperationTypeARM
         ](),
-        name: InlineArray[
+        name: Array[
             c_char,
             Int(MAX_PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_SET_NAME_SIZE_ARM),
         ] = zero_init[
-            InlineArray[
+            Array[
                 c_char,
                 Int(MAX_PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_SET_NAME_SIZE_ARM),
             ]
@@ -41232,7 +41232,7 @@ struct PerformanceCounterDescriptionARM(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
     var flags: PerformanceCounterDescriptionFlagsARM
-    var name: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
+    var name: Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
 
     def __init__[
         p_next_origin: MutOrigin = MutUntrackedOrigin
@@ -41245,8 +41245,8 @@ struct PerformanceCounterDescriptionARM(Copyable, Equatable):
         flags: PerformanceCounterDescriptionFlagsARM = zero_init[
             PerformanceCounterDescriptionFlagsARM
         ](),
-        name: InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
-            InlineArray[c_char, Int(MAX_DESCRIPTION_SIZE)]
+        name: Array[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
+            Array[c_char, Int(MAX_DESCRIPTION_SIZE)]
         ](),
     ):
         self.s_type = s_type

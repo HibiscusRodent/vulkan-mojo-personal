@@ -5841,7 +5841,7 @@ struct FragmentShadingRate(Copyable):
     var _cmd_set_fragment_shading_rate: def(
         command_buffer: CommandBuffer,
         p_fragment_size: Ptr[Extent2D, ImmUntrackedOrigin],
-        combiner_ops: InlineArray[FragmentShadingRateCombinerOpKHR, Int(2)],
+        combiner_ops: Array[FragmentShadingRateCombinerOpKHR, Int(2)],
     ) thin abi("C")
 
     def __init__[
@@ -5946,7 +5946,7 @@ struct FragmentShadingRate(Copyable):
         self,
         command_buffer: CommandBuffer,
         fragment_size: Extent2D,
-        combiner_ops: InlineArray[FragmentShadingRateCombinerOpKHR, Int(2)],
+        combiner_ops: Array[FragmentShadingRateCombinerOpKHR, Int(2)],
     ):
         """See official vulkan docs for details.
 

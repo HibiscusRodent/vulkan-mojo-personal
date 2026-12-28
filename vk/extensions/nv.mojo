@@ -1752,7 +1752,7 @@ struct FragmentShadingRateEnums(Copyable):
     var _cmd_set_fragment_shading_rate_enum: def(
         command_buffer: CommandBuffer,
         shading_rate: FragmentShadingRateNV,
-        combiner_ops: InlineArray[FragmentShadingRateCombinerOpKHR, Int(2)],
+        combiner_ops: Array[FragmentShadingRateCombinerOpKHR, Int(2)],
     ) thin abi("C")
 
     def __init__[
@@ -1776,7 +1776,7 @@ struct FragmentShadingRateEnums(Copyable):
         self,
         command_buffer: CommandBuffer,
         shading_rate: FragmentShadingRateNV,
-        combiner_ops: InlineArray[FragmentShadingRateCombinerOpKHR, Int(2)],
+        combiner_ops: Array[FragmentShadingRateCombinerOpKHR, Int(2)],
     ):
         """See official vulkan docs for details.
 

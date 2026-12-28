@@ -9,38 +9,38 @@ comptime Ptr = UnsafePointer
 
 struct ClearColorValue(ImplicitlyCopyable):
     comptime _size = max(
-        size_of[InlineArray[Float32, Int(4)]](),
-        size_of[InlineArray[Int32, Int(4)]](),
-        size_of[InlineArray[UInt32, Int(4)]](),
+        size_of[Array[Float32, Int(4)]](),
+        size_of[Array[Int32, Int(4)]](),
+        size_of[Array[UInt32, Int(4)]](),
     )
     comptime _AlignType = UInt32
-    comptime _InnerType = InlineArray[
+    comptime _InnerType = Array[
         Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
     ]
     var _value: Self._InnerType
 
-    def __init__(out self, value: InlineArray[Float32, Int(4)]):
+    def __init__(out self, value: Array[Float32, Int(4)]):
         self._value = zero_init[Self._InnerType]()
         memcpy(
             dest=Ptr(to=self._value).bitcast[Byte](),
             src=Ptr(to=value).bitcast[Byte](),
-            count=size_of[InlineArray[Float32, Int(4)]](),
+            count=size_of[Array[Float32, Int(4)]](),
         )
 
-    def __init__(out self, value: InlineArray[Int32, Int(4)]):
+    def __init__(out self, value: Array[Int32, Int(4)]):
         self._value = zero_init[Self._InnerType]()
         memcpy(
             dest=Ptr(to=self._value).bitcast[Byte](),
             src=Ptr(to=value).bitcast[Byte](),
-            count=size_of[InlineArray[Int32, Int(4)]](),
+            count=size_of[Array[Int32, Int(4)]](),
         )
 
-    def __init__(out self, value: InlineArray[UInt32, Int(4)]):
+    def __init__(out self, value: Array[UInt32, Int(4)]):
         self._value = zero_init[Self._InnerType]()
         memcpy(
             dest=Ptr(to=self._value).bitcast[Byte](),
             src=Ptr(to=value).bitcast[Byte](),
-            count=size_of[InlineArray[UInt32, Int(4)]](),
+            count=size_of[Array[UInt32, Int(4)]](),
         )
 
     def __init__(out self, *, copy: Self):
@@ -53,7 +53,7 @@ struct ClearValue(ImplicitlyCopyable):
         size_of[ClearDepthStencilValue](),
     )
     comptime _AlignType = UInt32
-    comptime _InnerType = InlineArray[
+    comptime _InnerType = Array[
         Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
     ]
     var _value: Self._InnerType
@@ -100,7 +100,7 @@ struct ClusterAccelerationStructureOpInputNV(ImplicitlyCopyable):
         ](),
     )
     comptime _AlignType = UInt
-    comptime _InnerType = InlineArray[
+    comptime _InnerType = Array[
         Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
     ]
     var _value: Self._InnerType
@@ -175,7 +175,7 @@ struct PerformanceCounterResultKHR(ImplicitlyCopyable):
         size_of[Float64](),
     )
     comptime _AlignType = UInt64
-    comptime _InnerType = InlineArray[
+    comptime _InnerType = Array[
         Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
     ]
     var _value: Self._InnerType
@@ -241,7 +241,7 @@ struct PerformanceValueDataINTEL(ImplicitlyCopyable):
         size_of[CStringSlice[ImmUntrackedOrigin]](),
     )
     comptime _AlignType = UInt64
-    comptime _InnerType = InlineArray[
+    comptime _InnerType = Array[
         Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
     ]
     var _value: Self._InnerType
@@ -298,7 +298,7 @@ struct PipelineExecutableStatisticValueKHR(ImplicitlyCopyable):
         size_of[Float64](),
     )
     comptime _AlignType = UInt64
-    comptime _InnerType = InlineArray[
+    comptime _InnerType = Array[
         Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
     ]
     var _value: Self._InnerType
@@ -345,7 +345,7 @@ struct DeviceOrHostAddressKHR(ImplicitlyCopyable):
         size_of[Ptr[NoneType, MutUntrackedOrigin]](),
     )
     comptime _AlignType = UInt64
-    comptime _InnerType = InlineArray[
+    comptime _InnerType = Array[
         Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
     ]
     var _value: Self._InnerType
@@ -376,7 +376,7 @@ struct DeviceOrHostAddressConstKHR(ImplicitlyCopyable):
         size_of[Ptr[NoneType, ImmUntrackedOrigin]](),
     )
     comptime _AlignType = UInt64
-    comptime _InnerType = InlineArray[
+    comptime _InnerType = Array[
         Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
     ]
     var _value: Self._InnerType
@@ -407,7 +407,7 @@ struct DeviceOrHostAddressConstAMDX(ImplicitlyCopyable):
         size_of[Ptr[NoneType, ImmUntrackedOrigin]](),
     )
     comptime _AlignType = UInt64
-    comptime _InnerType = InlineArray[
+    comptime _InnerType = Array[
         Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
     ]
     var _value: Self._InnerType
@@ -439,7 +439,7 @@ struct AccelerationStructureGeometryDataKHR(ImplicitlyCopyable):
         size_of[AccelerationStructureGeometryInstancesDataKHR](),
     )
     comptime _AlignType = UInt64
-    comptime _InnerType = InlineArray[
+    comptime _InnerType = Array[
         Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
     ]
     var _value: Self._InnerType
@@ -484,7 +484,7 @@ struct IndirectExecutionSetInfoEXT(ImplicitlyCopyable):
         size_of[Ptr[IndirectExecutionSetShaderInfoEXT, ImmUntrackedOrigin]](),
     )
     comptime _AlignType = UInt
-    comptime _InnerType = InlineArray[
+    comptime _InnerType = Array[
         Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
     ]
     var _value: Self._InnerType
@@ -535,7 +535,7 @@ struct IndirectCommandsTokenDataEXT(ImplicitlyCopyable):
         ](),
     )
     comptime _AlignType = UInt
-    comptime _InnerType = InlineArray[
+    comptime _InnerType = Array[
         Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
     ]
     var _value: Self._InnerType
@@ -604,7 +604,7 @@ struct DescriptorDataEXT(ImplicitlyCopyable):
         size_of[DeviceAddress](),
     )
     comptime _AlignType = UInt64
-    comptime _InnerType = InlineArray[
+    comptime _InnerType = Array[
         Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
     ]
     var _value: Self._InnerType
@@ -658,7 +658,7 @@ struct AccelerationStructureMotionInstanceDataNV(ImplicitlyCopyable):
         size_of[AccelerationStructureSRTMotionInstanceNV](),
     )
     comptime _AlignType = UInt64
-    comptime _InnerType = InlineArray[
+    comptime _InnerType = Array[
         Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
     ]
     var _value: Self._InnerType
@@ -699,7 +699,7 @@ struct ResourceDescriptorDataEXT(ImplicitlyCopyable):
         size_of[Ptr[TensorViewCreateInfoARM, ImmUntrackedOrigin]](),
     )
     comptime _AlignType = UInt
-    comptime _InnerType = InlineArray[
+    comptime _InnerType = Array[
         Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
     ]
     var _value: Self._InnerType
@@ -762,7 +762,7 @@ struct DescriptorMappingSourceDataEXT(ImplicitlyCopyable):
         size_of[DescriptorMappingSourceShaderRecordIndexEXT](),
     )
     comptime _AlignType = UInt
-    comptime _InnerType = InlineArray[
+    comptime _InnerType = Array[
         Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
     ]
     var _value: Self._InnerType
