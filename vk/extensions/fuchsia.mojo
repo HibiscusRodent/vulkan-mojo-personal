@@ -34,7 +34,7 @@ struct ImagepipeSurface(Copyable):
         ).bitcast[type_of(self._create_image_pipe_surface)]()[]
 
     def create_image_pipe_surface[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         instance: Instance,
@@ -298,7 +298,7 @@ struct BufferCollection(Copyable):
         ).bitcast[type_of(self._get_buffer_collection_properties)]()[]
 
     def create_buffer_collection[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -360,7 +360,7 @@ struct BufferCollection(Copyable):
         )
 
     def destroy_buffer_collection[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,

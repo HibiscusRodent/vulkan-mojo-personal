@@ -32,7 +32,7 @@ struct IosSurface(Copyable):
         ).bitcast[type_of(self._create_ios_surface)]()[]
 
     def create_ios_surface[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         instance: Instance,
@@ -86,7 +86,7 @@ struct MacosSurface(Copyable):
         ).bitcast[type_of(self._create_mac_os_surface)]()[]
 
     def create_mac_os_surface[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         instance: Instance,

@@ -109,8 +109,8 @@ struct ShaderEnqueue(Copyable):
         ).bitcast[type_of(self._cmd_dispatch_graph_indirect_count)]()[]
 
     def create_execution_graph_pipelines[
-        p_create_infos_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_create_infos_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin,
         p_pipelines_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,

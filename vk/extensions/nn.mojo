@@ -32,7 +32,7 @@ struct ViSurface(Copyable):
         ).bitcast[type_of(self._create_vi_surface)]()[]
 
     def create_vi_surface[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         instance: Instance,

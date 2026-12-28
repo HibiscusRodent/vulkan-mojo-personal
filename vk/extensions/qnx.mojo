@@ -46,7 +46,7 @@ struct ScreenSurface(Copyable):
         ]()[]
 
     def create_screen_surface[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         instance: Instance,

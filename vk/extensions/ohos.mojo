@@ -112,7 +112,7 @@ struct Surface(Copyable):
         ).bitcast[type_of(self._create_surface)]()[]
 
     def create_surface[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         instance: Instance,

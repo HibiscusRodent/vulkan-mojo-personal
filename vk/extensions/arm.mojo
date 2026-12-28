@@ -155,7 +155,7 @@ struct Tensors(Copyable):
         ]()[]
 
     def create_tensor[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -181,7 +181,7 @@ struct Tensors(Copyable):
         )
 
     def destroy_tensor[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -201,7 +201,7 @@ struct Tensors(Copyable):
         )
 
     def create_tensor_view[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -227,7 +227,7 @@ struct Tensors(Copyable):
         )
 
     def destroy_tensor_view[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -267,7 +267,7 @@ struct Tensors(Copyable):
         )
 
     def bind_tensor_memory[
-        p_bind_infos_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_bind_infos_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -589,8 +589,8 @@ struct DataGraph(Copyable):
         ]()[]
 
     def create_data_graph_pipelines[
-        p_create_infos_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_create_infos_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin,
         p_pipelines_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -623,7 +623,7 @@ struct DataGraph(Copyable):
         )
 
     def create_data_graph_pipeline_session[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -756,7 +756,7 @@ struct DataGraph(Copyable):
         )
 
     def bind_data_graph_pipeline_session_memory[
-        p_bind_infos_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_bind_infos_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -781,7 +781,7 @@ struct DataGraph(Copyable):
         )
 
     def destroy_data_graph_pipeline_session[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -801,7 +801,7 @@ struct DataGraph(Copyable):
         )
 
     def cmd_dispatch_data_graph[
-        p_info_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_info_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,

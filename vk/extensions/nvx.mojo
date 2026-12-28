@@ -71,7 +71,7 @@ struct BinaryImport(Copyable):
         ).bitcast[type_of(self._cmd_cu_launch_kernel)]()[]
 
     def create_cu_module[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -97,7 +97,7 @@ struct BinaryImport(Copyable):
         )
 
     def create_cu_function[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -123,7 +123,7 @@ struct BinaryImport(Copyable):
         )
 
     def destroy_cu_module[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -143,7 +143,7 @@ struct BinaryImport(Copyable):
         )
 
     def destroy_cu_function[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,

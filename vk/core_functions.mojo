@@ -28,7 +28,7 @@ struct GlobalFunctionsV1_0(GlobalFunctions, Movable):
         return self._dlhandle
 
     def create_instance[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         create_info: InstanceCreateInfo,
@@ -52,7 +52,7 @@ struct GlobalFunctionsV1_0(GlobalFunctions, Movable):
         )
 
     def enumerate_instance_extension_properties[
-        p_layer_name_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_layer_name_origin: ImmOrigin = ImmUntrackedOrigin,
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -77,7 +77,7 @@ struct GlobalFunctionsV1_0(GlobalFunctions, Movable):
         )
 
     def enumerate_instance_extension_properties[
-        p_layer_name_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_layer_name_origin: ImmOrigin = ImmUntrackedOrigin,
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
     ](self, p_layer_name: CStringSlice[p_layer_name_origin]) -> ListResult[
         ExtensionProperties
@@ -178,7 +178,7 @@ struct GlobalFunctionsV1_1(GlobalFunctions, Movable):
         return self._dlhandle
 
     def create_instance[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         create_info: InstanceCreateInfo,
@@ -202,7 +202,7 @@ struct GlobalFunctionsV1_1(GlobalFunctions, Movable):
         )
 
     def enumerate_instance_extension_properties[
-        p_layer_name_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_layer_name_origin: ImmOrigin = ImmUntrackedOrigin,
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -227,7 +227,7 @@ struct GlobalFunctionsV1_1(GlobalFunctions, Movable):
         )
 
     def enumerate_instance_extension_properties[
-        p_layer_name_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_layer_name_origin: ImmOrigin = ImmUntrackedOrigin,
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
     ](self, p_layer_name: CStringSlice[p_layer_name_origin]) -> ListResult[
         ExtensionProperties
@@ -339,7 +339,7 @@ struct GlobalFunctionsV1_2(GlobalFunctions, Movable):
         return self._dlhandle
 
     def create_instance[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         create_info: InstanceCreateInfo,
@@ -363,7 +363,7 @@ struct GlobalFunctionsV1_2(GlobalFunctions, Movable):
         )
 
     def enumerate_instance_extension_properties[
-        p_layer_name_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_layer_name_origin: ImmOrigin = ImmUntrackedOrigin,
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -388,7 +388,7 @@ struct GlobalFunctionsV1_2(GlobalFunctions, Movable):
         )
 
     def enumerate_instance_extension_properties[
-        p_layer_name_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_layer_name_origin: ImmOrigin = ImmUntrackedOrigin,
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
     ](self, p_layer_name: CStringSlice[p_layer_name_origin]) -> ListResult[
         ExtensionProperties
@@ -500,7 +500,7 @@ struct GlobalFunctionsV1_3(GlobalFunctions, Movable):
         return self._dlhandle
 
     def create_instance[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         create_info: InstanceCreateInfo,
@@ -524,7 +524,7 @@ struct GlobalFunctionsV1_3(GlobalFunctions, Movable):
         )
 
     def enumerate_instance_extension_properties[
-        p_layer_name_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_layer_name_origin: ImmOrigin = ImmUntrackedOrigin,
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -549,7 +549,7 @@ struct GlobalFunctionsV1_3(GlobalFunctions, Movable):
         )
 
     def enumerate_instance_extension_properties[
-        p_layer_name_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_layer_name_origin: ImmOrigin = ImmUntrackedOrigin,
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
     ](self, p_layer_name: CStringSlice[p_layer_name_origin]) -> ListResult[
         ExtensionProperties
@@ -661,7 +661,7 @@ struct GlobalFunctionsV1_4(GlobalFunctions, Movable):
         return self._dlhandle
 
     def create_instance[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         create_info: InstanceCreateInfo,
@@ -685,7 +685,7 @@ struct GlobalFunctionsV1_4(GlobalFunctions, Movable):
         )
 
     def enumerate_instance_extension_properties[
-        p_layer_name_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_layer_name_origin: ImmOrigin = ImmUntrackedOrigin,
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -710,7 +710,7 @@ struct GlobalFunctionsV1_4(GlobalFunctions, Movable):
         )
 
     def enumerate_instance_extension_properties[
-        p_layer_name_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_layer_name_origin: ImmOrigin = ImmUntrackedOrigin,
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
     ](self, p_layer_name: CStringSlice[p_layer_name_origin]) -> ListResult[
         ExtensionProperties
@@ -817,7 +817,7 @@ struct InstanceFunctionsV1_0(Copyable):
         self._v1_0 = InstanceFunctionsAdditionsV1_0(self._dlhandle, instance)
 
     def destroy_instance[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         instance: Instance,
@@ -1032,7 +1032,7 @@ struct InstanceFunctionsV1_0(Copyable):
         )
 
     def get_instance_proc_addr[
-        p_name_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_name_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self, instance: Instance, p_name: CStringSlice[p_name_origin]
     ) -> PFN_vkVoidFunction:
@@ -1046,7 +1046,7 @@ struct InstanceFunctionsV1_0(Copyable):
         )
 
     def create_device[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         physical_device: PhysicalDevice,
@@ -1072,7 +1072,7 @@ struct InstanceFunctionsV1_0(Copyable):
         )
 
     def enumerate_device_extension_properties[
-        p_layer_name_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_layer_name_origin: ImmOrigin = ImmUntrackedOrigin,
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -1099,7 +1099,7 @@ struct InstanceFunctionsV1_0(Copyable):
         )
 
     def enumerate_device_extension_properties[
-        p_layer_name_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_layer_name_origin: ImmOrigin = ImmUntrackedOrigin,
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -1284,7 +1284,7 @@ struct InstanceFunctionsV1_1(Copyable):
         self._v1_1 = InstanceFunctionsAdditionsV1_1(self._dlhandle, instance)
 
     def destroy_instance[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         instance: Instance,
@@ -1499,7 +1499,7 @@ struct InstanceFunctionsV1_1(Copyable):
         )
 
     def get_instance_proc_addr[
-        p_name_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_name_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self, instance: Instance, p_name: CStringSlice[p_name_origin]
     ) -> PFN_vkVoidFunction:
@@ -1513,7 +1513,7 @@ struct InstanceFunctionsV1_1(Copyable):
         )
 
     def create_device[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         physical_device: PhysicalDevice,
@@ -1539,7 +1539,7 @@ struct InstanceFunctionsV1_1(Copyable):
         )
 
     def enumerate_device_extension_properties[
-        p_layer_name_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_layer_name_origin: ImmOrigin = ImmUntrackedOrigin,
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -1566,7 +1566,7 @@ struct InstanceFunctionsV1_1(Copyable):
         )
 
     def enumerate_device_extension_properties[
-        p_layer_name_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_layer_name_origin: ImmOrigin = ImmUntrackedOrigin,
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -2072,7 +2072,7 @@ struct InstanceFunctionsV1_2(Copyable):
         self._v1_1 = InstanceFunctionsAdditionsV1_1(self._dlhandle, instance)
 
     def destroy_instance[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         instance: Instance,
@@ -2287,7 +2287,7 @@ struct InstanceFunctionsV1_2(Copyable):
         )
 
     def get_instance_proc_addr[
-        p_name_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_name_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self, instance: Instance, p_name: CStringSlice[p_name_origin]
     ) -> PFN_vkVoidFunction:
@@ -2301,7 +2301,7 @@ struct InstanceFunctionsV1_2(Copyable):
         )
 
     def create_device[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         physical_device: PhysicalDevice,
@@ -2327,7 +2327,7 @@ struct InstanceFunctionsV1_2(Copyable):
         )
 
     def enumerate_device_extension_properties[
-        p_layer_name_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_layer_name_origin: ImmOrigin = ImmUntrackedOrigin,
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -2354,7 +2354,7 @@ struct InstanceFunctionsV1_2(Copyable):
         )
 
     def enumerate_device_extension_properties[
-        p_layer_name_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_layer_name_origin: ImmOrigin = ImmUntrackedOrigin,
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -2862,7 +2862,7 @@ struct InstanceFunctionsV1_3(Copyable):
         self._v1_3 = InstanceFunctionsAdditionsV1_3(self._dlhandle, instance)
 
     def destroy_instance[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         instance: Instance,
@@ -3077,7 +3077,7 @@ struct InstanceFunctionsV1_3(Copyable):
         )
 
     def get_instance_proc_addr[
-        p_name_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_name_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self, instance: Instance, p_name: CStringSlice[p_name_origin]
     ) -> PFN_vkVoidFunction:
@@ -3091,7 +3091,7 @@ struct InstanceFunctionsV1_3(Copyable):
         )
 
     def create_device[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         physical_device: PhysicalDevice,
@@ -3117,7 +3117,7 @@ struct InstanceFunctionsV1_3(Copyable):
         )
 
     def enumerate_device_extension_properties[
-        p_layer_name_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_layer_name_origin: ImmOrigin = ImmUntrackedOrigin,
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -3144,7 +3144,7 @@ struct InstanceFunctionsV1_3(Copyable):
         )
 
     def enumerate_device_extension_properties[
-        p_layer_name_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_layer_name_origin: ImmOrigin = ImmUntrackedOrigin,
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -3710,7 +3710,7 @@ struct InstanceFunctionsV1_4(Copyable):
         self._v1_3 = InstanceFunctionsAdditionsV1_3(self._dlhandle, instance)
 
     def destroy_instance[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         instance: Instance,
@@ -3925,7 +3925,7 @@ struct InstanceFunctionsV1_4(Copyable):
         )
 
     def get_instance_proc_addr[
-        p_name_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_name_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self, instance: Instance, p_name: CStringSlice[p_name_origin]
     ) -> PFN_vkVoidFunction:
@@ -3939,7 +3939,7 @@ struct InstanceFunctionsV1_4(Copyable):
         )
 
     def create_device[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         physical_device: PhysicalDevice,
@@ -3965,7 +3965,7 @@ struct InstanceFunctionsV1_4(Copyable):
         )
 
     def enumerate_device_extension_properties[
-        p_layer_name_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_layer_name_origin: ImmOrigin = ImmUntrackedOrigin,
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -3992,7 +3992,7 @@ struct InstanceFunctionsV1_4(Copyable):
         )
 
     def enumerate_device_extension_properties[
-        p_layer_name_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_layer_name_origin: ImmOrigin = ImmUntrackedOrigin,
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -4554,7 +4554,7 @@ struct DeviceFunctionsV1_0(Copyable):
         self._v1_0 = DeviceFunctionsAdditionsV1_0(self._dlhandle, device)
 
     def get_device_proc_addr[
-        p_name_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_name_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self, device: Device, p_name: CStringSlice[p_name_origin]
     ) -> PFN_vkVoidFunction:
@@ -4568,7 +4568,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def destroy_device[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -4606,7 +4606,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def queue_submit[
-        p_submits_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_submits_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         queue: Queue,
@@ -4642,7 +4642,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.device_wait_idle(device)
 
     def allocate_memory[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -4668,7 +4668,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def free_memory[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -4721,7 +4721,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.unmap_memory(device, memory)
 
     def flush_mapped_memory_ranges[
-        p_memory_ranges_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_memory_ranges_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -4741,7 +4741,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def invalidate_mapped_memory_ranges[
-        p_memory_ranges_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_memory_ranges_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -4905,7 +4905,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return list^
 
     def queue_bind_sparse[
-        p_bind_info_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_bind_info_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         queue: Queue,
@@ -4927,7 +4927,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def create_fence[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -4953,7 +4953,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def destroy_fence[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -4973,7 +4973,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def reset_fences[
-        p_fences_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_fences_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -4998,7 +4998,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.get_fence_status(device, fence)
 
     def wait_for_fences[
-        p_fences_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_fences_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -5020,7 +5020,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def create_semaphore[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -5046,7 +5046,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def destroy_semaphore[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -5066,7 +5066,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def create_query_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -5092,7 +5092,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def destroy_query_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -5140,7 +5140,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def create_buffer[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -5166,7 +5166,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def destroy_buffer[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -5186,7 +5186,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def create_image[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -5212,7 +5212,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def destroy_image[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -5254,7 +5254,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def create_image_view[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -5280,7 +5280,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def destroy_image_view[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -5300,7 +5300,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def create_command_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -5326,7 +5326,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def destroy_command_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -5380,7 +5380,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def free_command_buffers[
-        p_command_buffers_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_command_buffers_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -5432,7 +5432,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.reset_command_buffer(command_buffer, flags)
 
     def cmd_copy_buffer[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -5456,7 +5456,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def cmd_copy_image[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -5482,7 +5482,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def cmd_copy_buffer_to_image[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -5508,7 +5508,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def cmd_copy_image_to_buffer[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -5534,7 +5534,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def cmd_update_buffer[
-        p_data_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_data_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -5572,9 +5572,9 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def cmd_pipeline_barrier[
-        p_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_buffer_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_image_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_buffer_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_image_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -5699,7 +5699,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def cmd_execute_commands[
-        p_command_buffers_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_command_buffers_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -5719,7 +5719,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def create_event[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -5745,7 +5745,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def destroy_event[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -5786,7 +5786,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.reset_event(device, event)
 
     def create_buffer_view[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -5812,7 +5812,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def destroy_buffer_view[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -5832,7 +5832,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def create_shader_module[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -5858,7 +5858,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def destroy_shader_module[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -5878,7 +5878,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def create_pipeline_cache[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -5904,7 +5904,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def destroy_pipeline_cache[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -5982,7 +5982,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return ListResult(list^, result)
 
     def merge_pipeline_caches[
-        p_src_caches_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_src_caches_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -6004,8 +6004,8 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def create_compute_pipelines[
-        p_create_infos_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_create_infos_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin,
         p_pipelines_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -6034,7 +6034,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def destroy_pipeline[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -6054,7 +6054,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def create_pipeline_layout[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -6080,7 +6080,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def destroy_pipeline_layout[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -6100,7 +6100,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def create_sampler[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -6126,7 +6126,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def destroy_sampler[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -6146,7 +6146,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def create_descriptor_set_layout[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -6172,7 +6172,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def destroy_descriptor_set_layout[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -6192,7 +6192,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def create_descriptor_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -6218,7 +6218,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def destroy_descriptor_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -6272,7 +6272,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def free_descriptor_sets[
-        p_descriptor_sets_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_descriptor_sets_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -6294,8 +6294,8 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def update_descriptor_sets[
-        p_descriptor_writes_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_descriptor_copies_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_descriptor_writes_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_descriptor_copies_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         device: Device,
@@ -6337,8 +6337,8 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def cmd_bind_descriptor_sets[
-        p_descriptor_sets_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_dynamic_offsets_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_descriptor_sets_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_dynamic_offsets_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -6370,7 +6370,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def cmd_clear_color_image[
-        p_ranges_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_ranges_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -6446,10 +6446,10 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.cmd_reset_event(command_buffer, event, stage_mask)
 
     def cmd_wait_events[
-        p_events_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_buffer_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_image_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_events_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_buffer_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_image_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -6493,7 +6493,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def cmd_push_constants[
-        p_values_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_values_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -6517,8 +6517,8 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def create_graphics_pipelines[
-        p_create_infos_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_create_infos_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin,
         p_pipelines_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -6547,7 +6547,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def create_framebuffer[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -6573,7 +6573,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def destroy_framebuffer[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -6593,7 +6593,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def create_render_pass[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -6619,7 +6619,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def destroy_render_pass[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -6654,7 +6654,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def cmd_set_viewport[
-        p_viewports_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_viewports_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -6676,7 +6676,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def cmd_set_scissor[
-        p_scissors_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_scissors_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -6807,8 +6807,8 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def cmd_bind_vertex_buffers[
-        p_buffers_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_offsets_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_buffers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_offsets_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -6906,7 +6906,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def cmd_blit_image[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -6934,7 +6934,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def cmd_clear_depth_stencil_image[
-        p_ranges_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_ranges_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -6962,8 +6962,8 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def cmd_clear_attachments[
-        p_attachments_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_rects_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_attachments_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_rects_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -6987,7 +6987,7 @@ struct DeviceFunctionsV1_0(Copyable):
         )
 
     def cmd_resolve_image[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -7062,7 +7062,7 @@ struct DeviceFunctionsV1_1(Copyable):
         self._v1_1 = DeviceFunctionsAdditionsV1_1(self._dlhandle, device)
 
     def get_device_proc_addr[
-        p_name_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_name_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self, device: Device, p_name: CStringSlice[p_name_origin]
     ) -> PFN_vkVoidFunction:
@@ -7076,7 +7076,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def destroy_device[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7114,7 +7114,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def queue_submit[
-        p_submits_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_submits_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         queue: Queue,
@@ -7150,7 +7150,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.device_wait_idle(device)
 
     def allocate_memory[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7176,7 +7176,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def free_memory[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7229,7 +7229,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.unmap_memory(device, memory)
 
     def flush_mapped_memory_ranges[
-        p_memory_ranges_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_memory_ranges_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7249,7 +7249,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def invalidate_mapped_memory_ranges[
-        p_memory_ranges_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_memory_ranges_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7413,7 +7413,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return list^
 
     def queue_bind_sparse[
-        p_bind_info_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_bind_info_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         queue: Queue,
@@ -7435,7 +7435,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def create_fence[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7461,7 +7461,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def destroy_fence[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7481,7 +7481,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def reset_fences[
-        p_fences_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_fences_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7506,7 +7506,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.get_fence_status(device, fence)
 
     def wait_for_fences[
-        p_fences_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_fences_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7528,7 +7528,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def create_semaphore[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7554,7 +7554,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def destroy_semaphore[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7574,7 +7574,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def create_query_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7600,7 +7600,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def destroy_query_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7648,7 +7648,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def create_buffer[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7674,7 +7674,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def destroy_buffer[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7694,7 +7694,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def create_image[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7720,7 +7720,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def destroy_image[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7762,7 +7762,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def create_image_view[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7788,7 +7788,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def destroy_image_view[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7808,7 +7808,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def create_command_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7834,7 +7834,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def destroy_command_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7888,7 +7888,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def free_command_buffers[
-        p_command_buffers_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_command_buffers_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7940,7 +7940,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.reset_command_buffer(command_buffer, flags)
 
     def cmd_copy_buffer[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -7964,7 +7964,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def cmd_copy_image[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -7990,7 +7990,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def cmd_copy_buffer_to_image[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -8016,7 +8016,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def cmd_copy_image_to_buffer[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -8042,7 +8042,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def cmd_update_buffer[
-        p_data_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_data_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -8080,9 +8080,9 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def cmd_pipeline_barrier[
-        p_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_buffer_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_image_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_buffer_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_image_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -8207,7 +8207,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def cmd_execute_commands[
-        p_command_buffers_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_command_buffers_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -8227,7 +8227,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def create_event[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -8253,7 +8253,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def destroy_event[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -8294,7 +8294,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.reset_event(device, event)
 
     def create_buffer_view[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -8320,7 +8320,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def destroy_buffer_view[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -8340,7 +8340,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def create_shader_module[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -8366,7 +8366,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def destroy_shader_module[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -8386,7 +8386,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def create_pipeline_cache[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -8412,7 +8412,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def destroy_pipeline_cache[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -8490,7 +8490,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return ListResult(list^, result)
 
     def merge_pipeline_caches[
-        p_src_caches_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_src_caches_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -8512,8 +8512,8 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def create_compute_pipelines[
-        p_create_infos_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_create_infos_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin,
         p_pipelines_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -8542,7 +8542,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def destroy_pipeline[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -8562,7 +8562,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def create_pipeline_layout[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -8588,7 +8588,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def destroy_pipeline_layout[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -8608,7 +8608,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def create_sampler[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -8634,7 +8634,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def destroy_sampler[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -8654,7 +8654,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def create_descriptor_set_layout[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -8680,7 +8680,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def destroy_descriptor_set_layout[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -8700,7 +8700,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def create_descriptor_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -8726,7 +8726,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def destroy_descriptor_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -8780,7 +8780,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def free_descriptor_sets[
-        p_descriptor_sets_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_descriptor_sets_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -8802,8 +8802,8 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def update_descriptor_sets[
-        p_descriptor_writes_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_descriptor_copies_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_descriptor_writes_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_descriptor_copies_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         device: Device,
@@ -8845,8 +8845,8 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def cmd_bind_descriptor_sets[
-        p_descriptor_sets_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_dynamic_offsets_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_descriptor_sets_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_dynamic_offsets_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -8878,7 +8878,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def cmd_clear_color_image[
-        p_ranges_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_ranges_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -8954,10 +8954,10 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.cmd_reset_event(command_buffer, event, stage_mask)
 
     def cmd_wait_events[
-        p_events_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_buffer_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_image_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_events_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_buffer_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_image_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -9001,7 +9001,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def cmd_push_constants[
-        p_values_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_values_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -9025,8 +9025,8 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def create_graphics_pipelines[
-        p_create_infos_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_create_infos_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin,
         p_pipelines_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -9055,7 +9055,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def create_framebuffer[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -9081,7 +9081,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def destroy_framebuffer[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -9101,7 +9101,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def create_render_pass[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -9127,7 +9127,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def destroy_render_pass[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -9162,7 +9162,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def cmd_set_viewport[
-        p_viewports_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_viewports_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -9184,7 +9184,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def cmd_set_scissor[
-        p_scissors_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_scissors_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -9315,8 +9315,8 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def cmd_bind_vertex_buffers[
-        p_buffers_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_offsets_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_buffers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_offsets_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -9414,7 +9414,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def cmd_blit_image[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -9442,7 +9442,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def cmd_clear_depth_stencil_image[
-        p_ranges_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_ranges_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -9470,8 +9470,8 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def cmd_clear_attachments[
-        p_attachments_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_rects_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_attachments_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_rects_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -9495,7 +9495,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def cmd_resolve_image[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -9557,7 +9557,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.cmd_end_render_pass(command_buffer)
 
     def bind_buffer_memory_2[
-        p_bind_infos_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_bind_infos_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -9577,7 +9577,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def bind_image_memory_2[
-        p_bind_infos_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_bind_infos_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -9789,7 +9789,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def create_descriptor_update_template[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -9815,7 +9815,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def destroy_descriptor_update_template[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -9835,7 +9835,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def update_descriptor_set_with_template[
-        p_data_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_data_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -9875,7 +9875,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def create_sampler_ycbcr_conversion[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -9901,7 +9901,7 @@ struct DeviceFunctionsV1_1(Copyable):
         )
 
     def destroy_sampler_ycbcr_conversion[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -9936,7 +9936,7 @@ struct DeviceFunctionsV1_2(Copyable):
         self._v1_2 = DeviceFunctionsAdditionsV1_2(self._dlhandle, device)
 
     def get_device_proc_addr[
-        p_name_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_name_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self, device: Device, p_name: CStringSlice[p_name_origin]
     ) -> PFN_vkVoidFunction:
@@ -9950,7 +9950,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def destroy_device[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -9988,7 +9988,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def queue_submit[
-        p_submits_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_submits_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         queue: Queue,
@@ -10024,7 +10024,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.device_wait_idle(device)
 
     def allocate_memory[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -10050,7 +10050,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def free_memory[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -10103,7 +10103,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.unmap_memory(device, memory)
 
     def flush_mapped_memory_ranges[
-        p_memory_ranges_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_memory_ranges_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -10123,7 +10123,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def invalidate_mapped_memory_ranges[
-        p_memory_ranges_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_memory_ranges_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -10287,7 +10287,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return list^
 
     def queue_bind_sparse[
-        p_bind_info_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_bind_info_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         queue: Queue,
@@ -10309,7 +10309,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def create_fence[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -10335,7 +10335,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def destroy_fence[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -10355,7 +10355,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def reset_fences[
-        p_fences_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_fences_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -10380,7 +10380,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.get_fence_status(device, fence)
 
     def wait_for_fences[
-        p_fences_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_fences_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -10402,7 +10402,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def create_semaphore[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -10428,7 +10428,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def destroy_semaphore[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -10448,7 +10448,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def create_query_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -10474,7 +10474,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def destroy_query_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -10522,7 +10522,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def create_buffer[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -10548,7 +10548,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def destroy_buffer[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -10568,7 +10568,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def create_image[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -10594,7 +10594,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def destroy_image[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -10636,7 +10636,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def create_image_view[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -10662,7 +10662,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def destroy_image_view[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -10682,7 +10682,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def create_command_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -10708,7 +10708,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def destroy_command_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -10762,7 +10762,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def free_command_buffers[
-        p_command_buffers_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_command_buffers_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -10814,7 +10814,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.reset_command_buffer(command_buffer, flags)
 
     def cmd_copy_buffer[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -10838,7 +10838,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def cmd_copy_image[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -10864,7 +10864,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def cmd_copy_buffer_to_image[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -10890,7 +10890,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def cmd_copy_image_to_buffer[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -10916,7 +10916,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def cmd_update_buffer[
-        p_data_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_data_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -10954,9 +10954,9 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def cmd_pipeline_barrier[
-        p_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_buffer_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_image_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_buffer_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_image_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -11081,7 +11081,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def cmd_execute_commands[
-        p_command_buffers_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_command_buffers_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -11101,7 +11101,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def create_event[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -11127,7 +11127,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def destroy_event[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -11168,7 +11168,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.reset_event(device, event)
 
     def create_buffer_view[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -11194,7 +11194,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def destroy_buffer_view[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -11214,7 +11214,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def create_shader_module[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -11240,7 +11240,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def destroy_shader_module[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -11260,7 +11260,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def create_pipeline_cache[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -11286,7 +11286,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def destroy_pipeline_cache[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -11364,7 +11364,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return ListResult(list^, result)
 
     def merge_pipeline_caches[
-        p_src_caches_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_src_caches_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -11386,8 +11386,8 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def create_compute_pipelines[
-        p_create_infos_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_create_infos_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin,
         p_pipelines_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -11416,7 +11416,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def destroy_pipeline[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -11436,7 +11436,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def create_pipeline_layout[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -11462,7 +11462,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def destroy_pipeline_layout[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -11482,7 +11482,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def create_sampler[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -11508,7 +11508,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def destroy_sampler[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -11528,7 +11528,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def create_descriptor_set_layout[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -11554,7 +11554,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def destroy_descriptor_set_layout[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -11574,7 +11574,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def create_descriptor_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -11600,7 +11600,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def destroy_descriptor_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -11654,7 +11654,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def free_descriptor_sets[
-        p_descriptor_sets_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_descriptor_sets_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -11676,8 +11676,8 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def update_descriptor_sets[
-        p_descriptor_writes_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_descriptor_copies_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_descriptor_writes_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_descriptor_copies_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         device: Device,
@@ -11719,8 +11719,8 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def cmd_bind_descriptor_sets[
-        p_descriptor_sets_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_dynamic_offsets_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_descriptor_sets_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_dynamic_offsets_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -11752,7 +11752,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def cmd_clear_color_image[
-        p_ranges_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_ranges_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -11828,10 +11828,10 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.cmd_reset_event(command_buffer, event, stage_mask)
 
     def cmd_wait_events[
-        p_events_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_buffer_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_image_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_events_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_buffer_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_image_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -11875,7 +11875,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def cmd_push_constants[
-        p_values_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_values_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -11899,8 +11899,8 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def create_graphics_pipelines[
-        p_create_infos_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_create_infos_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin,
         p_pipelines_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -11929,7 +11929,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def create_framebuffer[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -11955,7 +11955,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def destroy_framebuffer[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -11975,7 +11975,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def create_render_pass[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -12001,7 +12001,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def destroy_render_pass[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -12036,7 +12036,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def cmd_set_viewport[
-        p_viewports_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_viewports_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -12058,7 +12058,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def cmd_set_scissor[
-        p_scissors_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_scissors_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -12189,8 +12189,8 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def cmd_bind_vertex_buffers[
-        p_buffers_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_offsets_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_buffers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_offsets_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -12288,7 +12288,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def cmd_blit_image[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -12316,7 +12316,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def cmd_clear_depth_stencil_image[
-        p_ranges_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_ranges_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -12344,8 +12344,8 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def cmd_clear_attachments[
-        p_attachments_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_rects_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_attachments_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_rects_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -12369,7 +12369,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def cmd_resolve_image[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -12431,7 +12431,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.cmd_end_render_pass(command_buffer)
 
     def bind_buffer_memory_2[
-        p_bind_infos_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_bind_infos_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -12451,7 +12451,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def bind_image_memory_2[
-        p_bind_infos_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_bind_infos_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -12663,7 +12663,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def create_descriptor_update_template[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -12689,7 +12689,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def destroy_descriptor_update_template[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -12709,7 +12709,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def update_descriptor_set_with_template[
-        p_data_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_data_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -12749,7 +12749,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def create_sampler_ycbcr_conversion[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -12775,7 +12775,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def destroy_sampler_ycbcr_conversion[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -12944,7 +12944,7 @@ struct DeviceFunctionsV1_2(Copyable):
         )
 
     def create_render_pass_2[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -13041,7 +13041,7 @@ struct DeviceFunctionsV1_3(Copyable):
         self._v1_3 = DeviceFunctionsAdditionsV1_3(self._dlhandle, device)
 
     def get_device_proc_addr[
-        p_name_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_name_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self, device: Device, p_name: CStringSlice[p_name_origin]
     ) -> PFN_vkVoidFunction:
@@ -13055,7 +13055,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def destroy_device[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -13093,7 +13093,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def queue_submit[
-        p_submits_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_submits_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         queue: Queue,
@@ -13129,7 +13129,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.device_wait_idle(device)
 
     def allocate_memory[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -13155,7 +13155,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def free_memory[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -13208,7 +13208,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.unmap_memory(device, memory)
 
     def flush_mapped_memory_ranges[
-        p_memory_ranges_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_memory_ranges_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -13228,7 +13228,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def invalidate_mapped_memory_ranges[
-        p_memory_ranges_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_memory_ranges_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -13392,7 +13392,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return list^
 
     def queue_bind_sparse[
-        p_bind_info_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_bind_info_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         queue: Queue,
@@ -13414,7 +13414,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def create_fence[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -13440,7 +13440,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def destroy_fence[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -13460,7 +13460,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def reset_fences[
-        p_fences_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_fences_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -13485,7 +13485,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.get_fence_status(device, fence)
 
     def wait_for_fences[
-        p_fences_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_fences_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -13507,7 +13507,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def create_semaphore[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -13533,7 +13533,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def destroy_semaphore[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -13553,7 +13553,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def create_query_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -13579,7 +13579,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def destroy_query_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -13627,7 +13627,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def create_buffer[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -13653,7 +13653,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def destroy_buffer[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -13673,7 +13673,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def create_image[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -13699,7 +13699,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def destroy_image[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -13741,7 +13741,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def create_image_view[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -13767,7 +13767,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def destroy_image_view[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -13787,7 +13787,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def create_command_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -13813,7 +13813,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def destroy_command_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -13867,7 +13867,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def free_command_buffers[
-        p_command_buffers_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_command_buffers_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -13919,7 +13919,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.reset_command_buffer(command_buffer, flags)
 
     def cmd_copy_buffer[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -13943,7 +13943,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def cmd_copy_image[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -13969,7 +13969,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def cmd_copy_buffer_to_image[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -13995,7 +13995,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def cmd_copy_image_to_buffer[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -14021,7 +14021,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def cmd_update_buffer[
-        p_data_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_data_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -14059,9 +14059,9 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def cmd_pipeline_barrier[
-        p_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_buffer_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_image_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_buffer_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_image_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -14186,7 +14186,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def cmd_execute_commands[
-        p_command_buffers_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_command_buffers_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -14206,7 +14206,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def create_event[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -14232,7 +14232,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def destroy_event[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -14273,7 +14273,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.reset_event(device, event)
 
     def create_buffer_view[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -14299,7 +14299,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def destroy_buffer_view[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -14319,7 +14319,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def create_shader_module[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -14345,7 +14345,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def destroy_shader_module[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -14365,7 +14365,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def create_pipeline_cache[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -14391,7 +14391,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def destroy_pipeline_cache[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -14469,7 +14469,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return ListResult(list^, result)
 
     def merge_pipeline_caches[
-        p_src_caches_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_src_caches_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -14491,8 +14491,8 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def create_compute_pipelines[
-        p_create_infos_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_create_infos_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin,
         p_pipelines_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -14521,7 +14521,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def destroy_pipeline[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -14541,7 +14541,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def create_pipeline_layout[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -14567,7 +14567,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def destroy_pipeline_layout[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -14587,7 +14587,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def create_sampler[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -14613,7 +14613,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def destroy_sampler[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -14633,7 +14633,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def create_descriptor_set_layout[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -14659,7 +14659,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def destroy_descriptor_set_layout[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -14679,7 +14679,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def create_descriptor_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -14705,7 +14705,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def destroy_descriptor_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -14759,7 +14759,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def free_descriptor_sets[
-        p_descriptor_sets_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_descriptor_sets_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -14781,8 +14781,8 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def update_descriptor_sets[
-        p_descriptor_writes_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_descriptor_copies_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_descriptor_writes_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_descriptor_copies_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         device: Device,
@@ -14824,8 +14824,8 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def cmd_bind_descriptor_sets[
-        p_descriptor_sets_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_dynamic_offsets_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_descriptor_sets_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_dynamic_offsets_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -14857,7 +14857,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def cmd_clear_color_image[
-        p_ranges_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_ranges_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -14933,10 +14933,10 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.cmd_reset_event(command_buffer, event, stage_mask)
 
     def cmd_wait_events[
-        p_events_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_buffer_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_image_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_events_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_buffer_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_image_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -14980,7 +14980,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def cmd_push_constants[
-        p_values_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_values_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -15004,8 +15004,8 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def create_graphics_pipelines[
-        p_create_infos_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_create_infos_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin,
         p_pipelines_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -15034,7 +15034,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def create_framebuffer[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -15060,7 +15060,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def destroy_framebuffer[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -15080,7 +15080,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def create_render_pass[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -15106,7 +15106,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def destroy_render_pass[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -15141,7 +15141,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def cmd_set_viewport[
-        p_viewports_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_viewports_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -15163,7 +15163,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def cmd_set_scissor[
-        p_scissors_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_scissors_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -15294,8 +15294,8 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def cmd_bind_vertex_buffers[
-        p_buffers_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_offsets_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_buffers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_offsets_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -15393,7 +15393,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def cmd_blit_image[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -15421,7 +15421,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def cmd_clear_depth_stencil_image[
-        p_ranges_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_ranges_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -15449,8 +15449,8 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def cmd_clear_attachments[
-        p_attachments_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_rects_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_attachments_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_rects_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -15474,7 +15474,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def cmd_resolve_image[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -15536,7 +15536,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.cmd_end_render_pass(command_buffer)
 
     def bind_buffer_memory_2[
-        p_bind_infos_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_bind_infos_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -15556,7 +15556,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def bind_image_memory_2[
-        p_bind_infos_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_bind_infos_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -15768,7 +15768,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def create_descriptor_update_template[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -15794,7 +15794,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def destroy_descriptor_update_template[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -15814,7 +15814,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def update_descriptor_set_with_template[
-        p_data_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_data_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -15854,7 +15854,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def create_sampler_ycbcr_conversion[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -15880,7 +15880,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def destroy_sampler_ycbcr_conversion[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -16049,7 +16049,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def create_render_pass_2[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -16129,7 +16129,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def create_private_data_slot[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -16155,7 +16155,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def destroy_private_data_slot[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -16242,7 +16242,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def queue_submit_2[
-        p_submits_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_submits_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         queue: Queue,
@@ -16462,8 +16462,8 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_3.cmd_reset_event_2(command_buffer, event, stage_mask)
 
     def cmd_wait_events_2[
-        p_events_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_dependency_infos_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_events_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_dependency_infos_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -16567,7 +16567,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def cmd_set_viewport_with_count[
-        p_viewports_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_viewports_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -16587,7 +16587,7 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def cmd_set_scissor_with_count[
-        p_scissors_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_scissors_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -16605,10 +16605,10 @@ struct DeviceFunctionsV1_3(Copyable):
         )
 
     def cmd_bind_vertex_buffers_2[
-        p_buffers_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_offsets_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_sizes_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_strides_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_buffers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_offsets_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_sizes_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_strides_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -16769,7 +16769,7 @@ struct DeviceFunctionsV1_4(Copyable):
         self._v1_4 = DeviceFunctionsAdditionsV1_4(self._dlhandle, device)
 
     def get_device_proc_addr[
-        p_name_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_name_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self, device: Device, p_name: CStringSlice[p_name_origin]
     ) -> PFN_vkVoidFunction:
@@ -16783,7 +16783,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def destroy_device[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -16821,7 +16821,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def queue_submit[
-        p_submits_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_submits_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         queue: Queue,
@@ -16857,7 +16857,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.device_wait_idle(device)
 
     def allocate_memory[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -16883,7 +16883,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def free_memory[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -16936,7 +16936,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.unmap_memory(device, memory)
 
     def flush_mapped_memory_ranges[
-        p_memory_ranges_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_memory_ranges_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -16956,7 +16956,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def invalidate_mapped_memory_ranges[
-        p_memory_ranges_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_memory_ranges_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -17120,7 +17120,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return list^
 
     def queue_bind_sparse[
-        p_bind_info_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_bind_info_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         queue: Queue,
@@ -17142,7 +17142,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def create_fence[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -17168,7 +17168,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def destroy_fence[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -17188,7 +17188,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def reset_fences[
-        p_fences_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_fences_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -17213,7 +17213,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.get_fence_status(device, fence)
 
     def wait_for_fences[
-        p_fences_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_fences_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -17235,7 +17235,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def create_semaphore[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -17261,7 +17261,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def destroy_semaphore[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -17281,7 +17281,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def create_query_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -17307,7 +17307,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def destroy_query_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -17355,7 +17355,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def create_buffer[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -17381,7 +17381,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def destroy_buffer[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -17401,7 +17401,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def create_image[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -17427,7 +17427,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def destroy_image[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -17469,7 +17469,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def create_image_view[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -17495,7 +17495,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def destroy_image_view[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -17515,7 +17515,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def create_command_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -17541,7 +17541,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def destroy_command_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -17595,7 +17595,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def free_command_buffers[
-        p_command_buffers_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_command_buffers_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -17647,7 +17647,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.reset_command_buffer(command_buffer, flags)
 
     def cmd_copy_buffer[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -17671,7 +17671,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def cmd_copy_image[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -17697,7 +17697,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def cmd_copy_buffer_to_image[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -17723,7 +17723,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def cmd_copy_image_to_buffer[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -17749,7 +17749,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def cmd_update_buffer[
-        p_data_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_data_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -17787,9 +17787,9 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def cmd_pipeline_barrier[
-        p_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_buffer_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_image_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_buffer_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_image_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -17914,7 +17914,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def cmd_execute_commands[
-        p_command_buffers_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_command_buffers_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -17934,7 +17934,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def create_event[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -17960,7 +17960,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def destroy_event[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -18001,7 +18001,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.reset_event(device, event)
 
     def create_buffer_view[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -18027,7 +18027,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def destroy_buffer_view[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -18047,7 +18047,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def create_shader_module[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -18073,7 +18073,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def destroy_shader_module[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -18093,7 +18093,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def create_pipeline_cache[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -18119,7 +18119,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def destroy_pipeline_cache[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -18197,7 +18197,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return ListResult(list^, result)
 
     def merge_pipeline_caches[
-        p_src_caches_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_src_caches_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -18219,8 +18219,8 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def create_compute_pipelines[
-        p_create_infos_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_create_infos_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin,
         p_pipelines_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -18249,7 +18249,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def destroy_pipeline[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -18269,7 +18269,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def create_pipeline_layout[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -18295,7 +18295,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def destroy_pipeline_layout[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -18315,7 +18315,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def create_sampler[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -18341,7 +18341,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def destroy_sampler[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -18361,7 +18361,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def create_descriptor_set_layout[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -18387,7 +18387,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def destroy_descriptor_set_layout[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -18407,7 +18407,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def create_descriptor_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -18433,7 +18433,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def destroy_descriptor_pool[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -18487,7 +18487,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def free_descriptor_sets[
-        p_descriptor_sets_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_descriptor_sets_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -18509,8 +18509,8 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def update_descriptor_sets[
-        p_descriptor_writes_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_descriptor_copies_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_descriptor_writes_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_descriptor_copies_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         device: Device,
@@ -18552,8 +18552,8 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def cmd_bind_descriptor_sets[
-        p_descriptor_sets_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_dynamic_offsets_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_descriptor_sets_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_dynamic_offsets_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -18585,7 +18585,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def cmd_clear_color_image[
-        p_ranges_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_ranges_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -18661,10 +18661,10 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.cmd_reset_event(command_buffer, event, stage_mask)
 
     def cmd_wait_events[
-        p_events_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_buffer_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_image_memory_barriers_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_events_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_buffer_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_image_memory_barriers_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -18708,7 +18708,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def cmd_push_constants[
-        p_values_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_values_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -18732,8 +18732,8 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def create_graphics_pipelines[
-        p_create_infos_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_create_infos_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin,
         p_pipelines_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -18762,7 +18762,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def create_framebuffer[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -18788,7 +18788,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def destroy_framebuffer[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -18808,7 +18808,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def create_render_pass[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -18834,7 +18834,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def destroy_render_pass[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -18869,7 +18869,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def cmd_set_viewport[
-        p_viewports_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_viewports_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -18891,7 +18891,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def cmd_set_scissor[
-        p_scissors_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_scissors_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -19022,8 +19022,8 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def cmd_bind_vertex_buffers[
-        p_buffers_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_offsets_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_buffers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_offsets_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -19121,7 +19121,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def cmd_blit_image[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -19149,7 +19149,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def cmd_clear_depth_stencil_image[
-        p_ranges_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_ranges_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -19177,8 +19177,8 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def cmd_clear_attachments[
-        p_attachments_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_rects_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_attachments_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_rects_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -19202,7 +19202,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def cmd_resolve_image[
-        p_regions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_regions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -19264,7 +19264,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.cmd_end_render_pass(command_buffer)
 
     def bind_buffer_memory_2[
-        p_bind_infos_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_bind_infos_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -19284,7 +19284,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def bind_image_memory_2[
-        p_bind_infos_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_bind_infos_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -19496,7 +19496,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def create_descriptor_update_template[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -19522,7 +19522,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def destroy_descriptor_update_template[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -19542,7 +19542,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def update_descriptor_set_with_template[
-        p_data_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_data_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -19582,7 +19582,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def create_sampler_ycbcr_conversion[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -19608,7 +19608,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def destroy_sampler_ycbcr_conversion[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -19777,7 +19777,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def create_render_pass_2[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -19857,7 +19857,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def create_private_data_slot[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -19883,7 +19883,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def destroy_private_data_slot[
-        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -19970,7 +19970,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def queue_submit_2[
-        p_submits_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_submits_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         queue: Queue,
@@ -20190,8 +20190,8 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_3.cmd_reset_event_2(command_buffer, event, stage_mask)
 
     def cmd_wait_events_2[
-        p_events_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_dependency_infos_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_events_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_dependency_infos_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -20295,7 +20295,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def cmd_set_viewport_with_count[
-        p_viewports_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_viewports_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -20315,7 +20315,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def cmd_set_scissor_with_count[
-        p_scissors_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_scissors_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -20333,10 +20333,10 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def cmd_bind_vertex_buffers_2[
-        p_buffers_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_offsets_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_sizes_origin: ImmutOrigin = ImmUntrackedOrigin,
-        p_strides_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_buffers_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_offsets_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_sizes_origin: ImmOrigin = ImmUntrackedOrigin,
+        p_strides_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -20598,7 +20598,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def transition_image_layout[
-        p_transitions_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_transitions_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -20618,7 +20618,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def cmd_push_descriptor_set[
-        p_descriptor_writes_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_descriptor_writes_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -20646,7 +20646,7 @@ struct DeviceFunctionsV1_4(Copyable):
         )
 
     def cmd_push_descriptor_set_with_template[
-        p_data_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_data_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,

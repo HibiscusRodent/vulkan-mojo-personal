@@ -238,7 +238,7 @@ struct TileMemoryHeap(Copyable):
         ).bitcast[type_of(self._cmd_bind_tile_memory)]()[]
 
     def cmd_bind_tile_memory[
-        p_tile_memory_bind_info_origin: ImmutOrigin = ImmUntrackedOrigin
+        p_tile_memory_bind_info_origin: ImmOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
