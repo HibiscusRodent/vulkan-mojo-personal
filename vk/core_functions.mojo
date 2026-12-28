@@ -6,7 +6,7 @@ from .structs import *
 from .misc import *
 
 
-comptime Ptr = UnsafePointer
+comptime Ptr = Pointer
 
 
 trait GlobalFunctions:

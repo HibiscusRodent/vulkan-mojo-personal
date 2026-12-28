@@ -4,7 +4,7 @@ from std.sys import size_of
 from .structs import *
 
 
-comptime Ptr = UnsafePointer
+comptime Ptr = Pointer
 
 
 struct ClearColorValue(ImplicitlyCopyable):

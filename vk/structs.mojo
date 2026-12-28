@@ -10,7 +10,7 @@ from .unions import *
 from .misc import *
 
 
-comptime Ptr = UnsafePointer
+comptime Ptr = Pointer
 
 
 comptime BufferUsageFlags2CreateInfoKHR = BufferUsageFlags2CreateInfo

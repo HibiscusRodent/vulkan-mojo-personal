@@ -9,7 +9,7 @@ def uninitialized[T: AnyType](out value: T):
 
 def zero_init[T: AnyType](out value: T):
     value = uninitialized[T]()
-    memset_zero(UnsafePointer(to=value), 1)
+    memset_zero(Pointer(to=value), 1)
 
 
 def get_packed_value[

@@ -1,4 +1,4 @@
-comptime Ptr = UnsafePointer
+comptime Ptr = Pointer
 
 
 comptime SampleMask = UInt32
