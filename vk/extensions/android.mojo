@@ -37,13 +37,13 @@ struct ExternalMemoryAndroidHardwareBuffer(Copyable):
         self._get_android_hardware_buffer_properties = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetAndroidHardwareBufferPropertiesANDROID".as_c_string_slice(),
+                "vkGetAndroidHardwareBufferPropertiesANDROID".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_android_hardware_buffer_properties)]()[]
         self._get_memory_android_hardware_buffer = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetMemoryAndroidHardwareBufferANDROID".as_c_string_slice(),
+                "vkGetMemoryAndroidHardwareBufferANDROID".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_memory_android_hardware_buffer)]()[]
 

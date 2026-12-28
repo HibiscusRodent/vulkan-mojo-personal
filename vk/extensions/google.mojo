@@ -35,12 +35,12 @@ struct DisplayTiming(Copyable):
         )
         self._get_refresh_cycle_duration = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetRefreshCycleDurationGOOGLE".as_c_string_slice()
+                device, "vkGetRefreshCycleDurationGOOGLE".as_c_string_span()
             )
         ).bitcast[type_of(self._get_refresh_cycle_duration)]()[]
         self._get_past_presentation_timing = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetPastPresentationTimingGOOGLE".as_c_string_slice()
+                device, "vkGetPastPresentationTimingGOOGLE".as_c_string_span()
             )
         ).bitcast[type_of(self._get_past_presentation_timing)]()[]
 

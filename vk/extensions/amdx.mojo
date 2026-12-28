@@ -70,41 +70,41 @@ struct ShaderEnqueue(Copyable):
         self._create_execution_graph_pipelines = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkCreateExecutionGraphPipelinesAMDX".as_c_string_slice(),
+                "vkCreateExecutionGraphPipelinesAMDX".as_c_string_span(),
             )
         ).bitcast[type_of(self._create_execution_graph_pipelines)]()[]
         self._get_execution_graph_pipeline_scratch_size = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetExecutionGraphPipelineScratchSizeAMDX".as_c_string_slice(),
+                "vkGetExecutionGraphPipelineScratchSizeAMDX".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_execution_graph_pipeline_scratch_size)]()[]
         self._get_execution_graph_pipeline_node_index = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetExecutionGraphPipelineNodeIndexAMDX".as_c_string_slice(),
+                "vkGetExecutionGraphPipelineNodeIndexAMDX".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_execution_graph_pipeline_node_index)]()[]
         self._cmd_initialize_graph_scratch_memory = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkCmdInitializeGraphScratchMemoryAMDX".as_c_string_slice(),
+                "vkCmdInitializeGraphScratchMemoryAMDX".as_c_string_span(),
             )
         ).bitcast[type_of(self._cmd_initialize_graph_scratch_memory)]()[]
         self._cmd_dispatch_graph = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdDispatchGraphAMDX".as_c_string_slice()
+                device, "vkCmdDispatchGraphAMDX".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_dispatch_graph)]()[]
         self._cmd_dispatch_graph_indirect = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdDispatchGraphIndirectAMDX".as_c_string_slice()
+                device, "vkCmdDispatchGraphIndirectAMDX".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_dispatch_graph_indirect)]()[]
         self._cmd_dispatch_graph_indirect_count = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkCmdDispatchGraphIndirectCountAMDX".as_c_string_slice(),
+                "vkCmdDispatchGraphIndirectCountAMDX".as_c_string_span(),
             )
         ).bitcast[type_of(self._cmd_dispatch_graph_indirect_count)]()[]
 

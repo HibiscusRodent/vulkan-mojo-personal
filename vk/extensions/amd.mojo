@@ -38,12 +38,12 @@ struct DrawIndirectCount(Copyable):
         )
         self._cmd_draw_indirect_count = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdDrawIndirectCount".as_c_string_slice()
+                device, "vkCmdDrawIndirectCount".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_draw_indirect_count)]()[]
         self._cmd_draw_indexed_indirect_count = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdDrawIndexedIndirectCount".as_c_string_slice()
+                device, "vkCmdDrawIndexedIndirectCount".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_draw_indexed_indirect_count)]()[]
 
@@ -120,7 +120,7 @@ struct ShaderInfo(Copyable):
         )
         self._get_shader_info = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetShaderInfoAMD".as_c_string_slice()
+                device, "vkGetShaderInfoAMD".as_c_string_span()
             )
         ).bitcast[type_of(self._get_shader_info)]()[]
 
@@ -227,12 +227,12 @@ struct BufferMarker(Copyable):
         )
         self._cmd_write_buffer_marker = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdWriteBufferMarkerAMD".as_c_string_slice()
+                device, "vkCmdWriteBufferMarkerAMD".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_write_buffer_marker)]()[]
         self._cmd_write_buffer_marker_2 = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdWriteBufferMarker2AMD".as_c_string_slice()
+                device, "vkCmdWriteBufferMarker2AMD".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_write_buffer_marker_2)]()[]
 
@@ -288,7 +288,7 @@ struct DisplayNativeHdr(Copyable):
         )
         self._set_local_dimming = Ptr(
             to=get_device_proc_addr(
-                device, "vkSetLocalDimmingAMD".as_c_string_slice()
+                device, "vkSetLocalDimmingAMD".as_c_string_span()
             )
         ).bitcast[type_of(self._set_local_dimming)]()[]
 
@@ -324,7 +324,7 @@ struct AntiLag(Copyable):
         )
         self._anti_lag_update = Ptr(
             to=get_device_proc_addr(
-                device, "vkAntiLagUpdateAMD".as_c_string_slice()
+                device, "vkAntiLagUpdateAMD".as_c_string_span()
             )
         ).bitcast[type_of(self._anti_lag_update)]()[]
 

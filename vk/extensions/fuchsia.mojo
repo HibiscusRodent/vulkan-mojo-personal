@@ -29,7 +29,7 @@ struct ImagepipeSurface(Copyable):
         )
         self._create_image_pipe_surface = Ptr(
             to=get_instance_proc_addr(
-                instance, "vkCreateImagePipeSurfaceFUCHSIA".as_c_string_slice()
+                instance, "vkCreateImagePipeSurfaceFUCHSIA".as_c_string_span()
             )
         ).bitcast[type_of(self._create_image_pipe_surface)]()[]
 
@@ -91,13 +91,13 @@ struct ExternalMemory(Copyable):
         )
         self._get_memory_zircon_handle = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetMemoryZirconHandleFUCHSIA".as_c_string_slice()
+                device, "vkGetMemoryZirconHandleFUCHSIA".as_c_string_span()
             )
         ).bitcast[type_of(self._get_memory_zircon_handle)]()[]
         self._get_memory_zircon_handle_properties = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetMemoryZirconHandlePropertiesFUCHSIA".as_c_string_slice(),
+                "vkGetMemoryZirconHandlePropertiesFUCHSIA".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_memory_zircon_handle_properties)]()[]
 
@@ -172,12 +172,12 @@ struct ExternalSemaphore(Copyable):
         self._import_semaphore_zircon_handle = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkImportSemaphoreZirconHandleFUCHSIA".as_c_string_slice(),
+                "vkImportSemaphoreZirconHandleFUCHSIA".as_c_string_span(),
             )
         ).bitcast[type_of(self._import_semaphore_zircon_handle)]()[]
         self._get_semaphore_zircon_handle = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetSemaphoreZirconHandleFUCHSIA".as_c_string_slice()
+                device, "vkGetSemaphoreZirconHandleFUCHSIA".as_c_string_span()
             )
         ).bitcast[type_of(self._get_semaphore_zircon_handle)]()[]
 
@@ -268,32 +268,32 @@ struct BufferCollection(Copyable):
         )
         self._create_buffer_collection = Ptr(
             to=get_device_proc_addr(
-                device, "vkCreateBufferCollectionFUCHSIA".as_c_string_slice()
+                device, "vkCreateBufferCollectionFUCHSIA".as_c_string_span()
             )
         ).bitcast[type_of(self._create_buffer_collection)]()[]
         self._set_buffer_collection_image_constraints = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkSetBufferCollectionImageConstraintsFUCHSIA"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[type_of(self._set_buffer_collection_image_constraints)]()[]
         self._set_buffer_collection_buffer_constraints = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkSetBufferCollectionBufferConstraintsFUCHSIA"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[type_of(self._set_buffer_collection_buffer_constraints)]()[]
         self._destroy_buffer_collection = Ptr(
             to=get_device_proc_addr(
-                device, "vkDestroyBufferCollectionFUCHSIA".as_c_string_slice()
+                device, "vkDestroyBufferCollectionFUCHSIA".as_c_string_span()
             )
         ).bitcast[type_of(self._destroy_buffer_collection)]()[]
         self._get_buffer_collection_properties = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetBufferCollectionPropertiesFUCHSIA".as_c_string_slice(),
+                "vkGetBufferCollectionPropertiesFUCHSIA".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_buffer_collection_properties)]()[]
 

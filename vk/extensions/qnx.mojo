@@ -32,14 +32,14 @@ struct ScreenSurface(Copyable):
         )
         self._create_screen_surface = Ptr(
             to=get_instance_proc_addr(
-                instance, "vkCreateScreenSurfaceQNX".as_c_string_slice()
+                instance, "vkCreateScreenSurfaceQNX".as_c_string_span()
             )
         ).bitcast[type_of(self._create_screen_surface)]()[]
         self._get_physical_device_screen_presentation_support = Ptr(
             to=get_instance_proc_addr(
                 instance,
                 "vkGetPhysicalDeviceScreenPresentationSupportQNX"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(self._get_physical_device_screen_presentation_support)
@@ -107,7 +107,7 @@ struct ExternalMemoryScreenBuffer(Copyable):
         )
         self._get_screen_buffer_properties = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetScreenBufferPropertiesQNX".as_c_string_slice()
+                device, "vkGetScreenBufferPropertiesQNX".as_c_string_span()
             )
         ).bitcast[type_of(self._get_screen_buffer_properties)]()[]
 

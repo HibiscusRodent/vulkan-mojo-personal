@@ -27,7 +27,7 @@ struct IosSurface(Copyable):
         )
         self._create_ios_surface = Ptr(
             to=get_instance_proc_addr(
-                instance, "vkCreateIOSSurfaceMVK".as_c_string_slice()
+                instance, "vkCreateIOSSurfaceMVK".as_c_string_span()
             )
         ).bitcast[type_of(self._create_ios_surface)]()[]
 
@@ -81,7 +81,7 @@ struct MacosSurface(Copyable):
         )
         self._create_mac_os_surface = Ptr(
             to=get_instance_proc_addr(
-                instance, "vkCreateMacOSSurfaceMVK".as_c_string_slice()
+                instance, "vkCreateMacOSSurfaceMVK".as_c_string_span()
             )
         ).bitcast[type_of(self._create_mac_os_surface)]()[]
 

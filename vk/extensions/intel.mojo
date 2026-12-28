@@ -61,51 +61,51 @@ struct PerformanceQuery(Copyable):
         )
         self._initialize_performance_api = Ptr(
             to=get_device_proc_addr(
-                device, "vkInitializePerformanceApiINTEL".as_c_string_slice()
+                device, "vkInitializePerformanceApiINTEL".as_c_string_span()
             )
         ).bitcast[type_of(self._initialize_performance_api)]()[]
         self._uninitialize_performance_api = Ptr(
             to=get_device_proc_addr(
-                device, "vkUninitializePerformanceApiINTEL".as_c_string_slice()
+                device, "vkUninitializePerformanceApiINTEL".as_c_string_span()
             )
         ).bitcast[type_of(self._uninitialize_performance_api)]()[]
         self._cmd_set_performance_marker = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetPerformanceMarkerINTEL".as_c_string_slice()
+                device, "vkCmdSetPerformanceMarkerINTEL".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_performance_marker)]()[]
         self._cmd_set_performance_stream_marker = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkCmdSetPerformanceStreamMarkerINTEL".as_c_string_slice(),
+                "vkCmdSetPerformanceStreamMarkerINTEL".as_c_string_span(),
             )
         ).bitcast[type_of(self._cmd_set_performance_stream_marker)]()[]
         self._cmd_set_performance_override = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetPerformanceOverrideINTEL".as_c_string_slice()
+                device, "vkCmdSetPerformanceOverrideINTEL".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_performance_override)]()[]
         self._acquire_performance_configuration = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkAcquirePerformanceConfigurationINTEL".as_c_string_slice(),
+                "vkAcquirePerformanceConfigurationINTEL".as_c_string_span(),
             )
         ).bitcast[type_of(self._acquire_performance_configuration)]()[]
         self._release_performance_configuration = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkReleasePerformanceConfigurationINTEL".as_c_string_slice(),
+                "vkReleasePerformanceConfigurationINTEL".as_c_string_span(),
             )
         ).bitcast[type_of(self._release_performance_configuration)]()[]
         self._queue_set_performance_configuration = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkQueueSetPerformanceConfigurationINTEL".as_c_string_slice(),
+                "vkQueueSetPerformanceConfigurationINTEL".as_c_string_span(),
             )
         ).bitcast[type_of(self._queue_set_performance_configuration)]()[]
         self._get_performance_parameter = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetPerformanceParameterINTEL".as_c_string_slice()
+                device, "vkGetPerformanceParameterINTEL".as_c_string_span()
             )
         ).bitcast[type_of(self._get_performance_parameter)]()[]
 

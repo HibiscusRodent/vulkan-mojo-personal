@@ -35,7 +35,7 @@ struct ExternalMemoryCapabilities(Copyable):
             to=get_instance_proc_addr(
                 instance,
                 "vkGetPhysicalDeviceExternalImageFormatPropertiesNV"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(self._get_physical_device_external_image_format_properties)
@@ -92,7 +92,7 @@ struct ExternalMemoryWin32(Copyable):
         )
         self._get_memory_win_32_handle = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetMemoryWin32HandleNV".as_c_string_slice()
+                device, "vkGetMemoryWin32HandleNV".as_c_string_span()
             )
         ).bitcast[type_of(self._get_memory_win_32_handle)]()[]
 
@@ -139,7 +139,7 @@ struct ClipSpaceWScaling(Copyable):
         )
         self._cmd_set_viewport_w_scaling = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetViewportWScalingNV".as_c_string_slice()
+                device, "vkCmdSetViewportWScalingNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_viewport_w_scaling)]()[]
 
@@ -205,18 +205,18 @@ struct ShadingRateImage(Copyable):
         )
         self._cmd_bind_shading_rate_image = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdBindShadingRateImageNV".as_c_string_slice()
+                device, "vkCmdBindShadingRateImageNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_bind_shading_rate_image)]()[]
         self._cmd_set_viewport_shading_rate_palette = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkCmdSetViewportShadingRatePaletteNV".as_c_string_slice(),
+                "vkCmdSetViewportShadingRatePaletteNV".as_c_string_span(),
             )
         ).bitcast[type_of(self._cmd_set_viewport_shading_rate_palette)]()[]
         self._cmd_set_coarse_sample_order = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetCoarseSampleOrderNV".as_c_string_slice()
+                device, "vkCmdSetCoarseSampleOrderNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_coarse_sample_order)]()[]
 
@@ -399,19 +399,19 @@ struct RayTracing(Copyable):
         )
         self._create_acceleration_structure = Ptr(
             to=get_device_proc_addr(
-                device, "vkCreateAccelerationStructureNV".as_c_string_slice()
+                device, "vkCreateAccelerationStructureNV".as_c_string_span()
             )
         ).bitcast[type_of(self._create_acceleration_structure)]()[]
         self._destroy_acceleration_structure = Ptr(
             to=get_device_proc_addr(
-                device, "vkDestroyAccelerationStructureNV".as_c_string_slice()
+                device, "vkDestroyAccelerationStructureNV".as_c_string_span()
             )
         ).bitcast[type_of(self._destroy_acceleration_structure)]()[]
         self._get_acceleration_structure_memory_requirements = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkGetAccelerationStructureMemoryRequirementsNV"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(self._get_acceleration_structure_memory_requirements)
@@ -419,52 +419,52 @@ struct RayTracing(Copyable):
         self._bind_acceleration_structure_memory = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkBindAccelerationStructureMemoryNV".as_c_string_slice(),
+                "vkBindAccelerationStructureMemoryNV".as_c_string_span(),
             )
         ).bitcast[type_of(self._bind_acceleration_structure_memory)]()[]
         self._cmd_build_acceleration_structure = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdBuildAccelerationStructureNV".as_c_string_slice()
+                device, "vkCmdBuildAccelerationStructureNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_build_acceleration_structure)]()[]
         self._cmd_copy_acceleration_structure = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdCopyAccelerationStructureNV".as_c_string_slice()
+                device, "vkCmdCopyAccelerationStructureNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_copy_acceleration_structure)]()[]
         self._cmd_trace_rays = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdTraceRaysNV".as_c_string_slice()
+                device, "vkCmdTraceRaysNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_trace_rays)]()[]
         self._create_ray_tracing_pipelines = Ptr(
             to=get_device_proc_addr(
-                device, "vkCreateRayTracingPipelinesNV".as_c_string_slice()
+                device, "vkCreateRayTracingPipelinesNV".as_c_string_span()
             )
         ).bitcast[type_of(self._create_ray_tracing_pipelines)]()[]
         self._get_ray_tracing_shader_group_handles = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetRayTracingShaderGroupHandlesKHR".as_c_string_slice(),
+                "vkGetRayTracingShaderGroupHandlesKHR".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_ray_tracing_shader_group_handles)]()[]
         self._get_acceleration_structure_handle = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetAccelerationStructureHandleNV".as_c_string_slice()
+                device, "vkGetAccelerationStructureHandleNV".as_c_string_span()
             )
         ).bitcast[type_of(self._get_acceleration_structure_handle)]()[]
         self._cmd_write_acceleration_structures_properties = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkCmdWriteAccelerationStructuresPropertiesNV"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(self._cmd_write_acceleration_structures_properties)
         ]()[]
         self._compile_deferred = Ptr(
             to=get_device_proc_addr(
-                device, "vkCompileDeferredNV".as_c_string_slice()
+                device, "vkCompileDeferredNV".as_c_string_span()
             )
         ).bitcast[type_of(self._compile_deferred)]()[]
 
@@ -790,17 +790,17 @@ struct MeshShader(Copyable):
         )
         self._cmd_draw_mesh_tasks = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdDrawMeshTasksNV".as_c_string_slice()
+                device, "vkCmdDrawMeshTasksNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_draw_mesh_tasks)]()[]
         self._cmd_draw_mesh_tasks_indirect = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdDrawMeshTasksIndirectNV".as_c_string_slice()
+                device, "vkCmdDrawMeshTasksIndirectNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_draw_mesh_tasks_indirect)]()[]
         self._cmd_draw_mesh_tasks_indirect_count = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdDrawMeshTasksIndirectCountNV".as_c_string_slice()
+                device, "vkCmdDrawMeshTasksIndirectCountNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_draw_mesh_tasks_indirect_count)]()[]
 
@@ -885,12 +885,12 @@ struct ScissorExclusive(Copyable):
         )
         self._cmd_set_exclusive_scissor_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetExclusiveScissorEnableNV".as_c_string_slice()
+                device, "vkCmdSetExclusiveScissorEnableNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_exclusive_scissor_enable)]()[]
         self._cmd_set_exclusive_scissor = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetExclusiveScissorNV".as_c_string_slice()
+                device, "vkCmdSetExclusiveScissorNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_exclusive_scissor)]()[]
 
@@ -971,17 +971,17 @@ struct DeviceDiagnosticCheckpoints(Copyable):
         )
         self._cmd_set_checkpoint = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetCheckpointNV".as_c_string_slice()
+                device, "vkCmdSetCheckpointNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_checkpoint)]()[]
         self._get_queue_checkpoint_data = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetQueueCheckpointDataNV".as_c_string_slice()
+                device, "vkGetQueueCheckpointDataNV".as_c_string_span()
             )
         ).bitcast[type_of(self._get_queue_checkpoint_data)]()[]
         self._get_queue_checkpoint_data_2 = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetQueueCheckpointData2NV".as_c_string_slice()
+                device, "vkGetQueueCheckpointData2NV".as_c_string_span()
             )
         ).bitcast[type_of(self._get_queue_checkpoint_data_2)]()[]
 
@@ -1132,7 +1132,7 @@ struct CooperativeMatrix(Copyable):
             to=get_instance_proc_addr(
                 instance,
                 "vkGetPhysicalDeviceCooperativeMatrixPropertiesNV"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(self._get_physical_device_cooperative_matrix_properties)
@@ -1229,7 +1229,7 @@ struct CoverageReductionMode(Copyable):
             to=get_instance_proc_addr(
                 instance,
                 "vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(
@@ -1360,32 +1360,32 @@ struct DeviceGeneratedCommands(Copyable):
         self._get_generated_commands_memory_requirements = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetGeneratedCommandsMemoryRequirementsNV".as_c_string_slice(),
+                "vkGetGeneratedCommandsMemoryRequirementsNV".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_generated_commands_memory_requirements)]()[]
         self._cmd_preprocess_generated_commands = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdPreprocessGeneratedCommandsNV".as_c_string_slice()
+                device, "vkCmdPreprocessGeneratedCommandsNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_preprocess_generated_commands)]()[]
         self._cmd_execute_generated_commands = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdExecuteGeneratedCommandsNV".as_c_string_slice()
+                device, "vkCmdExecuteGeneratedCommandsNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_execute_generated_commands)]()[]
         self._cmd_bind_pipeline_shader_group = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdBindPipelineShaderGroupNV".as_c_string_slice()
+                device, "vkCmdBindPipelineShaderGroupNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_bind_pipeline_shader_group)]()[]
         self._create_indirect_commands_layout = Ptr(
             to=get_device_proc_addr(
-                device, "vkCreateIndirectCommandsLayoutNV".as_c_string_slice()
+                device, "vkCreateIndirectCommandsLayoutNV".as_c_string_span()
             )
         ).bitcast[type_of(self._create_indirect_commands_layout)]()[]
         self._destroy_indirect_commands_layout = Ptr(
             to=get_device_proc_addr(
-                device, "vkDestroyIndirectCommandsLayoutNV".as_c_string_slice()
+                device, "vkDestroyIndirectCommandsLayoutNV".as_c_string_span()
             )
         ).bitcast[type_of(self._destroy_indirect_commands_layout)]()[]
 
@@ -1553,32 +1553,32 @@ struct CudaKernelLaunch(Copyable):
         )
         self._create_cuda_module = Ptr(
             to=get_device_proc_addr(
-                device, "vkCreateCudaModuleNV".as_c_string_slice()
+                device, "vkCreateCudaModuleNV".as_c_string_span()
             )
         ).bitcast[type_of(self._create_cuda_module)]()[]
         self._get_cuda_module_cache = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetCudaModuleCacheNV".as_c_string_slice()
+                device, "vkGetCudaModuleCacheNV".as_c_string_span()
             )
         ).bitcast[type_of(self._get_cuda_module_cache)]()[]
         self._create_cuda_function = Ptr(
             to=get_device_proc_addr(
-                device, "vkCreateCudaFunctionNV".as_c_string_slice()
+                device, "vkCreateCudaFunctionNV".as_c_string_span()
             )
         ).bitcast[type_of(self._create_cuda_function)]()[]
         self._destroy_cuda_module = Ptr(
             to=get_device_proc_addr(
-                device, "vkDestroyCudaModuleNV".as_c_string_slice()
+                device, "vkDestroyCudaModuleNV".as_c_string_span()
             )
         ).bitcast[type_of(self._destroy_cuda_module)]()[]
         self._destroy_cuda_function = Ptr(
             to=get_device_proc_addr(
-                device, "vkDestroyCudaFunctionNV".as_c_string_slice()
+                device, "vkDestroyCudaFunctionNV".as_c_string_span()
             )
         ).bitcast[type_of(self._destroy_cuda_function)]()[]
         self._cmd_cuda_launch_kernel = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdCudaLaunchKernelNV".as_c_string_slice()
+                device, "vkCmdCudaLaunchKernelNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_cuda_launch_kernel)]()[]
 
@@ -1768,7 +1768,7 @@ struct FragmentShadingRateEnums(Copyable):
         )
         self._cmd_set_fragment_shading_rate_enum = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetFragmentShadingRateEnumNV".as_c_string_slice()
+                device, "vkCmdSetFragmentShadingRateEnumNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_fragment_shading_rate_enum)]()[]
 
@@ -1812,12 +1812,12 @@ struct AcquireWinrtDisplay(Copyable):
         )
         self._acquire_winrt_display = Ptr(
             to=get_instance_proc_addr(
-                instance, "vkAcquireWinrtDisplayNV".as_c_string_slice()
+                instance, "vkAcquireWinrtDisplayNV".as_c_string_span()
             )
         ).bitcast[type_of(self._acquire_winrt_display)]()[]
         self._get_winrt_display = Ptr(
             to=get_instance_proc_addr(
-                instance, "vkGetWinrtDisplayNV".as_c_string_slice()
+                instance, "vkGetWinrtDisplayNV".as_c_string_span()
             )
         ).bitcast[type_of(self._get_winrt_display)]()[]
 
@@ -1872,7 +1872,7 @@ struct ExternalMemoryRdma(Copyable):
         )
         self._get_memory_remote_address = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetMemoryRemoteAddressNV".as_c_string_slice()
+                device, "vkGetMemoryRemoteAddressNV".as_c_string_span()
             )
         ).bitcast[type_of(self._get_memory_remote_address)]()[]
 
@@ -1928,12 +1928,12 @@ struct CopyMemoryIndirect(Copyable):
         )
         self._cmd_copy_memory_indirect = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdCopyMemoryIndirectNV".as_c_string_slice()
+                device, "vkCmdCopyMemoryIndirectNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_copy_memory_indirect)]()[]
         self._cmd_copy_memory_to_image_indirect = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdCopyMemoryToImageIndirectNV".as_c_string_slice()
+                device, "vkCmdCopyMemoryToImageIndirectNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_copy_memory_to_image_indirect)]()[]
 
@@ -2012,13 +2012,13 @@ struct MemoryDecompression(Copyable):
         )
         self._cmd_decompress_memory = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdDecompressMemoryNV".as_c_string_slice()
+                device, "vkCmdDecompressMemoryNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_decompress_memory)]()[]
         self._cmd_decompress_memory_indirect_count = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkCmdDecompressMemoryIndirectCountNV".as_c_string_slice(),
+                "vkCmdDecompressMemoryIndirectCountNV".as_c_string_span(),
             )
         ).bitcast[type_of(self._cmd_decompress_memory_indirect_count)]()[]
 
@@ -2094,19 +2094,19 @@ struct DeviceGeneratedCommandsCompute(Copyable):
         self._get_pipeline_indirect_memory_requirements = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetPipelineIndirectMemoryRequirementsNV".as_c_string_slice(),
+                "vkGetPipelineIndirectMemoryRequirementsNV".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_pipeline_indirect_memory_requirements)]()[]
         self._cmd_update_pipeline_indirect_buffer = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkCmdUpdatePipelineIndirectBufferNV".as_c_string_slice(),
+                "vkCmdUpdatePipelineIndirectBufferNV".as_c_string_span(),
             )
         ).bitcast[type_of(self._cmd_update_pipeline_indirect_buffer)]()[]
         self._get_pipeline_indirect_device_address = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetPipelineIndirectDeviceAddressNV".as_c_string_slice(),
+                "vkGetPipelineIndirectDeviceAddressNV".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_pipeline_indirect_device_address)]()[]
 
@@ -2220,29 +2220,29 @@ struct OpticalFlow(Copyable):
             to=get_instance_proc_addr(
                 instance,
                 "vkGetPhysicalDeviceOpticalFlowImageFormatsNV"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(self._get_physical_device_optical_flow_image_formats)
         ]()[]
         self._create_optical_flow_session = Ptr(
             to=get_device_proc_addr(
-                device, "vkCreateOpticalFlowSessionNV".as_c_string_slice()
+                device, "vkCreateOpticalFlowSessionNV".as_c_string_span()
             )
         ).bitcast[type_of(self._create_optical_flow_session)]()[]
         self._destroy_optical_flow_session = Ptr(
             to=get_device_proc_addr(
-                device, "vkDestroyOpticalFlowSessionNV".as_c_string_slice()
+                device, "vkDestroyOpticalFlowSessionNV".as_c_string_span()
             )
         ).bitcast[type_of(self._destroy_optical_flow_session)]()[]
         self._bind_optical_flow_session_image = Ptr(
             to=get_device_proc_addr(
-                device, "vkBindOpticalFlowSessionImageNV".as_c_string_slice()
+                device, "vkBindOpticalFlowSessionImageNV".as_c_string_span()
             )
         ).bitcast[type_of(self._bind_optical_flow_session_image)]()[]
         self._cmd_optical_flow_execute = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdOpticalFlowExecuteNV".as_c_string_slice()
+                device, "vkCmdOpticalFlowExecuteNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_optical_flow_execute)]()[]
 
@@ -2446,20 +2446,20 @@ struct CooperativeVector(Copyable):
             to=get_instance_proc_addr(
                 instance,
                 "vkGetPhysicalDeviceCooperativeVectorPropertiesNV"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(self._get_physical_device_cooperative_vector_properties)
         ]()[]
         self._convert_cooperative_vector_matrix = Ptr(
             to=get_device_proc_addr(
-                device, "vkConvertCooperativeVectorMatrixNV".as_c_string_slice()
+                device, "vkConvertCooperativeVectorMatrixNV".as_c_string_span()
             )
         ).bitcast[type_of(self._convert_cooperative_vector_matrix)]()[]
         self._cmd_convert_cooperative_vector_matrix = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkCmdConvertCooperativeVectorMatrixNV".as_c_string_slice(),
+                "vkCmdConvertCooperativeVectorMatrixNV".as_c_string_span(),
             )
         ).bitcast[type_of(self._cmd_convert_cooperative_vector_matrix)]()[]
 
@@ -2602,27 +2602,27 @@ struct LowLatency2(Copyable):
         )
         self._set_latency_sleep_mode = Ptr(
             to=get_device_proc_addr(
-                device, "vkSetLatencySleepModeNV".as_c_string_slice()
+                device, "vkSetLatencySleepModeNV".as_c_string_span()
             )
         ).bitcast[type_of(self._set_latency_sleep_mode)]()[]
         self._latency_sleep = Ptr(
             to=get_device_proc_addr(
-                device, "vkLatencySleepNV".as_c_string_slice()
+                device, "vkLatencySleepNV".as_c_string_span()
             )
         ).bitcast[type_of(self._latency_sleep)]()[]
         self._set_latency_marker = Ptr(
             to=get_device_proc_addr(
-                device, "vkSetLatencyMarkerNV".as_c_string_slice()
+                device, "vkSetLatencyMarkerNV".as_c_string_span()
             )
         ).bitcast[type_of(self._set_latency_marker)]()[]
         self._get_latency_timings = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetLatencyTimingsNV".as_c_string_slice()
+                device, "vkGetLatencyTimingsNV".as_c_string_span()
             )
         ).bitcast[type_of(self._get_latency_timings)]()[]
         self._queue_notify_out_of_band = Ptr(
             to=get_device_proc_addr(
-                device, "vkQueueNotifyOutOfBandNV".as_c_string_slice()
+                device, "vkQueueNotifyOutOfBandNV".as_c_string_span()
             )
         ).bitcast[type_of(self._queue_notify_out_of_band)]()[]
 
@@ -2755,17 +2755,17 @@ struct ExternalComputeQueue(Copyable):
         )
         self._create_external_compute_queue = Ptr(
             to=get_device_proc_addr(
-                device, "vkCreateExternalComputeQueueNV".as_c_string_slice()
+                device, "vkCreateExternalComputeQueueNV".as_c_string_span()
             )
         ).bitcast[type_of(self._create_external_compute_queue)]()[]
         self._destroy_external_compute_queue = Ptr(
             to=get_device_proc_addr(
-                device, "vkDestroyExternalComputeQueueNV".as_c_string_slice()
+                device, "vkDestroyExternalComputeQueueNV".as_c_string_span()
             )
         ).bitcast[type_of(self._destroy_external_compute_queue)]()[]
         self._get_external_compute_queue_data = Ptr(
             to=get_instance_proc_addr(
-                instance, "vkGetExternalComputeQueueDataNV".as_c_string_slice()
+                instance, "vkGetExternalComputeQueueDataNV".as_c_string_span()
             )
         ).bitcast[type_of(self._get_external_compute_queue_data)]()[]
 
@@ -2869,7 +2869,7 @@ struct ClusterAccelerationStructure(Copyable):
             to=get_device_proc_addr(
                 device,
                 "vkGetClusterAccelerationStructureBuildSizesNV"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(self._get_cluster_acceleration_structure_build_sizes)
@@ -2878,7 +2878,7 @@ struct ClusterAccelerationStructure(Copyable):
             to=get_device_proc_addr(
                 device,
                 "vkCmdBuildClusterAccelerationStructureIndirectNV"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(self._cmd_build_cluster_acceleration_structure_indirect)
@@ -2955,7 +2955,7 @@ struct PartitionedAccelerationStructure(Copyable):
             to=get_device_proc_addr(
                 device,
                 "vkGetPartitionedAccelerationStructuresBuildSizesNV"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(self._get_partitioned_acceleration_structures_build_sizes)
@@ -2964,7 +2964,7 @@ struct PartitionedAccelerationStructure(Copyable):
             to=get_device_proc_addr(
                 device,
                 "vkCmdBuildPartitionedAccelerationStructuresNV"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(self._cmd_build_partitioned_acceleration_structures)
@@ -3038,7 +3038,7 @@ struct CooperativeMatrix2(Copyable):
             to=get_instance_proc_addr(
                 instance,
                 "vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(
@@ -3138,7 +3138,7 @@ struct ComputeOccupancyPriority(Copyable):
         )
         self._cmd_set_compute_occupancy_priority = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetComputeOccupancyPriorityNV".as_c_string_slice()
+                device, "vkCmdSetComputeOccupancyPriorityNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_compute_occupancy_priority)]()[]
 

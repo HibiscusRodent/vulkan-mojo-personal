@@ -32,12 +32,12 @@ struct ExternalMemory(Copyable):
         )
         self._get_native_buffer_properties = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetNativeBufferPropertiesOHOS".as_c_string_slice()
+                device, "vkGetNativeBufferPropertiesOHOS".as_c_string_span()
             )
         ).bitcast[type_of(self._get_native_buffer_properties)]()[]
         self._get_memory_native_buffer = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetMemoryNativeBufferOHOS".as_c_string_slice()
+                device, "vkGetMemoryNativeBufferOHOS".as_c_string_span()
             )
         ).bitcast[type_of(self._get_memory_native_buffer)]()[]
 
@@ -107,7 +107,7 @@ struct Surface(Copyable):
         )
         self._create_surface = Ptr(
             to=get_instance_proc_addr(
-                instance, "vkCreateSurfaceOHOS".as_c_string_slice()
+                instance, "vkCreateSurfaceOHOS".as_c_string_span()
             )
         ).bitcast[type_of(self._create_surface)]()[]
 

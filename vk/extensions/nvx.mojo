@@ -46,27 +46,27 @@ struct BinaryImport(Copyable):
         )
         self._create_cu_module = Ptr(
             to=get_device_proc_addr(
-                device, "vkCreateCuModuleNVX".as_c_string_slice()
+                device, "vkCreateCuModuleNVX".as_c_string_span()
             )
         ).bitcast[type_of(self._create_cu_module)]()[]
         self._create_cu_function = Ptr(
             to=get_device_proc_addr(
-                device, "vkCreateCuFunctionNVX".as_c_string_slice()
+                device, "vkCreateCuFunctionNVX".as_c_string_span()
             )
         ).bitcast[type_of(self._create_cu_function)]()[]
         self._destroy_cu_module = Ptr(
             to=get_device_proc_addr(
-                device, "vkDestroyCuModuleNVX".as_c_string_slice()
+                device, "vkDestroyCuModuleNVX".as_c_string_span()
             )
         ).bitcast[type_of(self._destroy_cu_module)]()[]
         self._destroy_cu_function = Ptr(
             to=get_device_proc_addr(
-                device, "vkDestroyCuFunctionNVX".as_c_string_slice()
+                device, "vkDestroyCuFunctionNVX".as_c_string_span()
             )
         ).bitcast[type_of(self._destroy_cu_function)]()[]
         self._cmd_cu_launch_kernel = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdCuLaunchKernelNVX".as_c_string_slice()
+                device, "vkCmdCuLaunchKernelNVX".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_cu_launch_kernel)]()[]
 
@@ -209,23 +209,23 @@ struct ImageViewHandle(Copyable):
         )
         self._get_image_view_handle = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetImageViewHandleNVX".as_c_string_slice()
+                device, "vkGetImageViewHandleNVX".as_c_string_span()
             )
         ).bitcast[type_of(self._get_image_view_handle)]()[]
         self._get_image_view_handle_64 = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetImageViewHandle64NVX".as_c_string_slice()
+                device, "vkGetImageViewHandle64NVX".as_c_string_span()
             )
         ).bitcast[type_of(self._get_image_view_handle_64)]()[]
         self._get_image_view_address = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetImageViewAddressNVX".as_c_string_slice()
+                device, "vkGetImageViewAddressNVX".as_c_string_span()
             )
         ).bitcast[type_of(self._get_image_view_address)]()[]
         self._get_device_combined_image_sampler_index = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetDeviceCombinedImageSamplerIndexNVX".as_c_string_slice(),
+                "vkGetDeviceCombinedImageSamplerIndexNVX".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_device_combined_image_sampler_index)]()[]
 

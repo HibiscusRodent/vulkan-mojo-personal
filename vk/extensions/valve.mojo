@@ -36,14 +36,14 @@ struct DescriptorSetHostMapping(Copyable):
             to=get_device_proc_addr(
                 device,
                 "vkGetDescriptorSetLayoutHostMappingInfoVALVE"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(self._get_descriptor_set_layout_host_mapping_info)
         ]()[]
         self._get_descriptor_set_host_mapping = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetDescriptorSetHostMappingVALVE".as_c_string_slice()
+                device, "vkGetDescriptorSetHostMappingVALVE".as_c_string_span()
             )
         ).bitcast[type_of(self._get_descriptor_set_host_mapping)]()[]
 

@@ -28,14 +28,14 @@ struct SubpassShading(Copyable):
             to=get_device_proc_addr(
                 device,
                 "vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(self._get_device_subpass_shading_max_workgroup_size)
         ]()[]
         self._cmd_subpass_shading = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSubpassShadingHUAWEI".as_c_string_slice()
+                device, "vkCmdSubpassShadingHUAWEI".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_subpass_shading)]()[]
 
@@ -88,7 +88,7 @@ struct InvocationMask(Copyable):
         )
         self._cmd_bind_invocation_mask = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdBindInvocationMaskHUAWEI".as_c_string_slice()
+                device, "vkCmdBindInvocationMaskHUAWEI".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_bind_invocation_mask)]()[]
 
@@ -132,12 +132,12 @@ struct ClusterCullingShader(Copyable):
         )
         self._cmd_draw_cluster = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdDrawClusterHUAWEI".as_c_string_slice()
+                device, "vkCmdDrawClusterHUAWEI".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_draw_cluster)]()[]
         self._cmd_draw_cluster_indirect = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdDrawClusterIndirectHUAWEI".as_c_string_slice()
+                device, "vkCmdDrawClusterIndirectHUAWEI".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_draw_cluster_indirect)]()[]
 

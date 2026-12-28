@@ -27,7 +27,7 @@ struct ViSurface(Copyable):
         )
         self._create_vi_surface = Ptr(
             to=get_instance_proc_addr(
-                instance, "vkCreateViSurfaceNN".as_c_string_slice()
+                instance, "vkCreateViSurfaceNN".as_c_string_span()
             )
         ).bitcast[type_of(self._create_vi_surface)]()[]
 

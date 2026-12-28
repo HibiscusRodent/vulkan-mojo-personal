@@ -30,7 +30,7 @@ struct StreamDescriptorSurface(Copyable):
         self._create_stream_descriptor_surface = Ptr(
             to=get_instance_proc_addr(
                 instance,
-                "vkCreateStreamDescriptorSurfaceGGP".as_c_string_slice(),
+                "vkCreateStreamDescriptorSurfaceGGP".as_c_string_span(),
             )
         ).bitcast[type_of(self._create_stream_descriptor_surface)]()[]
 

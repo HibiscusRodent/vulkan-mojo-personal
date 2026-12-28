@@ -90,50 +90,50 @@ struct Tensors(Copyable):
         )
         self._create_tensor = Ptr(
             to=get_device_proc_addr(
-                device, "vkCreateTensorARM".as_c_string_slice()
+                device, "vkCreateTensorARM".as_c_string_span()
             )
         ).bitcast[type_of(self._create_tensor)]()[]
         self._destroy_tensor = Ptr(
             to=get_device_proc_addr(
-                device, "vkDestroyTensorARM".as_c_string_slice()
+                device, "vkDestroyTensorARM".as_c_string_span()
             )
         ).bitcast[type_of(self._destroy_tensor)]()[]
         self._create_tensor_view = Ptr(
             to=get_device_proc_addr(
-                device, "vkCreateTensorViewARM".as_c_string_slice()
+                device, "vkCreateTensorViewARM".as_c_string_span()
             )
         ).bitcast[type_of(self._create_tensor_view)]()[]
         self._destroy_tensor_view = Ptr(
             to=get_device_proc_addr(
-                device, "vkDestroyTensorViewARM".as_c_string_slice()
+                device, "vkDestroyTensorViewARM".as_c_string_span()
             )
         ).bitcast[type_of(self._destroy_tensor_view)]()[]
         self._get_tensor_memory_requirements = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetTensorMemoryRequirementsARM".as_c_string_slice()
+                device, "vkGetTensorMemoryRequirementsARM".as_c_string_span()
             )
         ).bitcast[type_of(self._get_tensor_memory_requirements)]()[]
         self._bind_tensor_memory = Ptr(
             to=get_device_proc_addr(
-                device, "vkBindTensorMemoryARM".as_c_string_slice()
+                device, "vkBindTensorMemoryARM".as_c_string_span()
             )
         ).bitcast[type_of(self._bind_tensor_memory)]()[]
         self._get_device_tensor_memory_requirements = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetDeviceTensorMemoryRequirementsARM".as_c_string_slice(),
+                "vkGetDeviceTensorMemoryRequirementsARM".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_device_tensor_memory_requirements)]()[]
         self._cmd_copy_tensor = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdCopyTensorARM".as_c_string_slice()
+                device, "vkCmdCopyTensorARM".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_copy_tensor)]()[]
         self._get_physical_device_external_tensor_properties = Ptr(
             to=get_instance_proc_addr(
                 instance,
                 "vkGetPhysicalDeviceExternalTensorPropertiesARM"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(self._get_physical_device_external_tensor_properties)
@@ -141,14 +141,14 @@ struct Tensors(Copyable):
         self._get_tensor_opaque_capture_descriptor_data = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetTensorOpaqueCaptureDescriptorDataARM".as_c_string_slice(),
+                "vkGetTensorOpaqueCaptureDescriptorDataARM".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_tensor_opaque_capture_descriptor_data)]()[]
         self._get_tensor_view_opaque_capture_descriptor_data = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkGetTensorViewOpaqueCaptureDescriptorDataARM"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(self._get_tensor_view_opaque_capture_descriptor_data)
@@ -504,20 +504,20 @@ struct DataGraph(Copyable):
         )
         self._create_data_graph_pipelines = Ptr(
             to=get_device_proc_addr(
-                device, "vkCreateDataGraphPipelinesARM".as_c_string_slice()
+                device, "vkCreateDataGraphPipelinesARM".as_c_string_span()
             )
         ).bitcast[type_of(self._create_data_graph_pipelines)]()[]
         self._create_data_graph_pipeline_session = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkCreateDataGraphPipelineSessionARM".as_c_string_slice(),
+                "vkCreateDataGraphPipelineSessionARM".as_c_string_span(),
             )
         ).bitcast[type_of(self._create_data_graph_pipeline_session)]()[]
         self._get_data_graph_pipeline_session_bind_point_requirements = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkGetDataGraphPipelineSessionBindPointRequirementsARM"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(
@@ -528,7 +528,7 @@ struct DataGraph(Copyable):
             to=get_device_proc_addr(
                 device,
                 "vkGetDataGraphPipelineSessionMemoryRequirementsARM"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(self._get_data_graph_pipeline_session_memory_requirements)
@@ -536,25 +536,25 @@ struct DataGraph(Copyable):
         self._bind_data_graph_pipeline_session_memory = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkBindDataGraphPipelineSessionMemoryARM".as_c_string_slice(),
+                "vkBindDataGraphPipelineSessionMemoryARM".as_c_string_span(),
             )
         ).bitcast[type_of(self._bind_data_graph_pipeline_session_memory)]()[]
         self._destroy_data_graph_pipeline_session = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkDestroyDataGraphPipelineSessionARM".as_c_string_slice(),
+                "vkDestroyDataGraphPipelineSessionARM".as_c_string_span(),
             )
         ).bitcast[type_of(self._destroy_data_graph_pipeline_session)]()[]
         self._cmd_dispatch_data_graph = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdDispatchDataGraphARM".as_c_string_slice()
+                device, "vkCmdDispatchDataGraphARM".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_dispatch_data_graph)]()[]
         self._get_data_graph_pipeline_available_properties = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkGetDataGraphPipelineAvailablePropertiesARM"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(self._get_data_graph_pipeline_available_properties)
@@ -562,14 +562,14 @@ struct DataGraph(Copyable):
         self._get_data_graph_pipeline_properties = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetDataGraphPipelinePropertiesARM".as_c_string_slice(),
+                "vkGetDataGraphPipelinePropertiesARM".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_data_graph_pipeline_properties)]()[]
         self._get_physical_device_queue_family_data_graph_properties = Ptr(
             to=get_instance_proc_addr(
                 instance,
                 "vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(
@@ -580,7 +580,7 @@ struct DataGraph(Copyable):
             to=get_instance_proc_addr(
                 instance,
                 "vkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(
@@ -1041,7 +1041,7 @@ struct PerformanceCountersByRegion(Copyable):
             to=get_instance_proc_addr(
                 instance,
                 "vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(

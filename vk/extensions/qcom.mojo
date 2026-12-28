@@ -32,17 +32,17 @@ struct TileShading(Copyable):
         )
         self._cmd_dispatch_tile = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdDispatchTileQCOM".as_c_string_slice()
+                device, "vkCmdDispatchTileQCOM".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_dispatch_tile)]()[]
         self._cmd_begin_per_tile_execution = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdBeginPerTileExecutionQCOM".as_c_string_slice()
+                device, "vkCmdBeginPerTileExecutionQCOM".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_begin_per_tile_execution)]()[]
         self._cmd_end_per_tile_execution = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdEndPerTileExecutionQCOM".as_c_string_slice()
+                device, "vkCmdEndPerTileExecutionQCOM".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_end_per_tile_execution)]()[]
 
@@ -122,13 +122,13 @@ struct TileProperties(Copyable):
         )
         self._get_framebuffer_tile_properties = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetFramebufferTilePropertiesQCOM".as_c_string_slice()
+                device, "vkGetFramebufferTilePropertiesQCOM".as_c_string_span()
             )
         ).bitcast[type_of(self._get_framebuffer_tile_properties)]()[]
         self._get_dynamic_rendering_tile_properties = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetDynamicRenderingTilePropertiesQCOM".as_c_string_slice(),
+                "vkGetDynamicRenderingTilePropertiesQCOM".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_dynamic_rendering_tile_properties)]()[]
 
@@ -233,7 +233,7 @@ struct TileMemoryHeap(Copyable):
         )
         self._cmd_bind_tile_memory = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdBindTileMemoryQCOM".as_c_string_slice()
+                device, "vkCmdBindTileMemoryQCOM".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_bind_tile_memory)]()[]
 

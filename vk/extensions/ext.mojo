@@ -44,17 +44,17 @@ struct DebugReport(Copyable):
         )
         self._create_debug_report_callback = Ptr(
             to=get_instance_proc_addr(
-                instance, "vkCreateDebugReportCallbackEXT".as_c_string_slice()
+                instance, "vkCreateDebugReportCallbackEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._create_debug_report_callback)]()[]
         self._destroy_debug_report_callback = Ptr(
             to=get_instance_proc_addr(
-                instance, "vkDestroyDebugReportCallbackEXT".as_c_string_slice()
+                instance, "vkDestroyDebugReportCallbackEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._destroy_debug_report_callback)]()[]
         self._debug_report_message = Ptr(
             to=get_instance_proc_addr(
-                instance, "vkDebugReportMessageEXT".as_c_string_slice()
+                instance, "vkDebugReportMessageEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._debug_report_message)]()[]
 
@@ -169,27 +169,27 @@ struct DebugMarker(Copyable):
         )
         self._debug_marker_set_object_tag = Ptr(
             to=get_device_proc_addr(
-                device, "vkDebugMarkerSetObjectTagEXT".as_c_string_slice()
+                device, "vkDebugMarkerSetObjectTagEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._debug_marker_set_object_tag)]()[]
         self._debug_marker_set_object_name = Ptr(
             to=get_device_proc_addr(
-                device, "vkDebugMarkerSetObjectNameEXT".as_c_string_slice()
+                device, "vkDebugMarkerSetObjectNameEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._debug_marker_set_object_name)]()[]
         self._cmd_debug_marker_begin = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdDebugMarkerBeginEXT".as_c_string_slice()
+                device, "vkCmdDebugMarkerBeginEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_debug_marker_begin)]()[]
         self._cmd_debug_marker_end = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdDebugMarkerEndEXT".as_c_string_slice()
+                device, "vkCmdDebugMarkerEndEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_debug_marker_end)]()[]
         self._cmd_debug_marker_insert = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdDebugMarkerInsertEXT".as_c_string_slice()
+                device, "vkCmdDebugMarkerInsertEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_debug_marker_insert)]()[]
 
@@ -326,32 +326,32 @@ struct TransformFeedback(Copyable):
         self._cmd_bind_transform_feedback_buffers = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkCmdBindTransformFeedbackBuffersEXT".as_c_string_slice(),
+                "vkCmdBindTransformFeedbackBuffersEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._cmd_bind_transform_feedback_buffers)]()[]
         self._cmd_begin_transform_feedback = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdBeginTransformFeedbackEXT".as_c_string_slice()
+                device, "vkCmdBeginTransformFeedbackEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_begin_transform_feedback)]()[]
         self._cmd_end_transform_feedback = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdEndTransformFeedbackEXT".as_c_string_slice()
+                device, "vkCmdEndTransformFeedbackEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_end_transform_feedback)]()[]
         self._cmd_begin_query_indexed = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdBeginQueryIndexedEXT".as_c_string_slice()
+                device, "vkCmdBeginQueryIndexedEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_begin_query_indexed)]()[]
         self._cmd_end_query_indexed = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdEndQueryIndexedEXT".as_c_string_slice()
+                device, "vkCmdEndQueryIndexedEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_end_query_indexed)]()[]
         self._cmd_draw_indirect_byte_count = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdDrawIndirectByteCountEXT".as_c_string_slice()
+                device, "vkCmdDrawIndirectByteCountEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_draw_indirect_byte_count)]()[]
 
@@ -524,12 +524,12 @@ struct ConditionalRendering(Copyable):
         )
         self._cmd_begin_conditional_rendering = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdBeginConditionalRenderingEXT".as_c_string_slice()
+                device, "vkCmdBeginConditionalRenderingEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_begin_conditional_rendering)]()[]
         self._cmd_end_conditional_rendering = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdEndConditionalRenderingEXT".as_c_string_slice()
+                device, "vkCmdEndConditionalRenderingEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_end_conditional_rendering)]()[]
 
@@ -577,7 +577,7 @@ struct DirectModeDisplay(Copyable):
         )
         self._release_display = Ptr(
             to=get_instance_proc_addr(
-                instance, "vkReleaseDisplayEXT".as_c_string_slice()
+                instance, "vkReleaseDisplayEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._release_display)]()[]
 
@@ -619,12 +619,12 @@ struct AcquireXlibDisplay(Copyable):
         )
         self._acquire_xlib_display = Ptr(
             to=get_instance_proc_addr(
-                instance, "vkAcquireXlibDisplayEXT".as_c_string_slice()
+                instance, "vkAcquireXlibDisplayEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._acquire_xlib_display)]()[]
         self._get_rand_r_output_display = Ptr(
             to=get_instance_proc_addr(
-                instance, "vkGetRandROutputDisplayEXT".as_c_string_slice()
+                instance, "vkGetRandROutputDisplayEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._get_rand_r_output_display)]()[]
 
@@ -694,7 +694,7 @@ struct DisplaySurfaceCounter(Copyable):
         self._get_physical_device_surface_capabilities_2 = Ptr(
             to=get_instance_proc_addr(
                 instance,
-                "vkGetPhysicalDeviceSurfaceCapabilities2EXT".as_c_string_slice(),
+                "vkGetPhysicalDeviceSurfaceCapabilities2EXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_physical_device_surface_capabilities_2)]()[]
 
@@ -757,22 +757,22 @@ struct DisplayControl(Copyable):
         )
         self._display_power_control = Ptr(
             to=get_device_proc_addr(
-                device, "vkDisplayPowerControlEXT".as_c_string_slice()
+                device, "vkDisplayPowerControlEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._display_power_control)]()[]
         self._register_device_event = Ptr(
             to=get_device_proc_addr(
-                device, "vkRegisterDeviceEventEXT".as_c_string_slice()
+                device, "vkRegisterDeviceEventEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._register_device_event)]()[]
         self._register_display_event = Ptr(
             to=get_device_proc_addr(
-                device, "vkRegisterDisplayEventEXT".as_c_string_slice()
+                device, "vkRegisterDisplayEventEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._register_display_event)]()[]
         self._get_swapchain_counter = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetSwapchainCounterEXT".as_c_string_slice()
+                device, "vkGetSwapchainCounterEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._get_swapchain_counter)]()[]
 
@@ -898,17 +898,17 @@ struct DiscardRectangles(Copyable):
         )
         self._cmd_set_discard_rectangle = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetDiscardRectangleEXT".as_c_string_slice()
+                device, "vkCmdSetDiscardRectangleEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_discard_rectangle)]()[]
         self._cmd_set_discard_rectangle_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetDiscardRectangleEnableEXT".as_c_string_slice()
+                device, "vkCmdSetDiscardRectangleEnableEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_discard_rectangle_enable)]()[]
         self._cmd_set_discard_rectangle_mode = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetDiscardRectangleModeEXT".as_c_string_slice()
+                device, "vkCmdSetDiscardRectangleModeEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_discard_rectangle_mode)]()[]
 
@@ -981,7 +981,7 @@ struct HdrMetadata(Copyable):
         )
         self._set_hdr_metadata = Ptr(
             to=get_device_proc_addr(
-                device, "vkSetHdrMetadataEXT".as_c_string_slice()
+                device, "vkSetHdrMetadataEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._set_hdr_metadata)]()[]
 
@@ -1084,57 +1084,57 @@ struct DebugUtils(Copyable):
         )
         self._set_debug_utils_object_name = Ptr(
             to=get_device_proc_addr(
-                device, "vkSetDebugUtilsObjectNameEXT".as_c_string_slice()
+                device, "vkSetDebugUtilsObjectNameEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._set_debug_utils_object_name)]()[]
         self._set_debug_utils_object_tag = Ptr(
             to=get_device_proc_addr(
-                device, "vkSetDebugUtilsObjectTagEXT".as_c_string_slice()
+                device, "vkSetDebugUtilsObjectTagEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._set_debug_utils_object_tag)]()[]
         self._queue_begin_debug_utils_label = Ptr(
             to=get_device_proc_addr(
-                device, "vkQueueBeginDebugUtilsLabelEXT".as_c_string_slice()
+                device, "vkQueueBeginDebugUtilsLabelEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._queue_begin_debug_utils_label)]()[]
         self._queue_end_debug_utils_label = Ptr(
             to=get_device_proc_addr(
-                device, "vkQueueEndDebugUtilsLabelEXT".as_c_string_slice()
+                device, "vkQueueEndDebugUtilsLabelEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._queue_end_debug_utils_label)]()[]
         self._queue_insert_debug_utils_label = Ptr(
             to=get_device_proc_addr(
-                device, "vkQueueInsertDebugUtilsLabelEXT".as_c_string_slice()
+                device, "vkQueueInsertDebugUtilsLabelEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._queue_insert_debug_utils_label)]()[]
         self._cmd_begin_debug_utils_label = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdBeginDebugUtilsLabelEXT".as_c_string_slice()
+                device, "vkCmdBeginDebugUtilsLabelEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_begin_debug_utils_label)]()[]
         self._cmd_end_debug_utils_label = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdEndDebugUtilsLabelEXT".as_c_string_slice()
+                device, "vkCmdEndDebugUtilsLabelEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_end_debug_utils_label)]()[]
         self._cmd_insert_debug_utils_label = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdInsertDebugUtilsLabelEXT".as_c_string_slice()
+                device, "vkCmdInsertDebugUtilsLabelEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_insert_debug_utils_label)]()[]
         self._create_debug_utils_messenger = Ptr(
             to=get_instance_proc_addr(
-                instance, "vkCreateDebugUtilsMessengerEXT".as_c_string_slice()
+                instance, "vkCreateDebugUtilsMessengerEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._create_debug_utils_messenger)]()[]
         self._destroy_debug_utils_messenger = Ptr(
             to=get_instance_proc_addr(
-                instance, "vkDestroyDebugUtilsMessengerEXT".as_c_string_slice()
+                instance, "vkDestroyDebugUtilsMessengerEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._destroy_debug_utils_messenger)]()[]
         self._submit_debug_utils_message = Ptr(
             to=get_instance_proc_addr(
-                instance, "vkSubmitDebugUtilsMessageEXT".as_c_string_slice()
+                instance, "vkSubmitDebugUtilsMessageEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._submit_debug_utils_message)]()[]
 
@@ -1377,53 +1377,53 @@ struct DescriptorHeap(Copyable):
         )
         self._write_sampler_descriptors = Ptr(
             to=get_device_proc_addr(
-                device, "vkWriteSamplerDescriptorsEXT".as_c_string_slice()
+                device, "vkWriteSamplerDescriptorsEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._write_sampler_descriptors)]()[]
         self._write_resource_descriptors = Ptr(
             to=get_device_proc_addr(
-                device, "vkWriteResourceDescriptorsEXT".as_c_string_slice()
+                device, "vkWriteResourceDescriptorsEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._write_resource_descriptors)]()[]
         self._cmd_bind_sampler_heap = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdBindSamplerHeapEXT".as_c_string_slice()
+                device, "vkCmdBindSamplerHeapEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_bind_sampler_heap)]()[]
         self._cmd_bind_resource_heap = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdBindResourceHeapEXT".as_c_string_slice()
+                device, "vkCmdBindResourceHeapEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_bind_resource_heap)]()[]
         self._cmd_push_data = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdPushDataEXT".as_c_string_slice()
+                device, "vkCmdPushDataEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_push_data)]()[]
         self._get_image_opaque_capture_data = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetImageOpaqueCaptureDataEXT".as_c_string_slice()
+                device, "vkGetImageOpaqueCaptureDataEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._get_image_opaque_capture_data)]()[]
         self._get_physical_device_descriptor_size = Ptr(
             to=get_instance_proc_addr(
                 instance,
-                "vkGetPhysicalDeviceDescriptorSizeEXT".as_c_string_slice(),
+                "vkGetPhysicalDeviceDescriptorSizeEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_physical_device_descriptor_size)]()[]
         self._register_custom_border_color = Ptr(
             to=get_device_proc_addr(
-                device, "vkRegisterCustomBorderColorEXT".as_c_string_slice()
+                device, "vkRegisterCustomBorderColorEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._register_custom_border_color)]()[]
         self._unregister_custom_border_color = Ptr(
             to=get_device_proc_addr(
-                device, "vkUnregisterCustomBorderColorEXT".as_c_string_slice()
+                device, "vkUnregisterCustomBorderColorEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._unregister_custom_border_color)]()[]
         self._get_tensor_opaque_capture_data = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetTensorOpaqueCaptureDataARM".as_c_string_slice()
+                device, "vkGetTensorOpaqueCaptureDataARM".as_c_string_span()
             )
         ).bitcast[type_of(self._get_tensor_opaque_capture_data)]()[]
 
@@ -1643,13 +1643,13 @@ struct SampleLocations(Copyable):
         )
         self._cmd_set_sample_locations = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetSampleLocationsEXT".as_c_string_slice()
+                device, "vkCmdSetSampleLocationsEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_sample_locations)]()[]
         self._get_physical_device_multisample_properties = Ptr(
             to=get_instance_proc_addr(
                 instance,
-                "vkGetPhysicalDeviceMultisamplePropertiesEXT".as_c_string_slice(),
+                "vkGetPhysicalDeviceMultisamplePropertiesEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_physical_device_multisample_properties)]()[]
 
@@ -1712,7 +1712,7 @@ struct ImageDrmFormatModifier(Copyable):
         self._get_image_drm_format_modifier_properties = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetImageDrmFormatModifierPropertiesEXT".as_c_string_slice(),
+                "vkGetImageDrmFormatModifierPropertiesEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_image_drm_format_modifier_properties)]()[]
 
@@ -1774,22 +1774,22 @@ struct ValidationCache(Copyable):
         )
         self._create_validation_cache = Ptr(
             to=get_device_proc_addr(
-                device, "vkCreateValidationCacheEXT".as_c_string_slice()
+                device, "vkCreateValidationCacheEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._create_validation_cache)]()[]
         self._destroy_validation_cache = Ptr(
             to=get_device_proc_addr(
-                device, "vkDestroyValidationCacheEXT".as_c_string_slice()
+                device, "vkDestroyValidationCacheEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._destroy_validation_cache)]()[]
         self._merge_validation_caches = Ptr(
             to=get_device_proc_addr(
-                device, "vkMergeValidationCachesEXT".as_c_string_slice()
+                device, "vkMergeValidationCachesEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._merge_validation_caches)]()[]
         self._get_validation_cache_data = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetValidationCacheDataEXT".as_c_string_slice()
+                device, "vkGetValidationCacheDataEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._get_validation_cache_data)]()[]
 
@@ -1947,7 +1947,7 @@ struct ExternalMemoryHost(Copyable):
         self._get_memory_host_pointer_properties = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetMemoryHostPointerPropertiesEXT".as_c_string_slice(),
+                "vkGetMemoryHostPointerPropertiesEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_memory_host_pointer_properties)]()[]
 
@@ -2016,14 +2016,14 @@ struct CalibratedTimestamps(Copyable):
             to=get_instance_proc_addr(
                 instance,
                 "vkGetPhysicalDeviceCalibrateableTimeDomainsKHR"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(self._get_physical_device_calibrateable_time_domains)
         ]()[]
         self._get_calibrated_timestamps = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetCalibratedTimestampsKHR".as_c_string_slice()
+                device, "vkGetCalibratedTimestampsKHR".as_c_string_span()
             )
         ).bitcast[type_of(self._get_calibrated_timestamps)]()[]
 
@@ -2156,23 +2156,23 @@ struct PresentTiming(Copyable):
         self._set_swapchain_present_timing_queue_size = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkSetSwapchainPresentTimingQueueSizeEXT".as_c_string_slice(),
+                "vkSetSwapchainPresentTimingQueueSizeEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._set_swapchain_present_timing_queue_size)]()[]
         self._get_swapchain_timing_properties = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetSwapchainTimingPropertiesEXT".as_c_string_slice()
+                device, "vkGetSwapchainTimingPropertiesEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._get_swapchain_timing_properties)]()[]
         self._get_swapchain_time_domain_properties = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetSwapchainTimeDomainPropertiesEXT".as_c_string_slice(),
+                "vkGetSwapchainTimeDomainPropertiesEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_swapchain_time_domain_properties)]()[]
         self._get_past_presentation_timing = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetPastPresentationTimingEXT".as_c_string_slice()
+                device, "vkGetPastPresentationTimingEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._get_past_presentation_timing)]()[]
 
@@ -2283,7 +2283,7 @@ struct MetalSurface(Copyable):
         )
         self._create_metal_surface = Ptr(
             to=get_instance_proc_addr(
-                instance, "vkCreateMetalSurfaceEXT".as_c_string_slice()
+                instance, "vkCreateMetalSurfaceEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._create_metal_surface)]()[]
 
@@ -2334,7 +2334,7 @@ struct BufferDeviceAddress(Copyable):
         )
         self._get_buffer_device_address = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetBufferDeviceAddress".as_c_string_slice()
+                device, "vkGetBufferDeviceAddress".as_c_string_span()
             )
         ).bitcast[type_of(self._get_buffer_device_address)]()[]
 
@@ -2378,7 +2378,7 @@ struct ToolingInfo(Copyable):
         self._get_physical_device_tool_properties = Ptr(
             to=get_instance_proc_addr(
                 instance,
-                "vkGetPhysicalDeviceToolProperties".as_c_string_slice(),
+                "vkGetPhysicalDeviceToolProperties".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_physical_device_tool_properties)]()[]
 
@@ -2487,7 +2487,7 @@ struct FullScreenExclusive(Copyable):
         self._get_physical_device_surface_present_modes_2 = Ptr(
             to=get_instance_proc_addr(
                 instance,
-                "vkGetPhysicalDeviceSurfacePresentModes2EXT".as_c_string_slice(),
+                "vkGetPhysicalDeviceSurfacePresentModes2EXT".as_c_string_span(),
             )
         ).bitcast[
             type_of(self._get_physical_device_surface_present_modes_2)
@@ -2495,19 +2495,19 @@ struct FullScreenExclusive(Copyable):
         self._acquire_full_screen_exclusive_mode = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkAcquireFullScreenExclusiveModeEXT".as_c_string_slice(),
+                "vkAcquireFullScreenExclusiveModeEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._acquire_full_screen_exclusive_mode)]()[]
         self._release_full_screen_exclusive_mode = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkReleaseFullScreenExclusiveModeEXT".as_c_string_slice(),
+                "vkReleaseFullScreenExclusiveModeEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._release_full_screen_exclusive_mode)]()[]
         self._get_device_group_surface_present_modes_2 = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetDeviceGroupSurfacePresentModes2EXT".as_c_string_slice(),
+                "vkGetDeviceGroupSurfacePresentModes2EXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_device_group_surface_present_modes_2)]()[]
 
@@ -2639,7 +2639,7 @@ struct HeadlessSurface(Copyable):
         )
         self._create_headless_surface = Ptr(
             to=get_instance_proc_addr(
-                instance, "vkCreateHeadlessSurfaceEXT".as_c_string_slice()
+                instance, "vkCreateHeadlessSurfaceEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._create_headless_surface)]()[]
 
@@ -2691,7 +2691,7 @@ struct LineRasterization(Copyable):
         )
         self._cmd_set_line_stipple = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetLineStipple".as_c_string_slice()
+                device, "vkCmdSetLineStipple".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_line_stipple)]()[]
 
@@ -2732,7 +2732,7 @@ struct HostQueryReset(Copyable):
         )
         self._reset_query_pool = Ptr(
             to=get_device_proc_addr(
-                device, "vkResetQueryPool".as_c_string_slice()
+                device, "vkResetQueryPool".as_c_string_span()
             )
         ).bitcast[type_of(self._reset_query_pool)]()[]
 
@@ -2819,62 +2819,62 @@ struct ExtendedDynamicState(Copyable):
         )
         self._cmd_set_cull_mode = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetCullMode".as_c_string_slice()
+                device, "vkCmdSetCullMode".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_cull_mode)]()[]
         self._cmd_set_front_face = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetFrontFace".as_c_string_slice()
+                device, "vkCmdSetFrontFace".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_front_face)]()[]
         self._cmd_set_primitive_topology = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetPrimitiveTopology".as_c_string_slice()
+                device, "vkCmdSetPrimitiveTopology".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_primitive_topology)]()[]
         self._cmd_set_viewport_with_count = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetViewportWithCount".as_c_string_slice()
+                device, "vkCmdSetViewportWithCount".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_viewport_with_count)]()[]
         self._cmd_set_scissor_with_count = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetScissorWithCount".as_c_string_slice()
+                device, "vkCmdSetScissorWithCount".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_scissor_with_count)]()[]
         self._cmd_bind_vertex_buffers_2 = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdBindVertexBuffers2".as_c_string_slice()
+                device, "vkCmdBindVertexBuffers2".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_bind_vertex_buffers_2)]()[]
         self._cmd_set_depth_test_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetDepthTestEnable".as_c_string_slice()
+                device, "vkCmdSetDepthTestEnable".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_depth_test_enable)]()[]
         self._cmd_set_depth_write_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetDepthWriteEnable".as_c_string_slice()
+                device, "vkCmdSetDepthWriteEnable".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_depth_write_enable)]()[]
         self._cmd_set_depth_compare_op = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetDepthCompareOp".as_c_string_slice()
+                device, "vkCmdSetDepthCompareOp".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_depth_compare_op)]()[]
         self._cmd_set_depth_bounds_test_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetDepthBoundsTestEnable".as_c_string_slice()
+                device, "vkCmdSetDepthBoundsTestEnable".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_depth_bounds_test_enable)]()[]
         self._cmd_set_stencil_test_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetStencilTestEnable".as_c_string_slice()
+                device, "vkCmdSetStencilTestEnable".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_stencil_test_enable)]()[]
         self._cmd_set_stencil_op = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetStencilOp".as_c_string_slice()
+                device, "vkCmdSetStencilOp".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_stencil_op)]()[]
 
@@ -3103,27 +3103,27 @@ struct HostImageCopy(Copyable):
         )
         self._copy_memory_to_image = Ptr(
             to=get_device_proc_addr(
-                device, "vkCopyMemoryToImage".as_c_string_slice()
+                device, "vkCopyMemoryToImage".as_c_string_span()
             )
         ).bitcast[type_of(self._copy_memory_to_image)]()[]
         self._copy_image_to_memory = Ptr(
             to=get_device_proc_addr(
-                device, "vkCopyImageToMemory".as_c_string_slice()
+                device, "vkCopyImageToMemory".as_c_string_span()
             )
         ).bitcast[type_of(self._copy_image_to_memory)]()[]
         self._copy_image_to_image = Ptr(
             to=get_device_proc_addr(
-                device, "vkCopyImageToImage".as_c_string_slice()
+                device, "vkCopyImageToImage".as_c_string_span()
             )
         ).bitcast[type_of(self._copy_image_to_image)]()[]
         self._transition_image_layout = Ptr(
             to=get_device_proc_addr(
-                device, "vkTransitionImageLayout".as_c_string_slice()
+                device, "vkTransitionImageLayout".as_c_string_span()
             )
         ).bitcast[type_of(self._transition_image_layout)]()[]
         self._get_image_subresource_layout_2 = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetImageSubresourceLayout2".as_c_string_slice()
+                device, "vkGetImageSubresourceLayout2".as_c_string_span()
             )
         ).bitcast[type_of(self._get_image_subresource_layout_2)]()[]
 
@@ -3234,7 +3234,7 @@ struct SwapchainMaintenance1(Copyable):
         )
         self._release_swapchain_images = Ptr(
             to=get_device_proc_addr(
-                device, "vkReleaseSwapchainImagesKHR".as_c_string_slice()
+                device, "vkReleaseSwapchainImagesKHR".as_c_string_span()
             )
         ).bitcast[type_of(self._release_swapchain_images)]()[]
 
@@ -3273,7 +3273,7 @@ struct DepthBiasControl(Copyable):
         )
         self._cmd_set_depth_bias_2 = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetDepthBias2EXT".as_c_string_slice()
+                device, "vkCmdSetDepthBias2EXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_depth_bias_2)]()[]
 
@@ -3318,12 +3318,12 @@ struct AcquireDrmDisplay(Copyable):
         )
         self._acquire_drm_display = Ptr(
             to=get_instance_proc_addr(
-                instance, "vkAcquireDrmDisplayEXT".as_c_string_slice()
+                instance, "vkAcquireDrmDisplayEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._acquire_drm_display)]()[]
         self._get_drm_display = Ptr(
             to=get_instance_proc_addr(
-                instance, "vkGetDrmDisplayEXT".as_c_string_slice()
+                instance, "vkGetDrmDisplayEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._get_drm_display)]()[]
 
@@ -3401,22 +3401,22 @@ struct PrivateData(Copyable):
         )
         self._create_private_data_slot = Ptr(
             to=get_device_proc_addr(
-                device, "vkCreatePrivateDataSlot".as_c_string_slice()
+                device, "vkCreatePrivateDataSlot".as_c_string_span()
             )
         ).bitcast[type_of(self._create_private_data_slot)]()[]
         self._destroy_private_data_slot = Ptr(
             to=get_device_proc_addr(
-                device, "vkDestroyPrivateDataSlot".as_c_string_slice()
+                device, "vkDestroyPrivateDataSlot".as_c_string_span()
             )
         ).bitcast[type_of(self._destroy_private_data_slot)]()[]
         self._set_private_data = Ptr(
             to=get_device_proc_addr(
-                device, "vkSetPrivateData".as_c_string_slice()
+                device, "vkSetPrivateData".as_c_string_span()
             )
         ).bitcast[type_of(self._set_private_data)]()[]
         self._get_private_data = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetPrivateData".as_c_string_slice()
+                device, "vkGetPrivateData".as_c_string_span()
             )
         ).bitcast[type_of(self._get_private_data)]()[]
 
@@ -3527,7 +3527,7 @@ struct MetalObjects(Copyable):
         )
         self._export_metal_objects = Ptr(
             to=get_device_proc_addr(
-                device, "vkExportMetalObjectsEXT".as_c_string_slice()
+                device, "vkExportMetalObjectsEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._export_metal_objects)]()[]
 
@@ -3631,35 +3631,35 @@ struct DescriptorBuffer(Copyable):
         )
         self._get_descriptor_set_layout_size = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetDescriptorSetLayoutSizeEXT".as_c_string_slice()
+                device, "vkGetDescriptorSetLayoutSizeEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._get_descriptor_set_layout_size)]()[]
         self._get_descriptor_set_layout_binding_offset = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetDescriptorSetLayoutBindingOffsetEXT".as_c_string_slice(),
+                "vkGetDescriptorSetLayoutBindingOffsetEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_descriptor_set_layout_binding_offset)]()[]
         self._get_descriptor = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetDescriptorEXT".as_c_string_slice()
+                device, "vkGetDescriptorEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._get_descriptor)]()[]
         self._cmd_bind_descriptor_buffers = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdBindDescriptorBuffersEXT".as_c_string_slice()
+                device, "vkCmdBindDescriptorBuffersEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_bind_descriptor_buffers)]()[]
         self._cmd_set_descriptor_buffer_offsets = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetDescriptorBufferOffsetsEXT".as_c_string_slice()
+                device, "vkCmdSetDescriptorBufferOffsetsEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_descriptor_buffer_offsets)]()[]
         self._cmd_bind_descriptor_buffer_embedded_samplers = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkCmdBindDescriptorBufferEmbeddedSamplersEXT"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(self._cmd_bind_descriptor_buffer_embedded_samplers)
@@ -3667,20 +3667,20 @@ struct DescriptorBuffer(Copyable):
         self._get_buffer_opaque_capture_descriptor_data = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetBufferOpaqueCaptureDescriptorDataEXT".as_c_string_slice(),
+                "vkGetBufferOpaqueCaptureDescriptorDataEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_buffer_opaque_capture_descriptor_data)]()[]
         self._get_image_opaque_capture_descriptor_data = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetImageOpaqueCaptureDescriptorDataEXT".as_c_string_slice(),
+                "vkGetImageOpaqueCaptureDescriptorDataEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_image_opaque_capture_descriptor_data)]()[]
         self._get_image_view_opaque_capture_descriptor_data = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkGetImageViewOpaqueCaptureDescriptorDataEXT"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(self._get_image_view_opaque_capture_descriptor_data)
@@ -3688,14 +3688,14 @@ struct DescriptorBuffer(Copyable):
         self._get_sampler_opaque_capture_descriptor_data = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetSamplerOpaqueCaptureDescriptorDataEXT".as_c_string_slice(),
+                "vkGetSamplerOpaqueCaptureDescriptorDataEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_sampler_opaque_capture_descriptor_data)]()[]
         self._get_acceleration_structure_opaque_capture_descriptor_data = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(
@@ -3970,17 +3970,17 @@ struct MeshShader(Copyable):
         )
         self._cmd_draw_mesh_tasks = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdDrawMeshTasksEXT".as_c_string_slice()
+                device, "vkCmdDrawMeshTasksEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_draw_mesh_tasks)]()[]
         self._cmd_draw_mesh_tasks_indirect = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdDrawMeshTasksIndirectEXT".as_c_string_slice()
+                device, "vkCmdDrawMeshTasksIndirectEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_draw_mesh_tasks_indirect)]()[]
         self._cmd_draw_mesh_tasks_indirect_count = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdDrawMeshTasksIndirectCountEXT".as_c_string_slice()
+                device, "vkCmdDrawMeshTasksIndirectCountEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_draw_mesh_tasks_indirect_count)]()[]
 
@@ -4062,7 +4062,7 @@ struct ImageCompressionControl(Copyable):
         )
         self._get_image_subresource_layout_2 = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetImageSubresourceLayout2".as_c_string_slice()
+                device, "vkGetImageSubresourceLayout2".as_c_string_span()
             )
         ).bitcast[type_of(self._get_image_subresource_layout_2)]()[]
 
@@ -4110,7 +4110,7 @@ struct DeviceFault(Copyable):
         )
         self._get_device_fault_info = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetDeviceFaultInfoEXT".as_c_string_slice()
+                device, "vkGetDeviceFaultInfoEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._get_device_fault_info)]()[]
 
@@ -4165,14 +4165,14 @@ struct DirectfbSurface(Copyable):
         )
         self._create_direct_fb_surface = Ptr(
             to=get_instance_proc_addr(
-                instance, "vkCreateDirectFBSurfaceEXT".as_c_string_slice()
+                instance, "vkCreateDirectFBSurfaceEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._create_direct_fb_surface)]()[]
         self._get_physical_device_direct_fb_presentation_support = Ptr(
             to=get_instance_proc_addr(
                 instance,
                 "vkGetPhysicalDeviceDirectFBPresentationSupportEXT"
-                .as_c_string_slice(),
+                .as_c_string_span(),
             )
         ).bitcast[
             type_of(self._get_physical_device_direct_fb_presentation_support)
@@ -4250,7 +4250,7 @@ struct VertexInputDynamicState(Copyable):
         )
         self._cmd_set_vertex_input = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetVertexInputEXT".as_c_string_slice()
+                device, "vkCmdSetVertexInputEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_vertex_input)]()[]
 
@@ -4309,7 +4309,7 @@ struct PipelineProperties(Copyable):
         )
         self._get_pipeline_properties = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetPipelinePropertiesEXT".as_c_string_slice()
+                device, "vkGetPipelinePropertiesEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._get_pipeline_properties)]()[]
 
@@ -4365,27 +4365,27 @@ struct ExtendedDynamicState2(Copyable):
         )
         self._cmd_set_patch_control_points = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetPatchControlPointsEXT".as_c_string_slice()
+                device, "vkCmdSetPatchControlPointsEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_patch_control_points)]()[]
         self._cmd_set_rasterizer_discard_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetRasterizerDiscardEnable".as_c_string_slice()
+                device, "vkCmdSetRasterizerDiscardEnable".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_rasterizer_discard_enable)]()[]
         self._cmd_set_depth_bias_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetDepthBiasEnable".as_c_string_slice()
+                device, "vkCmdSetDepthBiasEnable".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_depth_bias_enable)]()[]
         self._cmd_set_logic_op = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetLogicOpEXT".as_c_string_slice()
+                device, "vkCmdSetLogicOpEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_logic_op)]()[]
         self._cmd_set_primitive_restart_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetPrimitiveRestartEnable".as_c_string_slice()
+                device, "vkCmdSetPrimitiveRestartEnable".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_primitive_restart_enable)]()[]
 
@@ -4464,7 +4464,7 @@ struct ColorWriteEnable(Copyable):
         )
         self._cmd_set_color_write_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetColorWriteEnableEXT".as_c_string_slice()
+                device, "vkCmdSetColorWriteEnableEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_color_write_enable)]()[]
 
@@ -4522,12 +4522,12 @@ struct MultiDraw(Copyable):
         )
         self._cmd_draw_multi = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdDrawMultiEXT".as_c_string_slice()
+                device, "vkCmdDrawMultiEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_draw_multi)]()[]
         self._cmd_draw_multi_indexed = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdDrawMultiIndexedEXT".as_c_string_slice()
+                device, "vkCmdDrawMultiIndexedEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_draw_multi_indexed)]()[]
 
@@ -4684,73 +4684,73 @@ struct OpacityMicromap(Copyable):
         )
         self._create_micromap = Ptr(
             to=get_device_proc_addr(
-                device, "vkCreateMicromapEXT".as_c_string_slice()
+                device, "vkCreateMicromapEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._create_micromap)]()[]
         self._destroy_micromap = Ptr(
             to=get_device_proc_addr(
-                device, "vkDestroyMicromapEXT".as_c_string_slice()
+                device, "vkDestroyMicromapEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._destroy_micromap)]()[]
         self._cmd_build_micromaps = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdBuildMicromapsEXT".as_c_string_slice()
+                device, "vkCmdBuildMicromapsEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_build_micromaps)]()[]
         self._build_micromaps = Ptr(
             to=get_device_proc_addr(
-                device, "vkBuildMicromapsEXT".as_c_string_slice()
+                device, "vkBuildMicromapsEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._build_micromaps)]()[]
         self._copy_micromap = Ptr(
             to=get_device_proc_addr(
-                device, "vkCopyMicromapEXT".as_c_string_slice()
+                device, "vkCopyMicromapEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._copy_micromap)]()[]
         self._copy_micromap_to_memory = Ptr(
             to=get_device_proc_addr(
-                device, "vkCopyMicromapToMemoryEXT".as_c_string_slice()
+                device, "vkCopyMicromapToMemoryEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._copy_micromap_to_memory)]()[]
         self._copy_memory_to_micromap = Ptr(
             to=get_device_proc_addr(
-                device, "vkCopyMemoryToMicromapEXT".as_c_string_slice()
+                device, "vkCopyMemoryToMicromapEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._copy_memory_to_micromap)]()[]
         self._write_micromaps_properties = Ptr(
             to=get_device_proc_addr(
-                device, "vkWriteMicromapsPropertiesEXT".as_c_string_slice()
+                device, "vkWriteMicromapsPropertiesEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._write_micromaps_properties)]()[]
         self._cmd_copy_micromap = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdCopyMicromapEXT".as_c_string_slice()
+                device, "vkCmdCopyMicromapEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_copy_micromap)]()[]
         self._cmd_copy_micromap_to_memory = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdCopyMicromapToMemoryEXT".as_c_string_slice()
+                device, "vkCmdCopyMicromapToMemoryEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_copy_micromap_to_memory)]()[]
         self._cmd_copy_memory_to_micromap = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdCopyMemoryToMicromapEXT".as_c_string_slice()
+                device, "vkCmdCopyMemoryToMicromapEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_copy_memory_to_micromap)]()[]
         self._cmd_write_micromaps_properties = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdWriteMicromapsPropertiesEXT".as_c_string_slice()
+                device, "vkCmdWriteMicromapsPropertiesEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_write_micromaps_properties)]()[]
         self._get_device_micromap_compatibility = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetDeviceMicromapCompatibilityEXT".as_c_string_slice(),
+                "vkGetDeviceMicromapCompatibilityEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_device_micromap_compatibility)]()[]
         self._get_micromap_build_sizes = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetMicromapBuildSizesEXT".as_c_string_slice()
+                device, "vkGetMicromapBuildSizesEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._get_micromap_build_sizes)]()[]
 
@@ -5055,7 +5055,7 @@ struct PageableDeviceLocalMemory(Copyable):
         )
         self._set_device_memory_priority = Ptr(
             to=get_device_proc_addr(
-                device, "vkSetDeviceMemoryPriorityEXT".as_c_string_slice()
+                device, "vkSetDeviceMemoryPriorityEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._set_device_memory_priority)]()[]
 
@@ -5209,167 +5209,167 @@ struct ExtendedDynamicState3(Copyable):
         )
         self._cmd_set_depth_clamp_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetDepthClampEnableEXT".as_c_string_slice()
+                device, "vkCmdSetDepthClampEnableEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_depth_clamp_enable)]()[]
         self._cmd_set_polygon_mode = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetPolygonModeEXT".as_c_string_slice()
+                device, "vkCmdSetPolygonModeEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_polygon_mode)]()[]
         self._cmd_set_rasterization_samples = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetRasterizationSamplesEXT".as_c_string_slice()
+                device, "vkCmdSetRasterizationSamplesEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_rasterization_samples)]()[]
         self._cmd_set_sample_mask = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetSampleMaskEXT".as_c_string_slice()
+                device, "vkCmdSetSampleMaskEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_sample_mask)]()[]
         self._cmd_set_alpha_to_coverage_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetAlphaToCoverageEnableEXT".as_c_string_slice()
+                device, "vkCmdSetAlphaToCoverageEnableEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_alpha_to_coverage_enable)]()[]
         self._cmd_set_alpha_to_one_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetAlphaToOneEnableEXT".as_c_string_slice()
+                device, "vkCmdSetAlphaToOneEnableEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_alpha_to_one_enable)]()[]
         self._cmd_set_logic_op_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetLogicOpEnableEXT".as_c_string_slice()
+                device, "vkCmdSetLogicOpEnableEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_logic_op_enable)]()[]
         self._cmd_set_color_blend_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetColorBlendEnableEXT".as_c_string_slice()
+                device, "vkCmdSetColorBlendEnableEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_color_blend_enable)]()[]
         self._cmd_set_color_blend_equation = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetColorBlendEquationEXT".as_c_string_slice()
+                device, "vkCmdSetColorBlendEquationEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_color_blend_equation)]()[]
         self._cmd_set_color_write_mask = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetColorWriteMaskEXT".as_c_string_slice()
+                device, "vkCmdSetColorWriteMaskEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_color_write_mask)]()[]
         self._cmd_set_tessellation_domain_origin = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkCmdSetTessellationDomainOriginEXT".as_c_string_slice(),
+                "vkCmdSetTessellationDomainOriginEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._cmd_set_tessellation_domain_origin)]()[]
         self._cmd_set_rasterization_stream = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetRasterizationStreamEXT".as_c_string_slice()
+                device, "vkCmdSetRasterizationStreamEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_rasterization_stream)]()[]
         self._cmd_set_conservative_rasterization_mode = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkCmdSetConservativeRasterizationModeEXT".as_c_string_slice(),
+                "vkCmdSetConservativeRasterizationModeEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._cmd_set_conservative_rasterization_mode)]()[]
         self._cmd_set_extra_primitive_overestimation_size = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkCmdSetExtraPrimitiveOverestimationSizeEXT".as_c_string_slice(),
+                "vkCmdSetExtraPrimitiveOverestimationSizeEXT".as_c_string_span(),
             )
         ).bitcast[
             type_of(self._cmd_set_extra_primitive_overestimation_size)
         ]()[]
         self._cmd_set_depth_clip_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetDepthClipEnableEXT".as_c_string_slice()
+                device, "vkCmdSetDepthClipEnableEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_depth_clip_enable)]()[]
         self._cmd_set_sample_locations_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetSampleLocationsEnableEXT".as_c_string_slice()
+                device, "vkCmdSetSampleLocationsEnableEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_sample_locations_enable)]()[]
         self._cmd_set_color_blend_advanced = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetColorBlendAdvancedEXT".as_c_string_slice()
+                device, "vkCmdSetColorBlendAdvancedEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_color_blend_advanced)]()[]
         self._cmd_set_provoking_vertex_mode = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetProvokingVertexModeEXT".as_c_string_slice()
+                device, "vkCmdSetProvokingVertexModeEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_provoking_vertex_mode)]()[]
         self._cmd_set_line_rasterization_mode = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetLineRasterizationModeEXT".as_c_string_slice()
+                device, "vkCmdSetLineRasterizationModeEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_line_rasterization_mode)]()[]
         self._cmd_set_line_stipple_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetLineStippleEnableEXT".as_c_string_slice()
+                device, "vkCmdSetLineStippleEnableEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_line_stipple_enable)]()[]
         self._cmd_set_depth_clip_negative_one_to_one = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkCmdSetDepthClipNegativeOneToOneEXT".as_c_string_slice(),
+                "vkCmdSetDepthClipNegativeOneToOneEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._cmd_set_depth_clip_negative_one_to_one)]()[]
         self._cmd_set_viewport_w_scaling_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetViewportWScalingEnableNV".as_c_string_slice()
+                device, "vkCmdSetViewportWScalingEnableNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_viewport_w_scaling_enable)]()[]
         self._cmd_set_viewport_swizzle = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetViewportSwizzleNV".as_c_string_slice()
+                device, "vkCmdSetViewportSwizzleNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_viewport_swizzle)]()[]
         self._cmd_set_coverage_to_color_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetCoverageToColorEnableNV".as_c_string_slice()
+                device, "vkCmdSetCoverageToColorEnableNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_coverage_to_color_enable)]()[]
         self._cmd_set_coverage_to_color_location = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetCoverageToColorLocationNV".as_c_string_slice()
+                device, "vkCmdSetCoverageToColorLocationNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_coverage_to_color_location)]()[]
         self._cmd_set_coverage_modulation_mode = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetCoverageModulationModeNV".as_c_string_slice()
+                device, "vkCmdSetCoverageModulationModeNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_coverage_modulation_mode)]()[]
         self._cmd_set_coverage_modulation_table_enable = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkCmdSetCoverageModulationTableEnableNV".as_c_string_slice(),
+                "vkCmdSetCoverageModulationTableEnableNV".as_c_string_span(),
             )
         ).bitcast[type_of(self._cmd_set_coverage_modulation_table_enable)]()[]
         self._cmd_set_coverage_modulation_table = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetCoverageModulationTableNV".as_c_string_slice()
+                device, "vkCmdSetCoverageModulationTableNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_coverage_modulation_table)]()[]
         self._cmd_set_shading_rate_image_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetShadingRateImageEnableNV".as_c_string_slice()
+                device, "vkCmdSetShadingRateImageEnableNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_shading_rate_image_enable)]()[]
         self._cmd_set_representative_fragment_test_enable = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkCmdSetRepresentativeFragmentTestEnableNV".as_c_string_slice(),
+                "vkCmdSetRepresentativeFragmentTestEnableNV".as_c_string_span(),
             )
         ).bitcast[
             type_of(self._cmd_set_representative_fragment_test_enable)
         ]()[]
         self._cmd_set_coverage_reduction_mode = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetCoverageReductionModeNV".as_c_string_slice()
+                device, "vkCmdSetCoverageReductionModeNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_coverage_reduction_mode)]()[]
 
@@ -5838,13 +5838,13 @@ struct ShaderModuleIdentifier(Copyable):
         )
         self._get_shader_module_identifier = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetShaderModuleIdentifierEXT".as_c_string_slice()
+                device, "vkGetShaderModuleIdentifierEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._get_shader_module_identifier)]()[]
         self._get_shader_module_create_info_identifier = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetShaderModuleCreateInfoIdentifierEXT".as_c_string_slice(),
+                "vkGetShaderModuleCreateInfoIdentifierEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_shader_module_create_info_identifier)]()[]
 
@@ -6135,282 +6135,282 @@ struct ShaderObject(Copyable):
         )
         self._create_shaders = Ptr(
             to=get_device_proc_addr(
-                device, "vkCreateShadersEXT".as_c_string_slice()
+                device, "vkCreateShadersEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._create_shaders)]()[]
         self._destroy_shader = Ptr(
             to=get_device_proc_addr(
-                device, "vkDestroyShaderEXT".as_c_string_slice()
+                device, "vkDestroyShaderEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._destroy_shader)]()[]
         self._get_shader_binary_data = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetShaderBinaryDataEXT".as_c_string_slice()
+                device, "vkGetShaderBinaryDataEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._get_shader_binary_data)]()[]
         self._cmd_bind_shaders = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdBindShadersEXT".as_c_string_slice()
+                device, "vkCmdBindShadersEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_bind_shaders)]()[]
         self._cmd_set_cull_mode = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetCullMode".as_c_string_slice()
+                device, "vkCmdSetCullMode".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_cull_mode)]()[]
         self._cmd_set_front_face = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetFrontFace".as_c_string_slice()
+                device, "vkCmdSetFrontFace".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_front_face)]()[]
         self._cmd_set_primitive_topology = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetPrimitiveTopology".as_c_string_slice()
+                device, "vkCmdSetPrimitiveTopology".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_primitive_topology)]()[]
         self._cmd_set_viewport_with_count = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetViewportWithCount".as_c_string_slice()
+                device, "vkCmdSetViewportWithCount".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_viewport_with_count)]()[]
         self._cmd_set_scissor_with_count = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetScissorWithCount".as_c_string_slice()
+                device, "vkCmdSetScissorWithCount".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_scissor_with_count)]()[]
         self._cmd_bind_vertex_buffers_2 = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdBindVertexBuffers2".as_c_string_slice()
+                device, "vkCmdBindVertexBuffers2".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_bind_vertex_buffers_2)]()[]
         self._cmd_set_depth_test_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetDepthTestEnable".as_c_string_slice()
+                device, "vkCmdSetDepthTestEnable".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_depth_test_enable)]()[]
         self._cmd_set_depth_write_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetDepthWriteEnable".as_c_string_slice()
+                device, "vkCmdSetDepthWriteEnable".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_depth_write_enable)]()[]
         self._cmd_set_depth_compare_op = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetDepthCompareOp".as_c_string_slice()
+                device, "vkCmdSetDepthCompareOp".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_depth_compare_op)]()[]
         self._cmd_set_depth_bounds_test_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetDepthBoundsTestEnable".as_c_string_slice()
+                device, "vkCmdSetDepthBoundsTestEnable".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_depth_bounds_test_enable)]()[]
         self._cmd_set_stencil_test_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetStencilTestEnable".as_c_string_slice()
+                device, "vkCmdSetStencilTestEnable".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_stencil_test_enable)]()[]
         self._cmd_set_stencil_op = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetStencilOp".as_c_string_slice()
+                device, "vkCmdSetStencilOp".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_stencil_op)]()[]
         self._cmd_set_vertex_input = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetVertexInputEXT".as_c_string_slice()
+                device, "vkCmdSetVertexInputEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_vertex_input)]()[]
         self._cmd_set_patch_control_points = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetPatchControlPointsEXT".as_c_string_slice()
+                device, "vkCmdSetPatchControlPointsEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_patch_control_points)]()[]
         self._cmd_set_rasterizer_discard_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetRasterizerDiscardEnable".as_c_string_slice()
+                device, "vkCmdSetRasterizerDiscardEnable".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_rasterizer_discard_enable)]()[]
         self._cmd_set_depth_bias_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetDepthBiasEnable".as_c_string_slice()
+                device, "vkCmdSetDepthBiasEnable".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_depth_bias_enable)]()[]
         self._cmd_set_logic_op = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetLogicOpEXT".as_c_string_slice()
+                device, "vkCmdSetLogicOpEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_logic_op)]()[]
         self._cmd_set_primitive_restart_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetPrimitiveRestartEnable".as_c_string_slice()
+                device, "vkCmdSetPrimitiveRestartEnable".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_primitive_restart_enable)]()[]
         self._cmd_set_tessellation_domain_origin = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkCmdSetTessellationDomainOriginEXT".as_c_string_slice(),
+                "vkCmdSetTessellationDomainOriginEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._cmd_set_tessellation_domain_origin)]()[]
         self._cmd_set_depth_clamp_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetDepthClampEnableEXT".as_c_string_slice()
+                device, "vkCmdSetDepthClampEnableEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_depth_clamp_enable)]()[]
         self._cmd_set_polygon_mode = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetPolygonModeEXT".as_c_string_slice()
+                device, "vkCmdSetPolygonModeEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_polygon_mode)]()[]
         self._cmd_set_rasterization_samples = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetRasterizationSamplesEXT".as_c_string_slice()
+                device, "vkCmdSetRasterizationSamplesEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_rasterization_samples)]()[]
         self._cmd_set_sample_mask = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetSampleMaskEXT".as_c_string_slice()
+                device, "vkCmdSetSampleMaskEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_sample_mask)]()[]
         self._cmd_set_alpha_to_coverage_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetAlphaToCoverageEnableEXT".as_c_string_slice()
+                device, "vkCmdSetAlphaToCoverageEnableEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_alpha_to_coverage_enable)]()[]
         self._cmd_set_alpha_to_one_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetAlphaToOneEnableEXT".as_c_string_slice()
+                device, "vkCmdSetAlphaToOneEnableEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_alpha_to_one_enable)]()[]
         self._cmd_set_logic_op_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetLogicOpEnableEXT".as_c_string_slice()
+                device, "vkCmdSetLogicOpEnableEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_logic_op_enable)]()[]
         self._cmd_set_color_blend_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetColorBlendEnableEXT".as_c_string_slice()
+                device, "vkCmdSetColorBlendEnableEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_color_blend_enable)]()[]
         self._cmd_set_color_blend_equation = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetColorBlendEquationEXT".as_c_string_slice()
+                device, "vkCmdSetColorBlendEquationEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_color_blend_equation)]()[]
         self._cmd_set_color_write_mask = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetColorWriteMaskEXT".as_c_string_slice()
+                device, "vkCmdSetColorWriteMaskEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_color_write_mask)]()[]
         self._cmd_set_rasterization_stream = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetRasterizationStreamEXT".as_c_string_slice()
+                device, "vkCmdSetRasterizationStreamEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_rasterization_stream)]()[]
         self._cmd_set_conservative_rasterization_mode = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkCmdSetConservativeRasterizationModeEXT".as_c_string_slice(),
+                "vkCmdSetConservativeRasterizationModeEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._cmd_set_conservative_rasterization_mode)]()[]
         self._cmd_set_extra_primitive_overestimation_size = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkCmdSetExtraPrimitiveOverestimationSizeEXT".as_c_string_slice(),
+                "vkCmdSetExtraPrimitiveOverestimationSizeEXT".as_c_string_span(),
             )
         ).bitcast[
             type_of(self._cmd_set_extra_primitive_overestimation_size)
         ]()[]
         self._cmd_set_depth_clip_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetDepthClipEnableEXT".as_c_string_slice()
+                device, "vkCmdSetDepthClipEnableEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_depth_clip_enable)]()[]
         self._cmd_set_sample_locations_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetSampleLocationsEnableEXT".as_c_string_slice()
+                device, "vkCmdSetSampleLocationsEnableEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_sample_locations_enable)]()[]
         self._cmd_set_color_blend_advanced = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetColorBlendAdvancedEXT".as_c_string_slice()
+                device, "vkCmdSetColorBlendAdvancedEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_color_blend_advanced)]()[]
         self._cmd_set_provoking_vertex_mode = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetProvokingVertexModeEXT".as_c_string_slice()
+                device, "vkCmdSetProvokingVertexModeEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_provoking_vertex_mode)]()[]
         self._cmd_set_line_rasterization_mode = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetLineRasterizationModeEXT".as_c_string_slice()
+                device, "vkCmdSetLineRasterizationModeEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_line_rasterization_mode)]()[]
         self._cmd_set_line_stipple_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetLineStippleEnableEXT".as_c_string_slice()
+                device, "vkCmdSetLineStippleEnableEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_line_stipple_enable)]()[]
         self._cmd_set_depth_clip_negative_one_to_one = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkCmdSetDepthClipNegativeOneToOneEXT".as_c_string_slice(),
+                "vkCmdSetDepthClipNegativeOneToOneEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._cmd_set_depth_clip_negative_one_to_one)]()[]
         self._cmd_set_viewport_w_scaling_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetViewportWScalingEnableNV".as_c_string_slice()
+                device, "vkCmdSetViewportWScalingEnableNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_viewport_w_scaling_enable)]()[]
         self._cmd_set_viewport_swizzle = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetViewportSwizzleNV".as_c_string_slice()
+                device, "vkCmdSetViewportSwizzleNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_viewport_swizzle)]()[]
         self._cmd_set_coverage_to_color_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetCoverageToColorEnableNV".as_c_string_slice()
+                device, "vkCmdSetCoverageToColorEnableNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_coverage_to_color_enable)]()[]
         self._cmd_set_coverage_to_color_location = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetCoverageToColorLocationNV".as_c_string_slice()
+                device, "vkCmdSetCoverageToColorLocationNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_coverage_to_color_location)]()[]
         self._cmd_set_coverage_modulation_mode = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetCoverageModulationModeNV".as_c_string_slice()
+                device, "vkCmdSetCoverageModulationModeNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_coverage_modulation_mode)]()[]
         self._cmd_set_coverage_modulation_table_enable = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkCmdSetCoverageModulationTableEnableNV".as_c_string_slice(),
+                "vkCmdSetCoverageModulationTableEnableNV".as_c_string_span(),
             )
         ).bitcast[type_of(self._cmd_set_coverage_modulation_table_enable)]()[]
         self._cmd_set_coverage_modulation_table = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetCoverageModulationTableNV".as_c_string_slice()
+                device, "vkCmdSetCoverageModulationTableNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_coverage_modulation_table)]()[]
         self._cmd_set_shading_rate_image_enable = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetShadingRateImageEnableNV".as_c_string_slice()
+                device, "vkCmdSetShadingRateImageEnableNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_shading_rate_image_enable)]()[]
         self._cmd_set_representative_fragment_test_enable = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkCmdSetRepresentativeFragmentTestEnableNV".as_c_string_slice(),
+                "vkCmdSetRepresentativeFragmentTestEnableNV".as_c_string_span(),
             )
         ).bitcast[
             type_of(self._cmd_set_representative_fragment_test_enable)
         ]()[]
         self._cmd_set_coverage_reduction_mode = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetCoverageReductionModeNV".as_c_string_slice()
+                device, "vkCmdSetCoverageReductionModeNV".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_coverage_reduction_mode)]()[]
         self._cmd_set_depth_clamp_range = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetDepthClampRangeEXT".as_c_string_slice()
+                device, "vkCmdSetDepthClampRangeEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_depth_clamp_range)]()[]
 
@@ -7289,7 +7289,7 @@ struct AttachmentFeedbackLoopDynamicState(Copyable):
         self._cmd_set_attachment_feedback_loop_enable = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkCmdSetAttachmentFeedbackLoopEnableEXT".as_c_string_slice(),
+                "vkCmdSetAttachmentFeedbackLoopEnableEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._cmd_set_attachment_feedback_loop_enable)]()[]
 
@@ -7335,13 +7335,13 @@ struct MemoryDecompression(Copyable):
         )
         self._cmd_decompress_memory = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdDecompressMemoryEXT".as_c_string_slice()
+                device, "vkCmdDecompressMemoryEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_decompress_memory)]()[]
         self._cmd_decompress_memory_indirect_count = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkCmdDecompressMemoryIndirectCountEXT".as_c_string_slice(),
+                "vkCmdDecompressMemoryIndirectCountEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._cmd_decompress_memory_indirect_count)]()[]
 
@@ -7468,50 +7468,50 @@ struct DeviceGeneratedCommands(Copyable):
         self._get_generated_commands_memory_requirements = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetGeneratedCommandsMemoryRequirementsEXT".as_c_string_slice(),
+                "vkGetGeneratedCommandsMemoryRequirementsEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_generated_commands_memory_requirements)]()[]
         self._cmd_preprocess_generated_commands = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkCmdPreprocessGeneratedCommandsEXT".as_c_string_slice(),
+                "vkCmdPreprocessGeneratedCommandsEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._cmd_preprocess_generated_commands)]()[]
         self._cmd_execute_generated_commands = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdExecuteGeneratedCommandsEXT".as_c_string_slice()
+                device, "vkCmdExecuteGeneratedCommandsEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_execute_generated_commands)]()[]
         self._create_indirect_commands_layout = Ptr(
             to=get_device_proc_addr(
-                device, "vkCreateIndirectCommandsLayoutEXT".as_c_string_slice()
+                device, "vkCreateIndirectCommandsLayoutEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._create_indirect_commands_layout)]()[]
         self._destroy_indirect_commands_layout = Ptr(
             to=get_device_proc_addr(
-                device, "vkDestroyIndirectCommandsLayoutEXT".as_c_string_slice()
+                device, "vkDestroyIndirectCommandsLayoutEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._destroy_indirect_commands_layout)]()[]
         self._create_indirect_execution_set = Ptr(
             to=get_device_proc_addr(
-                device, "vkCreateIndirectExecutionSetEXT".as_c_string_slice()
+                device, "vkCreateIndirectExecutionSetEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._create_indirect_execution_set)]()[]
         self._destroy_indirect_execution_set = Ptr(
             to=get_device_proc_addr(
-                device, "vkDestroyIndirectExecutionSetEXT".as_c_string_slice()
+                device, "vkDestroyIndirectExecutionSetEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._destroy_indirect_execution_set)]()[]
         self._update_indirect_execution_set_pipeline = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkUpdateIndirectExecutionSetPipelineEXT".as_c_string_slice(),
+                "vkUpdateIndirectExecutionSetPipelineEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._update_indirect_execution_set_pipeline)]()[]
         self._update_indirect_execution_set_shader = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkUpdateIndirectExecutionSetShaderEXT".as_c_string_slice(),
+                "vkUpdateIndirectExecutionSetShaderEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._update_indirect_execution_set_shader)]()[]
 
@@ -7735,7 +7735,7 @@ struct DepthClampControl(Copyable):
         )
         self._cmd_set_depth_clamp_range = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdSetDepthClampRangeEXT".as_c_string_slice()
+                device, "vkCmdSetDepthClampRangeEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_set_depth_clamp_range)]()[]
 
@@ -7793,13 +7793,13 @@ struct ExternalMemoryMetal(Copyable):
         )
         self._get_memory_metal_handle = Ptr(
             to=get_device_proc_addr(
-                device, "vkGetMemoryMetalHandleEXT".as_c_string_slice()
+                device, "vkGetMemoryMetalHandleEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._get_memory_metal_handle)]()[]
         self._get_memory_metal_handle_properties = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetMemoryMetalHandlePropertiesEXT".as_c_string_slice(),
+                "vkGetMemoryMetalHandlePropertiesEXT".as_c_string_span(),
             )
         ).bitcast[type_of(self._get_memory_metal_handle_properties)]()[]
 
@@ -7870,7 +7870,7 @@ struct FragmentDensityMapOffset(Copyable):
         )
         self._cmd_end_rendering_2 = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdEndRendering2KHR".as_c_string_slice()
+                device, "vkCmdEndRendering2KHR".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_end_rendering_2)]()[]
 
@@ -7917,7 +7917,7 @@ struct CustomResolve(Copyable):
         )
         self._cmd_begin_custom_resolve = Ptr(
             to=get_device_proc_addr(
-                device, "vkCmdBeginCustomResolveEXT".as_c_string_slice()
+                device, "vkCmdBeginCustomResolveEXT".as_c_string_span()
             )
         ).bitcast[type_of(self._cmd_begin_custom_resolve)]()[]
 
