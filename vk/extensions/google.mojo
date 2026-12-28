@@ -37,12 +37,12 @@ struct DisplayTiming(Copyable):
             to=get_device_proc_addr(
                 device, "vkGetRefreshCycleDurationGOOGLE".as_c_string_span()
             )
-        ).bitcast[type_of(self._get_refresh_cycle_duration)]()[]
+        ).unsafe_bitcast[type_of(self._get_refresh_cycle_duration)]()[]
         self._get_past_presentation_timing = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetPastPresentationTimingGOOGLE".as_c_string_span()
             )
-        ).bitcast[type_of(self._get_past_presentation_timing)]()[]
+        ).unsafe_bitcast[type_of(self._get_past_presentation_timing)]()[]
 
     def get_refresh_cycle_duration(
         self,
@@ -58,7 +58,7 @@ struct DisplayTiming(Copyable):
             device,
             swapchain,
             Ptr(to=display_timing_properties)
-            .bitcast[RefreshCycleDurationGOOGLE]()
+            .unsafe_bitcast[RefreshCycleDurationGOOGLE]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -81,9 +81,9 @@ struct DisplayTiming(Copyable):
             device,
             swapchain,
             Ptr(to=presentation_timing_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_presentation_timings).bitcast[
+            Ptr(to=p_presentation_timings).unsafe_bitcast[
                 Optional[Ptr[PastPresentationTimingGOOGLE, MutUntrackedOrigin]]
             ]()[],
         )
@@ -105,7 +105,7 @@ struct DisplayTiming(Copyable):
                 device,
                 swapchain,
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[
                     Ptr[PastPresentationTimingGOOGLE, MutUntrackedOrigin]
@@ -117,7 +117,7 @@ struct DisplayTiming(Copyable):
                     device,
                     swapchain,
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )

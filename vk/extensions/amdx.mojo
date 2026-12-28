@@ -72,41 +72,41 @@ struct ShaderEnqueue(Copyable):
                 device,
                 "vkCreateExecutionGraphPipelinesAMDX".as_c_string_span(),
             )
-        ).bitcast[type_of(self._create_execution_graph_pipelines)]()[]
+        ).unsafe_bitcast[type_of(self._create_execution_graph_pipelines)]()[]
         self._get_execution_graph_pipeline_scratch_size = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkGetExecutionGraphPipelineScratchSizeAMDX".as_c_string_span(),
             )
-        ).bitcast[type_of(self._get_execution_graph_pipeline_scratch_size)]()[]
+        ).unsafe_bitcast[type_of(self._get_execution_graph_pipeline_scratch_size)]()[]
         self._get_execution_graph_pipeline_node_index = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkGetExecutionGraphPipelineNodeIndexAMDX".as_c_string_span(),
             )
-        ).bitcast[type_of(self._get_execution_graph_pipeline_node_index)]()[]
+        ).unsafe_bitcast[type_of(self._get_execution_graph_pipeline_node_index)]()[]
         self._cmd_initialize_graph_scratch_memory = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkCmdInitializeGraphScratchMemoryAMDX".as_c_string_span(),
             )
-        ).bitcast[type_of(self._cmd_initialize_graph_scratch_memory)]()[]
+        ).unsafe_bitcast[type_of(self._cmd_initialize_graph_scratch_memory)]()[]
         self._cmd_dispatch_graph = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdDispatchGraphAMDX".as_c_string_span()
             )
-        ).bitcast[type_of(self._cmd_dispatch_graph)]()[]
+        ).unsafe_bitcast[type_of(self._cmd_dispatch_graph)]()[]
         self._cmd_dispatch_graph_indirect = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdDispatchGraphIndirectAMDX".as_c_string_span()
             )
-        ).bitcast[type_of(self._cmd_dispatch_graph_indirect)]()[]
+        ).unsafe_bitcast[type_of(self._cmd_dispatch_graph_indirect)]()[]
         self._cmd_dispatch_graph_indirect_count = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkCmdDispatchGraphIndirectCountAMDX".as_c_string_span(),
             )
-        ).bitcast[type_of(self._cmd_dispatch_graph_indirect_count)]()[]
+        ).unsafe_bitcast[type_of(self._cmd_dispatch_graph_indirect_count)]()[]
 
     def create_execution_graph_pipelines[
         p_create_infos_origin: ImmOrigin = ImmUntrackedOrigin,
@@ -131,13 +131,13 @@ struct ShaderEnqueue(Copyable):
             device,
             pipeline_cache,
             create_info_count,
-            Ptr(to=p_create_infos).bitcast[
+            Ptr(to=p_create_infos).unsafe_bitcast[
                 Ptr[ExecutionGraphPipelineCreateInfoAMDX, ImmUntrackedOrigin]
             ]()[],
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
-            Ptr(to=p_pipelines).bitcast[Ptr[Pipeline, MutUntrackedOrigin]]()[],
+            Ptr(to=p_pipelines).unsafe_bitcast[Ptr[Pipeline, MutUntrackedOrigin]]()[],
         )
 
     def get_execution_graph_pipeline_scratch_size(
@@ -154,7 +154,7 @@ struct ShaderEnqueue(Copyable):
             device,
             execution_graph,
             Ptr(to=size_info)
-            .bitcast[ExecutionGraphPipelineScratchSizeAMDX]()
+            .unsafe_bitcast[ExecutionGraphPipelineScratchSizeAMDX]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -173,10 +173,10 @@ struct ShaderEnqueue(Copyable):
             device,
             execution_graph,
             Ptr(to=node_info)
-            .bitcast[PipelineShaderStageNodeCreateInfoAMDX]()
+            .unsafe_bitcast[PipelineShaderStageNodeCreateInfoAMDX]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=node_index)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -211,7 +211,7 @@ struct ShaderEnqueue(Copyable):
             scratch,
             scratch_size,
             Ptr(to=count_info)
-            .bitcast[DispatchGraphCountInfoAMDX]()
+            .unsafe_bitcast[DispatchGraphCountInfoAMDX]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -231,7 +231,7 @@ struct ShaderEnqueue(Copyable):
             scratch,
             scratch_size,
             Ptr(to=count_info)
-            .bitcast[DispatchGraphCountInfoAMDX]()
+            .unsafe_bitcast[DispatchGraphCountInfoAMDX]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 

@@ -29,7 +29,7 @@ struct ViSurface(Copyable):
             to=get_instance_proc_addr(
                 instance, "vkCreateViSurfaceNN".as_c_string_span()
             )
-        ).bitcast[type_of(self._create_vi_surface)]()[]
+        ).unsafe_bitcast[type_of(self._create_vi_surface)]()[]
 
     def create_vi_surface[
         p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
@@ -47,12 +47,12 @@ struct ViSurface(Copyable):
         return self._create_vi_surface(
             instance,
             Ptr(to=create_info)
-            .bitcast[ViSurfaceCreateInfoNN]()
+            .unsafe_bitcast[ViSurfaceCreateInfoNN]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=surface)
-            .bitcast[SurfaceKHR]()
+            .unsafe_bitcast[SurfaceKHR]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )

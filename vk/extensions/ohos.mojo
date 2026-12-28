@@ -34,12 +34,12 @@ struct ExternalMemory(Copyable):
             to=get_device_proc_addr(
                 device, "vkGetNativeBufferPropertiesOHOS".as_c_string_span()
             )
-        ).bitcast[type_of(self._get_native_buffer_properties)]()[]
+        ).unsafe_bitcast[type_of(self._get_native_buffer_properties)]()[]
         self._get_memory_native_buffer = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetMemoryNativeBufferOHOS".as_c_string_span()
             )
-        ).bitcast[type_of(self._get_memory_native_buffer)]()[]
+        ).unsafe_bitcast[type_of(self._get_memory_native_buffer)]()[]
 
     def get_native_buffer_properties(
         self,
@@ -54,10 +54,10 @@ struct ExternalMemory(Copyable):
         return self._get_native_buffer_properties(
             device,
             Ptr(to=buffer)
-            .bitcast[OH_NativeBuffer]()
+            .unsafe_bitcast[OH_NativeBuffer]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=properties)
-            .bitcast[NativeBufferPropertiesOHOS]()
+            .unsafe_bitcast[NativeBufferPropertiesOHOS]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -76,10 +76,10 @@ struct ExternalMemory(Copyable):
         return self._get_memory_native_buffer(
             device,
             Ptr(to=info)
-            .bitcast[MemoryGetNativeBufferInfoOHOS]()
+            .unsafe_bitcast[MemoryGetNativeBufferInfoOHOS]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=buffer)
-            .bitcast[Ptr[OH_NativeBuffer, MutUntrackedOrigin]]()
+            .unsafe_bitcast[Ptr[OH_NativeBuffer, MutUntrackedOrigin]]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -109,7 +109,7 @@ struct Surface(Copyable):
             to=get_instance_proc_addr(
                 instance, "vkCreateSurfaceOHOS".as_c_string_span()
             )
-        ).bitcast[type_of(self._create_surface)]()[]
+        ).unsafe_bitcast[type_of(self._create_surface)]()[]
 
     def create_surface[
         p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
@@ -127,12 +127,12 @@ struct Surface(Copyable):
         return self._create_surface(
             instance,
             Ptr(to=create_info)
-            .bitcast[SurfaceCreateInfoOHOS]()
+            .unsafe_bitcast[SurfaceCreateInfoOHOS]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=surface)
-            .bitcast[SurfaceKHR]()
+            .unsafe_bitcast[SurfaceKHR]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )

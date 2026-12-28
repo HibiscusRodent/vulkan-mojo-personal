@@ -48,27 +48,27 @@ struct BinaryImport(Copyable):
             to=get_device_proc_addr(
                 device, "vkCreateCuModuleNVX".as_c_string_span()
             )
-        ).bitcast[type_of(self._create_cu_module)]()[]
+        ).unsafe_bitcast[type_of(self._create_cu_module)]()[]
         self._create_cu_function = Ptr(
             to=get_device_proc_addr(
                 device, "vkCreateCuFunctionNVX".as_c_string_span()
             )
-        ).bitcast[type_of(self._create_cu_function)]()[]
+        ).unsafe_bitcast[type_of(self._create_cu_function)]()[]
         self._destroy_cu_module = Ptr(
             to=get_device_proc_addr(
                 device, "vkDestroyCuModuleNVX".as_c_string_span()
             )
-        ).bitcast[type_of(self._destroy_cu_module)]()[]
+        ).unsafe_bitcast[type_of(self._destroy_cu_module)]()[]
         self._destroy_cu_function = Ptr(
             to=get_device_proc_addr(
                 device, "vkDestroyCuFunctionNVX".as_c_string_span()
             )
-        ).bitcast[type_of(self._destroy_cu_function)]()[]
+        ).unsafe_bitcast[type_of(self._destroy_cu_function)]()[]
         self._cmd_cu_launch_kernel = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdCuLaunchKernelNVX".as_c_string_span()
             )
-        ).bitcast[type_of(self._cmd_cu_launch_kernel)]()[]
+        ).unsafe_bitcast[type_of(self._cmd_cu_launch_kernel)]()[]
 
     def create_cu_module[
         p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
@@ -86,13 +86,13 @@ struct BinaryImport(Copyable):
         return self._create_cu_module(
             device,
             Ptr(to=create_info)
-            .bitcast[CuModuleCreateInfoNVX]()
+            .unsafe_bitcast[CuModuleCreateInfoNVX]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=module)
-            .bitcast[CuModuleNVX]()
+            .unsafe_bitcast[CuModuleNVX]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -112,13 +112,13 @@ struct BinaryImport(Copyable):
         return self._create_cu_function(
             device,
             Ptr(to=create_info)
-            .bitcast[CuFunctionCreateInfoNVX]()
+            .unsafe_bitcast[CuFunctionCreateInfoNVX]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=function)
-            .bitcast[CuFunctionNVX]()
+            .unsafe_bitcast[CuFunctionNVX]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -137,7 +137,7 @@ struct BinaryImport(Copyable):
         return self._destroy_cu_module(
             device,
             module,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -157,7 +157,7 @@ struct BinaryImport(Copyable):
         return self._destroy_cu_function(
             device,
             function,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -172,7 +172,7 @@ struct BinaryImport(Copyable):
         return self._cmd_cu_launch_kernel(
             command_buffer,
             Ptr(to=launch_info)
-            .bitcast[CuLaunchInfoNVX]()
+            .unsafe_bitcast[CuLaunchInfoNVX]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -211,23 +211,23 @@ struct ImageViewHandle(Copyable):
             to=get_device_proc_addr(
                 device, "vkGetImageViewHandleNVX".as_c_string_span()
             )
-        ).bitcast[type_of(self._get_image_view_handle)]()[]
+        ).unsafe_bitcast[type_of(self._get_image_view_handle)]()[]
         self._get_image_view_handle_64 = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetImageViewHandle64NVX".as_c_string_span()
             )
-        ).bitcast[type_of(self._get_image_view_handle_64)]()[]
+        ).unsafe_bitcast[type_of(self._get_image_view_handle_64)]()[]
         self._get_image_view_address = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetImageViewAddressNVX".as_c_string_span()
             )
-        ).bitcast[type_of(self._get_image_view_address)]()[]
+        ).unsafe_bitcast[type_of(self._get_image_view_address)]()[]
         self._get_device_combined_image_sampler_index = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkGetDeviceCombinedImageSamplerIndexNVX".as_c_string_span(),
             )
-        ).bitcast[type_of(self._get_device_combined_image_sampler_index)]()[]
+        ).unsafe_bitcast[type_of(self._get_device_combined_image_sampler_index)]()[]
 
     def get_image_view_handle(
         self, device: Device, info: ImageViewHandleInfoNVX
@@ -239,7 +239,7 @@ struct ImageViewHandle(Copyable):
         return self._get_image_view_handle(
             device,
             Ptr(to=info)
-            .bitcast[ImageViewHandleInfoNVX]()
+            .unsafe_bitcast[ImageViewHandleInfoNVX]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -253,7 +253,7 @@ struct ImageViewHandle(Copyable):
         return self._get_image_view_handle_64(
             device,
             Ptr(to=info)
-            .bitcast[ImageViewHandleInfoNVX]()
+            .unsafe_bitcast[ImageViewHandleInfoNVX]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -271,7 +271,7 @@ struct ImageViewHandle(Copyable):
             device,
             image_view,
             Ptr(to=properties)
-            .bitcast[ImageViewAddressPropertiesNVX]()
+            .unsafe_bitcast[ImageViewAddressPropertiesNVX]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 

@@ -30,14 +30,14 @@ struct SubpassShading(Copyable):
                 "vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI"
                 .as_c_string_span(),
             )
-        ).bitcast[
+        ).unsafe_bitcast[
             type_of(self._get_device_subpass_shading_max_workgroup_size)
         ]()[]
         self._cmd_subpass_shading = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSubpassShadingHUAWEI".as_c_string_span()
             )
-        ).bitcast[type_of(self._cmd_subpass_shading)]()[]
+        ).unsafe_bitcast[type_of(self._cmd_subpass_shading)]()[]
 
     def get_device_subpass_shading_max_workgroup_size[
         p_max_workgroup_size_origin: MutOrigin = MutUntrackedOrigin
@@ -54,7 +54,7 @@ struct SubpassShading(Copyable):
         return self._get_device_subpass_shading_max_workgroup_size(
             device,
             renderpass,
-            Ptr(to=p_max_workgroup_size).bitcast[
+            Ptr(to=p_max_workgroup_size).unsafe_bitcast[
                 Ptr[Extent2D, MutUntrackedOrigin]
             ]()[],
         )
@@ -90,7 +90,7 @@ struct InvocationMask(Copyable):
             to=get_device_proc_addr(
                 device, "vkCmdBindInvocationMaskHUAWEI".as_c_string_span()
             )
-        ).bitcast[type_of(self._cmd_bind_invocation_mask)]()[]
+        ).unsafe_bitcast[type_of(self._cmd_bind_invocation_mask)]()[]
 
     def cmd_bind_invocation_mask(
         self,
@@ -134,12 +134,12 @@ struct ClusterCullingShader(Copyable):
             to=get_device_proc_addr(
                 device, "vkCmdDrawClusterHUAWEI".as_c_string_span()
             )
-        ).bitcast[type_of(self._cmd_draw_cluster)]()[]
+        ).unsafe_bitcast[type_of(self._cmd_draw_cluster)]()[]
         self._cmd_draw_cluster_indirect = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdDrawClusterIndirectHUAWEI".as_c_string_span()
             )
-        ).bitcast[type_of(self._cmd_draw_cluster_indirect)]()[]
+        ).unsafe_bitcast[type_of(self._cmd_draw_cluster_indirect)]()[]
 
     def cmd_draw_cluster(
         self,

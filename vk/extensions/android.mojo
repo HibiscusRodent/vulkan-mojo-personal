@@ -39,13 +39,13 @@ struct ExternalMemoryAndroidHardwareBuffer(Copyable):
                 device,
                 "vkGetAndroidHardwareBufferPropertiesANDROID".as_c_string_span(),
             )
-        ).bitcast[type_of(self._get_android_hardware_buffer_properties)]()[]
+        ).unsafe_bitcast[type_of(self._get_android_hardware_buffer_properties)]()[]
         self._get_memory_android_hardware_buffer = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkGetMemoryAndroidHardwareBufferANDROID".as_c_string_span(),
             )
-        ).bitcast[type_of(self._get_memory_android_hardware_buffer)]()[]
+        ).unsafe_bitcast[type_of(self._get_memory_android_hardware_buffer)]()[]
 
     def get_android_hardware_buffer_properties(
         self,
@@ -60,10 +60,10 @@ struct ExternalMemoryAndroidHardwareBuffer(Copyable):
         return self._get_android_hardware_buffer_properties(
             device,
             Ptr(to=buffer)
-            .bitcast[AHardwareBuffer]()
+            .unsafe_bitcast[AHardwareBuffer]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=properties)
-            .bitcast[AndroidHardwareBufferPropertiesANDROID]()
+            .unsafe_bitcast[AndroidHardwareBufferPropertiesANDROID]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -82,9 +82,9 @@ struct ExternalMemoryAndroidHardwareBuffer(Copyable):
         return self._get_memory_android_hardware_buffer(
             device,
             Ptr(to=info)
-            .bitcast[MemoryGetAndroidHardwareBufferInfoANDROID]()
+            .unsafe_bitcast[MemoryGetAndroidHardwareBufferInfoANDROID]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=buffer)
-            .bitcast[Ptr[AHardwareBuffer, MutUntrackedOrigin]]()
+            .unsafe_bitcast[Ptr[AHardwareBuffer, MutUntrackedOrigin]]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )

@@ -37,14 +37,14 @@ struct DescriptorSetHostMapping(Copyable):
                 device,
                 "vkGetDescriptorSetLayoutHostMappingInfoVALVE".as_c_string_span(),
             )
-        ).bitcast[
+        ).unsafe_bitcast[
             type_of(self._get_descriptor_set_layout_host_mapping_info)
         ]()[]
         self._get_descriptor_set_host_mapping = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetDescriptorSetHostMappingVALVE".as_c_string_span()
             )
-        ).bitcast[type_of(self._get_descriptor_set_host_mapping)]()[]
+        ).unsafe_bitcast[type_of(self._get_descriptor_set_host_mapping)]()[]
 
     def get_descriptor_set_layout_host_mapping_info(
         self,
@@ -59,10 +59,10 @@ struct DescriptorSetHostMapping(Copyable):
         return self._get_descriptor_set_layout_host_mapping_info(
             device,
             Ptr(to=binding_reference)
-            .bitcast[DescriptorSetBindingReferenceVALVE]()
+            .unsafe_bitcast[DescriptorSetBindingReferenceVALVE]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=host_mapping)
-            .bitcast[DescriptorSetLayoutHostMappingInfoVALVE]()
+            .unsafe_bitcast[DescriptorSetLayoutHostMappingInfoVALVE]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -82,6 +82,6 @@ struct DescriptorSetHostMapping(Copyable):
             device,
             descriptor_set,
             Ptr(to=p_data)
-            .bitcast[Ptr[NoneType, MutUntrackedOrigin]]()
+            .unsafe_bitcast[Ptr[NoneType, MutUntrackedOrigin]]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )

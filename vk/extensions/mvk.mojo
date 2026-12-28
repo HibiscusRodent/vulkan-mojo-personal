@@ -29,7 +29,7 @@ struct IosSurface(Copyable):
             to=get_instance_proc_addr(
                 instance, "vkCreateIOSSurfaceMVK".as_c_string_span()
             )
-        ).bitcast[type_of(self._create_ios_surface)]()[]
+        ).unsafe_bitcast[type_of(self._create_ios_surface)]()[]
 
     def create_ios_surface[
         p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
@@ -47,13 +47,13 @@ struct IosSurface(Copyable):
         return self._create_ios_surface(
             instance,
             Ptr(to=create_info)
-            .bitcast[IOSSurfaceCreateInfoMVK]()
+            .unsafe_bitcast[IOSSurfaceCreateInfoMVK]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=surface)
-            .bitcast[SurfaceKHR]()
+            .unsafe_bitcast[SurfaceKHR]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -83,7 +83,7 @@ struct MacosSurface(Copyable):
             to=get_instance_proc_addr(
                 instance, "vkCreateMacOSSurfaceMVK".as_c_string_span()
             )
-        ).bitcast[type_of(self._create_mac_os_surface)]()[]
+        ).unsafe_bitcast[type_of(self._create_mac_os_surface)]()[]
 
     def create_mac_os_surface[
         p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
@@ -101,12 +101,12 @@ struct MacosSurface(Copyable):
         return self._create_mac_os_surface(
             instance,
             Ptr(to=create_info)
-            .bitcast[MacOSSurfaceCreateInfoMVK]()
+            .unsafe_bitcast[MacOSSurfaceCreateInfoMVK]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=surface)
-            .bitcast[SurfaceKHR]()
+            .unsafe_bitcast[SurfaceKHR]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )

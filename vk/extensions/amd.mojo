@@ -40,12 +40,12 @@ struct DrawIndirectCount(Copyable):
             to=get_device_proc_addr(
                 device, "vkCmdDrawIndirectCount".as_c_string_span()
             )
-        ).bitcast[type_of(self._cmd_draw_indirect_count)]()[]
+        ).unsafe_bitcast[type_of(self._cmd_draw_indirect_count)]()[]
         self._cmd_draw_indexed_indirect_count = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdDrawIndexedIndirectCount".as_c_string_span()
             )
-        ).bitcast[type_of(self._cmd_draw_indexed_indirect_count)]()[]
+        ).unsafe_bitcast[type_of(self._cmd_draw_indexed_indirect_count)]()[]
 
     def cmd_draw_indirect_count(
         self,
@@ -122,7 +122,7 @@ struct ShaderInfo(Copyable):
             to=get_device_proc_addr(
                 device, "vkGetShaderInfoAMD".as_c_string_span()
             )
-        ).bitcast[type_of(self._get_shader_info)]()[]
+        ).unsafe_bitcast[type_of(self._get_shader_info)]()[]
 
     def get_shader_info[
         p_info_origin: MutOrigin = MutUntrackedOrigin
@@ -145,9 +145,9 @@ struct ShaderInfo(Copyable):
             shader_stage,
             info_type,
             Ptr(to=info_size)
-            .bitcast[UInt]()
+            .unsafe_bitcast[UInt]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_info).bitcast[
+            Ptr(to=p_info).unsafe_bitcast[
                 Optional[Ptr[NoneType, MutUntrackedOrigin]]
             ]()[],
         )
@@ -175,7 +175,7 @@ struct ShaderInfo(Copyable):
                 shader_stage,
                 info_type,
                 Ptr(to=count)
-                .bitcast[UInt]()
+                .unsafe_bitcast[UInt]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[NoneType, MutUntrackedOrigin]](),
             )
@@ -187,10 +187,10 @@ struct ShaderInfo(Copyable):
                     shader_stage,
                     info_type,
                     Ptr(to=count)
-                    .bitcast[UInt]()
+                    .unsafe_bitcast[UInt]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr()
-                    .bitcast[NoneType]()
+                    .unsafe_bitcast[NoneType]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                 )
                 list._len = Int(count)
@@ -229,12 +229,12 @@ struct BufferMarker(Copyable):
             to=get_device_proc_addr(
                 device, "vkCmdWriteBufferMarkerAMD".as_c_string_span()
             )
-        ).bitcast[type_of(self._cmd_write_buffer_marker)]()[]
+        ).unsafe_bitcast[type_of(self._cmd_write_buffer_marker)]()[]
         self._cmd_write_buffer_marker_2 = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdWriteBufferMarker2AMD".as_c_string_span()
             )
-        ).bitcast[type_of(self._cmd_write_buffer_marker_2)]()[]
+        ).unsafe_bitcast[type_of(self._cmd_write_buffer_marker_2)]()[]
 
     def cmd_write_buffer_marker(
         self,
@@ -290,7 +290,7 @@ struct DisplayNativeHdr(Copyable):
             to=get_device_proc_addr(
                 device, "vkSetLocalDimmingAMD".as_c_string_span()
             )
-        ).bitcast[type_of(self._set_local_dimming)]()[]
+        ).unsafe_bitcast[type_of(self._set_local_dimming)]()[]
 
     def set_local_dimming(
         self,
@@ -326,7 +326,7 @@ struct AntiLag(Copyable):
             to=get_device_proc_addr(
                 device, "vkAntiLagUpdateAMD".as_c_string_span()
             )
-        ).bitcast[type_of(self._anti_lag_update)]()[]
+        ).unsafe_bitcast[type_of(self._anti_lag_update)]()[]
 
     def anti_lag_update(self, device: Device, data: AntiLagDataAMD):
         """See official vulkan docs for details.
@@ -336,6 +336,6 @@ struct AntiLag(Copyable):
         return self._anti_lag_update(
             device,
             Ptr(to=data)
-            .bitcast[AntiLagDataAMD]()
+            .unsafe_bitcast[AntiLagDataAMD]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )

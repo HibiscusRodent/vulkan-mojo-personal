@@ -31,7 +31,7 @@ struct ImagepipeSurface(Copyable):
             to=get_instance_proc_addr(
                 instance, "vkCreateImagePipeSurfaceFUCHSIA".as_c_string_span()
             )
-        ).bitcast[type_of(self._create_image_pipe_surface)]()[]
+        ).unsafe_bitcast[type_of(self._create_image_pipe_surface)]()[]
 
     def create_image_pipe_surface[
         p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
@@ -49,13 +49,13 @@ struct ImagepipeSurface(Copyable):
         return self._create_image_pipe_surface(
             instance,
             Ptr(to=create_info)
-            .bitcast[ImagePipeSurfaceCreateInfoFUCHSIA]()
+            .unsafe_bitcast[ImagePipeSurfaceCreateInfoFUCHSIA]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=surface)
-            .bitcast[SurfaceKHR]()
+            .unsafe_bitcast[SurfaceKHR]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -93,13 +93,13 @@ struct ExternalMemory(Copyable):
             to=get_device_proc_addr(
                 device, "vkGetMemoryZirconHandleFUCHSIA".as_c_string_span()
             )
-        ).bitcast[type_of(self._get_memory_zircon_handle)]()[]
+        ).unsafe_bitcast[type_of(self._get_memory_zircon_handle)]()[]
         self._get_memory_zircon_handle_properties = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkGetMemoryZirconHandlePropertiesFUCHSIA".as_c_string_span(),
             )
-        ).bitcast[type_of(self._get_memory_zircon_handle_properties)]()[]
+        ).unsafe_bitcast[type_of(self._get_memory_zircon_handle_properties)]()[]
 
     def get_memory_zircon_handle(
         self,
@@ -114,10 +114,10 @@ struct ExternalMemory(Copyable):
         return self._get_memory_zircon_handle(
             device,
             Ptr(to=get_zircon_handle_info)
-            .bitcast[MemoryGetZirconHandleInfoFUCHSIA]()
+            .unsafe_bitcast[MemoryGetZirconHandleInfoFUCHSIA]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=zircon_handle)
-            .bitcast[zx_handle_t]()
+            .unsafe_bitcast[zx_handle_t]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -137,7 +137,7 @@ struct ExternalMemory(Copyable):
             handle_type,
             zircon_handle,
             Ptr(to=memory_zircon_handle_properties)
-            .bitcast[MemoryZirconHandlePropertiesFUCHSIA]()
+            .unsafe_bitcast[MemoryZirconHandlePropertiesFUCHSIA]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -174,12 +174,12 @@ struct ExternalSemaphore(Copyable):
                 device,
                 "vkImportSemaphoreZirconHandleFUCHSIA".as_c_string_span(),
             )
-        ).bitcast[type_of(self._import_semaphore_zircon_handle)]()[]
+        ).unsafe_bitcast[type_of(self._import_semaphore_zircon_handle)]()[]
         self._get_semaphore_zircon_handle = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetSemaphoreZirconHandleFUCHSIA".as_c_string_span()
             )
-        ).bitcast[type_of(self._get_semaphore_zircon_handle)]()[]
+        ).unsafe_bitcast[type_of(self._get_semaphore_zircon_handle)]()[]
 
     def import_semaphore_zircon_handle(
         self,
@@ -193,7 +193,7 @@ struct ExternalSemaphore(Copyable):
         return self._import_semaphore_zircon_handle(
             device,
             Ptr(to=import_semaphore_zircon_handle_info)
-            .bitcast[ImportSemaphoreZirconHandleInfoFUCHSIA]()
+            .unsafe_bitcast[ImportSemaphoreZirconHandleInfoFUCHSIA]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -210,10 +210,10 @@ struct ExternalSemaphore(Copyable):
         return self._get_semaphore_zircon_handle(
             device,
             Ptr(to=get_zircon_handle_info)
-            .bitcast[SemaphoreGetZirconHandleInfoFUCHSIA]()
+            .unsafe_bitcast[SemaphoreGetZirconHandleInfoFUCHSIA]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=zircon_handle)
-            .bitcast[zx_handle_t]()
+            .unsafe_bitcast[zx_handle_t]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -270,31 +270,31 @@ struct BufferCollection(Copyable):
             to=get_device_proc_addr(
                 device, "vkCreateBufferCollectionFUCHSIA".as_c_string_span()
             )
-        ).bitcast[type_of(self._create_buffer_collection)]()[]
+        ).unsafe_bitcast[type_of(self._create_buffer_collection)]()[]
         self._set_buffer_collection_image_constraints = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkSetBufferCollectionImageConstraintsFUCHSIA".as_c_string_span(),
             )
-        ).bitcast[type_of(self._set_buffer_collection_image_constraints)]()[]
+        ).unsafe_bitcast[type_of(self._set_buffer_collection_image_constraints)]()[]
         self._set_buffer_collection_buffer_constraints = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkSetBufferCollectionBufferConstraintsFUCHSIA"
                 .as_c_string_span(),
             )
-        ).bitcast[type_of(self._set_buffer_collection_buffer_constraints)]()[]
+        ).unsafe_bitcast[type_of(self._set_buffer_collection_buffer_constraints)]()[]
         self._destroy_buffer_collection = Ptr(
             to=get_device_proc_addr(
                 device, "vkDestroyBufferCollectionFUCHSIA".as_c_string_span()
             )
-        ).bitcast[type_of(self._destroy_buffer_collection)]()[]
+        ).unsafe_bitcast[type_of(self._destroy_buffer_collection)]()[]
         self._get_buffer_collection_properties = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkGetBufferCollectionPropertiesFUCHSIA".as_c_string_span(),
             )
-        ).bitcast[type_of(self._get_buffer_collection_properties)]()[]
+        ).unsafe_bitcast[type_of(self._get_buffer_collection_properties)]()[]
 
     def create_buffer_collection[
         p_allocator_origin: ImmOrigin = ImmUntrackedOrigin
@@ -312,13 +312,13 @@ struct BufferCollection(Copyable):
         return self._create_buffer_collection(
             device,
             Ptr(to=create_info)
-            .bitcast[BufferCollectionCreateInfoFUCHSIA]()
+            .unsafe_bitcast[BufferCollectionCreateInfoFUCHSIA]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=collection)
-            .bitcast[BufferCollectionFUCHSIA]()
+            .unsafe_bitcast[BufferCollectionFUCHSIA]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -336,7 +336,7 @@ struct BufferCollection(Copyable):
             device,
             collection,
             Ptr(to=image_constraints_info)
-            .bitcast[ImageConstraintsInfoFUCHSIA]()
+            .unsafe_bitcast[ImageConstraintsInfoFUCHSIA]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -354,7 +354,7 @@ struct BufferCollection(Copyable):
             device,
             collection,
             Ptr(to=buffer_constraints_info)
-            .bitcast[BufferConstraintsInfoFUCHSIA]()
+            .unsafe_bitcast[BufferConstraintsInfoFUCHSIA]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -373,7 +373,7 @@ struct BufferCollection(Copyable):
         return self._destroy_buffer_collection(
             device,
             collection,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -392,6 +392,6 @@ struct BufferCollection(Copyable):
             device,
             collection,
             Ptr(to=properties)
-            .bitcast[BufferCollectionPropertiesFUCHSIA]()
+            .unsafe_bitcast[BufferCollectionPropertiesFUCHSIA]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )

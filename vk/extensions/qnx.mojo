@@ -34,14 +34,14 @@ struct ScreenSurface(Copyable):
             to=get_instance_proc_addr(
                 instance, "vkCreateScreenSurfaceQNX".as_c_string_span()
             )
-        ).bitcast[type_of(self._create_screen_surface)]()[]
+        ).unsafe_bitcast[type_of(self._create_screen_surface)]()[]
         self._get_physical_device_screen_presentation_support = Ptr(
             to=get_instance_proc_addr(
                 instance,
                 "vkGetPhysicalDeviceScreenPresentationSupportQNX"
                 .as_c_string_span(),
             )
-        ).bitcast[
+        ).unsafe_bitcast[
             type_of(self._get_physical_device_screen_presentation_support)
         ]()[]
 
@@ -61,13 +61,13 @@ struct ScreenSurface(Copyable):
         return self._create_screen_surface(
             instance,
             Ptr(to=create_info)
-            .bitcast[ScreenSurfaceCreateInfoQNX]()
+            .unsafe_bitcast[ScreenSurfaceCreateInfoQNX]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=surface)
-            .bitcast[SurfaceKHR]()
+            .unsafe_bitcast[SurfaceKHR]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -109,7 +109,7 @@ struct ExternalMemoryScreenBuffer(Copyable):
             to=get_device_proc_addr(
                 device, "vkGetScreenBufferPropertiesQNX".as_c_string_span()
             )
-        ).bitcast[type_of(self._get_screen_buffer_properties)]()[]
+        ).unsafe_bitcast[type_of(self._get_screen_buffer_properties)]()[]
 
     def get_screen_buffer_properties(
         self,
@@ -125,6 +125,6 @@ struct ExternalMemoryScreenBuffer(Copyable):
             device,
             buffer,
             Ptr(to=properties)
-            .bitcast[ScreenBufferPropertiesQNX]()
+            .unsafe_bitcast[ScreenBufferPropertiesQNX]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )

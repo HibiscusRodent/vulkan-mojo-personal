@@ -61,51 +61,51 @@ struct PerformanceQuery(Copyable):
             to=get_device_proc_addr(
                 device, "vkInitializePerformanceApiINTEL".as_c_string_span()
             )
-        ).bitcast[type_of(self._initialize_performance_api)]()[]
+        ).unsafe_bitcast[type_of(self._initialize_performance_api)]()[]
         self._uninitialize_performance_api = Ptr(
             to=get_device_proc_addr(
                 device, "vkUninitializePerformanceApiINTEL".as_c_string_span()
             )
-        ).bitcast[type_of(self._uninitialize_performance_api)]()[]
+        ).unsafe_bitcast[type_of(self._uninitialize_performance_api)]()[]
         self._cmd_set_performance_marker = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetPerformanceMarkerINTEL".as_c_string_span()
             )
-        ).bitcast[type_of(self._cmd_set_performance_marker)]()[]
+        ).unsafe_bitcast[type_of(self._cmd_set_performance_marker)]()[]
         self._cmd_set_performance_stream_marker = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkCmdSetPerformanceStreamMarkerINTEL".as_c_string_span(),
             )
-        ).bitcast[type_of(self._cmd_set_performance_stream_marker)]()[]
+        ).unsafe_bitcast[type_of(self._cmd_set_performance_stream_marker)]()[]
         self._cmd_set_performance_override = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetPerformanceOverrideINTEL".as_c_string_span()
             )
-        ).bitcast[type_of(self._cmd_set_performance_override)]()[]
+        ).unsafe_bitcast[type_of(self._cmd_set_performance_override)]()[]
         self._acquire_performance_configuration = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkAcquirePerformanceConfigurationINTEL".as_c_string_span(),
             )
-        ).bitcast[type_of(self._acquire_performance_configuration)]()[]
+        ).unsafe_bitcast[type_of(self._acquire_performance_configuration)]()[]
         self._release_performance_configuration = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkReleasePerformanceConfigurationINTEL".as_c_string_span(),
             )
-        ).bitcast[type_of(self._release_performance_configuration)]()[]
+        ).unsafe_bitcast[type_of(self._release_performance_configuration)]()[]
         self._queue_set_performance_configuration = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkQueueSetPerformanceConfigurationINTEL".as_c_string_span(),
             )
-        ).bitcast[type_of(self._queue_set_performance_configuration)]()[]
+        ).unsafe_bitcast[type_of(self._queue_set_performance_configuration)]()[]
         self._get_performance_parameter = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetPerformanceParameterINTEL".as_c_string_span()
             )
-        ).bitcast[type_of(self._get_performance_parameter)]()[]
+        ).unsafe_bitcast[type_of(self._get_performance_parameter)]()[]
 
     def initialize_performance_api(
         self, device: Device, initialize_info: InitializePerformanceApiInfoINTEL
@@ -117,7 +117,7 @@ struct PerformanceQuery(Copyable):
         return self._initialize_performance_api(
             device,
             Ptr(to=initialize_info)
-            .bitcast[InitializePerformanceApiInfoINTEL]()
+            .unsafe_bitcast[InitializePerformanceApiInfoINTEL]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -140,7 +140,7 @@ struct PerformanceQuery(Copyable):
         return self._cmd_set_performance_marker(
             command_buffer,
             Ptr(to=marker_info)
-            .bitcast[PerformanceMarkerInfoINTEL]()
+            .unsafe_bitcast[PerformanceMarkerInfoINTEL]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -156,7 +156,7 @@ struct PerformanceQuery(Copyable):
         return self._cmd_set_performance_stream_marker(
             command_buffer,
             Ptr(to=marker_info)
-            .bitcast[PerformanceStreamMarkerInfoINTEL]()
+            .unsafe_bitcast[PerformanceStreamMarkerInfoINTEL]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -172,7 +172,7 @@ struct PerformanceQuery(Copyable):
         return self._cmd_set_performance_override(
             command_buffer,
             Ptr(to=override_info)
-            .bitcast[PerformanceOverrideInfoINTEL]()
+            .unsafe_bitcast[PerformanceOverrideInfoINTEL]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -189,10 +189,10 @@ struct PerformanceQuery(Copyable):
         return self._acquire_performance_configuration(
             device,
             Ptr(to=acquire_info)
-            .bitcast[PerformanceConfigurationAcquireInfoINTEL]()
+            .unsafe_bitcast[PerformanceConfigurationAcquireInfoINTEL]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=configuration)
-            .bitcast[PerformanceConfigurationINTEL]()
+            .unsafe_bitcast[PerformanceConfigurationINTEL]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -228,6 +228,6 @@ struct PerformanceQuery(Copyable):
             device,
             parameter,
             Ptr(to=value)
-            .bitcast[PerformanceValueINTEL]()
+            .unsafe_bitcast[PerformanceValueINTEL]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )

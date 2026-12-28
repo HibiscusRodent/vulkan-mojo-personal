@@ -41,13 +41,13 @@ struct GlobalFunctionsV1_0(GlobalFunctions, Movable):
         """
         return self._v1_0.create_instance(
             Ptr(to=create_info)
-            .bitcast[InstanceCreateInfo]()
+            .unsafe_bitcast[InstanceCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=instance)
-            .bitcast[Instance]()
+            .unsafe_bitcast[Instance]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -65,11 +65,11 @@ struct GlobalFunctionsV1_0(GlobalFunctions, Movable):
         https://registry.khronos.org/vulkan/specs/latest/man/html/vkEnumerateInstanceExtensionProperties.html
         """
         return self._v1_0.enumerate_instance_extension_properties(
-            Ptr(to=p_layer_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_layer_name).unsafe_bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[ExtensionProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -89,22 +89,22 @@ struct GlobalFunctionsV1_0(GlobalFunctions, Movable):
         var result = Result.INCOMPLETE
         while result == Result.INCOMPLETE:
             result = self._v1_0.enumerate_instance_extension_properties(
-                Ptr(to=p_layer_name).bitcast[
+                Ptr(to=p_layer_name).unsafe_bitcast[
                     CStringSpan[ImmUntrackedOrigin]
                 ]()[],
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[ExtensionProperties, MutUntrackedOrigin]](),
             )
             if result == Result.SUCCESS:
                 list.reserve(Int(count))
                 result = self._v1_0.enumerate_instance_extension_properties(
-                    Ptr(to=p_layer_name).bitcast[
+                    Ptr(to=p_layer_name).unsafe_bitcast[
                         CStringSpan[ImmUntrackedOrigin]
                     ]()[],
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -124,9 +124,9 @@ struct GlobalFunctionsV1_0(GlobalFunctions, Movable):
         """
         return self._v1_0.enumerate_instance_layer_properties(
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[LayerProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -144,7 +144,7 @@ struct GlobalFunctionsV1_0(GlobalFunctions, Movable):
         while result == Result.INCOMPLETE:
             result = self._v1_0.enumerate_instance_layer_properties(
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[LayerProperties, MutUntrackedOrigin]](),
             )
@@ -152,7 +152,7 @@ struct GlobalFunctionsV1_0(GlobalFunctions, Movable):
                 list.reserve(Int(count))
                 result = self._v1_0.enumerate_instance_layer_properties(
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -189,13 +189,13 @@ struct GlobalFunctionsV1_1(GlobalFunctions, Movable):
         """
         return self._v1_0.create_instance(
             Ptr(to=create_info)
-            .bitcast[InstanceCreateInfo]()
+            .unsafe_bitcast[InstanceCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=instance)
-            .bitcast[Instance]()
+            .unsafe_bitcast[Instance]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -213,11 +213,11 @@ struct GlobalFunctionsV1_1(GlobalFunctions, Movable):
         https://registry.khronos.org/vulkan/specs/latest/man/html/vkEnumerateInstanceExtensionProperties.html
         """
         return self._v1_0.enumerate_instance_extension_properties(
-            Ptr(to=p_layer_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_layer_name).unsafe_bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[ExtensionProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -237,22 +237,22 @@ struct GlobalFunctionsV1_1(GlobalFunctions, Movable):
         var result = Result.INCOMPLETE
         while result == Result.INCOMPLETE:
             result = self._v1_0.enumerate_instance_extension_properties(
-                Ptr(to=p_layer_name).bitcast[
+                Ptr(to=p_layer_name).unsafe_bitcast[
                     CStringSpan[ImmUntrackedOrigin]
                 ]()[],
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[ExtensionProperties, MutUntrackedOrigin]](),
             )
             if result == Result.SUCCESS:
                 list.reserve(Int(count))
                 result = self._v1_0.enumerate_instance_extension_properties(
-                    Ptr(to=p_layer_name).bitcast[
+                    Ptr(to=p_layer_name).unsafe_bitcast[
                         CStringSpan[ImmUntrackedOrigin]
                     ]()[],
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -272,9 +272,9 @@ struct GlobalFunctionsV1_1(GlobalFunctions, Movable):
         """
         return self._v1_0.enumerate_instance_layer_properties(
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[LayerProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -292,7 +292,7 @@ struct GlobalFunctionsV1_1(GlobalFunctions, Movable):
         while result == Result.INCOMPLETE:
             result = self._v1_0.enumerate_instance_layer_properties(
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[LayerProperties, MutUntrackedOrigin]](),
             )
@@ -300,7 +300,7 @@ struct GlobalFunctionsV1_1(GlobalFunctions, Movable):
                 list.reserve(Int(count))
                 result = self._v1_0.enumerate_instance_layer_properties(
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -314,7 +314,7 @@ struct GlobalFunctionsV1_1(GlobalFunctions, Movable):
         """
         return self._v1_1.enumerate_instance_version(
             Ptr(to=api_version)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin]()
         )
 
@@ -348,13 +348,13 @@ struct GlobalFunctionsV1_2(GlobalFunctions, Movable):
         """
         return self._v1_0.create_instance(
             Ptr(to=create_info)
-            .bitcast[InstanceCreateInfo]()
+            .unsafe_bitcast[InstanceCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=instance)
-            .bitcast[Instance]()
+            .unsafe_bitcast[Instance]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -372,11 +372,11 @@ struct GlobalFunctionsV1_2(GlobalFunctions, Movable):
         https://registry.khronos.org/vulkan/specs/latest/man/html/vkEnumerateInstanceExtensionProperties.html
         """
         return self._v1_0.enumerate_instance_extension_properties(
-            Ptr(to=p_layer_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_layer_name).unsafe_bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[ExtensionProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -396,22 +396,22 @@ struct GlobalFunctionsV1_2(GlobalFunctions, Movable):
         var result = Result.INCOMPLETE
         while result == Result.INCOMPLETE:
             result = self._v1_0.enumerate_instance_extension_properties(
-                Ptr(to=p_layer_name).bitcast[
+                Ptr(to=p_layer_name).unsafe_bitcast[
                     CStringSpan[ImmUntrackedOrigin]
                 ]()[],
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[ExtensionProperties, MutUntrackedOrigin]](),
             )
             if result == Result.SUCCESS:
                 list.reserve(Int(count))
                 result = self._v1_0.enumerate_instance_extension_properties(
-                    Ptr(to=p_layer_name).bitcast[
+                    Ptr(to=p_layer_name).unsafe_bitcast[
                         CStringSpan[ImmUntrackedOrigin]
                     ]()[],
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -431,9 +431,9 @@ struct GlobalFunctionsV1_2(GlobalFunctions, Movable):
         """
         return self._v1_0.enumerate_instance_layer_properties(
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[LayerProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -451,7 +451,7 @@ struct GlobalFunctionsV1_2(GlobalFunctions, Movable):
         while result == Result.INCOMPLETE:
             result = self._v1_0.enumerate_instance_layer_properties(
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[LayerProperties, MutUntrackedOrigin]](),
             )
@@ -459,7 +459,7 @@ struct GlobalFunctionsV1_2(GlobalFunctions, Movable):
                 list.reserve(Int(count))
                 result = self._v1_0.enumerate_instance_layer_properties(
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -473,7 +473,7 @@ struct GlobalFunctionsV1_2(GlobalFunctions, Movable):
         """
         return self._v1_1.enumerate_instance_version(
             Ptr(to=api_version)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin]()
         )
 
@@ -507,13 +507,13 @@ struct GlobalFunctionsV1_3(GlobalFunctions, Movable):
         """
         return self._v1_0.create_instance(
             Ptr(to=create_info)
-            .bitcast[InstanceCreateInfo]()
+            .unsafe_bitcast[InstanceCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=instance)
-            .bitcast[Instance]()
+            .unsafe_bitcast[Instance]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -531,11 +531,11 @@ struct GlobalFunctionsV1_3(GlobalFunctions, Movable):
         https://registry.khronos.org/vulkan/specs/latest/man/html/vkEnumerateInstanceExtensionProperties.html
         """
         return self._v1_0.enumerate_instance_extension_properties(
-            Ptr(to=p_layer_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_layer_name).unsafe_bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[ExtensionProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -555,22 +555,22 @@ struct GlobalFunctionsV1_3(GlobalFunctions, Movable):
         var result = Result.INCOMPLETE
         while result == Result.INCOMPLETE:
             result = self._v1_0.enumerate_instance_extension_properties(
-                Ptr(to=p_layer_name).bitcast[
+                Ptr(to=p_layer_name).unsafe_bitcast[
                     CStringSpan[ImmUntrackedOrigin]
                 ]()[],
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[ExtensionProperties, MutUntrackedOrigin]](),
             )
             if result == Result.SUCCESS:
                 list.reserve(Int(count))
                 result = self._v1_0.enumerate_instance_extension_properties(
-                    Ptr(to=p_layer_name).bitcast[
+                    Ptr(to=p_layer_name).unsafe_bitcast[
                         CStringSpan[ImmUntrackedOrigin]
                     ]()[],
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -590,9 +590,9 @@ struct GlobalFunctionsV1_3(GlobalFunctions, Movable):
         """
         return self._v1_0.enumerate_instance_layer_properties(
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[LayerProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -610,7 +610,7 @@ struct GlobalFunctionsV1_3(GlobalFunctions, Movable):
         while result == Result.INCOMPLETE:
             result = self._v1_0.enumerate_instance_layer_properties(
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[LayerProperties, MutUntrackedOrigin]](),
             )
@@ -618,7 +618,7 @@ struct GlobalFunctionsV1_3(GlobalFunctions, Movable):
                 list.reserve(Int(count))
                 result = self._v1_0.enumerate_instance_layer_properties(
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -632,7 +632,7 @@ struct GlobalFunctionsV1_3(GlobalFunctions, Movable):
         """
         return self._v1_1.enumerate_instance_version(
             Ptr(to=api_version)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin]()
         )
 
@@ -666,13 +666,13 @@ struct GlobalFunctionsV1_4(GlobalFunctions, Movable):
         """
         return self._v1_0.create_instance(
             Ptr(to=create_info)
-            .bitcast[InstanceCreateInfo]()
+            .unsafe_bitcast[InstanceCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=instance)
-            .bitcast[Instance]()
+            .unsafe_bitcast[Instance]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -690,11 +690,11 @@ struct GlobalFunctionsV1_4(GlobalFunctions, Movable):
         https://registry.khronos.org/vulkan/specs/latest/man/html/vkEnumerateInstanceExtensionProperties.html
         """
         return self._v1_0.enumerate_instance_extension_properties(
-            Ptr(to=p_layer_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_layer_name).unsafe_bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[ExtensionProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -714,22 +714,22 @@ struct GlobalFunctionsV1_4(GlobalFunctions, Movable):
         var result = Result.INCOMPLETE
         while result == Result.INCOMPLETE:
             result = self._v1_0.enumerate_instance_extension_properties(
-                Ptr(to=p_layer_name).bitcast[
+                Ptr(to=p_layer_name).unsafe_bitcast[
                     CStringSpan[ImmUntrackedOrigin]
                 ]()[],
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[ExtensionProperties, MutUntrackedOrigin]](),
             )
             if result == Result.SUCCESS:
                 list.reserve(Int(count))
                 result = self._v1_0.enumerate_instance_extension_properties(
-                    Ptr(to=p_layer_name).bitcast[
+                    Ptr(to=p_layer_name).unsafe_bitcast[
                         CStringSpan[ImmUntrackedOrigin]
                     ]()[],
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -749,9 +749,9 @@ struct GlobalFunctionsV1_4(GlobalFunctions, Movable):
         """
         return self._v1_0.enumerate_instance_layer_properties(
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[LayerProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -769,7 +769,7 @@ struct GlobalFunctionsV1_4(GlobalFunctions, Movable):
         while result == Result.INCOMPLETE:
             result = self._v1_0.enumerate_instance_layer_properties(
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[LayerProperties, MutUntrackedOrigin]](),
             )
@@ -777,7 +777,7 @@ struct GlobalFunctionsV1_4(GlobalFunctions, Movable):
                 list.reserve(Int(count))
                 result = self._v1_0.enumerate_instance_layer_properties(
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -791,7 +791,7 @@ struct GlobalFunctionsV1_4(GlobalFunctions, Movable):
         """
         return self._v1_1.enumerate_instance_version(
             Ptr(to=api_version)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin]()
         )
 
@@ -819,7 +819,7 @@ struct InstanceFunctionsV1_0(Copyable):
         """
         return self._v1_0.destroy_instance(
             instance,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -841,9 +841,9 @@ struct InstanceFunctionsV1_0(Copyable):
         return self._v1_0.enumerate_physical_devices(
             instance,
             Ptr(to=physical_device_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_physical_devices).bitcast[
+            Ptr(to=p_physical_devices).unsafe_bitcast[
                 Optional[Ptr[PhysicalDevice, MutUntrackedOrigin]]
             ]()[],
         )
@@ -862,7 +862,7 @@ struct InstanceFunctionsV1_0(Copyable):
             result = self._v1_0.enumerate_physical_devices(
                 instance,
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[PhysicalDevice, MutUntrackedOrigin]](),
             )
@@ -871,7 +871,7 @@ struct InstanceFunctionsV1_0(Copyable):
                 result = self._v1_0.enumerate_physical_devices(
                     instance,
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -890,7 +890,7 @@ struct InstanceFunctionsV1_0(Copyable):
         return self._v1_0.get_physical_device_features(
             physical_device,
             Ptr(to=features)
-            .bitcast[PhysicalDeviceFeatures]()
+            .unsafe_bitcast[PhysicalDeviceFeatures]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -908,7 +908,7 @@ struct InstanceFunctionsV1_0(Copyable):
             physical_device,
             format,
             Ptr(to=format_properties)
-            .bitcast[FormatProperties]()
+            .unsafe_bitcast[FormatProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -934,7 +934,7 @@ struct InstanceFunctionsV1_0(Copyable):
             usage,
             flags,
             Ptr(to=image_format_properties)
-            .bitcast[ImageFormatProperties]()
+            .unsafe_bitcast[ImageFormatProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -950,7 +950,7 @@ struct InstanceFunctionsV1_0(Copyable):
         return self._v1_0.get_physical_device_properties(
             physical_device,
             Ptr(to=properties)
-            .bitcast[PhysicalDeviceProperties]()
+            .unsafe_bitcast[PhysicalDeviceProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -971,9 +971,9 @@ struct InstanceFunctionsV1_0(Copyable):
         return self._v1_0.get_physical_device_queue_family_properties(
             physical_device,
             Ptr(to=queue_family_property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_queue_family_properties).bitcast[
+            Ptr(to=p_queue_family_properties).unsafe_bitcast[
                 Optional[Ptr[QueueFamilyProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -990,7 +990,7 @@ struct InstanceFunctionsV1_0(Copyable):
         self._v1_0.get_physical_device_queue_family_properties(
             physical_device,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[QueueFamilyProperties, MutUntrackedOrigin]](),
         )
@@ -998,7 +998,7 @@ struct InstanceFunctionsV1_0(Copyable):
         self._v1_0.get_physical_device_queue_family_properties(
             physical_device,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -1017,7 +1017,7 @@ struct InstanceFunctionsV1_0(Copyable):
         return self._v1_0.get_physical_device_memory_properties(
             physical_device,
             Ptr(to=memory_properties)
-            .bitcast[PhysicalDeviceMemoryProperties]()
+            .unsafe_bitcast[PhysicalDeviceMemoryProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -1032,7 +1032,7 @@ struct InstanceFunctionsV1_0(Copyable):
         """
         return self._v1_0.get_instance_proc_addr(
             instance,
-            Ptr(to=p_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_name).unsafe_bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
         )
 
     def create_device[
@@ -1051,13 +1051,13 @@ struct InstanceFunctionsV1_0(Copyable):
         return self._v1_0.create_device(
             physical_device,
             Ptr(to=create_info)
-            .bitcast[DeviceCreateInfo]()
+            .unsafe_bitcast[DeviceCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=device)
-            .bitcast[Device]()
+            .unsafe_bitcast[Device]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -1077,11 +1077,11 @@ struct InstanceFunctionsV1_0(Copyable):
         """
         return self._v1_0.enumerate_device_extension_properties(
             physical_device,
-            Ptr(to=p_layer_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_layer_name).unsafe_bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[ExtensionProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -1104,11 +1104,11 @@ struct InstanceFunctionsV1_0(Copyable):
         while result == Result.INCOMPLETE:
             result = self._v1_0.enumerate_device_extension_properties(
                 physical_device,
-                Ptr(to=p_layer_name).bitcast[
+                Ptr(to=p_layer_name).unsafe_bitcast[
                     CStringSpan[ImmUntrackedOrigin]
                 ]()[],
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[ExtensionProperties, MutUntrackedOrigin]](),
             )
@@ -1116,11 +1116,11 @@ struct InstanceFunctionsV1_0(Copyable):
                 list.reserve(Int(count))
                 result = self._v1_0.enumerate_device_extension_properties(
                     physical_device,
-                    Ptr(to=p_layer_name).bitcast[
+                    Ptr(to=p_layer_name).unsafe_bitcast[
                         CStringSpan[ImmUntrackedOrigin]
                     ]()[],
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -1142,9 +1142,9 @@ struct InstanceFunctionsV1_0(Copyable):
         return self._v1_0.enumerate_device_layer_properties(
             physical_device,
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[LayerProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -1163,7 +1163,7 @@ struct InstanceFunctionsV1_0(Copyable):
             result = self._v1_0.enumerate_device_layer_properties(
                 physical_device,
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[LayerProperties, MutUntrackedOrigin]](),
             )
@@ -1172,7 +1172,7 @@ struct InstanceFunctionsV1_0(Copyable):
                 result = self._v1_0.enumerate_device_layer_properties(
                     physical_device,
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -1206,9 +1206,9 @@ struct InstanceFunctionsV1_0(Copyable):
             usage,
             tiling,
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[SparseImageFormatProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -1238,7 +1238,7 @@ struct InstanceFunctionsV1_0(Copyable):
             usage,
             tiling,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[SparseImageFormatProperties, MutUntrackedOrigin]](),
         )
@@ -1251,7 +1251,7 @@ struct InstanceFunctionsV1_0(Copyable):
             usage,
             tiling,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -1284,7 +1284,7 @@ struct InstanceFunctionsV1_1(Copyable):
         """
         return self._v1_0.destroy_instance(
             instance,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -1306,9 +1306,9 @@ struct InstanceFunctionsV1_1(Copyable):
         return self._v1_0.enumerate_physical_devices(
             instance,
             Ptr(to=physical_device_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_physical_devices).bitcast[
+            Ptr(to=p_physical_devices).unsafe_bitcast[
                 Optional[Ptr[PhysicalDevice, MutUntrackedOrigin]]
             ]()[],
         )
@@ -1327,7 +1327,7 @@ struct InstanceFunctionsV1_1(Copyable):
             result = self._v1_0.enumerate_physical_devices(
                 instance,
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[PhysicalDevice, MutUntrackedOrigin]](),
             )
@@ -1336,7 +1336,7 @@ struct InstanceFunctionsV1_1(Copyable):
                 result = self._v1_0.enumerate_physical_devices(
                     instance,
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -1355,7 +1355,7 @@ struct InstanceFunctionsV1_1(Copyable):
         return self._v1_0.get_physical_device_features(
             physical_device,
             Ptr(to=features)
-            .bitcast[PhysicalDeviceFeatures]()
+            .unsafe_bitcast[PhysicalDeviceFeatures]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -1373,7 +1373,7 @@ struct InstanceFunctionsV1_1(Copyable):
             physical_device,
             format,
             Ptr(to=format_properties)
-            .bitcast[FormatProperties]()
+            .unsafe_bitcast[FormatProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -1399,7 +1399,7 @@ struct InstanceFunctionsV1_1(Copyable):
             usage,
             flags,
             Ptr(to=image_format_properties)
-            .bitcast[ImageFormatProperties]()
+            .unsafe_bitcast[ImageFormatProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -1415,7 +1415,7 @@ struct InstanceFunctionsV1_1(Copyable):
         return self._v1_0.get_physical_device_properties(
             physical_device,
             Ptr(to=properties)
-            .bitcast[PhysicalDeviceProperties]()
+            .unsafe_bitcast[PhysicalDeviceProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -1436,9 +1436,9 @@ struct InstanceFunctionsV1_1(Copyable):
         return self._v1_0.get_physical_device_queue_family_properties(
             physical_device,
             Ptr(to=queue_family_property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_queue_family_properties).bitcast[
+            Ptr(to=p_queue_family_properties).unsafe_bitcast[
                 Optional[Ptr[QueueFamilyProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -1455,7 +1455,7 @@ struct InstanceFunctionsV1_1(Copyable):
         self._v1_0.get_physical_device_queue_family_properties(
             physical_device,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[QueueFamilyProperties, MutUntrackedOrigin]](),
         )
@@ -1463,7 +1463,7 @@ struct InstanceFunctionsV1_1(Copyable):
         self._v1_0.get_physical_device_queue_family_properties(
             physical_device,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -1482,7 +1482,7 @@ struct InstanceFunctionsV1_1(Copyable):
         return self._v1_0.get_physical_device_memory_properties(
             physical_device,
             Ptr(to=memory_properties)
-            .bitcast[PhysicalDeviceMemoryProperties]()
+            .unsafe_bitcast[PhysicalDeviceMemoryProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -1497,7 +1497,7 @@ struct InstanceFunctionsV1_1(Copyable):
         """
         return self._v1_0.get_instance_proc_addr(
             instance,
-            Ptr(to=p_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_name).unsafe_bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
         )
 
     def create_device[
@@ -1516,13 +1516,13 @@ struct InstanceFunctionsV1_1(Copyable):
         return self._v1_0.create_device(
             physical_device,
             Ptr(to=create_info)
-            .bitcast[DeviceCreateInfo]()
+            .unsafe_bitcast[DeviceCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=device)
-            .bitcast[Device]()
+            .unsafe_bitcast[Device]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -1542,11 +1542,11 @@ struct InstanceFunctionsV1_1(Copyable):
         """
         return self._v1_0.enumerate_device_extension_properties(
             physical_device,
-            Ptr(to=p_layer_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_layer_name).unsafe_bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[ExtensionProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -1569,11 +1569,11 @@ struct InstanceFunctionsV1_1(Copyable):
         while result == Result.INCOMPLETE:
             result = self._v1_0.enumerate_device_extension_properties(
                 physical_device,
-                Ptr(to=p_layer_name).bitcast[
+                Ptr(to=p_layer_name).unsafe_bitcast[
                     CStringSpan[ImmUntrackedOrigin]
                 ]()[],
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[ExtensionProperties, MutUntrackedOrigin]](),
             )
@@ -1581,11 +1581,11 @@ struct InstanceFunctionsV1_1(Copyable):
                 list.reserve(Int(count))
                 result = self._v1_0.enumerate_device_extension_properties(
                     physical_device,
-                    Ptr(to=p_layer_name).bitcast[
+                    Ptr(to=p_layer_name).unsafe_bitcast[
                         CStringSpan[ImmUntrackedOrigin]
                     ]()[],
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -1607,9 +1607,9 @@ struct InstanceFunctionsV1_1(Copyable):
         return self._v1_0.enumerate_device_layer_properties(
             physical_device,
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[LayerProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -1628,7 +1628,7 @@ struct InstanceFunctionsV1_1(Copyable):
             result = self._v1_0.enumerate_device_layer_properties(
                 physical_device,
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[LayerProperties, MutUntrackedOrigin]](),
             )
@@ -1637,7 +1637,7 @@ struct InstanceFunctionsV1_1(Copyable):
                 result = self._v1_0.enumerate_device_layer_properties(
                     physical_device,
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -1671,9 +1671,9 @@ struct InstanceFunctionsV1_1(Copyable):
             usage,
             tiling,
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[SparseImageFormatProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -1703,7 +1703,7 @@ struct InstanceFunctionsV1_1(Copyable):
             usage,
             tiling,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[SparseImageFormatProperties, MutUntrackedOrigin]](),
         )
@@ -1716,7 +1716,7 @@ struct InstanceFunctionsV1_1(Copyable):
             usage,
             tiling,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -1743,9 +1743,9 @@ struct InstanceFunctionsV1_1(Copyable):
         return self._v1_1.enumerate_physical_device_groups(
             instance,
             Ptr(to=physical_device_group_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_physical_device_group_properties).bitcast[
+            Ptr(to=p_physical_device_group_properties).unsafe_bitcast[
                 Optional[Ptr[PhysicalDeviceGroupProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -1764,7 +1764,7 @@ struct InstanceFunctionsV1_1(Copyable):
             result = self._v1_1.enumerate_physical_device_groups(
                 instance,
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[
                     Ptr[PhysicalDeviceGroupProperties, MutUntrackedOrigin]
@@ -1775,7 +1775,7 @@ struct InstanceFunctionsV1_1(Copyable):
                 result = self._v1_1.enumerate_physical_device_groups(
                     instance,
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -1794,7 +1794,7 @@ struct InstanceFunctionsV1_1(Copyable):
         return self._v1_1.get_physical_device_features_2(
             physical_device,
             Ptr(to=features)
-            .bitcast[PhysicalDeviceFeatures2]()
+            .unsafe_bitcast[PhysicalDeviceFeatures2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -1810,7 +1810,7 @@ struct InstanceFunctionsV1_1(Copyable):
         return self._v1_1.get_physical_device_properties_2(
             physical_device,
             Ptr(to=properties)
-            .bitcast[PhysicalDeviceProperties2]()
+            .unsafe_bitcast[PhysicalDeviceProperties2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -1828,7 +1828,7 @@ struct InstanceFunctionsV1_1(Copyable):
             physical_device,
             format,
             Ptr(to=format_properties)
-            .bitcast[FormatProperties2]()
+            .unsafe_bitcast[FormatProperties2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -1845,10 +1845,10 @@ struct InstanceFunctionsV1_1(Copyable):
         return self._v1_1.get_physical_device_image_format_properties_2(
             physical_device,
             Ptr(to=image_format_info)
-            .bitcast[PhysicalDeviceImageFormatInfo2]()
+            .unsafe_bitcast[PhysicalDeviceImageFormatInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=image_format_properties)
-            .bitcast[ImageFormatProperties2]()
+            .unsafe_bitcast[ImageFormatProperties2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -1869,9 +1869,9 @@ struct InstanceFunctionsV1_1(Copyable):
         return self._v1_1.get_physical_device_queue_family_properties_2(
             physical_device,
             Ptr(to=queue_family_property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_queue_family_properties).bitcast[
+            Ptr(to=p_queue_family_properties).unsafe_bitcast[
                 Optional[Ptr[QueueFamilyProperties2, MutUntrackedOrigin]]
             ]()[],
         )
@@ -1888,7 +1888,7 @@ struct InstanceFunctionsV1_1(Copyable):
         self._v1_1.get_physical_device_queue_family_properties_2(
             physical_device,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[QueueFamilyProperties2, MutUntrackedOrigin]](),
         )
@@ -1896,7 +1896,7 @@ struct InstanceFunctionsV1_1(Copyable):
         self._v1_1.get_physical_device_queue_family_properties_2(
             physical_device,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -1915,7 +1915,7 @@ struct InstanceFunctionsV1_1(Copyable):
         return self._v1_1.get_physical_device_memory_properties_2(
             physical_device,
             Ptr(to=memory_properties)
-            .bitcast[PhysicalDeviceMemoryProperties2]()
+            .unsafe_bitcast[PhysicalDeviceMemoryProperties2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -1937,12 +1937,12 @@ struct InstanceFunctionsV1_1(Copyable):
         return self._v1_1.get_physical_device_sparse_image_format_properties_2(
             physical_device,
             Ptr(to=format_info)
-            .bitcast[PhysicalDeviceSparseImageFormatInfo2]()
+            .unsafe_bitcast[PhysicalDeviceSparseImageFormatInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[SparseImageFormatProperties2, MutUntrackedOrigin]]
             ]()[],
         )
@@ -1963,10 +1963,10 @@ struct InstanceFunctionsV1_1(Copyable):
         self._v1_1.get_physical_device_sparse_image_format_properties_2(
             physical_device,
             Ptr(to=format_info)
-            .bitcast[PhysicalDeviceSparseImageFormatInfo2]()
+            .unsafe_bitcast[PhysicalDeviceSparseImageFormatInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[SparseImageFormatProperties2, MutUntrackedOrigin]](),
         )
@@ -1974,10 +1974,10 @@ struct InstanceFunctionsV1_1(Copyable):
         self._v1_1.get_physical_device_sparse_image_format_properties_2(
             physical_device,
             Ptr(to=format_info)
-            .bitcast[PhysicalDeviceSparseImageFormatInfo2]()
+            .unsafe_bitcast[PhysicalDeviceSparseImageFormatInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -1997,10 +1997,10 @@ struct InstanceFunctionsV1_1(Copyable):
         return self._v1_1.get_physical_device_external_buffer_properties(
             physical_device,
             Ptr(to=external_buffer_info)
-            .bitcast[PhysicalDeviceExternalBufferInfo]()
+            .unsafe_bitcast[PhysicalDeviceExternalBufferInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=external_buffer_properties)
-            .bitcast[ExternalBufferProperties]()
+            .unsafe_bitcast[ExternalBufferProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -2017,10 +2017,10 @@ struct InstanceFunctionsV1_1(Copyable):
         return self._v1_1.get_physical_device_external_fence_properties(
             physical_device,
             Ptr(to=external_fence_info)
-            .bitcast[PhysicalDeviceExternalFenceInfo]()
+            .unsafe_bitcast[PhysicalDeviceExternalFenceInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=external_fence_properties)
-            .bitcast[ExternalFenceProperties]()
+            .unsafe_bitcast[ExternalFenceProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -2037,10 +2037,10 @@ struct InstanceFunctionsV1_1(Copyable):
         return self._v1_1.get_physical_device_external_semaphore_properties(
             physical_device,
             Ptr(to=external_semaphore_info)
-            .bitcast[PhysicalDeviceExternalSemaphoreInfo]()
+            .unsafe_bitcast[PhysicalDeviceExternalSemaphoreInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=external_semaphore_properties)
-            .bitcast[ExternalSemaphoreProperties]()
+            .unsafe_bitcast[ExternalSemaphoreProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -2070,7 +2070,7 @@ struct InstanceFunctionsV1_2(Copyable):
         """
         return self._v1_0.destroy_instance(
             instance,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -2092,9 +2092,9 @@ struct InstanceFunctionsV1_2(Copyable):
         return self._v1_0.enumerate_physical_devices(
             instance,
             Ptr(to=physical_device_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_physical_devices).bitcast[
+            Ptr(to=p_physical_devices).unsafe_bitcast[
                 Optional[Ptr[PhysicalDevice, MutUntrackedOrigin]]
             ]()[],
         )
@@ -2113,7 +2113,7 @@ struct InstanceFunctionsV1_2(Copyable):
             result = self._v1_0.enumerate_physical_devices(
                 instance,
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[PhysicalDevice, MutUntrackedOrigin]](),
             )
@@ -2122,7 +2122,7 @@ struct InstanceFunctionsV1_2(Copyable):
                 result = self._v1_0.enumerate_physical_devices(
                     instance,
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -2141,7 +2141,7 @@ struct InstanceFunctionsV1_2(Copyable):
         return self._v1_0.get_physical_device_features(
             physical_device,
             Ptr(to=features)
-            .bitcast[PhysicalDeviceFeatures]()
+            .unsafe_bitcast[PhysicalDeviceFeatures]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -2159,7 +2159,7 @@ struct InstanceFunctionsV1_2(Copyable):
             physical_device,
             format,
             Ptr(to=format_properties)
-            .bitcast[FormatProperties]()
+            .unsafe_bitcast[FormatProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -2185,7 +2185,7 @@ struct InstanceFunctionsV1_2(Copyable):
             usage,
             flags,
             Ptr(to=image_format_properties)
-            .bitcast[ImageFormatProperties]()
+            .unsafe_bitcast[ImageFormatProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -2201,7 +2201,7 @@ struct InstanceFunctionsV1_2(Copyable):
         return self._v1_0.get_physical_device_properties(
             physical_device,
             Ptr(to=properties)
-            .bitcast[PhysicalDeviceProperties]()
+            .unsafe_bitcast[PhysicalDeviceProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -2222,9 +2222,9 @@ struct InstanceFunctionsV1_2(Copyable):
         return self._v1_0.get_physical_device_queue_family_properties(
             physical_device,
             Ptr(to=queue_family_property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_queue_family_properties).bitcast[
+            Ptr(to=p_queue_family_properties).unsafe_bitcast[
                 Optional[Ptr[QueueFamilyProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -2241,7 +2241,7 @@ struct InstanceFunctionsV1_2(Copyable):
         self._v1_0.get_physical_device_queue_family_properties(
             physical_device,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[QueueFamilyProperties, MutUntrackedOrigin]](),
         )
@@ -2249,7 +2249,7 @@ struct InstanceFunctionsV1_2(Copyable):
         self._v1_0.get_physical_device_queue_family_properties(
             physical_device,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -2268,7 +2268,7 @@ struct InstanceFunctionsV1_2(Copyable):
         return self._v1_0.get_physical_device_memory_properties(
             physical_device,
             Ptr(to=memory_properties)
-            .bitcast[PhysicalDeviceMemoryProperties]()
+            .unsafe_bitcast[PhysicalDeviceMemoryProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -2283,7 +2283,7 @@ struct InstanceFunctionsV1_2(Copyable):
         """
         return self._v1_0.get_instance_proc_addr(
             instance,
-            Ptr(to=p_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_name).unsafe_bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
         )
 
     def create_device[
@@ -2302,13 +2302,13 @@ struct InstanceFunctionsV1_2(Copyable):
         return self._v1_0.create_device(
             physical_device,
             Ptr(to=create_info)
-            .bitcast[DeviceCreateInfo]()
+            .unsafe_bitcast[DeviceCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=device)
-            .bitcast[Device]()
+            .unsafe_bitcast[Device]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -2328,11 +2328,11 @@ struct InstanceFunctionsV1_2(Copyable):
         """
         return self._v1_0.enumerate_device_extension_properties(
             physical_device,
-            Ptr(to=p_layer_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_layer_name).unsafe_bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[ExtensionProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -2355,11 +2355,11 @@ struct InstanceFunctionsV1_2(Copyable):
         while result == Result.INCOMPLETE:
             result = self._v1_0.enumerate_device_extension_properties(
                 physical_device,
-                Ptr(to=p_layer_name).bitcast[
+                Ptr(to=p_layer_name).unsafe_bitcast[
                     CStringSpan[ImmUntrackedOrigin]
                 ]()[],
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[ExtensionProperties, MutUntrackedOrigin]](),
             )
@@ -2367,11 +2367,11 @@ struct InstanceFunctionsV1_2(Copyable):
                 list.reserve(Int(count))
                 result = self._v1_0.enumerate_device_extension_properties(
                     physical_device,
-                    Ptr(to=p_layer_name).bitcast[
+                    Ptr(to=p_layer_name).unsafe_bitcast[
                         CStringSpan[ImmUntrackedOrigin]
                     ]()[],
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -2393,9 +2393,9 @@ struct InstanceFunctionsV1_2(Copyable):
         return self._v1_0.enumerate_device_layer_properties(
             physical_device,
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[LayerProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -2414,7 +2414,7 @@ struct InstanceFunctionsV1_2(Copyable):
             result = self._v1_0.enumerate_device_layer_properties(
                 physical_device,
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[LayerProperties, MutUntrackedOrigin]](),
             )
@@ -2423,7 +2423,7 @@ struct InstanceFunctionsV1_2(Copyable):
                 result = self._v1_0.enumerate_device_layer_properties(
                     physical_device,
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -2457,9 +2457,9 @@ struct InstanceFunctionsV1_2(Copyable):
             usage,
             tiling,
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[SparseImageFormatProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -2489,7 +2489,7 @@ struct InstanceFunctionsV1_2(Copyable):
             usage,
             tiling,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[SparseImageFormatProperties, MutUntrackedOrigin]](),
         )
@@ -2502,7 +2502,7 @@ struct InstanceFunctionsV1_2(Copyable):
             usage,
             tiling,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -2529,9 +2529,9 @@ struct InstanceFunctionsV1_2(Copyable):
         return self._v1_1.enumerate_physical_device_groups(
             instance,
             Ptr(to=physical_device_group_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_physical_device_group_properties).bitcast[
+            Ptr(to=p_physical_device_group_properties).unsafe_bitcast[
                 Optional[Ptr[PhysicalDeviceGroupProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -2550,7 +2550,7 @@ struct InstanceFunctionsV1_2(Copyable):
             result = self._v1_1.enumerate_physical_device_groups(
                 instance,
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[
                     Ptr[PhysicalDeviceGroupProperties, MutUntrackedOrigin]
@@ -2561,7 +2561,7 @@ struct InstanceFunctionsV1_2(Copyable):
                 result = self._v1_1.enumerate_physical_device_groups(
                     instance,
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -2580,7 +2580,7 @@ struct InstanceFunctionsV1_2(Copyable):
         return self._v1_1.get_physical_device_features_2(
             physical_device,
             Ptr(to=features)
-            .bitcast[PhysicalDeviceFeatures2]()
+            .unsafe_bitcast[PhysicalDeviceFeatures2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -2596,7 +2596,7 @@ struct InstanceFunctionsV1_2(Copyable):
         return self._v1_1.get_physical_device_properties_2(
             physical_device,
             Ptr(to=properties)
-            .bitcast[PhysicalDeviceProperties2]()
+            .unsafe_bitcast[PhysicalDeviceProperties2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -2614,7 +2614,7 @@ struct InstanceFunctionsV1_2(Copyable):
             physical_device,
             format,
             Ptr(to=format_properties)
-            .bitcast[FormatProperties2]()
+            .unsafe_bitcast[FormatProperties2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -2631,10 +2631,10 @@ struct InstanceFunctionsV1_2(Copyable):
         return self._v1_1.get_physical_device_image_format_properties_2(
             physical_device,
             Ptr(to=image_format_info)
-            .bitcast[PhysicalDeviceImageFormatInfo2]()
+            .unsafe_bitcast[PhysicalDeviceImageFormatInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=image_format_properties)
-            .bitcast[ImageFormatProperties2]()
+            .unsafe_bitcast[ImageFormatProperties2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -2655,9 +2655,9 @@ struct InstanceFunctionsV1_2(Copyable):
         return self._v1_1.get_physical_device_queue_family_properties_2(
             physical_device,
             Ptr(to=queue_family_property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_queue_family_properties).bitcast[
+            Ptr(to=p_queue_family_properties).unsafe_bitcast[
                 Optional[Ptr[QueueFamilyProperties2, MutUntrackedOrigin]]
             ]()[],
         )
@@ -2674,7 +2674,7 @@ struct InstanceFunctionsV1_2(Copyable):
         self._v1_1.get_physical_device_queue_family_properties_2(
             physical_device,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[QueueFamilyProperties2, MutUntrackedOrigin]](),
         )
@@ -2682,7 +2682,7 @@ struct InstanceFunctionsV1_2(Copyable):
         self._v1_1.get_physical_device_queue_family_properties_2(
             physical_device,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -2701,7 +2701,7 @@ struct InstanceFunctionsV1_2(Copyable):
         return self._v1_1.get_physical_device_memory_properties_2(
             physical_device,
             Ptr(to=memory_properties)
-            .bitcast[PhysicalDeviceMemoryProperties2]()
+            .unsafe_bitcast[PhysicalDeviceMemoryProperties2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -2723,12 +2723,12 @@ struct InstanceFunctionsV1_2(Copyable):
         return self._v1_1.get_physical_device_sparse_image_format_properties_2(
             physical_device,
             Ptr(to=format_info)
-            .bitcast[PhysicalDeviceSparseImageFormatInfo2]()
+            .unsafe_bitcast[PhysicalDeviceSparseImageFormatInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[SparseImageFormatProperties2, MutUntrackedOrigin]]
             ]()[],
         )
@@ -2749,10 +2749,10 @@ struct InstanceFunctionsV1_2(Copyable):
         self._v1_1.get_physical_device_sparse_image_format_properties_2(
             physical_device,
             Ptr(to=format_info)
-            .bitcast[PhysicalDeviceSparseImageFormatInfo2]()
+            .unsafe_bitcast[PhysicalDeviceSparseImageFormatInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[SparseImageFormatProperties2, MutUntrackedOrigin]](),
         )
@@ -2760,10 +2760,10 @@ struct InstanceFunctionsV1_2(Copyable):
         self._v1_1.get_physical_device_sparse_image_format_properties_2(
             physical_device,
             Ptr(to=format_info)
-            .bitcast[PhysicalDeviceSparseImageFormatInfo2]()
+            .unsafe_bitcast[PhysicalDeviceSparseImageFormatInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -2783,10 +2783,10 @@ struct InstanceFunctionsV1_2(Copyable):
         return self._v1_1.get_physical_device_external_buffer_properties(
             physical_device,
             Ptr(to=external_buffer_info)
-            .bitcast[PhysicalDeviceExternalBufferInfo]()
+            .unsafe_bitcast[PhysicalDeviceExternalBufferInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=external_buffer_properties)
-            .bitcast[ExternalBufferProperties]()
+            .unsafe_bitcast[ExternalBufferProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -2803,10 +2803,10 @@ struct InstanceFunctionsV1_2(Copyable):
         return self._v1_1.get_physical_device_external_fence_properties(
             physical_device,
             Ptr(to=external_fence_info)
-            .bitcast[PhysicalDeviceExternalFenceInfo]()
+            .unsafe_bitcast[PhysicalDeviceExternalFenceInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=external_fence_properties)
-            .bitcast[ExternalFenceProperties]()
+            .unsafe_bitcast[ExternalFenceProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -2823,10 +2823,10 @@ struct InstanceFunctionsV1_2(Copyable):
         return self._v1_1.get_physical_device_external_semaphore_properties(
             physical_device,
             Ptr(to=external_semaphore_info)
-            .bitcast[PhysicalDeviceExternalSemaphoreInfo]()
+            .unsafe_bitcast[PhysicalDeviceExternalSemaphoreInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=external_semaphore_properties)
-            .bitcast[ExternalSemaphoreProperties]()
+            .unsafe_bitcast[ExternalSemaphoreProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -2858,7 +2858,7 @@ struct InstanceFunctionsV1_3(Copyable):
         """
         return self._v1_0.destroy_instance(
             instance,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -2880,9 +2880,9 @@ struct InstanceFunctionsV1_3(Copyable):
         return self._v1_0.enumerate_physical_devices(
             instance,
             Ptr(to=physical_device_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_physical_devices).bitcast[
+            Ptr(to=p_physical_devices).unsafe_bitcast[
                 Optional[Ptr[PhysicalDevice, MutUntrackedOrigin]]
             ]()[],
         )
@@ -2901,7 +2901,7 @@ struct InstanceFunctionsV1_3(Copyable):
             result = self._v1_0.enumerate_physical_devices(
                 instance,
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[PhysicalDevice, MutUntrackedOrigin]](),
             )
@@ -2910,7 +2910,7 @@ struct InstanceFunctionsV1_3(Copyable):
                 result = self._v1_0.enumerate_physical_devices(
                     instance,
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -2929,7 +2929,7 @@ struct InstanceFunctionsV1_3(Copyable):
         return self._v1_0.get_physical_device_features(
             physical_device,
             Ptr(to=features)
-            .bitcast[PhysicalDeviceFeatures]()
+            .unsafe_bitcast[PhysicalDeviceFeatures]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -2947,7 +2947,7 @@ struct InstanceFunctionsV1_3(Copyable):
             physical_device,
             format,
             Ptr(to=format_properties)
-            .bitcast[FormatProperties]()
+            .unsafe_bitcast[FormatProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -2973,7 +2973,7 @@ struct InstanceFunctionsV1_3(Copyable):
             usage,
             flags,
             Ptr(to=image_format_properties)
-            .bitcast[ImageFormatProperties]()
+            .unsafe_bitcast[ImageFormatProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -2989,7 +2989,7 @@ struct InstanceFunctionsV1_3(Copyable):
         return self._v1_0.get_physical_device_properties(
             physical_device,
             Ptr(to=properties)
-            .bitcast[PhysicalDeviceProperties]()
+            .unsafe_bitcast[PhysicalDeviceProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -3010,9 +3010,9 @@ struct InstanceFunctionsV1_3(Copyable):
         return self._v1_0.get_physical_device_queue_family_properties(
             physical_device,
             Ptr(to=queue_family_property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_queue_family_properties).bitcast[
+            Ptr(to=p_queue_family_properties).unsafe_bitcast[
                 Optional[Ptr[QueueFamilyProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -3029,7 +3029,7 @@ struct InstanceFunctionsV1_3(Copyable):
         self._v1_0.get_physical_device_queue_family_properties(
             physical_device,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[QueueFamilyProperties, MutUntrackedOrigin]](),
         )
@@ -3037,7 +3037,7 @@ struct InstanceFunctionsV1_3(Copyable):
         self._v1_0.get_physical_device_queue_family_properties(
             physical_device,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -3056,7 +3056,7 @@ struct InstanceFunctionsV1_3(Copyable):
         return self._v1_0.get_physical_device_memory_properties(
             physical_device,
             Ptr(to=memory_properties)
-            .bitcast[PhysicalDeviceMemoryProperties]()
+            .unsafe_bitcast[PhysicalDeviceMemoryProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -3071,7 +3071,7 @@ struct InstanceFunctionsV1_3(Copyable):
         """
         return self._v1_0.get_instance_proc_addr(
             instance,
-            Ptr(to=p_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_name).unsafe_bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
         )
 
     def create_device[
@@ -3090,13 +3090,13 @@ struct InstanceFunctionsV1_3(Copyable):
         return self._v1_0.create_device(
             physical_device,
             Ptr(to=create_info)
-            .bitcast[DeviceCreateInfo]()
+            .unsafe_bitcast[DeviceCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=device)
-            .bitcast[Device]()
+            .unsafe_bitcast[Device]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -3116,11 +3116,11 @@ struct InstanceFunctionsV1_3(Copyable):
         """
         return self._v1_0.enumerate_device_extension_properties(
             physical_device,
-            Ptr(to=p_layer_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_layer_name).unsafe_bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[ExtensionProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -3143,11 +3143,11 @@ struct InstanceFunctionsV1_3(Copyable):
         while result == Result.INCOMPLETE:
             result = self._v1_0.enumerate_device_extension_properties(
                 physical_device,
-                Ptr(to=p_layer_name).bitcast[
+                Ptr(to=p_layer_name).unsafe_bitcast[
                     CStringSpan[ImmUntrackedOrigin]
                 ]()[],
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[ExtensionProperties, MutUntrackedOrigin]](),
             )
@@ -3155,11 +3155,11 @@ struct InstanceFunctionsV1_3(Copyable):
                 list.reserve(Int(count))
                 result = self._v1_0.enumerate_device_extension_properties(
                     physical_device,
-                    Ptr(to=p_layer_name).bitcast[
+                    Ptr(to=p_layer_name).unsafe_bitcast[
                         CStringSpan[ImmUntrackedOrigin]
                     ]()[],
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -3181,9 +3181,9 @@ struct InstanceFunctionsV1_3(Copyable):
         return self._v1_0.enumerate_device_layer_properties(
             physical_device,
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[LayerProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -3202,7 +3202,7 @@ struct InstanceFunctionsV1_3(Copyable):
             result = self._v1_0.enumerate_device_layer_properties(
                 physical_device,
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[LayerProperties, MutUntrackedOrigin]](),
             )
@@ -3211,7 +3211,7 @@ struct InstanceFunctionsV1_3(Copyable):
                 result = self._v1_0.enumerate_device_layer_properties(
                     physical_device,
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -3245,9 +3245,9 @@ struct InstanceFunctionsV1_3(Copyable):
             usage,
             tiling,
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[SparseImageFormatProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -3277,7 +3277,7 @@ struct InstanceFunctionsV1_3(Copyable):
             usage,
             tiling,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[SparseImageFormatProperties, MutUntrackedOrigin]](),
         )
@@ -3290,7 +3290,7 @@ struct InstanceFunctionsV1_3(Copyable):
             usage,
             tiling,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -3317,9 +3317,9 @@ struct InstanceFunctionsV1_3(Copyable):
         return self._v1_1.enumerate_physical_device_groups(
             instance,
             Ptr(to=physical_device_group_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_physical_device_group_properties).bitcast[
+            Ptr(to=p_physical_device_group_properties).unsafe_bitcast[
                 Optional[Ptr[PhysicalDeviceGroupProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -3338,7 +3338,7 @@ struct InstanceFunctionsV1_3(Copyable):
             result = self._v1_1.enumerate_physical_device_groups(
                 instance,
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[
                     Ptr[PhysicalDeviceGroupProperties, MutUntrackedOrigin]
@@ -3349,7 +3349,7 @@ struct InstanceFunctionsV1_3(Copyable):
                 result = self._v1_1.enumerate_physical_device_groups(
                     instance,
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -3368,7 +3368,7 @@ struct InstanceFunctionsV1_3(Copyable):
         return self._v1_1.get_physical_device_features_2(
             physical_device,
             Ptr(to=features)
-            .bitcast[PhysicalDeviceFeatures2]()
+            .unsafe_bitcast[PhysicalDeviceFeatures2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -3384,7 +3384,7 @@ struct InstanceFunctionsV1_3(Copyable):
         return self._v1_1.get_physical_device_properties_2(
             physical_device,
             Ptr(to=properties)
-            .bitcast[PhysicalDeviceProperties2]()
+            .unsafe_bitcast[PhysicalDeviceProperties2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -3402,7 +3402,7 @@ struct InstanceFunctionsV1_3(Copyable):
             physical_device,
             format,
             Ptr(to=format_properties)
-            .bitcast[FormatProperties2]()
+            .unsafe_bitcast[FormatProperties2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -3419,10 +3419,10 @@ struct InstanceFunctionsV1_3(Copyable):
         return self._v1_1.get_physical_device_image_format_properties_2(
             physical_device,
             Ptr(to=image_format_info)
-            .bitcast[PhysicalDeviceImageFormatInfo2]()
+            .unsafe_bitcast[PhysicalDeviceImageFormatInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=image_format_properties)
-            .bitcast[ImageFormatProperties2]()
+            .unsafe_bitcast[ImageFormatProperties2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -3443,9 +3443,9 @@ struct InstanceFunctionsV1_3(Copyable):
         return self._v1_1.get_physical_device_queue_family_properties_2(
             physical_device,
             Ptr(to=queue_family_property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_queue_family_properties).bitcast[
+            Ptr(to=p_queue_family_properties).unsafe_bitcast[
                 Optional[Ptr[QueueFamilyProperties2, MutUntrackedOrigin]]
             ]()[],
         )
@@ -3462,7 +3462,7 @@ struct InstanceFunctionsV1_3(Copyable):
         self._v1_1.get_physical_device_queue_family_properties_2(
             physical_device,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[QueueFamilyProperties2, MutUntrackedOrigin]](),
         )
@@ -3470,7 +3470,7 @@ struct InstanceFunctionsV1_3(Copyable):
         self._v1_1.get_physical_device_queue_family_properties_2(
             physical_device,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -3489,7 +3489,7 @@ struct InstanceFunctionsV1_3(Copyable):
         return self._v1_1.get_physical_device_memory_properties_2(
             physical_device,
             Ptr(to=memory_properties)
-            .bitcast[PhysicalDeviceMemoryProperties2]()
+            .unsafe_bitcast[PhysicalDeviceMemoryProperties2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -3511,12 +3511,12 @@ struct InstanceFunctionsV1_3(Copyable):
         return self._v1_1.get_physical_device_sparse_image_format_properties_2(
             physical_device,
             Ptr(to=format_info)
-            .bitcast[PhysicalDeviceSparseImageFormatInfo2]()
+            .unsafe_bitcast[PhysicalDeviceSparseImageFormatInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[SparseImageFormatProperties2, MutUntrackedOrigin]]
             ]()[],
         )
@@ -3537,10 +3537,10 @@ struct InstanceFunctionsV1_3(Copyable):
         self._v1_1.get_physical_device_sparse_image_format_properties_2(
             physical_device,
             Ptr(to=format_info)
-            .bitcast[PhysicalDeviceSparseImageFormatInfo2]()
+            .unsafe_bitcast[PhysicalDeviceSparseImageFormatInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[SparseImageFormatProperties2, MutUntrackedOrigin]](),
         )
@@ -3548,10 +3548,10 @@ struct InstanceFunctionsV1_3(Copyable):
         self._v1_1.get_physical_device_sparse_image_format_properties_2(
             physical_device,
             Ptr(to=format_info)
-            .bitcast[PhysicalDeviceSparseImageFormatInfo2]()
+            .unsafe_bitcast[PhysicalDeviceSparseImageFormatInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -3571,10 +3571,10 @@ struct InstanceFunctionsV1_3(Copyable):
         return self._v1_1.get_physical_device_external_buffer_properties(
             physical_device,
             Ptr(to=external_buffer_info)
-            .bitcast[PhysicalDeviceExternalBufferInfo]()
+            .unsafe_bitcast[PhysicalDeviceExternalBufferInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=external_buffer_properties)
-            .bitcast[ExternalBufferProperties]()
+            .unsafe_bitcast[ExternalBufferProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -3591,10 +3591,10 @@ struct InstanceFunctionsV1_3(Copyable):
         return self._v1_1.get_physical_device_external_fence_properties(
             physical_device,
             Ptr(to=external_fence_info)
-            .bitcast[PhysicalDeviceExternalFenceInfo]()
+            .unsafe_bitcast[PhysicalDeviceExternalFenceInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=external_fence_properties)
-            .bitcast[ExternalFenceProperties]()
+            .unsafe_bitcast[ExternalFenceProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -3611,10 +3611,10 @@ struct InstanceFunctionsV1_3(Copyable):
         return self._v1_1.get_physical_device_external_semaphore_properties(
             physical_device,
             Ptr(to=external_semaphore_info)
-            .bitcast[PhysicalDeviceExternalSemaphoreInfo]()
+            .unsafe_bitcast[PhysicalDeviceExternalSemaphoreInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=external_semaphore_properties)
-            .bitcast[ExternalSemaphoreProperties]()
+            .unsafe_bitcast[ExternalSemaphoreProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -3635,9 +3635,9 @@ struct InstanceFunctionsV1_3(Copyable):
         return self._v1_3.get_physical_device_tool_properties(
             physical_device,
             Ptr(to=tool_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_tool_properties).bitcast[
+            Ptr(to=p_tool_properties).unsafe_bitcast[
                 Optional[Ptr[PhysicalDeviceToolProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -3658,7 +3658,7 @@ struct InstanceFunctionsV1_3(Copyable):
             result = self._v1_3.get_physical_device_tool_properties(
                 physical_device,
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[
                     Ptr[PhysicalDeviceToolProperties, MutUntrackedOrigin]
@@ -3669,7 +3669,7 @@ struct InstanceFunctionsV1_3(Copyable):
                 result = self._v1_3.get_physical_device_tool_properties(
                     physical_device,
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -3704,7 +3704,7 @@ struct InstanceFunctionsV1_4(Copyable):
         """
         return self._v1_0.destroy_instance(
             instance,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -3726,9 +3726,9 @@ struct InstanceFunctionsV1_4(Copyable):
         return self._v1_0.enumerate_physical_devices(
             instance,
             Ptr(to=physical_device_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_physical_devices).bitcast[
+            Ptr(to=p_physical_devices).unsafe_bitcast[
                 Optional[Ptr[PhysicalDevice, MutUntrackedOrigin]]
             ]()[],
         )
@@ -3747,7 +3747,7 @@ struct InstanceFunctionsV1_4(Copyable):
             result = self._v1_0.enumerate_physical_devices(
                 instance,
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[PhysicalDevice, MutUntrackedOrigin]](),
             )
@@ -3756,7 +3756,7 @@ struct InstanceFunctionsV1_4(Copyable):
                 result = self._v1_0.enumerate_physical_devices(
                     instance,
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -3775,7 +3775,7 @@ struct InstanceFunctionsV1_4(Copyable):
         return self._v1_0.get_physical_device_features(
             physical_device,
             Ptr(to=features)
-            .bitcast[PhysicalDeviceFeatures]()
+            .unsafe_bitcast[PhysicalDeviceFeatures]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -3793,7 +3793,7 @@ struct InstanceFunctionsV1_4(Copyable):
             physical_device,
             format,
             Ptr(to=format_properties)
-            .bitcast[FormatProperties]()
+            .unsafe_bitcast[FormatProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -3819,7 +3819,7 @@ struct InstanceFunctionsV1_4(Copyable):
             usage,
             flags,
             Ptr(to=image_format_properties)
-            .bitcast[ImageFormatProperties]()
+            .unsafe_bitcast[ImageFormatProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -3835,7 +3835,7 @@ struct InstanceFunctionsV1_4(Copyable):
         return self._v1_0.get_physical_device_properties(
             physical_device,
             Ptr(to=properties)
-            .bitcast[PhysicalDeviceProperties]()
+            .unsafe_bitcast[PhysicalDeviceProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -3856,9 +3856,9 @@ struct InstanceFunctionsV1_4(Copyable):
         return self._v1_0.get_physical_device_queue_family_properties(
             physical_device,
             Ptr(to=queue_family_property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_queue_family_properties).bitcast[
+            Ptr(to=p_queue_family_properties).unsafe_bitcast[
                 Optional[Ptr[QueueFamilyProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -3875,7 +3875,7 @@ struct InstanceFunctionsV1_4(Copyable):
         self._v1_0.get_physical_device_queue_family_properties(
             physical_device,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[QueueFamilyProperties, MutUntrackedOrigin]](),
         )
@@ -3883,7 +3883,7 @@ struct InstanceFunctionsV1_4(Copyable):
         self._v1_0.get_physical_device_queue_family_properties(
             physical_device,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -3902,7 +3902,7 @@ struct InstanceFunctionsV1_4(Copyable):
         return self._v1_0.get_physical_device_memory_properties(
             physical_device,
             Ptr(to=memory_properties)
-            .bitcast[PhysicalDeviceMemoryProperties]()
+            .unsafe_bitcast[PhysicalDeviceMemoryProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -3917,7 +3917,7 @@ struct InstanceFunctionsV1_4(Copyable):
         """
         return self._v1_0.get_instance_proc_addr(
             instance,
-            Ptr(to=p_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_name).unsafe_bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
         )
 
     def create_device[
@@ -3936,13 +3936,13 @@ struct InstanceFunctionsV1_4(Copyable):
         return self._v1_0.create_device(
             physical_device,
             Ptr(to=create_info)
-            .bitcast[DeviceCreateInfo]()
+            .unsafe_bitcast[DeviceCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=device)
-            .bitcast[Device]()
+            .unsafe_bitcast[Device]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -3962,11 +3962,11 @@ struct InstanceFunctionsV1_4(Copyable):
         """
         return self._v1_0.enumerate_device_extension_properties(
             physical_device,
-            Ptr(to=p_layer_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_layer_name).unsafe_bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[ExtensionProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -3989,11 +3989,11 @@ struct InstanceFunctionsV1_4(Copyable):
         while result == Result.INCOMPLETE:
             result = self._v1_0.enumerate_device_extension_properties(
                 physical_device,
-                Ptr(to=p_layer_name).bitcast[
+                Ptr(to=p_layer_name).unsafe_bitcast[
                     CStringSpan[ImmUntrackedOrigin]
                 ]()[],
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[ExtensionProperties, MutUntrackedOrigin]](),
             )
@@ -4001,11 +4001,11 @@ struct InstanceFunctionsV1_4(Copyable):
                 list.reserve(Int(count))
                 result = self._v1_0.enumerate_device_extension_properties(
                     physical_device,
-                    Ptr(to=p_layer_name).bitcast[
+                    Ptr(to=p_layer_name).unsafe_bitcast[
                         CStringSpan[ImmUntrackedOrigin]
                     ]()[],
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -4027,9 +4027,9 @@ struct InstanceFunctionsV1_4(Copyable):
         return self._v1_0.enumerate_device_layer_properties(
             physical_device,
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[LayerProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -4048,7 +4048,7 @@ struct InstanceFunctionsV1_4(Copyable):
             result = self._v1_0.enumerate_device_layer_properties(
                 physical_device,
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[LayerProperties, MutUntrackedOrigin]](),
             )
@@ -4057,7 +4057,7 @@ struct InstanceFunctionsV1_4(Copyable):
                 result = self._v1_0.enumerate_device_layer_properties(
                     physical_device,
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -4091,9 +4091,9 @@ struct InstanceFunctionsV1_4(Copyable):
             usage,
             tiling,
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[SparseImageFormatProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -4123,7 +4123,7 @@ struct InstanceFunctionsV1_4(Copyable):
             usage,
             tiling,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[SparseImageFormatProperties, MutUntrackedOrigin]](),
         )
@@ -4136,7 +4136,7 @@ struct InstanceFunctionsV1_4(Copyable):
             usage,
             tiling,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -4163,9 +4163,9 @@ struct InstanceFunctionsV1_4(Copyable):
         return self._v1_1.enumerate_physical_device_groups(
             instance,
             Ptr(to=physical_device_group_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_physical_device_group_properties).bitcast[
+            Ptr(to=p_physical_device_group_properties).unsafe_bitcast[
                 Optional[Ptr[PhysicalDeviceGroupProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -4184,7 +4184,7 @@ struct InstanceFunctionsV1_4(Copyable):
             result = self._v1_1.enumerate_physical_device_groups(
                 instance,
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[
                     Ptr[PhysicalDeviceGroupProperties, MutUntrackedOrigin]
@@ -4195,7 +4195,7 @@ struct InstanceFunctionsV1_4(Copyable):
                 result = self._v1_1.enumerate_physical_device_groups(
                     instance,
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -4214,7 +4214,7 @@ struct InstanceFunctionsV1_4(Copyable):
         return self._v1_1.get_physical_device_features_2(
             physical_device,
             Ptr(to=features)
-            .bitcast[PhysicalDeviceFeatures2]()
+            .unsafe_bitcast[PhysicalDeviceFeatures2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -4230,7 +4230,7 @@ struct InstanceFunctionsV1_4(Copyable):
         return self._v1_1.get_physical_device_properties_2(
             physical_device,
             Ptr(to=properties)
-            .bitcast[PhysicalDeviceProperties2]()
+            .unsafe_bitcast[PhysicalDeviceProperties2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -4248,7 +4248,7 @@ struct InstanceFunctionsV1_4(Copyable):
             physical_device,
             format,
             Ptr(to=format_properties)
-            .bitcast[FormatProperties2]()
+            .unsafe_bitcast[FormatProperties2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -4265,10 +4265,10 @@ struct InstanceFunctionsV1_4(Copyable):
         return self._v1_1.get_physical_device_image_format_properties_2(
             physical_device,
             Ptr(to=image_format_info)
-            .bitcast[PhysicalDeviceImageFormatInfo2]()
+            .unsafe_bitcast[PhysicalDeviceImageFormatInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=image_format_properties)
-            .bitcast[ImageFormatProperties2]()
+            .unsafe_bitcast[ImageFormatProperties2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -4289,9 +4289,9 @@ struct InstanceFunctionsV1_4(Copyable):
         return self._v1_1.get_physical_device_queue_family_properties_2(
             physical_device,
             Ptr(to=queue_family_property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_queue_family_properties).bitcast[
+            Ptr(to=p_queue_family_properties).unsafe_bitcast[
                 Optional[Ptr[QueueFamilyProperties2, MutUntrackedOrigin]]
             ]()[],
         )
@@ -4308,7 +4308,7 @@ struct InstanceFunctionsV1_4(Copyable):
         self._v1_1.get_physical_device_queue_family_properties_2(
             physical_device,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[QueueFamilyProperties2, MutUntrackedOrigin]](),
         )
@@ -4316,7 +4316,7 @@ struct InstanceFunctionsV1_4(Copyable):
         self._v1_1.get_physical_device_queue_family_properties_2(
             physical_device,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -4335,7 +4335,7 @@ struct InstanceFunctionsV1_4(Copyable):
         return self._v1_1.get_physical_device_memory_properties_2(
             physical_device,
             Ptr(to=memory_properties)
-            .bitcast[PhysicalDeviceMemoryProperties2]()
+            .unsafe_bitcast[PhysicalDeviceMemoryProperties2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -4357,12 +4357,12 @@ struct InstanceFunctionsV1_4(Copyable):
         return self._v1_1.get_physical_device_sparse_image_format_properties_2(
             physical_device,
             Ptr(to=format_info)
-            .bitcast[PhysicalDeviceSparseImageFormatInfo2]()
+            .unsafe_bitcast[PhysicalDeviceSparseImageFormatInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=property_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_properties).bitcast[
+            Ptr(to=p_properties).unsafe_bitcast[
                 Optional[Ptr[SparseImageFormatProperties2, MutUntrackedOrigin]]
             ]()[],
         )
@@ -4383,10 +4383,10 @@ struct InstanceFunctionsV1_4(Copyable):
         self._v1_1.get_physical_device_sparse_image_format_properties_2(
             physical_device,
             Ptr(to=format_info)
-            .bitcast[PhysicalDeviceSparseImageFormatInfo2]()
+            .unsafe_bitcast[PhysicalDeviceSparseImageFormatInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[SparseImageFormatProperties2, MutUntrackedOrigin]](),
         )
@@ -4394,10 +4394,10 @@ struct InstanceFunctionsV1_4(Copyable):
         self._v1_1.get_physical_device_sparse_image_format_properties_2(
             physical_device,
             Ptr(to=format_info)
-            .bitcast[PhysicalDeviceSparseImageFormatInfo2]()
+            .unsafe_bitcast[PhysicalDeviceSparseImageFormatInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -4417,10 +4417,10 @@ struct InstanceFunctionsV1_4(Copyable):
         return self._v1_1.get_physical_device_external_buffer_properties(
             physical_device,
             Ptr(to=external_buffer_info)
-            .bitcast[PhysicalDeviceExternalBufferInfo]()
+            .unsafe_bitcast[PhysicalDeviceExternalBufferInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=external_buffer_properties)
-            .bitcast[ExternalBufferProperties]()
+            .unsafe_bitcast[ExternalBufferProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -4437,10 +4437,10 @@ struct InstanceFunctionsV1_4(Copyable):
         return self._v1_1.get_physical_device_external_fence_properties(
             physical_device,
             Ptr(to=external_fence_info)
-            .bitcast[PhysicalDeviceExternalFenceInfo]()
+            .unsafe_bitcast[PhysicalDeviceExternalFenceInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=external_fence_properties)
-            .bitcast[ExternalFenceProperties]()
+            .unsafe_bitcast[ExternalFenceProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -4457,10 +4457,10 @@ struct InstanceFunctionsV1_4(Copyable):
         return self._v1_1.get_physical_device_external_semaphore_properties(
             physical_device,
             Ptr(to=external_semaphore_info)
-            .bitcast[PhysicalDeviceExternalSemaphoreInfo]()
+            .unsafe_bitcast[PhysicalDeviceExternalSemaphoreInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=external_semaphore_properties)
-            .bitcast[ExternalSemaphoreProperties]()
+            .unsafe_bitcast[ExternalSemaphoreProperties]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -4481,9 +4481,9 @@ struct InstanceFunctionsV1_4(Copyable):
         return self._v1_3.get_physical_device_tool_properties(
             physical_device,
             Ptr(to=tool_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_tool_properties).bitcast[
+            Ptr(to=p_tool_properties).unsafe_bitcast[
                 Optional[Ptr[PhysicalDeviceToolProperties, MutUntrackedOrigin]]
             ]()[],
         )
@@ -4504,7 +4504,7 @@ struct InstanceFunctionsV1_4(Copyable):
             result = self._v1_3.get_physical_device_tool_properties(
                 physical_device,
                 Ptr(to=count)
-                .bitcast[UInt32]()
+                .unsafe_bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[
                     Ptr[PhysicalDeviceToolProperties, MutUntrackedOrigin]
@@ -4515,7 +4515,7 @@ struct InstanceFunctionsV1_4(Copyable):
                 result = self._v1_3.get_physical_device_tool_properties(
                     physical_device,
                     Ptr(to=count)
-                    .bitcast[UInt32]()
+                    .unsafe_bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
                 )
@@ -4544,7 +4544,7 @@ struct DeviceFunctionsV1_0(Copyable):
         """
         return self._v1_0.get_device_proc_addr(
             device,
-            Ptr(to=p_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_name).unsafe_bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
         )
 
     def destroy_device[
@@ -4560,7 +4560,7 @@ struct DeviceFunctionsV1_0(Copyable):
         """
         return self._v1_0.destroy_device(
             device,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -4581,7 +4581,7 @@ struct DeviceFunctionsV1_0(Copyable):
             queue_family_index,
             queue_index,
             Ptr(to=queue)
-            .bitcast[Queue]()
+            .unsafe_bitcast[Queue]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -4601,7 +4601,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.queue_submit(
             queue,
             submit_count,
-            Ptr(to=p_submits).bitcast[Ptr[SubmitInfo, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_submits).unsafe_bitcast[Ptr[SubmitInfo, ImmUntrackedOrigin]]()[],
             fence,
         )
 
@@ -4635,13 +4635,13 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.allocate_memory(
             device,
             Ptr(to=allocate_info)
-            .bitcast[MemoryAllocateInfo]()
+            .unsafe_bitcast[MemoryAllocateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=memory)
-            .bitcast[DeviceMemory]()
+            .unsafe_bitcast[DeviceMemory]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -4660,7 +4660,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.free_memory(
             device,
             memory,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -4687,7 +4687,7 @@ struct DeviceFunctionsV1_0(Copyable):
             size,
             flags,
             Ptr(to=p_data)
-            .bitcast[Ptr[NoneType, MutUntrackedOrigin]]()
+            .unsafe_bitcast[Ptr[NoneType, MutUntrackedOrigin]]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -4713,7 +4713,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.flush_mapped_memory_ranges(
             device,
             memory_range_count,
-            Ptr(to=p_memory_ranges).bitcast[
+            Ptr(to=p_memory_ranges).unsafe_bitcast[
                 Ptr[MappedMemoryRange, ImmUntrackedOrigin]
             ]()[],
         )
@@ -4733,7 +4733,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.invalidate_mapped_memory_ranges(
             device,
             memory_range_count,
-            Ptr(to=p_memory_ranges).bitcast[
+            Ptr(to=p_memory_ranges).unsafe_bitcast[
                 Ptr[MappedMemoryRange, ImmUntrackedOrigin]
             ]()[],
         )
@@ -4752,7 +4752,7 @@ struct DeviceFunctionsV1_0(Copyable):
             device,
             memory,
             Ptr(to=committed_memory_in_bytes)
-            .bitcast[DeviceSize]()
+            .unsafe_bitcast[DeviceSize]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -4800,7 +4800,7 @@ struct DeviceFunctionsV1_0(Copyable):
             device,
             buffer,
             Ptr(to=memory_requirements)
-            .bitcast[MemoryRequirements]()
+            .unsafe_bitcast[MemoryRequirements]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -4818,7 +4818,7 @@ struct DeviceFunctionsV1_0(Copyable):
             device,
             image,
             Ptr(to=memory_requirements)
-            .bitcast[MemoryRequirements]()
+            .unsafe_bitcast[MemoryRequirements]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -4844,9 +4844,9 @@ struct DeviceFunctionsV1_0(Copyable):
             device,
             image,
             Ptr(to=sparse_memory_requirement_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_sparse_memory_requirements).bitcast[
+            Ptr(to=p_sparse_memory_requirements).unsafe_bitcast[
                 Optional[Ptr[SparseImageMemoryRequirements, MutUntrackedOrigin]]
             ]()[],
         )
@@ -4866,7 +4866,7 @@ struct DeviceFunctionsV1_0(Copyable):
             device,
             image,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[SparseImageMemoryRequirements, MutUntrackedOrigin]](),
         )
@@ -4875,7 +4875,7 @@ struct DeviceFunctionsV1_0(Copyable):
             device,
             image,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -4898,7 +4898,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.queue_bind_sparse(
             queue,
             bind_info_count,
-            Ptr(to=p_bind_info).bitcast[
+            Ptr(to=p_bind_info).unsafe_bitcast[
                 Ptr[BindSparseInfo, ImmUntrackedOrigin]
             ]()[],
             fence,
@@ -4920,13 +4920,13 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.create_fence(
             device,
             Ptr(to=create_info)
-            .bitcast[FenceCreateInfo]()
+            .unsafe_bitcast[FenceCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=fence)
-            .bitcast[Fence]()
+            .unsafe_bitcast[Fence]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -4945,7 +4945,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.destroy_fence(
             device,
             fence,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -4965,7 +4965,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.reset_fences(
             device,
             fence_count,
-            Ptr(to=p_fences).bitcast[Ptr[Fence, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_fences).unsafe_bitcast[Ptr[Fence, ImmUntrackedOrigin]]()[],
         )
 
     def get_fence_status(self, device: Device, fence: Fence) -> Result:
@@ -4992,7 +4992,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.wait_for_fences(
             device,
             fence_count,
-            Ptr(to=p_fences).bitcast[Ptr[Fence, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_fences).unsafe_bitcast[Ptr[Fence, ImmUntrackedOrigin]]()[],
             wait_all,
             timeout,
         )
@@ -5013,13 +5013,13 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.create_semaphore(
             device,
             Ptr(to=create_info)
-            .bitcast[SemaphoreCreateInfo]()
+            .unsafe_bitcast[SemaphoreCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=semaphore)
-            .bitcast[Semaphore]()
+            .unsafe_bitcast[Semaphore]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -5038,7 +5038,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.destroy_semaphore(
             device,
             semaphore,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -5059,13 +5059,13 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.create_query_pool(
             device,
             Ptr(to=create_info)
-            .bitcast[QueryPoolCreateInfo]()
+            .unsafe_bitcast[QueryPoolCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=query_pool)
-            .bitcast[QueryPool]()
+            .unsafe_bitcast[QueryPool]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -5084,7 +5084,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.destroy_query_pool(
             device,
             query_pool,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -5112,7 +5112,7 @@ struct DeviceFunctionsV1_0(Copyable):
             first_query,
             query_count,
             data_size,
-            Ptr(to=p_data).bitcast[Ptr[NoneType, MutUntrackedOrigin]]()[],
+            Ptr(to=p_data).unsafe_bitcast[Ptr[NoneType, MutUntrackedOrigin]]()[],
             stride,
             flags,
         )
@@ -5133,13 +5133,13 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.create_buffer(
             device,
             Ptr(to=create_info)
-            .bitcast[BufferCreateInfo]()
+            .unsafe_bitcast[BufferCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=buffer)
-            .bitcast[Buffer]()
+            .unsafe_bitcast[Buffer]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -5158,7 +5158,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.destroy_buffer(
             device,
             buffer,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -5179,13 +5179,13 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.create_image(
             device,
             Ptr(to=create_info)
-            .bitcast[ImageCreateInfo]()
+            .unsafe_bitcast[ImageCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=image)
-            .bitcast[Image]()
+            .unsafe_bitcast[Image]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -5204,7 +5204,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.destroy_image(
             device,
             image,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -5224,10 +5224,10 @@ struct DeviceFunctionsV1_0(Copyable):
             device,
             image,
             Ptr(to=subresource)
-            .bitcast[ImageSubresource]()
+            .unsafe_bitcast[ImageSubresource]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=layout)
-            .bitcast[SubresourceLayout]()
+            .unsafe_bitcast[SubresourceLayout]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -5247,13 +5247,13 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.create_image_view(
             device,
             Ptr(to=create_info)
-            .bitcast[ImageViewCreateInfo]()
+            .unsafe_bitcast[ImageViewCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=view)
-            .bitcast[ImageView]()
+            .unsafe_bitcast[ImageView]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -5272,7 +5272,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.destroy_image_view(
             device,
             image_view,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -5293,13 +5293,13 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.create_command_pool(
             device,
             Ptr(to=create_info)
-            .bitcast[CommandPoolCreateInfo]()
+            .unsafe_bitcast[CommandPoolCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=command_pool)
-            .bitcast[CommandPool]()
+            .unsafe_bitcast[CommandPool]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -5318,7 +5318,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.destroy_command_pool(
             device,
             command_pool,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -5350,9 +5350,9 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.allocate_command_buffers(
             device,
             Ptr(to=allocate_info)
-            .bitcast[CommandBufferAllocateInfo]()
+            .unsafe_bitcast[CommandBufferAllocateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_command_buffers).bitcast[
+            Ptr(to=p_command_buffers).unsafe_bitcast[
                 Ptr[CommandBuffer, MutUntrackedOrigin]
             ]()[],
         )
@@ -5374,7 +5374,7 @@ struct DeviceFunctionsV1_0(Copyable):
             device,
             command_pool,
             command_buffer_count,
-            Ptr(to=p_command_buffers).bitcast[
+            Ptr(to=p_command_buffers).unsafe_bitcast[
                 Ptr[CommandBuffer, ImmUntrackedOrigin]
             ]()[],
         )
@@ -5389,7 +5389,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.begin_command_buffer(
             command_buffer,
             Ptr(to=begin_info)
-            .bitcast[CommandBufferBeginInfo]()
+            .unsafe_bitcast[CommandBufferBeginInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -5428,7 +5428,7 @@ struct DeviceFunctionsV1_0(Copyable):
             src_buffer,
             dst_buffer,
             region_count,
-            Ptr(to=p_regions).bitcast[Ptr[BufferCopy, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_regions).unsafe_bitcast[Ptr[BufferCopy, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_copy_image[
@@ -5454,7 +5454,7 @@ struct DeviceFunctionsV1_0(Copyable):
             dst_image,
             dst_image_layout,
             region_count,
-            Ptr(to=p_regions).bitcast[Ptr[ImageCopy, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_regions).unsafe_bitcast[Ptr[ImageCopy, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_copy_buffer_to_image[
@@ -5478,7 +5478,7 @@ struct DeviceFunctionsV1_0(Copyable):
             dst_image,
             dst_image_layout,
             region_count,
-            Ptr(to=p_regions).bitcast[
+            Ptr(to=p_regions).unsafe_bitcast[
                 Ptr[BufferImageCopy, ImmUntrackedOrigin]
             ]()[],
         )
@@ -5504,7 +5504,7 @@ struct DeviceFunctionsV1_0(Copyable):
             src_image_layout,
             dst_buffer,
             region_count,
-            Ptr(to=p_regions).bitcast[
+            Ptr(to=p_regions).unsafe_bitcast[
                 Ptr[BufferImageCopy, ImmUntrackedOrigin]
             ]()[],
         )
@@ -5528,7 +5528,7 @@ struct DeviceFunctionsV1_0(Copyable):
             dst_buffer,
             dst_offset,
             data_size,
-            Ptr(to=p_data).bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_data).unsafe_bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_fill_buffer(
@@ -5578,15 +5578,15 @@ struct DeviceFunctionsV1_0(Copyable):
             dst_stage_mask,
             dependency_flags,
             memory_barrier_count,
-            Ptr(to=p_memory_barriers).bitcast[
+            Ptr(to=p_memory_barriers).unsafe_bitcast[
                 Ptr[MemoryBarrier, ImmUntrackedOrigin]
             ]()[],
             buffer_memory_barrier_count,
-            Ptr(to=p_buffer_memory_barriers).bitcast[
+            Ptr(to=p_buffer_memory_barriers).unsafe_bitcast[
                 Ptr[BufferMemoryBarrier, ImmUntrackedOrigin]
             ]()[],
             image_memory_barrier_count,
-            Ptr(to=p_image_memory_barriers).bitcast[
+            Ptr(to=p_image_memory_barriers).unsafe_bitcast[
                 Ptr[ImageMemoryBarrier, ImmUntrackedOrigin]
             ]()[],
         )
@@ -5689,7 +5689,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.cmd_execute_commands(
             command_buffer,
             command_buffer_count,
-            Ptr(to=p_command_buffers).bitcast[
+            Ptr(to=p_command_buffers).unsafe_bitcast[
                 Ptr[CommandBuffer, ImmUntrackedOrigin]
             ]()[],
         )
@@ -5710,13 +5710,13 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.create_event(
             device,
             Ptr(to=create_info)
-            .bitcast[EventCreateInfo]()
+            .unsafe_bitcast[EventCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=event)
-            .bitcast[Event]()
+            .unsafe_bitcast[Event]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -5735,7 +5735,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.destroy_event(
             device,
             event,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -5777,13 +5777,13 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.create_buffer_view(
             device,
             Ptr(to=create_info)
-            .bitcast[BufferViewCreateInfo]()
+            .unsafe_bitcast[BufferViewCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=view)
-            .bitcast[BufferView]()
+            .unsafe_bitcast[BufferView]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -5802,7 +5802,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.destroy_buffer_view(
             device,
             buffer_view,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -5823,13 +5823,13 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.create_shader_module(
             device,
             Ptr(to=create_info)
-            .bitcast[ShaderModuleCreateInfo]()
+            .unsafe_bitcast[ShaderModuleCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=shader_module)
-            .bitcast[ShaderModule]()
+            .unsafe_bitcast[ShaderModule]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -5848,7 +5848,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.destroy_shader_module(
             device,
             shader_module,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -5869,13 +5869,13 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.create_pipeline_cache(
             device,
             Ptr(to=create_info)
-            .bitcast[PipelineCacheCreateInfo]()
+            .unsafe_bitcast[PipelineCacheCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=pipeline_cache)
-            .bitcast[PipelineCache]()
+            .unsafe_bitcast[PipelineCache]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -5894,7 +5894,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.destroy_pipeline_cache(
             device,
             pipeline_cache,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -5916,9 +5916,9 @@ struct DeviceFunctionsV1_0(Copyable):
             device,
             pipeline_cache,
             Ptr(to=data_size)
-            .bitcast[UInt]()
+            .unsafe_bitcast[UInt]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_data).bitcast[
+            Ptr(to=p_data).unsafe_bitcast[
                 Optional[Ptr[NoneType, MutUntrackedOrigin]]
             ]()[],
         )
@@ -5938,7 +5938,7 @@ struct DeviceFunctionsV1_0(Copyable):
                 device,
                 pipeline_cache,
                 Ptr(to=count)
-                .bitcast[UInt]()
+                .unsafe_bitcast[UInt]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[NoneType, MutUntrackedOrigin]](),
             )
@@ -5948,10 +5948,10 @@ struct DeviceFunctionsV1_0(Copyable):
                     device,
                     pipeline_cache,
                     Ptr(to=count)
-                    .bitcast[UInt]()
+                    .unsafe_bitcast[UInt]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr()
-                    .bitcast[NoneType]()
+                    .unsafe_bitcast[NoneType]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                 )
                 list._len = Int(count)
@@ -5974,7 +5974,7 @@ struct DeviceFunctionsV1_0(Copyable):
             device,
             dst_cache,
             src_cache_count,
-            Ptr(to=p_src_caches).bitcast[
+            Ptr(to=p_src_caches).unsafe_bitcast[
                 Ptr[PipelineCache, ImmUntrackedOrigin]
             ]()[],
         )
@@ -6000,13 +6000,13 @@ struct DeviceFunctionsV1_0(Copyable):
             device,
             pipeline_cache,
             create_info_count,
-            Ptr(to=p_create_infos).bitcast[
+            Ptr(to=p_create_infos).unsafe_bitcast[
                 Ptr[ComputePipelineCreateInfo, ImmUntrackedOrigin]
             ]()[],
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
-            Ptr(to=p_pipelines).bitcast[Ptr[Pipeline, MutUntrackedOrigin]]()[],
+            Ptr(to=p_pipelines).unsafe_bitcast[Ptr[Pipeline, MutUntrackedOrigin]]()[],
         )
 
     def destroy_pipeline[
@@ -6024,7 +6024,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.destroy_pipeline(
             device,
             pipeline,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -6045,13 +6045,13 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.create_pipeline_layout(
             device,
             Ptr(to=create_info)
-            .bitcast[PipelineLayoutCreateInfo]()
+            .unsafe_bitcast[PipelineLayoutCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=pipeline_layout)
-            .bitcast[PipelineLayout]()
+            .unsafe_bitcast[PipelineLayout]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -6070,7 +6070,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.destroy_pipeline_layout(
             device,
             pipeline_layout,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -6091,13 +6091,13 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.create_sampler(
             device,
             Ptr(to=create_info)
-            .bitcast[SamplerCreateInfo]()
+            .unsafe_bitcast[SamplerCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=sampler)
-            .bitcast[Sampler]()
+            .unsafe_bitcast[Sampler]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -6116,7 +6116,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.destroy_sampler(
             device,
             sampler,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -6137,13 +6137,13 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.create_descriptor_set_layout(
             device,
             Ptr(to=create_info)
-            .bitcast[DescriptorSetLayoutCreateInfo]()
+            .unsafe_bitcast[DescriptorSetLayoutCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=set_layout)
-            .bitcast[DescriptorSetLayout]()
+            .unsafe_bitcast[DescriptorSetLayout]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -6162,7 +6162,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.destroy_descriptor_set_layout(
             device,
             descriptor_set_layout,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -6183,13 +6183,13 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.create_descriptor_pool(
             device,
             Ptr(to=create_info)
-            .bitcast[DescriptorPoolCreateInfo]()
+            .unsafe_bitcast[DescriptorPoolCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=descriptor_pool)
-            .bitcast[DescriptorPool]()
+            .unsafe_bitcast[DescriptorPool]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -6208,7 +6208,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.destroy_descriptor_pool(
             device,
             descriptor_pool,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -6240,9 +6240,9 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.allocate_descriptor_sets(
             device,
             Ptr(to=allocate_info)
-            .bitcast[DescriptorSetAllocateInfo]()
+            .unsafe_bitcast[DescriptorSetAllocateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_descriptor_sets).bitcast[
+            Ptr(to=p_descriptor_sets).unsafe_bitcast[
                 Ptr[DescriptorSet, MutUntrackedOrigin]
             ]()[],
         )
@@ -6264,7 +6264,7 @@ struct DeviceFunctionsV1_0(Copyable):
             device,
             descriptor_pool,
             descriptor_set_count,
-            Ptr(to=p_descriptor_sets).bitcast[
+            Ptr(to=p_descriptor_sets).unsafe_bitcast[
                 Ptr[DescriptorSet, ImmUntrackedOrigin]
             ]()[],
         )
@@ -6289,11 +6289,11 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.update_descriptor_sets(
             device,
             descriptor_write_count,
-            Ptr(to=p_descriptor_writes).bitcast[
+            Ptr(to=p_descriptor_writes).unsafe_bitcast[
                 Ptr[WriteDescriptorSet, ImmUntrackedOrigin]
             ]()[],
             descriptor_copy_count,
-            Ptr(to=p_descriptor_copies).bitcast[
+            Ptr(to=p_descriptor_copies).unsafe_bitcast[
                 Ptr[CopyDescriptorSet, ImmUntrackedOrigin]
             ]()[],
         )
@@ -6336,11 +6336,11 @@ struct DeviceFunctionsV1_0(Copyable):
             layout,
             first_set,
             descriptor_set_count,
-            Ptr(to=p_descriptor_sets).bitcast[
+            Ptr(to=p_descriptor_sets).unsafe_bitcast[
                 Ptr[DescriptorSet, ImmUntrackedOrigin]
             ]()[],
             dynamic_offset_count,
-            Ptr(to=p_dynamic_offsets).bitcast[
+            Ptr(to=p_dynamic_offsets).unsafe_bitcast[
                 Ptr[UInt32, ImmUntrackedOrigin]
             ]()[],
         )
@@ -6365,10 +6365,10 @@ struct DeviceFunctionsV1_0(Copyable):
             image,
             image_layout,
             Ptr(to=color)
-            .bitcast[ClearColorValue]()
+            .unsafe_bitcast[ClearColorValue]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             range_count,
-            Ptr(to=p_ranges).bitcast[
+            Ptr(to=p_ranges).unsafe_bitcast[
                 Ptr[ImageSubresourceRange, ImmUntrackedOrigin]
             ]()[],
         )
@@ -6451,19 +6451,19 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.cmd_wait_events(
             command_buffer,
             event_count,
-            Ptr(to=p_events).bitcast[Ptr[Event, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_events).unsafe_bitcast[Ptr[Event, ImmUntrackedOrigin]]()[],
             src_stage_mask,
             dst_stage_mask,
             memory_barrier_count,
-            Ptr(to=p_memory_barriers).bitcast[
+            Ptr(to=p_memory_barriers).unsafe_bitcast[
                 Ptr[MemoryBarrier, ImmUntrackedOrigin]
             ]()[],
             buffer_memory_barrier_count,
-            Ptr(to=p_buffer_memory_barriers).bitcast[
+            Ptr(to=p_buffer_memory_barriers).unsafe_bitcast[
                 Ptr[BufferMemoryBarrier, ImmUntrackedOrigin]
             ]()[],
             image_memory_barrier_count,
-            Ptr(to=p_image_memory_barriers).bitcast[
+            Ptr(to=p_image_memory_barriers).unsafe_bitcast[
                 Ptr[ImageMemoryBarrier, ImmUntrackedOrigin]
             ]()[],
         )
@@ -6489,7 +6489,7 @@ struct DeviceFunctionsV1_0(Copyable):
             stage_flags,
             offset,
             size,
-            Ptr(to=p_values).bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_values).unsafe_bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
         )
 
     def create_graphics_pipelines[
@@ -6513,13 +6513,13 @@ struct DeviceFunctionsV1_0(Copyable):
             device,
             pipeline_cache,
             create_info_count,
-            Ptr(to=p_create_infos).bitcast[
+            Ptr(to=p_create_infos).unsafe_bitcast[
                 Ptr[GraphicsPipelineCreateInfo, ImmUntrackedOrigin]
             ]()[],
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
-            Ptr(to=p_pipelines).bitcast[Ptr[Pipeline, MutUntrackedOrigin]]()[],
+            Ptr(to=p_pipelines).unsafe_bitcast[Ptr[Pipeline, MutUntrackedOrigin]]()[],
         )
 
     def create_framebuffer[
@@ -6538,13 +6538,13 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.create_framebuffer(
             device,
             Ptr(to=create_info)
-            .bitcast[FramebufferCreateInfo]()
+            .unsafe_bitcast[FramebufferCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=framebuffer)
-            .bitcast[Framebuffer]()
+            .unsafe_bitcast[Framebuffer]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -6563,7 +6563,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.destroy_framebuffer(
             device,
             framebuffer,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -6584,13 +6584,13 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.create_render_pass(
             device,
             Ptr(to=create_info)
-            .bitcast[RenderPassCreateInfo]()
+            .unsafe_bitcast[RenderPassCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=render_pass)
-            .bitcast[RenderPass]()
+            .unsafe_bitcast[RenderPass]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -6609,7 +6609,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.destroy_render_pass(
             device,
             render_pass,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -6625,7 +6625,7 @@ struct DeviceFunctionsV1_0(Copyable):
             device,
             render_pass,
             Ptr(to=granularity)
-            .bitcast[Extent2D]()
+            .unsafe_bitcast[Extent2D]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -6646,7 +6646,7 @@ struct DeviceFunctionsV1_0(Copyable):
             command_buffer,
             first_viewport,
             viewport_count,
-            Ptr(to=p_viewports).bitcast[Ptr[Viewport, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_viewports).unsafe_bitcast[Ptr[Viewport, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_set_scissor[
@@ -6666,7 +6666,7 @@ struct DeviceFunctionsV1_0(Copyable):
             command_buffer,
             first_scissor,
             scissor_count,
-            Ptr(to=p_scissors).bitcast[Ptr[Rect2D, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_scissors).unsafe_bitcast[Ptr[Rect2D, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_set_line_width(
@@ -6799,8 +6799,8 @@ struct DeviceFunctionsV1_0(Copyable):
             command_buffer,
             first_binding,
             binding_count,
-            Ptr(to=p_buffers).bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
-            Ptr(to=p_offsets).bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_buffers).unsafe_bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_offsets).unsafe_bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_draw(
@@ -6901,7 +6901,7 @@ struct DeviceFunctionsV1_0(Copyable):
             dst_image,
             dst_image_layout,
             region_count,
-            Ptr(to=p_regions).bitcast[Ptr[ImageBlit, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_regions).unsafe_bitcast[Ptr[ImageBlit, ImmUntrackedOrigin]]()[],
             filter,
         )
 
@@ -6925,10 +6925,10 @@ struct DeviceFunctionsV1_0(Copyable):
             image,
             image_layout,
             Ptr(to=depth_stencil)
-            .bitcast[ClearDepthStencilValue]()
+            .unsafe_bitcast[ClearDepthStencilValue]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             range_count,
-            Ptr(to=p_ranges).bitcast[
+            Ptr(to=p_ranges).unsafe_bitcast[
                 Ptr[ImageSubresourceRange, ImmUntrackedOrigin]
             ]()[],
         )
@@ -6951,11 +6951,11 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.cmd_clear_attachments(
             command_buffer,
             attachment_count,
-            Ptr(to=p_attachments).bitcast[
+            Ptr(to=p_attachments).unsafe_bitcast[
                 Ptr[ClearAttachment, ImmUntrackedOrigin]
             ]()[],
             rect_count,
-            Ptr(to=p_rects).bitcast[Ptr[ClearRect, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_rects).unsafe_bitcast[Ptr[ClearRect, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_resolve_image[
@@ -6981,7 +6981,7 @@ struct DeviceFunctionsV1_0(Copyable):
             dst_image,
             dst_image_layout,
             region_count,
-            Ptr(to=p_regions).bitcast[
+            Ptr(to=p_regions).unsafe_bitcast[
                 Ptr[ImageResolve, ImmUntrackedOrigin]
             ]()[],
         )
@@ -6999,7 +6999,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.cmd_begin_render_pass(
             command_buffer,
             Ptr(to=render_pass_begin)
-            .bitcast[RenderPassBeginInfo]()
+            .unsafe_bitcast[RenderPassBeginInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             contents,
         )
@@ -7044,7 +7044,7 @@ struct DeviceFunctionsV1_1(Copyable):
         """
         return self._v1_0.get_device_proc_addr(
             device,
-            Ptr(to=p_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_name).unsafe_bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
         )
 
     def destroy_device[
@@ -7060,7 +7060,7 @@ struct DeviceFunctionsV1_1(Copyable):
         """
         return self._v1_0.destroy_device(
             device,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -7081,7 +7081,7 @@ struct DeviceFunctionsV1_1(Copyable):
             queue_family_index,
             queue_index,
             Ptr(to=queue)
-            .bitcast[Queue]()
+            .unsafe_bitcast[Queue]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -7101,7 +7101,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.queue_submit(
             queue,
             submit_count,
-            Ptr(to=p_submits).bitcast[Ptr[SubmitInfo, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_submits).unsafe_bitcast[Ptr[SubmitInfo, ImmUntrackedOrigin]]()[],
             fence,
         )
 
@@ -7135,13 +7135,13 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.allocate_memory(
             device,
             Ptr(to=allocate_info)
-            .bitcast[MemoryAllocateInfo]()
+            .unsafe_bitcast[MemoryAllocateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=memory)
-            .bitcast[DeviceMemory]()
+            .unsafe_bitcast[DeviceMemory]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -7160,7 +7160,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.free_memory(
             device,
             memory,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -7187,7 +7187,7 @@ struct DeviceFunctionsV1_1(Copyable):
             size,
             flags,
             Ptr(to=p_data)
-            .bitcast[Ptr[NoneType, MutUntrackedOrigin]]()
+            .unsafe_bitcast[Ptr[NoneType, MutUntrackedOrigin]]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -7213,7 +7213,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.flush_mapped_memory_ranges(
             device,
             memory_range_count,
-            Ptr(to=p_memory_ranges).bitcast[
+            Ptr(to=p_memory_ranges).unsafe_bitcast[
                 Ptr[MappedMemoryRange, ImmUntrackedOrigin]
             ]()[],
         )
@@ -7233,7 +7233,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.invalidate_mapped_memory_ranges(
             device,
             memory_range_count,
-            Ptr(to=p_memory_ranges).bitcast[
+            Ptr(to=p_memory_ranges).unsafe_bitcast[
                 Ptr[MappedMemoryRange, ImmUntrackedOrigin]
             ]()[],
         )
@@ -7252,7 +7252,7 @@ struct DeviceFunctionsV1_1(Copyable):
             device,
             memory,
             Ptr(to=committed_memory_in_bytes)
-            .bitcast[DeviceSize]()
+            .unsafe_bitcast[DeviceSize]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -7300,7 +7300,7 @@ struct DeviceFunctionsV1_1(Copyable):
             device,
             buffer,
             Ptr(to=memory_requirements)
-            .bitcast[MemoryRequirements]()
+            .unsafe_bitcast[MemoryRequirements]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -7318,7 +7318,7 @@ struct DeviceFunctionsV1_1(Copyable):
             device,
             image,
             Ptr(to=memory_requirements)
-            .bitcast[MemoryRequirements]()
+            .unsafe_bitcast[MemoryRequirements]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -7344,9 +7344,9 @@ struct DeviceFunctionsV1_1(Copyable):
             device,
             image,
             Ptr(to=sparse_memory_requirement_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_sparse_memory_requirements).bitcast[
+            Ptr(to=p_sparse_memory_requirements).unsafe_bitcast[
                 Optional[Ptr[SparseImageMemoryRequirements, MutUntrackedOrigin]]
             ]()[],
         )
@@ -7366,7 +7366,7 @@ struct DeviceFunctionsV1_1(Copyable):
             device,
             image,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[SparseImageMemoryRequirements, MutUntrackedOrigin]](),
         )
@@ -7375,7 +7375,7 @@ struct DeviceFunctionsV1_1(Copyable):
             device,
             image,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -7398,7 +7398,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.queue_bind_sparse(
             queue,
             bind_info_count,
-            Ptr(to=p_bind_info).bitcast[
+            Ptr(to=p_bind_info).unsafe_bitcast[
                 Ptr[BindSparseInfo, ImmUntrackedOrigin]
             ]()[],
             fence,
@@ -7420,13 +7420,13 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.create_fence(
             device,
             Ptr(to=create_info)
-            .bitcast[FenceCreateInfo]()
+            .unsafe_bitcast[FenceCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=fence)
-            .bitcast[Fence]()
+            .unsafe_bitcast[Fence]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -7445,7 +7445,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.destroy_fence(
             device,
             fence,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -7465,7 +7465,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.reset_fences(
             device,
             fence_count,
-            Ptr(to=p_fences).bitcast[Ptr[Fence, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_fences).unsafe_bitcast[Ptr[Fence, ImmUntrackedOrigin]]()[],
         )
 
     def get_fence_status(self, device: Device, fence: Fence) -> Result:
@@ -7492,7 +7492,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.wait_for_fences(
             device,
             fence_count,
-            Ptr(to=p_fences).bitcast[Ptr[Fence, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_fences).unsafe_bitcast[Ptr[Fence, ImmUntrackedOrigin]]()[],
             wait_all,
             timeout,
         )
@@ -7513,13 +7513,13 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.create_semaphore(
             device,
             Ptr(to=create_info)
-            .bitcast[SemaphoreCreateInfo]()
+            .unsafe_bitcast[SemaphoreCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=semaphore)
-            .bitcast[Semaphore]()
+            .unsafe_bitcast[Semaphore]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -7538,7 +7538,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.destroy_semaphore(
             device,
             semaphore,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -7559,13 +7559,13 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.create_query_pool(
             device,
             Ptr(to=create_info)
-            .bitcast[QueryPoolCreateInfo]()
+            .unsafe_bitcast[QueryPoolCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=query_pool)
-            .bitcast[QueryPool]()
+            .unsafe_bitcast[QueryPool]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -7584,7 +7584,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.destroy_query_pool(
             device,
             query_pool,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -7612,7 +7612,7 @@ struct DeviceFunctionsV1_1(Copyable):
             first_query,
             query_count,
             data_size,
-            Ptr(to=p_data).bitcast[Ptr[NoneType, MutUntrackedOrigin]]()[],
+            Ptr(to=p_data).unsafe_bitcast[Ptr[NoneType, MutUntrackedOrigin]]()[],
             stride,
             flags,
         )
@@ -7633,13 +7633,13 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.create_buffer(
             device,
             Ptr(to=create_info)
-            .bitcast[BufferCreateInfo]()
+            .unsafe_bitcast[BufferCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=buffer)
-            .bitcast[Buffer]()
+            .unsafe_bitcast[Buffer]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -7658,7 +7658,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.destroy_buffer(
             device,
             buffer,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -7679,13 +7679,13 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.create_image(
             device,
             Ptr(to=create_info)
-            .bitcast[ImageCreateInfo]()
+            .unsafe_bitcast[ImageCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=image)
-            .bitcast[Image]()
+            .unsafe_bitcast[Image]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -7704,7 +7704,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.destroy_image(
             device,
             image,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -7724,10 +7724,10 @@ struct DeviceFunctionsV1_1(Copyable):
             device,
             image,
             Ptr(to=subresource)
-            .bitcast[ImageSubresource]()
+            .unsafe_bitcast[ImageSubresource]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=layout)
-            .bitcast[SubresourceLayout]()
+            .unsafe_bitcast[SubresourceLayout]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -7747,13 +7747,13 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.create_image_view(
             device,
             Ptr(to=create_info)
-            .bitcast[ImageViewCreateInfo]()
+            .unsafe_bitcast[ImageViewCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=view)
-            .bitcast[ImageView]()
+            .unsafe_bitcast[ImageView]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -7772,7 +7772,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.destroy_image_view(
             device,
             image_view,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -7793,13 +7793,13 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.create_command_pool(
             device,
             Ptr(to=create_info)
-            .bitcast[CommandPoolCreateInfo]()
+            .unsafe_bitcast[CommandPoolCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=command_pool)
-            .bitcast[CommandPool]()
+            .unsafe_bitcast[CommandPool]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -7818,7 +7818,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.destroy_command_pool(
             device,
             command_pool,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -7850,9 +7850,9 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.allocate_command_buffers(
             device,
             Ptr(to=allocate_info)
-            .bitcast[CommandBufferAllocateInfo]()
+            .unsafe_bitcast[CommandBufferAllocateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_command_buffers).bitcast[
+            Ptr(to=p_command_buffers).unsafe_bitcast[
                 Ptr[CommandBuffer, MutUntrackedOrigin]
             ]()[],
         )
@@ -7874,7 +7874,7 @@ struct DeviceFunctionsV1_1(Copyable):
             device,
             command_pool,
             command_buffer_count,
-            Ptr(to=p_command_buffers).bitcast[
+            Ptr(to=p_command_buffers).unsafe_bitcast[
                 Ptr[CommandBuffer, ImmUntrackedOrigin]
             ]()[],
         )
@@ -7889,7 +7889,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.begin_command_buffer(
             command_buffer,
             Ptr(to=begin_info)
-            .bitcast[CommandBufferBeginInfo]()
+            .unsafe_bitcast[CommandBufferBeginInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -7928,7 +7928,7 @@ struct DeviceFunctionsV1_1(Copyable):
             src_buffer,
             dst_buffer,
             region_count,
-            Ptr(to=p_regions).bitcast[Ptr[BufferCopy, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_regions).unsafe_bitcast[Ptr[BufferCopy, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_copy_image[
@@ -7954,7 +7954,7 @@ struct DeviceFunctionsV1_1(Copyable):
             dst_image,
             dst_image_layout,
             region_count,
-            Ptr(to=p_regions).bitcast[Ptr[ImageCopy, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_regions).unsafe_bitcast[Ptr[ImageCopy, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_copy_buffer_to_image[
@@ -7978,7 +7978,7 @@ struct DeviceFunctionsV1_1(Copyable):
             dst_image,
             dst_image_layout,
             region_count,
-            Ptr(to=p_regions).bitcast[
+            Ptr(to=p_regions).unsafe_bitcast[
                 Ptr[BufferImageCopy, ImmUntrackedOrigin]
             ]()[],
         )
@@ -8004,7 +8004,7 @@ struct DeviceFunctionsV1_1(Copyable):
             src_image_layout,
             dst_buffer,
             region_count,
-            Ptr(to=p_regions).bitcast[
+            Ptr(to=p_regions).unsafe_bitcast[
                 Ptr[BufferImageCopy, ImmUntrackedOrigin]
             ]()[],
         )
@@ -8028,7 +8028,7 @@ struct DeviceFunctionsV1_1(Copyable):
             dst_buffer,
             dst_offset,
             data_size,
-            Ptr(to=p_data).bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_data).unsafe_bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_fill_buffer(
@@ -8078,15 +8078,15 @@ struct DeviceFunctionsV1_1(Copyable):
             dst_stage_mask,
             dependency_flags,
             memory_barrier_count,
-            Ptr(to=p_memory_barriers).bitcast[
+            Ptr(to=p_memory_barriers).unsafe_bitcast[
                 Ptr[MemoryBarrier, ImmUntrackedOrigin]
             ]()[],
             buffer_memory_barrier_count,
-            Ptr(to=p_buffer_memory_barriers).bitcast[
+            Ptr(to=p_buffer_memory_barriers).unsafe_bitcast[
                 Ptr[BufferMemoryBarrier, ImmUntrackedOrigin]
             ]()[],
             image_memory_barrier_count,
-            Ptr(to=p_image_memory_barriers).bitcast[
+            Ptr(to=p_image_memory_barriers).unsafe_bitcast[
                 Ptr[ImageMemoryBarrier, ImmUntrackedOrigin]
             ]()[],
         )
@@ -8189,7 +8189,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.cmd_execute_commands(
             command_buffer,
             command_buffer_count,
-            Ptr(to=p_command_buffers).bitcast[
+            Ptr(to=p_command_buffers).unsafe_bitcast[
                 Ptr[CommandBuffer, ImmUntrackedOrigin]
             ]()[],
         )
@@ -8210,13 +8210,13 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.create_event(
             device,
             Ptr(to=create_info)
-            .bitcast[EventCreateInfo]()
+            .unsafe_bitcast[EventCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=event)
-            .bitcast[Event]()
+            .unsafe_bitcast[Event]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -8235,7 +8235,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.destroy_event(
             device,
             event,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -8277,13 +8277,13 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.create_buffer_view(
             device,
             Ptr(to=create_info)
-            .bitcast[BufferViewCreateInfo]()
+            .unsafe_bitcast[BufferViewCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=view)
-            .bitcast[BufferView]()
+            .unsafe_bitcast[BufferView]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -8302,7 +8302,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.destroy_buffer_view(
             device,
             buffer_view,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -8323,13 +8323,13 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.create_shader_module(
             device,
             Ptr(to=create_info)
-            .bitcast[ShaderModuleCreateInfo]()
+            .unsafe_bitcast[ShaderModuleCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=shader_module)
-            .bitcast[ShaderModule]()
+            .unsafe_bitcast[ShaderModule]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -8348,7 +8348,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.destroy_shader_module(
             device,
             shader_module,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -8369,13 +8369,13 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.create_pipeline_cache(
             device,
             Ptr(to=create_info)
-            .bitcast[PipelineCacheCreateInfo]()
+            .unsafe_bitcast[PipelineCacheCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=pipeline_cache)
-            .bitcast[PipelineCache]()
+            .unsafe_bitcast[PipelineCache]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -8394,7 +8394,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.destroy_pipeline_cache(
             device,
             pipeline_cache,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -8416,9 +8416,9 @@ struct DeviceFunctionsV1_1(Copyable):
             device,
             pipeline_cache,
             Ptr(to=data_size)
-            .bitcast[UInt]()
+            .unsafe_bitcast[UInt]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_data).bitcast[
+            Ptr(to=p_data).unsafe_bitcast[
                 Optional[Ptr[NoneType, MutUntrackedOrigin]]
             ]()[],
         )
@@ -8438,7 +8438,7 @@ struct DeviceFunctionsV1_1(Copyable):
                 device,
                 pipeline_cache,
                 Ptr(to=count)
-                .bitcast[UInt]()
+                .unsafe_bitcast[UInt]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[NoneType, MutUntrackedOrigin]](),
             )
@@ -8448,10 +8448,10 @@ struct DeviceFunctionsV1_1(Copyable):
                     device,
                     pipeline_cache,
                     Ptr(to=count)
-                    .bitcast[UInt]()
+                    .unsafe_bitcast[UInt]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr()
-                    .bitcast[NoneType]()
+                    .unsafe_bitcast[NoneType]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                 )
                 list._len = Int(count)
@@ -8474,7 +8474,7 @@ struct DeviceFunctionsV1_1(Copyable):
             device,
             dst_cache,
             src_cache_count,
-            Ptr(to=p_src_caches).bitcast[
+            Ptr(to=p_src_caches).unsafe_bitcast[
                 Ptr[PipelineCache, ImmUntrackedOrigin]
             ]()[],
         )
@@ -8500,13 +8500,13 @@ struct DeviceFunctionsV1_1(Copyable):
             device,
             pipeline_cache,
             create_info_count,
-            Ptr(to=p_create_infos).bitcast[
+            Ptr(to=p_create_infos).unsafe_bitcast[
                 Ptr[ComputePipelineCreateInfo, ImmUntrackedOrigin]
             ]()[],
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
-            Ptr(to=p_pipelines).bitcast[Ptr[Pipeline, MutUntrackedOrigin]]()[],
+            Ptr(to=p_pipelines).unsafe_bitcast[Ptr[Pipeline, MutUntrackedOrigin]]()[],
         )
 
     def destroy_pipeline[
@@ -8524,7 +8524,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.destroy_pipeline(
             device,
             pipeline,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -8545,13 +8545,13 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.create_pipeline_layout(
             device,
             Ptr(to=create_info)
-            .bitcast[PipelineLayoutCreateInfo]()
+            .unsafe_bitcast[PipelineLayoutCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=pipeline_layout)
-            .bitcast[PipelineLayout]()
+            .unsafe_bitcast[PipelineLayout]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -8570,7 +8570,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.destroy_pipeline_layout(
             device,
             pipeline_layout,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -8591,13 +8591,13 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.create_sampler(
             device,
             Ptr(to=create_info)
-            .bitcast[SamplerCreateInfo]()
+            .unsafe_bitcast[SamplerCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=sampler)
-            .bitcast[Sampler]()
+            .unsafe_bitcast[Sampler]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -8616,7 +8616,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.destroy_sampler(
             device,
             sampler,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -8637,13 +8637,13 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.create_descriptor_set_layout(
             device,
             Ptr(to=create_info)
-            .bitcast[DescriptorSetLayoutCreateInfo]()
+            .unsafe_bitcast[DescriptorSetLayoutCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=set_layout)
-            .bitcast[DescriptorSetLayout]()
+            .unsafe_bitcast[DescriptorSetLayout]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -8662,7 +8662,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.destroy_descriptor_set_layout(
             device,
             descriptor_set_layout,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -8683,13 +8683,13 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.create_descriptor_pool(
             device,
             Ptr(to=create_info)
-            .bitcast[DescriptorPoolCreateInfo]()
+            .unsafe_bitcast[DescriptorPoolCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=descriptor_pool)
-            .bitcast[DescriptorPool]()
+            .unsafe_bitcast[DescriptorPool]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -8708,7 +8708,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.destroy_descriptor_pool(
             device,
             descriptor_pool,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -8740,9 +8740,9 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.allocate_descriptor_sets(
             device,
             Ptr(to=allocate_info)
-            .bitcast[DescriptorSetAllocateInfo]()
+            .unsafe_bitcast[DescriptorSetAllocateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_descriptor_sets).bitcast[
+            Ptr(to=p_descriptor_sets).unsafe_bitcast[
                 Ptr[DescriptorSet, MutUntrackedOrigin]
             ]()[],
         )
@@ -8764,7 +8764,7 @@ struct DeviceFunctionsV1_1(Copyable):
             device,
             descriptor_pool,
             descriptor_set_count,
-            Ptr(to=p_descriptor_sets).bitcast[
+            Ptr(to=p_descriptor_sets).unsafe_bitcast[
                 Ptr[DescriptorSet, ImmUntrackedOrigin]
             ]()[],
         )
@@ -8789,11 +8789,11 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.update_descriptor_sets(
             device,
             descriptor_write_count,
-            Ptr(to=p_descriptor_writes).bitcast[
+            Ptr(to=p_descriptor_writes).unsafe_bitcast[
                 Ptr[WriteDescriptorSet, ImmUntrackedOrigin]
             ]()[],
             descriptor_copy_count,
-            Ptr(to=p_descriptor_copies).bitcast[
+            Ptr(to=p_descriptor_copies).unsafe_bitcast[
                 Ptr[CopyDescriptorSet, ImmUntrackedOrigin]
             ]()[],
         )
@@ -8836,11 +8836,11 @@ struct DeviceFunctionsV1_1(Copyable):
             layout,
             first_set,
             descriptor_set_count,
-            Ptr(to=p_descriptor_sets).bitcast[
+            Ptr(to=p_descriptor_sets).unsafe_bitcast[
                 Ptr[DescriptorSet, ImmUntrackedOrigin]
             ]()[],
             dynamic_offset_count,
-            Ptr(to=p_dynamic_offsets).bitcast[
+            Ptr(to=p_dynamic_offsets).unsafe_bitcast[
                 Ptr[UInt32, ImmUntrackedOrigin]
             ]()[],
         )
@@ -8865,10 +8865,10 @@ struct DeviceFunctionsV1_1(Copyable):
             image,
             image_layout,
             Ptr(to=color)
-            .bitcast[ClearColorValue]()
+            .unsafe_bitcast[ClearColorValue]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             range_count,
-            Ptr(to=p_ranges).bitcast[
+            Ptr(to=p_ranges).unsafe_bitcast[
                 Ptr[ImageSubresourceRange, ImmUntrackedOrigin]
             ]()[],
         )
@@ -8951,19 +8951,19 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.cmd_wait_events(
             command_buffer,
             event_count,
-            Ptr(to=p_events).bitcast[Ptr[Event, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_events).unsafe_bitcast[Ptr[Event, ImmUntrackedOrigin]]()[],
             src_stage_mask,
             dst_stage_mask,
             memory_barrier_count,
-            Ptr(to=p_memory_barriers).bitcast[
+            Ptr(to=p_memory_barriers).unsafe_bitcast[
                 Ptr[MemoryBarrier, ImmUntrackedOrigin]
             ]()[],
             buffer_memory_barrier_count,
-            Ptr(to=p_buffer_memory_barriers).bitcast[
+            Ptr(to=p_buffer_memory_barriers).unsafe_bitcast[
                 Ptr[BufferMemoryBarrier, ImmUntrackedOrigin]
             ]()[],
             image_memory_barrier_count,
-            Ptr(to=p_image_memory_barriers).bitcast[
+            Ptr(to=p_image_memory_barriers).unsafe_bitcast[
                 Ptr[ImageMemoryBarrier, ImmUntrackedOrigin]
             ]()[],
         )
@@ -8989,7 +8989,7 @@ struct DeviceFunctionsV1_1(Copyable):
             stage_flags,
             offset,
             size,
-            Ptr(to=p_values).bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_values).unsafe_bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
         )
 
     def create_graphics_pipelines[
@@ -9013,13 +9013,13 @@ struct DeviceFunctionsV1_1(Copyable):
             device,
             pipeline_cache,
             create_info_count,
-            Ptr(to=p_create_infos).bitcast[
+            Ptr(to=p_create_infos).unsafe_bitcast[
                 Ptr[GraphicsPipelineCreateInfo, ImmUntrackedOrigin]
             ]()[],
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
-            Ptr(to=p_pipelines).bitcast[Ptr[Pipeline, MutUntrackedOrigin]]()[],
+            Ptr(to=p_pipelines).unsafe_bitcast[Ptr[Pipeline, MutUntrackedOrigin]]()[],
         )
 
     def create_framebuffer[
@@ -9038,13 +9038,13 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.create_framebuffer(
             device,
             Ptr(to=create_info)
-            .bitcast[FramebufferCreateInfo]()
+            .unsafe_bitcast[FramebufferCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=framebuffer)
-            .bitcast[Framebuffer]()
+            .unsafe_bitcast[Framebuffer]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -9063,7 +9063,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.destroy_framebuffer(
             device,
             framebuffer,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -9084,13 +9084,13 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.create_render_pass(
             device,
             Ptr(to=create_info)
-            .bitcast[RenderPassCreateInfo]()
+            .unsafe_bitcast[RenderPassCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=render_pass)
-            .bitcast[RenderPass]()
+            .unsafe_bitcast[RenderPass]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -9109,7 +9109,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.destroy_render_pass(
             device,
             render_pass,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -9125,7 +9125,7 @@ struct DeviceFunctionsV1_1(Copyable):
             device,
             render_pass,
             Ptr(to=granularity)
-            .bitcast[Extent2D]()
+            .unsafe_bitcast[Extent2D]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -9146,7 +9146,7 @@ struct DeviceFunctionsV1_1(Copyable):
             command_buffer,
             first_viewport,
             viewport_count,
-            Ptr(to=p_viewports).bitcast[Ptr[Viewport, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_viewports).unsafe_bitcast[Ptr[Viewport, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_set_scissor[
@@ -9166,7 +9166,7 @@ struct DeviceFunctionsV1_1(Copyable):
             command_buffer,
             first_scissor,
             scissor_count,
-            Ptr(to=p_scissors).bitcast[Ptr[Rect2D, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_scissors).unsafe_bitcast[Ptr[Rect2D, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_set_line_width(
@@ -9299,8 +9299,8 @@ struct DeviceFunctionsV1_1(Copyable):
             command_buffer,
             first_binding,
             binding_count,
-            Ptr(to=p_buffers).bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
-            Ptr(to=p_offsets).bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_buffers).unsafe_bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_offsets).unsafe_bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_draw(
@@ -9401,7 +9401,7 @@ struct DeviceFunctionsV1_1(Copyable):
             dst_image,
             dst_image_layout,
             region_count,
-            Ptr(to=p_regions).bitcast[Ptr[ImageBlit, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_regions).unsafe_bitcast[Ptr[ImageBlit, ImmUntrackedOrigin]]()[],
             filter,
         )
 
@@ -9425,10 +9425,10 @@ struct DeviceFunctionsV1_1(Copyable):
             image,
             image_layout,
             Ptr(to=depth_stencil)
-            .bitcast[ClearDepthStencilValue]()
+            .unsafe_bitcast[ClearDepthStencilValue]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             range_count,
-            Ptr(to=p_ranges).bitcast[
+            Ptr(to=p_ranges).unsafe_bitcast[
                 Ptr[ImageSubresourceRange, ImmUntrackedOrigin]
             ]()[],
         )
@@ -9451,11 +9451,11 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.cmd_clear_attachments(
             command_buffer,
             attachment_count,
-            Ptr(to=p_attachments).bitcast[
+            Ptr(to=p_attachments).unsafe_bitcast[
                 Ptr[ClearAttachment, ImmUntrackedOrigin]
             ]()[],
             rect_count,
-            Ptr(to=p_rects).bitcast[Ptr[ClearRect, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_rects).unsafe_bitcast[Ptr[ClearRect, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_resolve_image[
@@ -9481,7 +9481,7 @@ struct DeviceFunctionsV1_1(Copyable):
             dst_image,
             dst_image_layout,
             region_count,
-            Ptr(to=p_regions).bitcast[
+            Ptr(to=p_regions).unsafe_bitcast[
                 Ptr[ImageResolve, ImmUntrackedOrigin]
             ]()[],
         )
@@ -9499,7 +9499,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.cmd_begin_render_pass(
             command_buffer,
             Ptr(to=render_pass_begin)
-            .bitcast[RenderPassBeginInfo]()
+            .unsafe_bitcast[RenderPassBeginInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             contents,
         )
@@ -9535,7 +9535,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_1.bind_buffer_memory_2(
             device,
             bind_info_count,
-            Ptr(to=p_bind_infos).bitcast[
+            Ptr(to=p_bind_infos).unsafe_bitcast[
                 Ptr[BindBufferMemoryInfo, ImmUntrackedOrigin]
             ]()[],
         )
@@ -9555,7 +9555,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_1.bind_image_memory_2(
             device,
             bind_info_count,
-            Ptr(to=p_bind_infos).bitcast[
+            Ptr(to=p_bind_infos).unsafe_bitcast[
                 Ptr[BindImageMemoryInfo, ImmUntrackedOrigin]
             ]()[],
         )
@@ -9578,7 +9578,7 @@ struct DeviceFunctionsV1_1(Copyable):
             local_device_index,
             remote_device_index,
             Ptr(to=peer_memory_features)
-            .bitcast[PeerMemoryFeatureFlags]()
+            .unsafe_bitcast[PeerMemoryFeatureFlags]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -9604,10 +9604,10 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_1.get_image_memory_requirements_2(
             device,
             Ptr(to=info)
-            .bitcast[ImageMemoryRequirementsInfo2]()
+            .unsafe_bitcast[ImageMemoryRequirementsInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=memory_requirements)
-            .bitcast[MemoryRequirements2]()
+            .unsafe_bitcast[MemoryRequirements2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -9624,10 +9624,10 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_1.get_buffer_memory_requirements_2(
             device,
             Ptr(to=info)
-            .bitcast[BufferMemoryRequirementsInfo2]()
+            .unsafe_bitcast[BufferMemoryRequirementsInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=memory_requirements)
-            .bitcast[MemoryRequirements2]()
+            .unsafe_bitcast[MemoryRequirements2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -9652,12 +9652,12 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_1.get_image_sparse_memory_requirements_2(
             device,
             Ptr(to=info)
-            .bitcast[ImageSparseMemoryRequirementsInfo2]()
+            .unsafe_bitcast[ImageSparseMemoryRequirementsInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=sparse_memory_requirement_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_sparse_memory_requirements).bitcast[
+            Ptr(to=p_sparse_memory_requirements).unsafe_bitcast[
                 Optional[
                     Ptr[SparseImageMemoryRequirements2, MutUntrackedOrigin]
                 ]
@@ -9678,10 +9678,10 @@ struct DeviceFunctionsV1_1(Copyable):
         self._v1_1.get_image_sparse_memory_requirements_2(
             device,
             Ptr(to=info)
-            .bitcast[ImageSparseMemoryRequirementsInfo2]()
+            .unsafe_bitcast[ImageSparseMemoryRequirementsInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[SparseImageMemoryRequirements2, MutUntrackedOrigin]](),
         )
@@ -9689,10 +9689,10 @@ struct DeviceFunctionsV1_1(Copyable):
         self._v1_1.get_image_sparse_memory_requirements_2(
             device,
             Ptr(to=info)
-            .bitcast[ImageSparseMemoryRequirementsInfo2]()
+            .unsafe_bitcast[ImageSparseMemoryRequirementsInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -9721,10 +9721,10 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_1.get_device_queue_2(
             device,
             Ptr(to=queue_info)
-            .bitcast[DeviceQueueInfo2]()
+            .unsafe_bitcast[DeviceQueueInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=queue)
-            .bitcast[Queue]()
+            .unsafe_bitcast[Queue]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -9768,13 +9768,13 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_1.create_descriptor_update_template(
             device,
             Ptr(to=create_info)
-            .bitcast[DescriptorUpdateTemplateCreateInfo]()
+            .unsafe_bitcast[DescriptorUpdateTemplateCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=descriptor_update_template)
-            .bitcast[DescriptorUpdateTemplate]()
+            .unsafe_bitcast[DescriptorUpdateTemplate]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -9793,7 +9793,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_1.destroy_descriptor_update_template(
             device,
             descriptor_update_template,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -9815,7 +9815,7 @@ struct DeviceFunctionsV1_1(Copyable):
             device,
             descriptor_set,
             descriptor_update_template,
-            Ptr(to=p_data).bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_data).unsafe_bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
         )
 
     def get_descriptor_set_layout_support(
@@ -9831,10 +9831,10 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_1.get_descriptor_set_layout_support(
             device,
             Ptr(to=create_info)
-            .bitcast[DescriptorSetLayoutCreateInfo]()
+            .unsafe_bitcast[DescriptorSetLayoutCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=support)
-            .bitcast[DescriptorSetLayoutSupport]()
+            .unsafe_bitcast[DescriptorSetLayoutSupport]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -9854,13 +9854,13 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_1.create_sampler_ycbcr_conversion(
             device,
             Ptr(to=create_info)
-            .bitcast[SamplerYcbcrConversionCreateInfo]()
+            .unsafe_bitcast[SamplerYcbcrConversionCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=ycbcr_conversion)
-            .bitcast[SamplerYcbcrConversion]()
+            .unsafe_bitcast[SamplerYcbcrConversion]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -9879,7 +9879,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_1.destroy_sampler_ycbcr_conversion(
             device,
             ycbcr_conversion,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -9910,7 +9910,7 @@ struct DeviceFunctionsV1_2(Copyable):
         """
         return self._v1_0.get_device_proc_addr(
             device,
-            Ptr(to=p_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_name).unsafe_bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
         )
 
     def destroy_device[
@@ -9926,7 +9926,7 @@ struct DeviceFunctionsV1_2(Copyable):
         """
         return self._v1_0.destroy_device(
             device,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -9947,7 +9947,7 @@ struct DeviceFunctionsV1_2(Copyable):
             queue_family_index,
             queue_index,
             Ptr(to=queue)
-            .bitcast[Queue]()
+            .unsafe_bitcast[Queue]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -9967,7 +9967,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.queue_submit(
             queue,
             submit_count,
-            Ptr(to=p_submits).bitcast[Ptr[SubmitInfo, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_submits).unsafe_bitcast[Ptr[SubmitInfo, ImmUntrackedOrigin]]()[],
             fence,
         )
 
@@ -10001,13 +10001,13 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.allocate_memory(
             device,
             Ptr(to=allocate_info)
-            .bitcast[MemoryAllocateInfo]()
+            .unsafe_bitcast[MemoryAllocateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=memory)
-            .bitcast[DeviceMemory]()
+            .unsafe_bitcast[DeviceMemory]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -10026,7 +10026,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.free_memory(
             device,
             memory,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -10053,7 +10053,7 @@ struct DeviceFunctionsV1_2(Copyable):
             size,
             flags,
             Ptr(to=p_data)
-            .bitcast[Ptr[NoneType, MutUntrackedOrigin]]()
+            .unsafe_bitcast[Ptr[NoneType, MutUntrackedOrigin]]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -10079,7 +10079,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.flush_mapped_memory_ranges(
             device,
             memory_range_count,
-            Ptr(to=p_memory_ranges).bitcast[
+            Ptr(to=p_memory_ranges).unsafe_bitcast[
                 Ptr[MappedMemoryRange, ImmUntrackedOrigin]
             ]()[],
         )
@@ -10099,7 +10099,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.invalidate_mapped_memory_ranges(
             device,
             memory_range_count,
-            Ptr(to=p_memory_ranges).bitcast[
+            Ptr(to=p_memory_ranges).unsafe_bitcast[
                 Ptr[MappedMemoryRange, ImmUntrackedOrigin]
             ]()[],
         )
@@ -10118,7 +10118,7 @@ struct DeviceFunctionsV1_2(Copyable):
             device,
             memory,
             Ptr(to=committed_memory_in_bytes)
-            .bitcast[DeviceSize]()
+            .unsafe_bitcast[DeviceSize]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -10166,7 +10166,7 @@ struct DeviceFunctionsV1_2(Copyable):
             device,
             buffer,
             Ptr(to=memory_requirements)
-            .bitcast[MemoryRequirements]()
+            .unsafe_bitcast[MemoryRequirements]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -10184,7 +10184,7 @@ struct DeviceFunctionsV1_2(Copyable):
             device,
             image,
             Ptr(to=memory_requirements)
-            .bitcast[MemoryRequirements]()
+            .unsafe_bitcast[MemoryRequirements]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -10210,9 +10210,9 @@ struct DeviceFunctionsV1_2(Copyable):
             device,
             image,
             Ptr(to=sparse_memory_requirement_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_sparse_memory_requirements).bitcast[
+            Ptr(to=p_sparse_memory_requirements).unsafe_bitcast[
                 Optional[Ptr[SparseImageMemoryRequirements, MutUntrackedOrigin]]
             ]()[],
         )
@@ -10232,7 +10232,7 @@ struct DeviceFunctionsV1_2(Copyable):
             device,
             image,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[SparseImageMemoryRequirements, MutUntrackedOrigin]](),
         )
@@ -10241,7 +10241,7 @@ struct DeviceFunctionsV1_2(Copyable):
             device,
             image,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -10264,7 +10264,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.queue_bind_sparse(
             queue,
             bind_info_count,
-            Ptr(to=p_bind_info).bitcast[
+            Ptr(to=p_bind_info).unsafe_bitcast[
                 Ptr[BindSparseInfo, ImmUntrackedOrigin]
             ]()[],
             fence,
@@ -10286,13 +10286,13 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.create_fence(
             device,
             Ptr(to=create_info)
-            .bitcast[FenceCreateInfo]()
+            .unsafe_bitcast[FenceCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=fence)
-            .bitcast[Fence]()
+            .unsafe_bitcast[Fence]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -10311,7 +10311,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.destroy_fence(
             device,
             fence,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -10331,7 +10331,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.reset_fences(
             device,
             fence_count,
-            Ptr(to=p_fences).bitcast[Ptr[Fence, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_fences).unsafe_bitcast[Ptr[Fence, ImmUntrackedOrigin]]()[],
         )
 
     def get_fence_status(self, device: Device, fence: Fence) -> Result:
@@ -10358,7 +10358,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.wait_for_fences(
             device,
             fence_count,
-            Ptr(to=p_fences).bitcast[Ptr[Fence, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_fences).unsafe_bitcast[Ptr[Fence, ImmUntrackedOrigin]]()[],
             wait_all,
             timeout,
         )
@@ -10379,13 +10379,13 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.create_semaphore(
             device,
             Ptr(to=create_info)
-            .bitcast[SemaphoreCreateInfo]()
+            .unsafe_bitcast[SemaphoreCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=semaphore)
-            .bitcast[Semaphore]()
+            .unsafe_bitcast[Semaphore]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -10404,7 +10404,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.destroy_semaphore(
             device,
             semaphore,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -10425,13 +10425,13 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.create_query_pool(
             device,
             Ptr(to=create_info)
-            .bitcast[QueryPoolCreateInfo]()
+            .unsafe_bitcast[QueryPoolCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=query_pool)
-            .bitcast[QueryPool]()
+            .unsafe_bitcast[QueryPool]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -10450,7 +10450,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.destroy_query_pool(
             device,
             query_pool,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -10478,7 +10478,7 @@ struct DeviceFunctionsV1_2(Copyable):
             first_query,
             query_count,
             data_size,
-            Ptr(to=p_data).bitcast[Ptr[NoneType, MutUntrackedOrigin]]()[],
+            Ptr(to=p_data).unsafe_bitcast[Ptr[NoneType, MutUntrackedOrigin]]()[],
             stride,
             flags,
         )
@@ -10499,13 +10499,13 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.create_buffer(
             device,
             Ptr(to=create_info)
-            .bitcast[BufferCreateInfo]()
+            .unsafe_bitcast[BufferCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=buffer)
-            .bitcast[Buffer]()
+            .unsafe_bitcast[Buffer]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -10524,7 +10524,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.destroy_buffer(
             device,
             buffer,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -10545,13 +10545,13 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.create_image(
             device,
             Ptr(to=create_info)
-            .bitcast[ImageCreateInfo]()
+            .unsafe_bitcast[ImageCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=image)
-            .bitcast[Image]()
+            .unsafe_bitcast[Image]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -10570,7 +10570,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.destroy_image(
             device,
             image,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -10590,10 +10590,10 @@ struct DeviceFunctionsV1_2(Copyable):
             device,
             image,
             Ptr(to=subresource)
-            .bitcast[ImageSubresource]()
+            .unsafe_bitcast[ImageSubresource]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=layout)
-            .bitcast[SubresourceLayout]()
+            .unsafe_bitcast[SubresourceLayout]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -10613,13 +10613,13 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.create_image_view(
             device,
             Ptr(to=create_info)
-            .bitcast[ImageViewCreateInfo]()
+            .unsafe_bitcast[ImageViewCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=view)
-            .bitcast[ImageView]()
+            .unsafe_bitcast[ImageView]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -10638,7 +10638,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.destroy_image_view(
             device,
             image_view,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -10659,13 +10659,13 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.create_command_pool(
             device,
             Ptr(to=create_info)
-            .bitcast[CommandPoolCreateInfo]()
+            .unsafe_bitcast[CommandPoolCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=command_pool)
-            .bitcast[CommandPool]()
+            .unsafe_bitcast[CommandPool]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -10684,7 +10684,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.destroy_command_pool(
             device,
             command_pool,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -10716,9 +10716,9 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.allocate_command_buffers(
             device,
             Ptr(to=allocate_info)
-            .bitcast[CommandBufferAllocateInfo]()
+            .unsafe_bitcast[CommandBufferAllocateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_command_buffers).bitcast[
+            Ptr(to=p_command_buffers).unsafe_bitcast[
                 Ptr[CommandBuffer, MutUntrackedOrigin]
             ]()[],
         )
@@ -10740,7 +10740,7 @@ struct DeviceFunctionsV1_2(Copyable):
             device,
             command_pool,
             command_buffer_count,
-            Ptr(to=p_command_buffers).bitcast[
+            Ptr(to=p_command_buffers).unsafe_bitcast[
                 Ptr[CommandBuffer, ImmUntrackedOrigin]
             ]()[],
         )
@@ -10755,7 +10755,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.begin_command_buffer(
             command_buffer,
             Ptr(to=begin_info)
-            .bitcast[CommandBufferBeginInfo]()
+            .unsafe_bitcast[CommandBufferBeginInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -10794,7 +10794,7 @@ struct DeviceFunctionsV1_2(Copyable):
             src_buffer,
             dst_buffer,
             region_count,
-            Ptr(to=p_regions).bitcast[Ptr[BufferCopy, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_regions).unsafe_bitcast[Ptr[BufferCopy, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_copy_image[
@@ -10820,7 +10820,7 @@ struct DeviceFunctionsV1_2(Copyable):
             dst_image,
             dst_image_layout,
             region_count,
-            Ptr(to=p_regions).bitcast[Ptr[ImageCopy, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_regions).unsafe_bitcast[Ptr[ImageCopy, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_copy_buffer_to_image[
@@ -10844,7 +10844,7 @@ struct DeviceFunctionsV1_2(Copyable):
             dst_image,
             dst_image_layout,
             region_count,
-            Ptr(to=p_regions).bitcast[
+            Ptr(to=p_regions).unsafe_bitcast[
                 Ptr[BufferImageCopy, ImmUntrackedOrigin]
             ]()[],
         )
@@ -10870,7 +10870,7 @@ struct DeviceFunctionsV1_2(Copyable):
             src_image_layout,
             dst_buffer,
             region_count,
-            Ptr(to=p_regions).bitcast[
+            Ptr(to=p_regions).unsafe_bitcast[
                 Ptr[BufferImageCopy, ImmUntrackedOrigin]
             ]()[],
         )
@@ -10894,7 +10894,7 @@ struct DeviceFunctionsV1_2(Copyable):
             dst_buffer,
             dst_offset,
             data_size,
-            Ptr(to=p_data).bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_data).unsafe_bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_fill_buffer(
@@ -10944,15 +10944,15 @@ struct DeviceFunctionsV1_2(Copyable):
             dst_stage_mask,
             dependency_flags,
             memory_barrier_count,
-            Ptr(to=p_memory_barriers).bitcast[
+            Ptr(to=p_memory_barriers).unsafe_bitcast[
                 Ptr[MemoryBarrier, ImmUntrackedOrigin]
             ]()[],
             buffer_memory_barrier_count,
-            Ptr(to=p_buffer_memory_barriers).bitcast[
+            Ptr(to=p_buffer_memory_barriers).unsafe_bitcast[
                 Ptr[BufferMemoryBarrier, ImmUntrackedOrigin]
             ]()[],
             image_memory_barrier_count,
-            Ptr(to=p_image_memory_barriers).bitcast[
+            Ptr(to=p_image_memory_barriers).unsafe_bitcast[
                 Ptr[ImageMemoryBarrier, ImmUntrackedOrigin]
             ]()[],
         )
@@ -11055,7 +11055,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.cmd_execute_commands(
             command_buffer,
             command_buffer_count,
-            Ptr(to=p_command_buffers).bitcast[
+            Ptr(to=p_command_buffers).unsafe_bitcast[
                 Ptr[CommandBuffer, ImmUntrackedOrigin]
             ]()[],
         )
@@ -11076,13 +11076,13 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.create_event(
             device,
             Ptr(to=create_info)
-            .bitcast[EventCreateInfo]()
+            .unsafe_bitcast[EventCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=event)
-            .bitcast[Event]()
+            .unsafe_bitcast[Event]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -11101,7 +11101,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.destroy_event(
             device,
             event,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -11143,13 +11143,13 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.create_buffer_view(
             device,
             Ptr(to=create_info)
-            .bitcast[BufferViewCreateInfo]()
+            .unsafe_bitcast[BufferViewCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=view)
-            .bitcast[BufferView]()
+            .unsafe_bitcast[BufferView]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -11168,7 +11168,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.destroy_buffer_view(
             device,
             buffer_view,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -11189,13 +11189,13 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.create_shader_module(
             device,
             Ptr(to=create_info)
-            .bitcast[ShaderModuleCreateInfo]()
+            .unsafe_bitcast[ShaderModuleCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=shader_module)
-            .bitcast[ShaderModule]()
+            .unsafe_bitcast[ShaderModule]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -11214,7 +11214,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.destroy_shader_module(
             device,
             shader_module,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -11235,13 +11235,13 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.create_pipeline_cache(
             device,
             Ptr(to=create_info)
-            .bitcast[PipelineCacheCreateInfo]()
+            .unsafe_bitcast[PipelineCacheCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=pipeline_cache)
-            .bitcast[PipelineCache]()
+            .unsafe_bitcast[PipelineCache]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -11260,7 +11260,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.destroy_pipeline_cache(
             device,
             pipeline_cache,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -11282,9 +11282,9 @@ struct DeviceFunctionsV1_2(Copyable):
             device,
             pipeline_cache,
             Ptr(to=data_size)
-            .bitcast[UInt]()
+            .unsafe_bitcast[UInt]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_data).bitcast[
+            Ptr(to=p_data).unsafe_bitcast[
                 Optional[Ptr[NoneType, MutUntrackedOrigin]]
             ]()[],
         )
@@ -11304,7 +11304,7 @@ struct DeviceFunctionsV1_2(Copyable):
                 device,
                 pipeline_cache,
                 Ptr(to=count)
-                .bitcast[UInt]()
+                .unsafe_bitcast[UInt]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[NoneType, MutUntrackedOrigin]](),
             )
@@ -11314,10 +11314,10 @@ struct DeviceFunctionsV1_2(Copyable):
                     device,
                     pipeline_cache,
                     Ptr(to=count)
-                    .bitcast[UInt]()
+                    .unsafe_bitcast[UInt]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr()
-                    .bitcast[NoneType]()
+                    .unsafe_bitcast[NoneType]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                 )
                 list._len = Int(count)
@@ -11340,7 +11340,7 @@ struct DeviceFunctionsV1_2(Copyable):
             device,
             dst_cache,
             src_cache_count,
-            Ptr(to=p_src_caches).bitcast[
+            Ptr(to=p_src_caches).unsafe_bitcast[
                 Ptr[PipelineCache, ImmUntrackedOrigin]
             ]()[],
         )
@@ -11366,13 +11366,13 @@ struct DeviceFunctionsV1_2(Copyable):
             device,
             pipeline_cache,
             create_info_count,
-            Ptr(to=p_create_infos).bitcast[
+            Ptr(to=p_create_infos).unsafe_bitcast[
                 Ptr[ComputePipelineCreateInfo, ImmUntrackedOrigin]
             ]()[],
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
-            Ptr(to=p_pipelines).bitcast[Ptr[Pipeline, MutUntrackedOrigin]]()[],
+            Ptr(to=p_pipelines).unsafe_bitcast[Ptr[Pipeline, MutUntrackedOrigin]]()[],
         )
 
     def destroy_pipeline[
@@ -11390,7 +11390,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.destroy_pipeline(
             device,
             pipeline,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -11411,13 +11411,13 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.create_pipeline_layout(
             device,
             Ptr(to=create_info)
-            .bitcast[PipelineLayoutCreateInfo]()
+            .unsafe_bitcast[PipelineLayoutCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=pipeline_layout)
-            .bitcast[PipelineLayout]()
+            .unsafe_bitcast[PipelineLayout]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -11436,7 +11436,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.destroy_pipeline_layout(
             device,
             pipeline_layout,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -11457,13 +11457,13 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.create_sampler(
             device,
             Ptr(to=create_info)
-            .bitcast[SamplerCreateInfo]()
+            .unsafe_bitcast[SamplerCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=sampler)
-            .bitcast[Sampler]()
+            .unsafe_bitcast[Sampler]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -11482,7 +11482,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.destroy_sampler(
             device,
             sampler,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -11503,13 +11503,13 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.create_descriptor_set_layout(
             device,
             Ptr(to=create_info)
-            .bitcast[DescriptorSetLayoutCreateInfo]()
+            .unsafe_bitcast[DescriptorSetLayoutCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=set_layout)
-            .bitcast[DescriptorSetLayout]()
+            .unsafe_bitcast[DescriptorSetLayout]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -11528,7 +11528,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.destroy_descriptor_set_layout(
             device,
             descriptor_set_layout,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -11549,13 +11549,13 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.create_descriptor_pool(
             device,
             Ptr(to=create_info)
-            .bitcast[DescriptorPoolCreateInfo]()
+            .unsafe_bitcast[DescriptorPoolCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=descriptor_pool)
-            .bitcast[DescriptorPool]()
+            .unsafe_bitcast[DescriptorPool]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -11574,7 +11574,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.destroy_descriptor_pool(
             device,
             descriptor_pool,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -11606,9 +11606,9 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.allocate_descriptor_sets(
             device,
             Ptr(to=allocate_info)
-            .bitcast[DescriptorSetAllocateInfo]()
+            .unsafe_bitcast[DescriptorSetAllocateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_descriptor_sets).bitcast[
+            Ptr(to=p_descriptor_sets).unsafe_bitcast[
                 Ptr[DescriptorSet, MutUntrackedOrigin]
             ]()[],
         )
@@ -11630,7 +11630,7 @@ struct DeviceFunctionsV1_2(Copyable):
             device,
             descriptor_pool,
             descriptor_set_count,
-            Ptr(to=p_descriptor_sets).bitcast[
+            Ptr(to=p_descriptor_sets).unsafe_bitcast[
                 Ptr[DescriptorSet, ImmUntrackedOrigin]
             ]()[],
         )
@@ -11655,11 +11655,11 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.update_descriptor_sets(
             device,
             descriptor_write_count,
-            Ptr(to=p_descriptor_writes).bitcast[
+            Ptr(to=p_descriptor_writes).unsafe_bitcast[
                 Ptr[WriteDescriptorSet, ImmUntrackedOrigin]
             ]()[],
             descriptor_copy_count,
-            Ptr(to=p_descriptor_copies).bitcast[
+            Ptr(to=p_descriptor_copies).unsafe_bitcast[
                 Ptr[CopyDescriptorSet, ImmUntrackedOrigin]
             ]()[],
         )
@@ -11702,11 +11702,11 @@ struct DeviceFunctionsV1_2(Copyable):
             layout,
             first_set,
             descriptor_set_count,
-            Ptr(to=p_descriptor_sets).bitcast[
+            Ptr(to=p_descriptor_sets).unsafe_bitcast[
                 Ptr[DescriptorSet, ImmUntrackedOrigin]
             ]()[],
             dynamic_offset_count,
-            Ptr(to=p_dynamic_offsets).bitcast[
+            Ptr(to=p_dynamic_offsets).unsafe_bitcast[
                 Ptr[UInt32, ImmUntrackedOrigin]
             ]()[],
         )
@@ -11731,10 +11731,10 @@ struct DeviceFunctionsV1_2(Copyable):
             image,
             image_layout,
             Ptr(to=color)
-            .bitcast[ClearColorValue]()
+            .unsafe_bitcast[ClearColorValue]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             range_count,
-            Ptr(to=p_ranges).bitcast[
+            Ptr(to=p_ranges).unsafe_bitcast[
                 Ptr[ImageSubresourceRange, ImmUntrackedOrigin]
             ]()[],
         )
@@ -11817,19 +11817,19 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.cmd_wait_events(
             command_buffer,
             event_count,
-            Ptr(to=p_events).bitcast[Ptr[Event, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_events).unsafe_bitcast[Ptr[Event, ImmUntrackedOrigin]]()[],
             src_stage_mask,
             dst_stage_mask,
             memory_barrier_count,
-            Ptr(to=p_memory_barriers).bitcast[
+            Ptr(to=p_memory_barriers).unsafe_bitcast[
                 Ptr[MemoryBarrier, ImmUntrackedOrigin]
             ]()[],
             buffer_memory_barrier_count,
-            Ptr(to=p_buffer_memory_barriers).bitcast[
+            Ptr(to=p_buffer_memory_barriers).unsafe_bitcast[
                 Ptr[BufferMemoryBarrier, ImmUntrackedOrigin]
             ]()[],
             image_memory_barrier_count,
-            Ptr(to=p_image_memory_barriers).bitcast[
+            Ptr(to=p_image_memory_barriers).unsafe_bitcast[
                 Ptr[ImageMemoryBarrier, ImmUntrackedOrigin]
             ]()[],
         )
@@ -11855,7 +11855,7 @@ struct DeviceFunctionsV1_2(Copyable):
             stage_flags,
             offset,
             size,
-            Ptr(to=p_values).bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_values).unsafe_bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
         )
 
     def create_graphics_pipelines[
@@ -11879,13 +11879,13 @@ struct DeviceFunctionsV1_2(Copyable):
             device,
             pipeline_cache,
             create_info_count,
-            Ptr(to=p_create_infos).bitcast[
+            Ptr(to=p_create_infos).unsafe_bitcast[
                 Ptr[GraphicsPipelineCreateInfo, ImmUntrackedOrigin]
             ]()[],
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
-            Ptr(to=p_pipelines).bitcast[Ptr[Pipeline, MutUntrackedOrigin]]()[],
+            Ptr(to=p_pipelines).unsafe_bitcast[Ptr[Pipeline, MutUntrackedOrigin]]()[],
         )
 
     def create_framebuffer[
@@ -11904,13 +11904,13 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.create_framebuffer(
             device,
             Ptr(to=create_info)
-            .bitcast[FramebufferCreateInfo]()
+            .unsafe_bitcast[FramebufferCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=framebuffer)
-            .bitcast[Framebuffer]()
+            .unsafe_bitcast[Framebuffer]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -11929,7 +11929,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.destroy_framebuffer(
             device,
             framebuffer,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -11950,13 +11950,13 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.create_render_pass(
             device,
             Ptr(to=create_info)
-            .bitcast[RenderPassCreateInfo]()
+            .unsafe_bitcast[RenderPassCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=render_pass)
-            .bitcast[RenderPass]()
+            .unsafe_bitcast[RenderPass]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -11975,7 +11975,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.destroy_render_pass(
             device,
             render_pass,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -11991,7 +11991,7 @@ struct DeviceFunctionsV1_2(Copyable):
             device,
             render_pass,
             Ptr(to=granularity)
-            .bitcast[Extent2D]()
+            .unsafe_bitcast[Extent2D]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -12012,7 +12012,7 @@ struct DeviceFunctionsV1_2(Copyable):
             command_buffer,
             first_viewport,
             viewport_count,
-            Ptr(to=p_viewports).bitcast[Ptr[Viewport, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_viewports).unsafe_bitcast[Ptr[Viewport, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_set_scissor[
@@ -12032,7 +12032,7 @@ struct DeviceFunctionsV1_2(Copyable):
             command_buffer,
             first_scissor,
             scissor_count,
-            Ptr(to=p_scissors).bitcast[Ptr[Rect2D, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_scissors).unsafe_bitcast[Ptr[Rect2D, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_set_line_width(
@@ -12165,8 +12165,8 @@ struct DeviceFunctionsV1_2(Copyable):
             command_buffer,
             first_binding,
             binding_count,
-            Ptr(to=p_buffers).bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
-            Ptr(to=p_offsets).bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_buffers).unsafe_bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_offsets).unsafe_bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_draw(
@@ -12267,7 +12267,7 @@ struct DeviceFunctionsV1_2(Copyable):
             dst_image,
             dst_image_layout,
             region_count,
-            Ptr(to=p_regions).bitcast[Ptr[ImageBlit, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_regions).unsafe_bitcast[Ptr[ImageBlit, ImmUntrackedOrigin]]()[],
             filter,
         )
 
@@ -12291,10 +12291,10 @@ struct DeviceFunctionsV1_2(Copyable):
             image,
             image_layout,
             Ptr(to=depth_stencil)
-            .bitcast[ClearDepthStencilValue]()
+            .unsafe_bitcast[ClearDepthStencilValue]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             range_count,
-            Ptr(to=p_ranges).bitcast[
+            Ptr(to=p_ranges).unsafe_bitcast[
                 Ptr[ImageSubresourceRange, ImmUntrackedOrigin]
             ]()[],
         )
@@ -12317,11 +12317,11 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.cmd_clear_attachments(
             command_buffer,
             attachment_count,
-            Ptr(to=p_attachments).bitcast[
+            Ptr(to=p_attachments).unsafe_bitcast[
                 Ptr[ClearAttachment, ImmUntrackedOrigin]
             ]()[],
             rect_count,
-            Ptr(to=p_rects).bitcast[Ptr[ClearRect, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_rects).unsafe_bitcast[Ptr[ClearRect, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_resolve_image[
@@ -12347,7 +12347,7 @@ struct DeviceFunctionsV1_2(Copyable):
             dst_image,
             dst_image_layout,
             region_count,
-            Ptr(to=p_regions).bitcast[
+            Ptr(to=p_regions).unsafe_bitcast[
                 Ptr[ImageResolve, ImmUntrackedOrigin]
             ]()[],
         )
@@ -12365,7 +12365,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.cmd_begin_render_pass(
             command_buffer,
             Ptr(to=render_pass_begin)
-            .bitcast[RenderPassBeginInfo]()
+            .unsafe_bitcast[RenderPassBeginInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             contents,
         )
@@ -12401,7 +12401,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_1.bind_buffer_memory_2(
             device,
             bind_info_count,
-            Ptr(to=p_bind_infos).bitcast[
+            Ptr(to=p_bind_infos).unsafe_bitcast[
                 Ptr[BindBufferMemoryInfo, ImmUntrackedOrigin]
             ]()[],
         )
@@ -12421,7 +12421,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_1.bind_image_memory_2(
             device,
             bind_info_count,
-            Ptr(to=p_bind_infos).bitcast[
+            Ptr(to=p_bind_infos).unsafe_bitcast[
                 Ptr[BindImageMemoryInfo, ImmUntrackedOrigin]
             ]()[],
         )
@@ -12444,7 +12444,7 @@ struct DeviceFunctionsV1_2(Copyable):
             local_device_index,
             remote_device_index,
             Ptr(to=peer_memory_features)
-            .bitcast[PeerMemoryFeatureFlags]()
+            .unsafe_bitcast[PeerMemoryFeatureFlags]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -12470,10 +12470,10 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_1.get_image_memory_requirements_2(
             device,
             Ptr(to=info)
-            .bitcast[ImageMemoryRequirementsInfo2]()
+            .unsafe_bitcast[ImageMemoryRequirementsInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=memory_requirements)
-            .bitcast[MemoryRequirements2]()
+            .unsafe_bitcast[MemoryRequirements2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -12490,10 +12490,10 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_1.get_buffer_memory_requirements_2(
             device,
             Ptr(to=info)
-            .bitcast[BufferMemoryRequirementsInfo2]()
+            .unsafe_bitcast[BufferMemoryRequirementsInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=memory_requirements)
-            .bitcast[MemoryRequirements2]()
+            .unsafe_bitcast[MemoryRequirements2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -12518,12 +12518,12 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_1.get_image_sparse_memory_requirements_2(
             device,
             Ptr(to=info)
-            .bitcast[ImageSparseMemoryRequirementsInfo2]()
+            .unsafe_bitcast[ImageSparseMemoryRequirementsInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=sparse_memory_requirement_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_sparse_memory_requirements).bitcast[
+            Ptr(to=p_sparse_memory_requirements).unsafe_bitcast[
                 Optional[
                     Ptr[SparseImageMemoryRequirements2, MutUntrackedOrigin]
                 ]
@@ -12544,10 +12544,10 @@ struct DeviceFunctionsV1_2(Copyable):
         self._v1_1.get_image_sparse_memory_requirements_2(
             device,
             Ptr(to=info)
-            .bitcast[ImageSparseMemoryRequirementsInfo2]()
+            .unsafe_bitcast[ImageSparseMemoryRequirementsInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[SparseImageMemoryRequirements2, MutUntrackedOrigin]](),
         )
@@ -12555,10 +12555,10 @@ struct DeviceFunctionsV1_2(Copyable):
         self._v1_1.get_image_sparse_memory_requirements_2(
             device,
             Ptr(to=info)
-            .bitcast[ImageSparseMemoryRequirementsInfo2]()
+            .unsafe_bitcast[ImageSparseMemoryRequirementsInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -12587,10 +12587,10 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_1.get_device_queue_2(
             device,
             Ptr(to=queue_info)
-            .bitcast[DeviceQueueInfo2]()
+            .unsafe_bitcast[DeviceQueueInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=queue)
-            .bitcast[Queue]()
+            .unsafe_bitcast[Queue]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -12634,13 +12634,13 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_1.create_descriptor_update_template(
             device,
             Ptr(to=create_info)
-            .bitcast[DescriptorUpdateTemplateCreateInfo]()
+            .unsafe_bitcast[DescriptorUpdateTemplateCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=descriptor_update_template)
-            .bitcast[DescriptorUpdateTemplate]()
+            .unsafe_bitcast[DescriptorUpdateTemplate]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -12659,7 +12659,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_1.destroy_descriptor_update_template(
             device,
             descriptor_update_template,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -12681,7 +12681,7 @@ struct DeviceFunctionsV1_2(Copyable):
             device,
             descriptor_set,
             descriptor_update_template,
-            Ptr(to=p_data).bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_data).unsafe_bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
         )
 
     def get_descriptor_set_layout_support(
@@ -12697,10 +12697,10 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_1.get_descriptor_set_layout_support(
             device,
             Ptr(to=create_info)
-            .bitcast[DescriptorSetLayoutCreateInfo]()
+            .unsafe_bitcast[DescriptorSetLayoutCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=support)
-            .bitcast[DescriptorSetLayoutSupport]()
+            .unsafe_bitcast[DescriptorSetLayoutSupport]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -12720,13 +12720,13 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_1.create_sampler_ycbcr_conversion(
             device,
             Ptr(to=create_info)
-            .bitcast[SamplerYcbcrConversionCreateInfo]()
+            .unsafe_bitcast[SamplerYcbcrConversionCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=ycbcr_conversion)
-            .bitcast[SamplerYcbcrConversion]()
+            .unsafe_bitcast[SamplerYcbcrConversion]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -12745,7 +12745,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_1.destroy_sampler_ycbcr_conversion(
             device,
             ycbcr_conversion,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -12776,7 +12776,7 @@ struct DeviceFunctionsV1_2(Copyable):
             device,
             semaphore,
             Ptr(to=value)
-            .bitcast[UInt64]()
+            .unsafe_bitcast[UInt64]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -12790,7 +12790,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_2.wait_semaphores(
             device,
             Ptr(to=wait_info)
-            .bitcast[SemaphoreWaitInfo]()
+            .unsafe_bitcast[SemaphoreWaitInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             timeout,
         )
@@ -12805,7 +12805,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_2.signal_semaphore(
             device,
             Ptr(to=signal_info)
-            .bitcast[SemaphoreSignalInfo]()
+            .unsafe_bitcast[SemaphoreSignalInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -12819,7 +12819,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_2.get_buffer_device_address(
             device,
             Ptr(to=info)
-            .bitcast[BufferDeviceAddressInfo]()
+            .unsafe_bitcast[BufferDeviceAddressInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -12833,7 +12833,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_2.get_buffer_opaque_capture_address(
             device,
             Ptr(to=info)
-            .bitcast[BufferDeviceAddressInfo]()
+            .unsafe_bitcast[BufferDeviceAddressInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -12847,7 +12847,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_2.get_device_memory_opaque_capture_address(
             device,
             Ptr(to=info)
-            .bitcast[DeviceMemoryOpaqueCaptureAddressInfo]()
+            .unsafe_bitcast[DeviceMemoryOpaqueCaptureAddressInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -12915,13 +12915,13 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_2.create_render_pass_2(
             device,
             Ptr(to=create_info)
-            .bitcast[RenderPassCreateInfo2]()
+            .unsafe_bitcast[RenderPassCreateInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=render_pass)
-            .bitcast[RenderPass]()
+            .unsafe_bitcast[RenderPass]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -12938,10 +12938,10 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_2.cmd_begin_render_pass_2(
             command_buffer,
             Ptr(to=render_pass_begin)
-            .bitcast[RenderPassBeginInfo]()
+            .unsafe_bitcast[RenderPassBeginInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=subpass_begin_info)
-            .bitcast[SubpassBeginInfo]()
+            .unsafe_bitcast[SubpassBeginInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -12958,10 +12958,10 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_2.cmd_next_subpass_2(
             command_buffer,
             Ptr(to=subpass_begin_info)
-            .bitcast[SubpassBeginInfo]()
+            .unsafe_bitcast[SubpassBeginInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=subpass_end_info)
-            .bitcast[SubpassEndInfo]()
+            .unsafe_bitcast[SubpassEndInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -12975,7 +12975,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_2.cmd_end_render_pass_2(
             command_buffer,
             Ptr(to=subpass_end_info)
-            .bitcast[SubpassEndInfo]()
+            .unsafe_bitcast[SubpassEndInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -13007,7 +13007,7 @@ struct DeviceFunctionsV1_3(Copyable):
         """
         return self._v1_0.get_device_proc_addr(
             device,
-            Ptr(to=p_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_name).unsafe_bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
         )
 
     def destroy_device[
@@ -13023,7 +13023,7 @@ struct DeviceFunctionsV1_3(Copyable):
         """
         return self._v1_0.destroy_device(
             device,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -13044,7 +13044,7 @@ struct DeviceFunctionsV1_3(Copyable):
             queue_family_index,
             queue_index,
             Ptr(to=queue)
-            .bitcast[Queue]()
+            .unsafe_bitcast[Queue]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -13064,7 +13064,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.queue_submit(
             queue,
             submit_count,
-            Ptr(to=p_submits).bitcast[Ptr[SubmitInfo, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_submits).unsafe_bitcast[Ptr[SubmitInfo, ImmUntrackedOrigin]]()[],
             fence,
         )
 
@@ -13098,13 +13098,13 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.allocate_memory(
             device,
             Ptr(to=allocate_info)
-            .bitcast[MemoryAllocateInfo]()
+            .unsafe_bitcast[MemoryAllocateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=memory)
-            .bitcast[DeviceMemory]()
+            .unsafe_bitcast[DeviceMemory]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -13123,7 +13123,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.free_memory(
             device,
             memory,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -13150,7 +13150,7 @@ struct DeviceFunctionsV1_3(Copyable):
             size,
             flags,
             Ptr(to=p_data)
-            .bitcast[Ptr[NoneType, MutUntrackedOrigin]]()
+            .unsafe_bitcast[Ptr[NoneType, MutUntrackedOrigin]]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -13176,7 +13176,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.flush_mapped_memory_ranges(
             device,
             memory_range_count,
-            Ptr(to=p_memory_ranges).bitcast[
+            Ptr(to=p_memory_ranges).unsafe_bitcast[
                 Ptr[MappedMemoryRange, ImmUntrackedOrigin]
             ]()[],
         )
@@ -13196,7 +13196,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.invalidate_mapped_memory_ranges(
             device,
             memory_range_count,
-            Ptr(to=p_memory_ranges).bitcast[
+            Ptr(to=p_memory_ranges).unsafe_bitcast[
                 Ptr[MappedMemoryRange, ImmUntrackedOrigin]
             ]()[],
         )
@@ -13215,7 +13215,7 @@ struct DeviceFunctionsV1_3(Copyable):
             device,
             memory,
             Ptr(to=committed_memory_in_bytes)
-            .bitcast[DeviceSize]()
+            .unsafe_bitcast[DeviceSize]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -13263,7 +13263,7 @@ struct DeviceFunctionsV1_3(Copyable):
             device,
             buffer,
             Ptr(to=memory_requirements)
-            .bitcast[MemoryRequirements]()
+            .unsafe_bitcast[MemoryRequirements]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -13281,7 +13281,7 @@ struct DeviceFunctionsV1_3(Copyable):
             device,
             image,
             Ptr(to=memory_requirements)
-            .bitcast[MemoryRequirements]()
+            .unsafe_bitcast[MemoryRequirements]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -13307,9 +13307,9 @@ struct DeviceFunctionsV1_3(Copyable):
             device,
             image,
             Ptr(to=sparse_memory_requirement_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_sparse_memory_requirements).bitcast[
+            Ptr(to=p_sparse_memory_requirements).unsafe_bitcast[
                 Optional[Ptr[SparseImageMemoryRequirements, MutUntrackedOrigin]]
             ]()[],
         )
@@ -13329,7 +13329,7 @@ struct DeviceFunctionsV1_3(Copyable):
             device,
             image,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[SparseImageMemoryRequirements, MutUntrackedOrigin]](),
         )
@@ -13338,7 +13338,7 @@ struct DeviceFunctionsV1_3(Copyable):
             device,
             image,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -13361,7 +13361,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.queue_bind_sparse(
             queue,
             bind_info_count,
-            Ptr(to=p_bind_info).bitcast[
+            Ptr(to=p_bind_info).unsafe_bitcast[
                 Ptr[BindSparseInfo, ImmUntrackedOrigin]
             ]()[],
             fence,
@@ -13383,13 +13383,13 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.create_fence(
             device,
             Ptr(to=create_info)
-            .bitcast[FenceCreateInfo]()
+            .unsafe_bitcast[FenceCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=fence)
-            .bitcast[Fence]()
+            .unsafe_bitcast[Fence]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -13408,7 +13408,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.destroy_fence(
             device,
             fence,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -13428,7 +13428,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.reset_fences(
             device,
             fence_count,
-            Ptr(to=p_fences).bitcast[Ptr[Fence, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_fences).unsafe_bitcast[Ptr[Fence, ImmUntrackedOrigin]]()[],
         )
 
     def get_fence_status(self, device: Device, fence: Fence) -> Result:
@@ -13455,7 +13455,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.wait_for_fences(
             device,
             fence_count,
-            Ptr(to=p_fences).bitcast[Ptr[Fence, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_fences).unsafe_bitcast[Ptr[Fence, ImmUntrackedOrigin]]()[],
             wait_all,
             timeout,
         )
@@ -13476,13 +13476,13 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.create_semaphore(
             device,
             Ptr(to=create_info)
-            .bitcast[SemaphoreCreateInfo]()
+            .unsafe_bitcast[SemaphoreCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=semaphore)
-            .bitcast[Semaphore]()
+            .unsafe_bitcast[Semaphore]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -13501,7 +13501,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.destroy_semaphore(
             device,
             semaphore,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -13522,13 +13522,13 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.create_query_pool(
             device,
             Ptr(to=create_info)
-            .bitcast[QueryPoolCreateInfo]()
+            .unsafe_bitcast[QueryPoolCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=query_pool)
-            .bitcast[QueryPool]()
+            .unsafe_bitcast[QueryPool]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -13547,7 +13547,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.destroy_query_pool(
             device,
             query_pool,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -13575,7 +13575,7 @@ struct DeviceFunctionsV1_3(Copyable):
             first_query,
             query_count,
             data_size,
-            Ptr(to=p_data).bitcast[Ptr[NoneType, MutUntrackedOrigin]]()[],
+            Ptr(to=p_data).unsafe_bitcast[Ptr[NoneType, MutUntrackedOrigin]]()[],
             stride,
             flags,
         )
@@ -13596,13 +13596,13 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.create_buffer(
             device,
             Ptr(to=create_info)
-            .bitcast[BufferCreateInfo]()
+            .unsafe_bitcast[BufferCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=buffer)
-            .bitcast[Buffer]()
+            .unsafe_bitcast[Buffer]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -13621,7 +13621,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.destroy_buffer(
             device,
             buffer,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -13642,13 +13642,13 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.create_image(
             device,
             Ptr(to=create_info)
-            .bitcast[ImageCreateInfo]()
+            .unsafe_bitcast[ImageCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=image)
-            .bitcast[Image]()
+            .unsafe_bitcast[Image]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -13667,7 +13667,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.destroy_image(
             device,
             image,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -13687,10 +13687,10 @@ struct DeviceFunctionsV1_3(Copyable):
             device,
             image,
             Ptr(to=subresource)
-            .bitcast[ImageSubresource]()
+            .unsafe_bitcast[ImageSubresource]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=layout)
-            .bitcast[SubresourceLayout]()
+            .unsafe_bitcast[SubresourceLayout]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -13710,13 +13710,13 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.create_image_view(
             device,
             Ptr(to=create_info)
-            .bitcast[ImageViewCreateInfo]()
+            .unsafe_bitcast[ImageViewCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=view)
-            .bitcast[ImageView]()
+            .unsafe_bitcast[ImageView]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -13735,7 +13735,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.destroy_image_view(
             device,
             image_view,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -13756,13 +13756,13 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.create_command_pool(
             device,
             Ptr(to=create_info)
-            .bitcast[CommandPoolCreateInfo]()
+            .unsafe_bitcast[CommandPoolCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=command_pool)
-            .bitcast[CommandPool]()
+            .unsafe_bitcast[CommandPool]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -13781,7 +13781,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.destroy_command_pool(
             device,
             command_pool,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -13813,9 +13813,9 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.allocate_command_buffers(
             device,
             Ptr(to=allocate_info)
-            .bitcast[CommandBufferAllocateInfo]()
+            .unsafe_bitcast[CommandBufferAllocateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_command_buffers).bitcast[
+            Ptr(to=p_command_buffers).unsafe_bitcast[
                 Ptr[CommandBuffer, MutUntrackedOrigin]
             ]()[],
         )
@@ -13837,7 +13837,7 @@ struct DeviceFunctionsV1_3(Copyable):
             device,
             command_pool,
             command_buffer_count,
-            Ptr(to=p_command_buffers).bitcast[
+            Ptr(to=p_command_buffers).unsafe_bitcast[
                 Ptr[CommandBuffer, ImmUntrackedOrigin]
             ]()[],
         )
@@ -13852,7 +13852,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.begin_command_buffer(
             command_buffer,
             Ptr(to=begin_info)
-            .bitcast[CommandBufferBeginInfo]()
+            .unsafe_bitcast[CommandBufferBeginInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -13891,7 +13891,7 @@ struct DeviceFunctionsV1_3(Copyable):
             src_buffer,
             dst_buffer,
             region_count,
-            Ptr(to=p_regions).bitcast[Ptr[BufferCopy, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_regions).unsafe_bitcast[Ptr[BufferCopy, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_copy_image[
@@ -13917,7 +13917,7 @@ struct DeviceFunctionsV1_3(Copyable):
             dst_image,
             dst_image_layout,
             region_count,
-            Ptr(to=p_regions).bitcast[Ptr[ImageCopy, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_regions).unsafe_bitcast[Ptr[ImageCopy, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_copy_buffer_to_image[
@@ -13941,7 +13941,7 @@ struct DeviceFunctionsV1_3(Copyable):
             dst_image,
             dst_image_layout,
             region_count,
-            Ptr(to=p_regions).bitcast[
+            Ptr(to=p_regions).unsafe_bitcast[
                 Ptr[BufferImageCopy, ImmUntrackedOrigin]
             ]()[],
         )
@@ -13967,7 +13967,7 @@ struct DeviceFunctionsV1_3(Copyable):
             src_image_layout,
             dst_buffer,
             region_count,
-            Ptr(to=p_regions).bitcast[
+            Ptr(to=p_regions).unsafe_bitcast[
                 Ptr[BufferImageCopy, ImmUntrackedOrigin]
             ]()[],
         )
@@ -13991,7 +13991,7 @@ struct DeviceFunctionsV1_3(Copyable):
             dst_buffer,
             dst_offset,
             data_size,
-            Ptr(to=p_data).bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_data).unsafe_bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_fill_buffer(
@@ -14041,15 +14041,15 @@ struct DeviceFunctionsV1_3(Copyable):
             dst_stage_mask,
             dependency_flags,
             memory_barrier_count,
-            Ptr(to=p_memory_barriers).bitcast[
+            Ptr(to=p_memory_barriers).unsafe_bitcast[
                 Ptr[MemoryBarrier, ImmUntrackedOrigin]
             ]()[],
             buffer_memory_barrier_count,
-            Ptr(to=p_buffer_memory_barriers).bitcast[
+            Ptr(to=p_buffer_memory_barriers).unsafe_bitcast[
                 Ptr[BufferMemoryBarrier, ImmUntrackedOrigin]
             ]()[],
             image_memory_barrier_count,
-            Ptr(to=p_image_memory_barriers).bitcast[
+            Ptr(to=p_image_memory_barriers).unsafe_bitcast[
                 Ptr[ImageMemoryBarrier, ImmUntrackedOrigin]
             ]()[],
         )
@@ -14152,7 +14152,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.cmd_execute_commands(
             command_buffer,
             command_buffer_count,
-            Ptr(to=p_command_buffers).bitcast[
+            Ptr(to=p_command_buffers).unsafe_bitcast[
                 Ptr[CommandBuffer, ImmUntrackedOrigin]
             ]()[],
         )
@@ -14173,13 +14173,13 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.create_event(
             device,
             Ptr(to=create_info)
-            .bitcast[EventCreateInfo]()
+            .unsafe_bitcast[EventCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=event)
-            .bitcast[Event]()
+            .unsafe_bitcast[Event]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -14198,7 +14198,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.destroy_event(
             device,
             event,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -14240,13 +14240,13 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.create_buffer_view(
             device,
             Ptr(to=create_info)
-            .bitcast[BufferViewCreateInfo]()
+            .unsafe_bitcast[BufferViewCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=view)
-            .bitcast[BufferView]()
+            .unsafe_bitcast[BufferView]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -14265,7 +14265,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.destroy_buffer_view(
             device,
             buffer_view,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -14286,13 +14286,13 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.create_shader_module(
             device,
             Ptr(to=create_info)
-            .bitcast[ShaderModuleCreateInfo]()
+            .unsafe_bitcast[ShaderModuleCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=shader_module)
-            .bitcast[ShaderModule]()
+            .unsafe_bitcast[ShaderModule]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -14311,7 +14311,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.destroy_shader_module(
             device,
             shader_module,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -14332,13 +14332,13 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.create_pipeline_cache(
             device,
             Ptr(to=create_info)
-            .bitcast[PipelineCacheCreateInfo]()
+            .unsafe_bitcast[PipelineCacheCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=pipeline_cache)
-            .bitcast[PipelineCache]()
+            .unsafe_bitcast[PipelineCache]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -14357,7 +14357,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.destroy_pipeline_cache(
             device,
             pipeline_cache,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -14379,9 +14379,9 @@ struct DeviceFunctionsV1_3(Copyable):
             device,
             pipeline_cache,
             Ptr(to=data_size)
-            .bitcast[UInt]()
+            .unsafe_bitcast[UInt]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_data).bitcast[
+            Ptr(to=p_data).unsafe_bitcast[
                 Optional[Ptr[NoneType, MutUntrackedOrigin]]
             ]()[],
         )
@@ -14401,7 +14401,7 @@ struct DeviceFunctionsV1_3(Copyable):
                 device,
                 pipeline_cache,
                 Ptr(to=count)
-                .bitcast[UInt]()
+                .unsafe_bitcast[UInt]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[NoneType, MutUntrackedOrigin]](),
             )
@@ -14411,10 +14411,10 @@ struct DeviceFunctionsV1_3(Copyable):
                     device,
                     pipeline_cache,
                     Ptr(to=count)
-                    .bitcast[UInt]()
+                    .unsafe_bitcast[UInt]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr()
-                    .bitcast[NoneType]()
+                    .unsafe_bitcast[NoneType]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                 )
                 list._len = Int(count)
@@ -14437,7 +14437,7 @@ struct DeviceFunctionsV1_3(Copyable):
             device,
             dst_cache,
             src_cache_count,
-            Ptr(to=p_src_caches).bitcast[
+            Ptr(to=p_src_caches).unsafe_bitcast[
                 Ptr[PipelineCache, ImmUntrackedOrigin]
             ]()[],
         )
@@ -14463,13 +14463,13 @@ struct DeviceFunctionsV1_3(Copyable):
             device,
             pipeline_cache,
             create_info_count,
-            Ptr(to=p_create_infos).bitcast[
+            Ptr(to=p_create_infos).unsafe_bitcast[
                 Ptr[ComputePipelineCreateInfo, ImmUntrackedOrigin]
             ]()[],
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
-            Ptr(to=p_pipelines).bitcast[Ptr[Pipeline, MutUntrackedOrigin]]()[],
+            Ptr(to=p_pipelines).unsafe_bitcast[Ptr[Pipeline, MutUntrackedOrigin]]()[],
         )
 
     def destroy_pipeline[
@@ -14487,7 +14487,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.destroy_pipeline(
             device,
             pipeline,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -14508,13 +14508,13 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.create_pipeline_layout(
             device,
             Ptr(to=create_info)
-            .bitcast[PipelineLayoutCreateInfo]()
+            .unsafe_bitcast[PipelineLayoutCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=pipeline_layout)
-            .bitcast[PipelineLayout]()
+            .unsafe_bitcast[PipelineLayout]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -14533,7 +14533,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.destroy_pipeline_layout(
             device,
             pipeline_layout,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -14554,13 +14554,13 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.create_sampler(
             device,
             Ptr(to=create_info)
-            .bitcast[SamplerCreateInfo]()
+            .unsafe_bitcast[SamplerCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=sampler)
-            .bitcast[Sampler]()
+            .unsafe_bitcast[Sampler]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -14579,7 +14579,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.destroy_sampler(
             device,
             sampler,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -14600,13 +14600,13 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.create_descriptor_set_layout(
             device,
             Ptr(to=create_info)
-            .bitcast[DescriptorSetLayoutCreateInfo]()
+            .unsafe_bitcast[DescriptorSetLayoutCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=set_layout)
-            .bitcast[DescriptorSetLayout]()
+            .unsafe_bitcast[DescriptorSetLayout]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -14625,7 +14625,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.destroy_descriptor_set_layout(
             device,
             descriptor_set_layout,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -14646,13 +14646,13 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.create_descriptor_pool(
             device,
             Ptr(to=create_info)
-            .bitcast[DescriptorPoolCreateInfo]()
+            .unsafe_bitcast[DescriptorPoolCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=descriptor_pool)
-            .bitcast[DescriptorPool]()
+            .unsafe_bitcast[DescriptorPool]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -14671,7 +14671,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.destroy_descriptor_pool(
             device,
             descriptor_pool,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -14703,9 +14703,9 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.allocate_descriptor_sets(
             device,
             Ptr(to=allocate_info)
-            .bitcast[DescriptorSetAllocateInfo]()
+            .unsafe_bitcast[DescriptorSetAllocateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_descriptor_sets).bitcast[
+            Ptr(to=p_descriptor_sets).unsafe_bitcast[
                 Ptr[DescriptorSet, MutUntrackedOrigin]
             ]()[],
         )
@@ -14727,7 +14727,7 @@ struct DeviceFunctionsV1_3(Copyable):
             device,
             descriptor_pool,
             descriptor_set_count,
-            Ptr(to=p_descriptor_sets).bitcast[
+            Ptr(to=p_descriptor_sets).unsafe_bitcast[
                 Ptr[DescriptorSet, ImmUntrackedOrigin]
             ]()[],
         )
@@ -14752,11 +14752,11 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.update_descriptor_sets(
             device,
             descriptor_write_count,
-            Ptr(to=p_descriptor_writes).bitcast[
+            Ptr(to=p_descriptor_writes).unsafe_bitcast[
                 Ptr[WriteDescriptorSet, ImmUntrackedOrigin]
             ]()[],
             descriptor_copy_count,
-            Ptr(to=p_descriptor_copies).bitcast[
+            Ptr(to=p_descriptor_copies).unsafe_bitcast[
                 Ptr[CopyDescriptorSet, ImmUntrackedOrigin]
             ]()[],
         )
@@ -14799,11 +14799,11 @@ struct DeviceFunctionsV1_3(Copyable):
             layout,
             first_set,
             descriptor_set_count,
-            Ptr(to=p_descriptor_sets).bitcast[
+            Ptr(to=p_descriptor_sets).unsafe_bitcast[
                 Ptr[DescriptorSet, ImmUntrackedOrigin]
             ]()[],
             dynamic_offset_count,
-            Ptr(to=p_dynamic_offsets).bitcast[
+            Ptr(to=p_dynamic_offsets).unsafe_bitcast[
                 Ptr[UInt32, ImmUntrackedOrigin]
             ]()[],
         )
@@ -14828,10 +14828,10 @@ struct DeviceFunctionsV1_3(Copyable):
             image,
             image_layout,
             Ptr(to=color)
-            .bitcast[ClearColorValue]()
+            .unsafe_bitcast[ClearColorValue]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             range_count,
-            Ptr(to=p_ranges).bitcast[
+            Ptr(to=p_ranges).unsafe_bitcast[
                 Ptr[ImageSubresourceRange, ImmUntrackedOrigin]
             ]()[],
         )
@@ -14914,19 +14914,19 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.cmd_wait_events(
             command_buffer,
             event_count,
-            Ptr(to=p_events).bitcast[Ptr[Event, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_events).unsafe_bitcast[Ptr[Event, ImmUntrackedOrigin]]()[],
             src_stage_mask,
             dst_stage_mask,
             memory_barrier_count,
-            Ptr(to=p_memory_barriers).bitcast[
+            Ptr(to=p_memory_barriers).unsafe_bitcast[
                 Ptr[MemoryBarrier, ImmUntrackedOrigin]
             ]()[],
             buffer_memory_barrier_count,
-            Ptr(to=p_buffer_memory_barriers).bitcast[
+            Ptr(to=p_buffer_memory_barriers).unsafe_bitcast[
                 Ptr[BufferMemoryBarrier, ImmUntrackedOrigin]
             ]()[],
             image_memory_barrier_count,
-            Ptr(to=p_image_memory_barriers).bitcast[
+            Ptr(to=p_image_memory_barriers).unsafe_bitcast[
                 Ptr[ImageMemoryBarrier, ImmUntrackedOrigin]
             ]()[],
         )
@@ -14952,7 +14952,7 @@ struct DeviceFunctionsV1_3(Copyable):
             stage_flags,
             offset,
             size,
-            Ptr(to=p_values).bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_values).unsafe_bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
         )
 
     def create_graphics_pipelines[
@@ -14976,13 +14976,13 @@ struct DeviceFunctionsV1_3(Copyable):
             device,
             pipeline_cache,
             create_info_count,
-            Ptr(to=p_create_infos).bitcast[
+            Ptr(to=p_create_infos).unsafe_bitcast[
                 Ptr[GraphicsPipelineCreateInfo, ImmUntrackedOrigin]
             ]()[],
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
-            Ptr(to=p_pipelines).bitcast[Ptr[Pipeline, MutUntrackedOrigin]]()[],
+            Ptr(to=p_pipelines).unsafe_bitcast[Ptr[Pipeline, MutUntrackedOrigin]]()[],
         )
 
     def create_framebuffer[
@@ -15001,13 +15001,13 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.create_framebuffer(
             device,
             Ptr(to=create_info)
-            .bitcast[FramebufferCreateInfo]()
+            .unsafe_bitcast[FramebufferCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=framebuffer)
-            .bitcast[Framebuffer]()
+            .unsafe_bitcast[Framebuffer]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -15026,7 +15026,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.destroy_framebuffer(
             device,
             framebuffer,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -15047,13 +15047,13 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.create_render_pass(
             device,
             Ptr(to=create_info)
-            .bitcast[RenderPassCreateInfo]()
+            .unsafe_bitcast[RenderPassCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=render_pass)
-            .bitcast[RenderPass]()
+            .unsafe_bitcast[RenderPass]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -15072,7 +15072,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.destroy_render_pass(
             device,
             render_pass,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -15088,7 +15088,7 @@ struct DeviceFunctionsV1_3(Copyable):
             device,
             render_pass,
             Ptr(to=granularity)
-            .bitcast[Extent2D]()
+            .unsafe_bitcast[Extent2D]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -15109,7 +15109,7 @@ struct DeviceFunctionsV1_3(Copyable):
             command_buffer,
             first_viewport,
             viewport_count,
-            Ptr(to=p_viewports).bitcast[Ptr[Viewport, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_viewports).unsafe_bitcast[Ptr[Viewport, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_set_scissor[
@@ -15129,7 +15129,7 @@ struct DeviceFunctionsV1_3(Copyable):
             command_buffer,
             first_scissor,
             scissor_count,
-            Ptr(to=p_scissors).bitcast[Ptr[Rect2D, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_scissors).unsafe_bitcast[Ptr[Rect2D, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_set_line_width(
@@ -15262,8 +15262,8 @@ struct DeviceFunctionsV1_3(Copyable):
             command_buffer,
             first_binding,
             binding_count,
-            Ptr(to=p_buffers).bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
-            Ptr(to=p_offsets).bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_buffers).unsafe_bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_offsets).unsafe_bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_draw(
@@ -15364,7 +15364,7 @@ struct DeviceFunctionsV1_3(Copyable):
             dst_image,
             dst_image_layout,
             region_count,
-            Ptr(to=p_regions).bitcast[Ptr[ImageBlit, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_regions).unsafe_bitcast[Ptr[ImageBlit, ImmUntrackedOrigin]]()[],
             filter,
         )
 
@@ -15388,10 +15388,10 @@ struct DeviceFunctionsV1_3(Copyable):
             image,
             image_layout,
             Ptr(to=depth_stencil)
-            .bitcast[ClearDepthStencilValue]()
+            .unsafe_bitcast[ClearDepthStencilValue]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             range_count,
-            Ptr(to=p_ranges).bitcast[
+            Ptr(to=p_ranges).unsafe_bitcast[
                 Ptr[ImageSubresourceRange, ImmUntrackedOrigin]
             ]()[],
         )
@@ -15414,11 +15414,11 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.cmd_clear_attachments(
             command_buffer,
             attachment_count,
-            Ptr(to=p_attachments).bitcast[
+            Ptr(to=p_attachments).unsafe_bitcast[
                 Ptr[ClearAttachment, ImmUntrackedOrigin]
             ]()[],
             rect_count,
-            Ptr(to=p_rects).bitcast[Ptr[ClearRect, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_rects).unsafe_bitcast[Ptr[ClearRect, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_resolve_image[
@@ -15444,7 +15444,7 @@ struct DeviceFunctionsV1_3(Copyable):
             dst_image,
             dst_image_layout,
             region_count,
-            Ptr(to=p_regions).bitcast[
+            Ptr(to=p_regions).unsafe_bitcast[
                 Ptr[ImageResolve, ImmUntrackedOrigin]
             ]()[],
         )
@@ -15462,7 +15462,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.cmd_begin_render_pass(
             command_buffer,
             Ptr(to=render_pass_begin)
-            .bitcast[RenderPassBeginInfo]()
+            .unsafe_bitcast[RenderPassBeginInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             contents,
         )
@@ -15498,7 +15498,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_1.bind_buffer_memory_2(
             device,
             bind_info_count,
-            Ptr(to=p_bind_infos).bitcast[
+            Ptr(to=p_bind_infos).unsafe_bitcast[
                 Ptr[BindBufferMemoryInfo, ImmUntrackedOrigin]
             ]()[],
         )
@@ -15518,7 +15518,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_1.bind_image_memory_2(
             device,
             bind_info_count,
-            Ptr(to=p_bind_infos).bitcast[
+            Ptr(to=p_bind_infos).unsafe_bitcast[
                 Ptr[BindImageMemoryInfo, ImmUntrackedOrigin]
             ]()[],
         )
@@ -15541,7 +15541,7 @@ struct DeviceFunctionsV1_3(Copyable):
             local_device_index,
             remote_device_index,
             Ptr(to=peer_memory_features)
-            .bitcast[PeerMemoryFeatureFlags]()
+            .unsafe_bitcast[PeerMemoryFeatureFlags]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -15567,10 +15567,10 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_1.get_image_memory_requirements_2(
             device,
             Ptr(to=info)
-            .bitcast[ImageMemoryRequirementsInfo2]()
+            .unsafe_bitcast[ImageMemoryRequirementsInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=memory_requirements)
-            .bitcast[MemoryRequirements2]()
+            .unsafe_bitcast[MemoryRequirements2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -15587,10 +15587,10 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_1.get_buffer_memory_requirements_2(
             device,
             Ptr(to=info)
-            .bitcast[BufferMemoryRequirementsInfo2]()
+            .unsafe_bitcast[BufferMemoryRequirementsInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=memory_requirements)
-            .bitcast[MemoryRequirements2]()
+            .unsafe_bitcast[MemoryRequirements2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -15615,12 +15615,12 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_1.get_image_sparse_memory_requirements_2(
             device,
             Ptr(to=info)
-            .bitcast[ImageSparseMemoryRequirementsInfo2]()
+            .unsafe_bitcast[ImageSparseMemoryRequirementsInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=sparse_memory_requirement_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_sparse_memory_requirements).bitcast[
+            Ptr(to=p_sparse_memory_requirements).unsafe_bitcast[
                 Optional[
                     Ptr[SparseImageMemoryRequirements2, MutUntrackedOrigin]
                 ]
@@ -15641,10 +15641,10 @@ struct DeviceFunctionsV1_3(Copyable):
         self._v1_1.get_image_sparse_memory_requirements_2(
             device,
             Ptr(to=info)
-            .bitcast[ImageSparseMemoryRequirementsInfo2]()
+            .unsafe_bitcast[ImageSparseMemoryRequirementsInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[SparseImageMemoryRequirements2, MutUntrackedOrigin]](),
         )
@@ -15652,10 +15652,10 @@ struct DeviceFunctionsV1_3(Copyable):
         self._v1_1.get_image_sparse_memory_requirements_2(
             device,
             Ptr(to=info)
-            .bitcast[ImageSparseMemoryRequirementsInfo2]()
+            .unsafe_bitcast[ImageSparseMemoryRequirementsInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -15684,10 +15684,10 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_1.get_device_queue_2(
             device,
             Ptr(to=queue_info)
-            .bitcast[DeviceQueueInfo2]()
+            .unsafe_bitcast[DeviceQueueInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=queue)
-            .bitcast[Queue]()
+            .unsafe_bitcast[Queue]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -15731,13 +15731,13 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_1.create_descriptor_update_template(
             device,
             Ptr(to=create_info)
-            .bitcast[DescriptorUpdateTemplateCreateInfo]()
+            .unsafe_bitcast[DescriptorUpdateTemplateCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=descriptor_update_template)
-            .bitcast[DescriptorUpdateTemplate]()
+            .unsafe_bitcast[DescriptorUpdateTemplate]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -15756,7 +15756,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_1.destroy_descriptor_update_template(
             device,
             descriptor_update_template,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -15778,7 +15778,7 @@ struct DeviceFunctionsV1_3(Copyable):
             device,
             descriptor_set,
             descriptor_update_template,
-            Ptr(to=p_data).bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_data).unsafe_bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
         )
 
     def get_descriptor_set_layout_support(
@@ -15794,10 +15794,10 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_1.get_descriptor_set_layout_support(
             device,
             Ptr(to=create_info)
-            .bitcast[DescriptorSetLayoutCreateInfo]()
+            .unsafe_bitcast[DescriptorSetLayoutCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=support)
-            .bitcast[DescriptorSetLayoutSupport]()
+            .unsafe_bitcast[DescriptorSetLayoutSupport]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -15817,13 +15817,13 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_1.create_sampler_ycbcr_conversion(
             device,
             Ptr(to=create_info)
-            .bitcast[SamplerYcbcrConversionCreateInfo]()
+            .unsafe_bitcast[SamplerYcbcrConversionCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=ycbcr_conversion)
-            .bitcast[SamplerYcbcrConversion]()
+            .unsafe_bitcast[SamplerYcbcrConversion]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -15842,7 +15842,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_1.destroy_sampler_ycbcr_conversion(
             device,
             ycbcr_conversion,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -15873,7 +15873,7 @@ struct DeviceFunctionsV1_3(Copyable):
             device,
             semaphore,
             Ptr(to=value)
-            .bitcast[UInt64]()
+            .unsafe_bitcast[UInt64]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -15887,7 +15887,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_2.wait_semaphores(
             device,
             Ptr(to=wait_info)
-            .bitcast[SemaphoreWaitInfo]()
+            .unsafe_bitcast[SemaphoreWaitInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             timeout,
         )
@@ -15902,7 +15902,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_2.signal_semaphore(
             device,
             Ptr(to=signal_info)
-            .bitcast[SemaphoreSignalInfo]()
+            .unsafe_bitcast[SemaphoreSignalInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -15916,7 +15916,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_2.get_buffer_device_address(
             device,
             Ptr(to=info)
-            .bitcast[BufferDeviceAddressInfo]()
+            .unsafe_bitcast[BufferDeviceAddressInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -15930,7 +15930,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_2.get_buffer_opaque_capture_address(
             device,
             Ptr(to=info)
-            .bitcast[BufferDeviceAddressInfo]()
+            .unsafe_bitcast[BufferDeviceAddressInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -15944,7 +15944,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_2.get_device_memory_opaque_capture_address(
             device,
             Ptr(to=info)
-            .bitcast[DeviceMemoryOpaqueCaptureAddressInfo]()
+            .unsafe_bitcast[DeviceMemoryOpaqueCaptureAddressInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -16012,13 +16012,13 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_2.create_render_pass_2(
             device,
             Ptr(to=create_info)
-            .bitcast[RenderPassCreateInfo2]()
+            .unsafe_bitcast[RenderPassCreateInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=render_pass)
-            .bitcast[RenderPass]()
+            .unsafe_bitcast[RenderPass]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -16035,10 +16035,10 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_2.cmd_begin_render_pass_2(
             command_buffer,
             Ptr(to=render_pass_begin)
-            .bitcast[RenderPassBeginInfo]()
+            .unsafe_bitcast[RenderPassBeginInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=subpass_begin_info)
-            .bitcast[SubpassBeginInfo]()
+            .unsafe_bitcast[SubpassBeginInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -16055,10 +16055,10 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_2.cmd_next_subpass_2(
             command_buffer,
             Ptr(to=subpass_begin_info)
-            .bitcast[SubpassBeginInfo]()
+            .unsafe_bitcast[SubpassBeginInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=subpass_end_info)
-            .bitcast[SubpassEndInfo]()
+            .unsafe_bitcast[SubpassEndInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -16072,7 +16072,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_2.cmd_end_render_pass_2(
             command_buffer,
             Ptr(to=subpass_end_info)
-            .bitcast[SubpassEndInfo]()
+            .unsafe_bitcast[SubpassEndInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -16092,13 +16092,13 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_3.create_private_data_slot(
             device,
             Ptr(to=create_info)
-            .bitcast[PrivateDataSlotCreateInfo]()
+            .unsafe_bitcast[PrivateDataSlotCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=private_data_slot)
-            .bitcast[PrivateDataSlot]()
+            .unsafe_bitcast[PrivateDataSlot]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -16117,7 +16117,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_3.destroy_private_data_slot(
             device,
             private_data_slot,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -16156,7 +16156,7 @@ struct DeviceFunctionsV1_3(Copyable):
             object_handle,
             private_data_slot,
             Ptr(to=data)
-            .bitcast[UInt64]()
+            .unsafe_bitcast[UInt64]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -16170,7 +16170,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_3.cmd_pipeline_barrier_2(
             command_buffer,
             Ptr(to=dependency_info)
-            .bitcast[DependencyInfo]()
+            .unsafe_bitcast[DependencyInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -16205,7 +16205,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_3.queue_submit_2(
             queue,
             submit_count,
-            Ptr(to=p_submits).bitcast[Ptr[SubmitInfo2, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_submits).unsafe_bitcast[Ptr[SubmitInfo2, ImmUntrackedOrigin]]()[],
             fence,
         )
 
@@ -16219,7 +16219,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_3.cmd_copy_buffer_2(
             command_buffer,
             Ptr(to=copy_buffer_info)
-            .bitcast[CopyBufferInfo2]()
+            .unsafe_bitcast[CopyBufferInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -16233,7 +16233,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_3.cmd_copy_image_2(
             command_buffer,
             Ptr(to=copy_image_info)
-            .bitcast[CopyImageInfo2]()
+            .unsafe_bitcast[CopyImageInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -16249,7 +16249,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_3.cmd_copy_buffer_to_image_2(
             command_buffer,
             Ptr(to=copy_buffer_to_image_info)
-            .bitcast[CopyBufferToImageInfo2]()
+            .unsafe_bitcast[CopyBufferToImageInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -16265,7 +16265,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_3.cmd_copy_image_to_buffer_2(
             command_buffer,
             Ptr(to=copy_image_to_buffer_info)
-            .bitcast[CopyImageToBufferInfo2]()
+            .unsafe_bitcast[CopyImageToBufferInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -16282,10 +16282,10 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_3.get_device_buffer_memory_requirements(
             device,
             Ptr(to=info)
-            .bitcast[DeviceBufferMemoryRequirements]()
+            .unsafe_bitcast[DeviceBufferMemoryRequirements]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=memory_requirements)
-            .bitcast[MemoryRequirements2]()
+            .unsafe_bitcast[MemoryRequirements2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -16302,10 +16302,10 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_3.get_device_image_memory_requirements(
             device,
             Ptr(to=info)
-            .bitcast[DeviceImageMemoryRequirements]()
+            .unsafe_bitcast[DeviceImageMemoryRequirements]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=memory_requirements)
-            .bitcast[MemoryRequirements2]()
+            .unsafe_bitcast[MemoryRequirements2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -16330,12 +16330,12 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_3.get_device_image_sparse_memory_requirements(
             device,
             Ptr(to=info)
-            .bitcast[DeviceImageMemoryRequirements]()
+            .unsafe_bitcast[DeviceImageMemoryRequirements]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=sparse_memory_requirement_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_sparse_memory_requirements).bitcast[
+            Ptr(to=p_sparse_memory_requirements).unsafe_bitcast[
                 Optional[
                     Ptr[SparseImageMemoryRequirements2, MutUntrackedOrigin]
                 ]
@@ -16356,10 +16356,10 @@ struct DeviceFunctionsV1_3(Copyable):
         self._v1_3.get_device_image_sparse_memory_requirements(
             device,
             Ptr(to=info)
-            .bitcast[DeviceImageMemoryRequirements]()
+            .unsafe_bitcast[DeviceImageMemoryRequirements]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[SparseImageMemoryRequirements2, MutUntrackedOrigin]](),
         )
@@ -16367,10 +16367,10 @@ struct DeviceFunctionsV1_3(Copyable):
         self._v1_3.get_device_image_sparse_memory_requirements(
             device,
             Ptr(to=info)
-            .bitcast[DeviceImageMemoryRequirements]()
+            .unsafe_bitcast[DeviceImageMemoryRequirements]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -16391,7 +16391,7 @@ struct DeviceFunctionsV1_3(Copyable):
             command_buffer,
             event,
             Ptr(to=dependency_info)
-            .bitcast[DependencyInfo]()
+            .unsafe_bitcast[DependencyInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -16424,8 +16424,8 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_3.cmd_wait_events_2(
             command_buffer,
             event_count,
-            Ptr(to=p_events).bitcast[Ptr[Event, ImmUntrackedOrigin]]()[],
-            Ptr(to=p_dependency_infos).bitcast[
+            Ptr(to=p_events).unsafe_bitcast[Ptr[Event, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_dependency_infos).unsafe_bitcast[
                 Ptr[DependencyInfo, ImmUntrackedOrigin]
             ]()[],
         )
@@ -16440,7 +16440,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_3.cmd_blit_image_2(
             command_buffer,
             Ptr(to=blit_image_info)
-            .bitcast[BlitImageInfo2]()
+            .unsafe_bitcast[BlitImageInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -16456,7 +16456,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_3.cmd_resolve_image_2(
             command_buffer,
             Ptr(to=resolve_image_info)
-            .bitcast[ResolveImageInfo2]()
+            .unsafe_bitcast[ResolveImageInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -16470,7 +16470,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_3.cmd_begin_rendering(
             command_buffer,
             Ptr(to=rendering_info)
-            .bitcast[RenderingInfo]()
+            .unsafe_bitcast[RenderingInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -16527,7 +16527,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_3.cmd_set_viewport_with_count(
             command_buffer,
             viewport_count,
-            Ptr(to=p_viewports).bitcast[Ptr[Viewport, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_viewports).unsafe_bitcast[Ptr[Viewport, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_set_scissor_with_count[
@@ -16545,7 +16545,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_3.cmd_set_scissor_with_count(
             command_buffer,
             scissor_count,
-            Ptr(to=p_scissors).bitcast[Ptr[Rect2D, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_scissors).unsafe_bitcast[Ptr[Rect2D, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_bind_vertex_buffers_2[
@@ -16571,12 +16571,12 @@ struct DeviceFunctionsV1_3(Copyable):
             command_buffer,
             first_binding,
             binding_count,
-            Ptr(to=p_buffers).bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
-            Ptr(to=p_offsets).bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
-            Ptr(to=p_sizes).bitcast[
+            Ptr(to=p_buffers).unsafe_bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_offsets).unsafe_bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_sizes).unsafe_bitcast[
                 Optional[Ptr[DeviceSize, ImmUntrackedOrigin]]
             ]()[],
-            Ptr(to=p_strides).bitcast[
+            Ptr(to=p_strides).unsafe_bitcast[
                 Optional[Ptr[DeviceSize, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -16721,7 +16721,7 @@ struct DeviceFunctionsV1_4(Copyable):
         """
         return self._v1_0.get_device_proc_addr(
             device,
-            Ptr(to=p_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_name).unsafe_bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
         )
 
     def destroy_device[
@@ -16737,7 +16737,7 @@ struct DeviceFunctionsV1_4(Copyable):
         """
         return self._v1_0.destroy_device(
             device,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -16758,7 +16758,7 @@ struct DeviceFunctionsV1_4(Copyable):
             queue_family_index,
             queue_index,
             Ptr(to=queue)
-            .bitcast[Queue]()
+            .unsafe_bitcast[Queue]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -16778,7 +16778,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.queue_submit(
             queue,
             submit_count,
-            Ptr(to=p_submits).bitcast[Ptr[SubmitInfo, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_submits).unsafe_bitcast[Ptr[SubmitInfo, ImmUntrackedOrigin]]()[],
             fence,
         )
 
@@ -16812,13 +16812,13 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.allocate_memory(
             device,
             Ptr(to=allocate_info)
-            .bitcast[MemoryAllocateInfo]()
+            .unsafe_bitcast[MemoryAllocateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=memory)
-            .bitcast[DeviceMemory]()
+            .unsafe_bitcast[DeviceMemory]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -16837,7 +16837,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.free_memory(
             device,
             memory,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -16864,7 +16864,7 @@ struct DeviceFunctionsV1_4(Copyable):
             size,
             flags,
             Ptr(to=p_data)
-            .bitcast[Ptr[NoneType, MutUntrackedOrigin]]()
+            .unsafe_bitcast[Ptr[NoneType, MutUntrackedOrigin]]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -16890,7 +16890,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.flush_mapped_memory_ranges(
             device,
             memory_range_count,
-            Ptr(to=p_memory_ranges).bitcast[
+            Ptr(to=p_memory_ranges).unsafe_bitcast[
                 Ptr[MappedMemoryRange, ImmUntrackedOrigin]
             ]()[],
         )
@@ -16910,7 +16910,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.invalidate_mapped_memory_ranges(
             device,
             memory_range_count,
-            Ptr(to=p_memory_ranges).bitcast[
+            Ptr(to=p_memory_ranges).unsafe_bitcast[
                 Ptr[MappedMemoryRange, ImmUntrackedOrigin]
             ]()[],
         )
@@ -16929,7 +16929,7 @@ struct DeviceFunctionsV1_4(Copyable):
             device,
             memory,
             Ptr(to=committed_memory_in_bytes)
-            .bitcast[DeviceSize]()
+            .unsafe_bitcast[DeviceSize]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -16977,7 +16977,7 @@ struct DeviceFunctionsV1_4(Copyable):
             device,
             buffer,
             Ptr(to=memory_requirements)
-            .bitcast[MemoryRequirements]()
+            .unsafe_bitcast[MemoryRequirements]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -16995,7 +16995,7 @@ struct DeviceFunctionsV1_4(Copyable):
             device,
             image,
             Ptr(to=memory_requirements)
-            .bitcast[MemoryRequirements]()
+            .unsafe_bitcast[MemoryRequirements]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -17021,9 +17021,9 @@ struct DeviceFunctionsV1_4(Copyable):
             device,
             image,
             Ptr(to=sparse_memory_requirement_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_sparse_memory_requirements).bitcast[
+            Ptr(to=p_sparse_memory_requirements).unsafe_bitcast[
                 Optional[Ptr[SparseImageMemoryRequirements, MutUntrackedOrigin]]
             ]()[],
         )
@@ -17043,7 +17043,7 @@ struct DeviceFunctionsV1_4(Copyable):
             device,
             image,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[SparseImageMemoryRequirements, MutUntrackedOrigin]](),
         )
@@ -17052,7 +17052,7 @@ struct DeviceFunctionsV1_4(Copyable):
             device,
             image,
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -17075,7 +17075,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.queue_bind_sparse(
             queue,
             bind_info_count,
-            Ptr(to=p_bind_info).bitcast[
+            Ptr(to=p_bind_info).unsafe_bitcast[
                 Ptr[BindSparseInfo, ImmUntrackedOrigin]
             ]()[],
             fence,
@@ -17097,13 +17097,13 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.create_fence(
             device,
             Ptr(to=create_info)
-            .bitcast[FenceCreateInfo]()
+            .unsafe_bitcast[FenceCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=fence)
-            .bitcast[Fence]()
+            .unsafe_bitcast[Fence]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -17122,7 +17122,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.destroy_fence(
             device,
             fence,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -17142,7 +17142,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.reset_fences(
             device,
             fence_count,
-            Ptr(to=p_fences).bitcast[Ptr[Fence, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_fences).unsafe_bitcast[Ptr[Fence, ImmUntrackedOrigin]]()[],
         )
 
     def get_fence_status(self, device: Device, fence: Fence) -> Result:
@@ -17169,7 +17169,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.wait_for_fences(
             device,
             fence_count,
-            Ptr(to=p_fences).bitcast[Ptr[Fence, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_fences).unsafe_bitcast[Ptr[Fence, ImmUntrackedOrigin]]()[],
             wait_all,
             timeout,
         )
@@ -17190,13 +17190,13 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.create_semaphore(
             device,
             Ptr(to=create_info)
-            .bitcast[SemaphoreCreateInfo]()
+            .unsafe_bitcast[SemaphoreCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=semaphore)
-            .bitcast[Semaphore]()
+            .unsafe_bitcast[Semaphore]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -17215,7 +17215,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.destroy_semaphore(
             device,
             semaphore,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -17236,13 +17236,13 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.create_query_pool(
             device,
             Ptr(to=create_info)
-            .bitcast[QueryPoolCreateInfo]()
+            .unsafe_bitcast[QueryPoolCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=query_pool)
-            .bitcast[QueryPool]()
+            .unsafe_bitcast[QueryPool]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -17261,7 +17261,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.destroy_query_pool(
             device,
             query_pool,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -17289,7 +17289,7 @@ struct DeviceFunctionsV1_4(Copyable):
             first_query,
             query_count,
             data_size,
-            Ptr(to=p_data).bitcast[Ptr[NoneType, MutUntrackedOrigin]]()[],
+            Ptr(to=p_data).unsafe_bitcast[Ptr[NoneType, MutUntrackedOrigin]]()[],
             stride,
             flags,
         )
@@ -17310,13 +17310,13 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.create_buffer(
             device,
             Ptr(to=create_info)
-            .bitcast[BufferCreateInfo]()
+            .unsafe_bitcast[BufferCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=buffer)
-            .bitcast[Buffer]()
+            .unsafe_bitcast[Buffer]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -17335,7 +17335,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.destroy_buffer(
             device,
             buffer,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -17356,13 +17356,13 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.create_image(
             device,
             Ptr(to=create_info)
-            .bitcast[ImageCreateInfo]()
+            .unsafe_bitcast[ImageCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=image)
-            .bitcast[Image]()
+            .unsafe_bitcast[Image]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -17381,7 +17381,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.destroy_image(
             device,
             image,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -17401,10 +17401,10 @@ struct DeviceFunctionsV1_4(Copyable):
             device,
             image,
             Ptr(to=subresource)
-            .bitcast[ImageSubresource]()
+            .unsafe_bitcast[ImageSubresource]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=layout)
-            .bitcast[SubresourceLayout]()
+            .unsafe_bitcast[SubresourceLayout]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -17424,13 +17424,13 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.create_image_view(
             device,
             Ptr(to=create_info)
-            .bitcast[ImageViewCreateInfo]()
+            .unsafe_bitcast[ImageViewCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=view)
-            .bitcast[ImageView]()
+            .unsafe_bitcast[ImageView]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -17449,7 +17449,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.destroy_image_view(
             device,
             image_view,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -17470,13 +17470,13 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.create_command_pool(
             device,
             Ptr(to=create_info)
-            .bitcast[CommandPoolCreateInfo]()
+            .unsafe_bitcast[CommandPoolCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=command_pool)
-            .bitcast[CommandPool]()
+            .unsafe_bitcast[CommandPool]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -17495,7 +17495,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.destroy_command_pool(
             device,
             command_pool,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -17527,9 +17527,9 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.allocate_command_buffers(
             device,
             Ptr(to=allocate_info)
-            .bitcast[CommandBufferAllocateInfo]()
+            .unsafe_bitcast[CommandBufferAllocateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_command_buffers).bitcast[
+            Ptr(to=p_command_buffers).unsafe_bitcast[
                 Ptr[CommandBuffer, MutUntrackedOrigin]
             ]()[],
         )
@@ -17551,7 +17551,7 @@ struct DeviceFunctionsV1_4(Copyable):
             device,
             command_pool,
             command_buffer_count,
-            Ptr(to=p_command_buffers).bitcast[
+            Ptr(to=p_command_buffers).unsafe_bitcast[
                 Ptr[CommandBuffer, ImmUntrackedOrigin]
             ]()[],
         )
@@ -17566,7 +17566,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.begin_command_buffer(
             command_buffer,
             Ptr(to=begin_info)
-            .bitcast[CommandBufferBeginInfo]()
+            .unsafe_bitcast[CommandBufferBeginInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -17605,7 +17605,7 @@ struct DeviceFunctionsV1_4(Copyable):
             src_buffer,
             dst_buffer,
             region_count,
-            Ptr(to=p_regions).bitcast[Ptr[BufferCopy, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_regions).unsafe_bitcast[Ptr[BufferCopy, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_copy_image[
@@ -17631,7 +17631,7 @@ struct DeviceFunctionsV1_4(Copyable):
             dst_image,
             dst_image_layout,
             region_count,
-            Ptr(to=p_regions).bitcast[Ptr[ImageCopy, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_regions).unsafe_bitcast[Ptr[ImageCopy, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_copy_buffer_to_image[
@@ -17655,7 +17655,7 @@ struct DeviceFunctionsV1_4(Copyable):
             dst_image,
             dst_image_layout,
             region_count,
-            Ptr(to=p_regions).bitcast[
+            Ptr(to=p_regions).unsafe_bitcast[
                 Ptr[BufferImageCopy, ImmUntrackedOrigin]
             ]()[],
         )
@@ -17681,7 +17681,7 @@ struct DeviceFunctionsV1_4(Copyable):
             src_image_layout,
             dst_buffer,
             region_count,
-            Ptr(to=p_regions).bitcast[
+            Ptr(to=p_regions).unsafe_bitcast[
                 Ptr[BufferImageCopy, ImmUntrackedOrigin]
             ]()[],
         )
@@ -17705,7 +17705,7 @@ struct DeviceFunctionsV1_4(Copyable):
             dst_buffer,
             dst_offset,
             data_size,
-            Ptr(to=p_data).bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_data).unsafe_bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_fill_buffer(
@@ -17755,15 +17755,15 @@ struct DeviceFunctionsV1_4(Copyable):
             dst_stage_mask,
             dependency_flags,
             memory_barrier_count,
-            Ptr(to=p_memory_barriers).bitcast[
+            Ptr(to=p_memory_barriers).unsafe_bitcast[
                 Ptr[MemoryBarrier, ImmUntrackedOrigin]
             ]()[],
             buffer_memory_barrier_count,
-            Ptr(to=p_buffer_memory_barriers).bitcast[
+            Ptr(to=p_buffer_memory_barriers).unsafe_bitcast[
                 Ptr[BufferMemoryBarrier, ImmUntrackedOrigin]
             ]()[],
             image_memory_barrier_count,
-            Ptr(to=p_image_memory_barriers).bitcast[
+            Ptr(to=p_image_memory_barriers).unsafe_bitcast[
                 Ptr[ImageMemoryBarrier, ImmUntrackedOrigin]
             ]()[],
         )
@@ -17866,7 +17866,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.cmd_execute_commands(
             command_buffer,
             command_buffer_count,
-            Ptr(to=p_command_buffers).bitcast[
+            Ptr(to=p_command_buffers).unsafe_bitcast[
                 Ptr[CommandBuffer, ImmUntrackedOrigin]
             ]()[],
         )
@@ -17887,13 +17887,13 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.create_event(
             device,
             Ptr(to=create_info)
-            .bitcast[EventCreateInfo]()
+            .unsafe_bitcast[EventCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=event)
-            .bitcast[Event]()
+            .unsafe_bitcast[Event]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -17912,7 +17912,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.destroy_event(
             device,
             event,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -17954,13 +17954,13 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.create_buffer_view(
             device,
             Ptr(to=create_info)
-            .bitcast[BufferViewCreateInfo]()
+            .unsafe_bitcast[BufferViewCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=view)
-            .bitcast[BufferView]()
+            .unsafe_bitcast[BufferView]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -17979,7 +17979,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.destroy_buffer_view(
             device,
             buffer_view,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -18000,13 +18000,13 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.create_shader_module(
             device,
             Ptr(to=create_info)
-            .bitcast[ShaderModuleCreateInfo]()
+            .unsafe_bitcast[ShaderModuleCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=shader_module)
-            .bitcast[ShaderModule]()
+            .unsafe_bitcast[ShaderModule]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -18025,7 +18025,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.destroy_shader_module(
             device,
             shader_module,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -18046,13 +18046,13 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.create_pipeline_cache(
             device,
             Ptr(to=create_info)
-            .bitcast[PipelineCacheCreateInfo]()
+            .unsafe_bitcast[PipelineCacheCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=pipeline_cache)
-            .bitcast[PipelineCache]()
+            .unsafe_bitcast[PipelineCache]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -18071,7 +18071,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.destroy_pipeline_cache(
             device,
             pipeline_cache,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -18093,9 +18093,9 @@ struct DeviceFunctionsV1_4(Copyable):
             device,
             pipeline_cache,
             Ptr(to=data_size)
-            .bitcast[UInt]()
+            .unsafe_bitcast[UInt]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_data).bitcast[
+            Ptr(to=p_data).unsafe_bitcast[
                 Optional[Ptr[NoneType, MutUntrackedOrigin]]
             ]()[],
         )
@@ -18115,7 +18115,7 @@ struct DeviceFunctionsV1_4(Copyable):
                 device,
                 pipeline_cache,
                 Ptr(to=count)
-                .bitcast[UInt]()
+                .unsafe_bitcast[UInt]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
                 Optional[Ptr[NoneType, MutUntrackedOrigin]](),
             )
@@ -18125,10 +18125,10 @@ struct DeviceFunctionsV1_4(Copyable):
                     device,
                     pipeline_cache,
                     Ptr(to=count)
-                    .bitcast[UInt]()
+                    .unsafe_bitcast[UInt]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                     list.unsafe_ptr()
-                    .bitcast[NoneType]()
+                    .unsafe_bitcast[NoneType]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
                 )
                 list._len = Int(count)
@@ -18151,7 +18151,7 @@ struct DeviceFunctionsV1_4(Copyable):
             device,
             dst_cache,
             src_cache_count,
-            Ptr(to=p_src_caches).bitcast[
+            Ptr(to=p_src_caches).unsafe_bitcast[
                 Ptr[PipelineCache, ImmUntrackedOrigin]
             ]()[],
         )
@@ -18177,13 +18177,13 @@ struct DeviceFunctionsV1_4(Copyable):
             device,
             pipeline_cache,
             create_info_count,
-            Ptr(to=p_create_infos).bitcast[
+            Ptr(to=p_create_infos).unsafe_bitcast[
                 Ptr[ComputePipelineCreateInfo, ImmUntrackedOrigin]
             ]()[],
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
-            Ptr(to=p_pipelines).bitcast[Ptr[Pipeline, MutUntrackedOrigin]]()[],
+            Ptr(to=p_pipelines).unsafe_bitcast[Ptr[Pipeline, MutUntrackedOrigin]]()[],
         )
 
     def destroy_pipeline[
@@ -18201,7 +18201,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.destroy_pipeline(
             device,
             pipeline,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -18222,13 +18222,13 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.create_pipeline_layout(
             device,
             Ptr(to=create_info)
-            .bitcast[PipelineLayoutCreateInfo]()
+            .unsafe_bitcast[PipelineLayoutCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=pipeline_layout)
-            .bitcast[PipelineLayout]()
+            .unsafe_bitcast[PipelineLayout]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -18247,7 +18247,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.destroy_pipeline_layout(
             device,
             pipeline_layout,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -18268,13 +18268,13 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.create_sampler(
             device,
             Ptr(to=create_info)
-            .bitcast[SamplerCreateInfo]()
+            .unsafe_bitcast[SamplerCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=sampler)
-            .bitcast[Sampler]()
+            .unsafe_bitcast[Sampler]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -18293,7 +18293,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.destroy_sampler(
             device,
             sampler,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -18314,13 +18314,13 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.create_descriptor_set_layout(
             device,
             Ptr(to=create_info)
-            .bitcast[DescriptorSetLayoutCreateInfo]()
+            .unsafe_bitcast[DescriptorSetLayoutCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=set_layout)
-            .bitcast[DescriptorSetLayout]()
+            .unsafe_bitcast[DescriptorSetLayout]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -18339,7 +18339,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.destroy_descriptor_set_layout(
             device,
             descriptor_set_layout,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -18360,13 +18360,13 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.create_descriptor_pool(
             device,
             Ptr(to=create_info)
-            .bitcast[DescriptorPoolCreateInfo]()
+            .unsafe_bitcast[DescriptorPoolCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=descriptor_pool)
-            .bitcast[DescriptorPool]()
+            .unsafe_bitcast[DescriptorPool]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -18385,7 +18385,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.destroy_descriptor_pool(
             device,
             descriptor_pool,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -18417,9 +18417,9 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.allocate_descriptor_sets(
             device,
             Ptr(to=allocate_info)
-            .bitcast[DescriptorSetAllocateInfo]()
+            .unsafe_bitcast[DescriptorSetAllocateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_descriptor_sets).bitcast[
+            Ptr(to=p_descriptor_sets).unsafe_bitcast[
                 Ptr[DescriptorSet, MutUntrackedOrigin]
             ]()[],
         )
@@ -18441,7 +18441,7 @@ struct DeviceFunctionsV1_4(Copyable):
             device,
             descriptor_pool,
             descriptor_set_count,
-            Ptr(to=p_descriptor_sets).bitcast[
+            Ptr(to=p_descriptor_sets).unsafe_bitcast[
                 Ptr[DescriptorSet, ImmUntrackedOrigin]
             ]()[],
         )
@@ -18466,11 +18466,11 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.update_descriptor_sets(
             device,
             descriptor_write_count,
-            Ptr(to=p_descriptor_writes).bitcast[
+            Ptr(to=p_descriptor_writes).unsafe_bitcast[
                 Ptr[WriteDescriptorSet, ImmUntrackedOrigin]
             ]()[],
             descriptor_copy_count,
-            Ptr(to=p_descriptor_copies).bitcast[
+            Ptr(to=p_descriptor_copies).unsafe_bitcast[
                 Ptr[CopyDescriptorSet, ImmUntrackedOrigin]
             ]()[],
         )
@@ -18513,11 +18513,11 @@ struct DeviceFunctionsV1_4(Copyable):
             layout,
             first_set,
             descriptor_set_count,
-            Ptr(to=p_descriptor_sets).bitcast[
+            Ptr(to=p_descriptor_sets).unsafe_bitcast[
                 Ptr[DescriptorSet, ImmUntrackedOrigin]
             ]()[],
             dynamic_offset_count,
-            Ptr(to=p_dynamic_offsets).bitcast[
+            Ptr(to=p_dynamic_offsets).unsafe_bitcast[
                 Ptr[UInt32, ImmUntrackedOrigin]
             ]()[],
         )
@@ -18542,10 +18542,10 @@ struct DeviceFunctionsV1_4(Copyable):
             image,
             image_layout,
             Ptr(to=color)
-            .bitcast[ClearColorValue]()
+            .unsafe_bitcast[ClearColorValue]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             range_count,
-            Ptr(to=p_ranges).bitcast[
+            Ptr(to=p_ranges).unsafe_bitcast[
                 Ptr[ImageSubresourceRange, ImmUntrackedOrigin]
             ]()[],
         )
@@ -18628,19 +18628,19 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.cmd_wait_events(
             command_buffer,
             event_count,
-            Ptr(to=p_events).bitcast[Ptr[Event, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_events).unsafe_bitcast[Ptr[Event, ImmUntrackedOrigin]]()[],
             src_stage_mask,
             dst_stage_mask,
             memory_barrier_count,
-            Ptr(to=p_memory_barriers).bitcast[
+            Ptr(to=p_memory_barriers).unsafe_bitcast[
                 Ptr[MemoryBarrier, ImmUntrackedOrigin]
             ]()[],
             buffer_memory_barrier_count,
-            Ptr(to=p_buffer_memory_barriers).bitcast[
+            Ptr(to=p_buffer_memory_barriers).unsafe_bitcast[
                 Ptr[BufferMemoryBarrier, ImmUntrackedOrigin]
             ]()[],
             image_memory_barrier_count,
-            Ptr(to=p_image_memory_barriers).bitcast[
+            Ptr(to=p_image_memory_barriers).unsafe_bitcast[
                 Ptr[ImageMemoryBarrier, ImmUntrackedOrigin]
             ]()[],
         )
@@ -18666,7 +18666,7 @@ struct DeviceFunctionsV1_4(Copyable):
             stage_flags,
             offset,
             size,
-            Ptr(to=p_values).bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_values).unsafe_bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
         )
 
     def create_graphics_pipelines[
@@ -18690,13 +18690,13 @@ struct DeviceFunctionsV1_4(Copyable):
             device,
             pipeline_cache,
             create_info_count,
-            Ptr(to=p_create_infos).bitcast[
+            Ptr(to=p_create_infos).unsafe_bitcast[
                 Ptr[GraphicsPipelineCreateInfo, ImmUntrackedOrigin]
             ]()[],
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
-            Ptr(to=p_pipelines).bitcast[Ptr[Pipeline, MutUntrackedOrigin]]()[],
+            Ptr(to=p_pipelines).unsafe_bitcast[Ptr[Pipeline, MutUntrackedOrigin]]()[],
         )
 
     def create_framebuffer[
@@ -18715,13 +18715,13 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.create_framebuffer(
             device,
             Ptr(to=create_info)
-            .bitcast[FramebufferCreateInfo]()
+            .unsafe_bitcast[FramebufferCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=framebuffer)
-            .bitcast[Framebuffer]()
+            .unsafe_bitcast[Framebuffer]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -18740,7 +18740,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.destroy_framebuffer(
             device,
             framebuffer,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -18761,13 +18761,13 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.create_render_pass(
             device,
             Ptr(to=create_info)
-            .bitcast[RenderPassCreateInfo]()
+            .unsafe_bitcast[RenderPassCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=render_pass)
-            .bitcast[RenderPass]()
+            .unsafe_bitcast[RenderPass]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -18786,7 +18786,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.destroy_render_pass(
             device,
             render_pass,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -18802,7 +18802,7 @@ struct DeviceFunctionsV1_4(Copyable):
             device,
             render_pass,
             Ptr(to=granularity)
-            .bitcast[Extent2D]()
+            .unsafe_bitcast[Extent2D]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -18823,7 +18823,7 @@ struct DeviceFunctionsV1_4(Copyable):
             command_buffer,
             first_viewport,
             viewport_count,
-            Ptr(to=p_viewports).bitcast[Ptr[Viewport, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_viewports).unsafe_bitcast[Ptr[Viewport, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_set_scissor[
@@ -18843,7 +18843,7 @@ struct DeviceFunctionsV1_4(Copyable):
             command_buffer,
             first_scissor,
             scissor_count,
-            Ptr(to=p_scissors).bitcast[Ptr[Rect2D, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_scissors).unsafe_bitcast[Ptr[Rect2D, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_set_line_width(
@@ -18976,8 +18976,8 @@ struct DeviceFunctionsV1_4(Copyable):
             command_buffer,
             first_binding,
             binding_count,
-            Ptr(to=p_buffers).bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
-            Ptr(to=p_offsets).bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_buffers).unsafe_bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_offsets).unsafe_bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_draw(
@@ -19078,7 +19078,7 @@ struct DeviceFunctionsV1_4(Copyable):
             dst_image,
             dst_image_layout,
             region_count,
-            Ptr(to=p_regions).bitcast[Ptr[ImageBlit, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_regions).unsafe_bitcast[Ptr[ImageBlit, ImmUntrackedOrigin]]()[],
             filter,
         )
 
@@ -19102,10 +19102,10 @@ struct DeviceFunctionsV1_4(Copyable):
             image,
             image_layout,
             Ptr(to=depth_stencil)
-            .bitcast[ClearDepthStencilValue]()
+            .unsafe_bitcast[ClearDepthStencilValue]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             range_count,
-            Ptr(to=p_ranges).bitcast[
+            Ptr(to=p_ranges).unsafe_bitcast[
                 Ptr[ImageSubresourceRange, ImmUntrackedOrigin]
             ]()[],
         )
@@ -19128,11 +19128,11 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.cmd_clear_attachments(
             command_buffer,
             attachment_count,
-            Ptr(to=p_attachments).bitcast[
+            Ptr(to=p_attachments).unsafe_bitcast[
                 Ptr[ClearAttachment, ImmUntrackedOrigin]
             ]()[],
             rect_count,
-            Ptr(to=p_rects).bitcast[Ptr[ClearRect, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_rects).unsafe_bitcast[Ptr[ClearRect, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_resolve_image[
@@ -19158,7 +19158,7 @@ struct DeviceFunctionsV1_4(Copyable):
             dst_image,
             dst_image_layout,
             region_count,
-            Ptr(to=p_regions).bitcast[
+            Ptr(to=p_regions).unsafe_bitcast[
                 Ptr[ImageResolve, ImmUntrackedOrigin]
             ]()[],
         )
@@ -19176,7 +19176,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.cmd_begin_render_pass(
             command_buffer,
             Ptr(to=render_pass_begin)
-            .bitcast[RenderPassBeginInfo]()
+            .unsafe_bitcast[RenderPassBeginInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             contents,
         )
@@ -19212,7 +19212,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_1.bind_buffer_memory_2(
             device,
             bind_info_count,
-            Ptr(to=p_bind_infos).bitcast[
+            Ptr(to=p_bind_infos).unsafe_bitcast[
                 Ptr[BindBufferMemoryInfo, ImmUntrackedOrigin]
             ]()[],
         )
@@ -19232,7 +19232,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_1.bind_image_memory_2(
             device,
             bind_info_count,
-            Ptr(to=p_bind_infos).bitcast[
+            Ptr(to=p_bind_infos).unsafe_bitcast[
                 Ptr[BindImageMemoryInfo, ImmUntrackedOrigin]
             ]()[],
         )
@@ -19255,7 +19255,7 @@ struct DeviceFunctionsV1_4(Copyable):
             local_device_index,
             remote_device_index,
             Ptr(to=peer_memory_features)
-            .bitcast[PeerMemoryFeatureFlags]()
+            .unsafe_bitcast[PeerMemoryFeatureFlags]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -19281,10 +19281,10 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_1.get_image_memory_requirements_2(
             device,
             Ptr(to=info)
-            .bitcast[ImageMemoryRequirementsInfo2]()
+            .unsafe_bitcast[ImageMemoryRequirementsInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=memory_requirements)
-            .bitcast[MemoryRequirements2]()
+            .unsafe_bitcast[MemoryRequirements2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -19301,10 +19301,10 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_1.get_buffer_memory_requirements_2(
             device,
             Ptr(to=info)
-            .bitcast[BufferMemoryRequirementsInfo2]()
+            .unsafe_bitcast[BufferMemoryRequirementsInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=memory_requirements)
-            .bitcast[MemoryRequirements2]()
+            .unsafe_bitcast[MemoryRequirements2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -19329,12 +19329,12 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_1.get_image_sparse_memory_requirements_2(
             device,
             Ptr(to=info)
-            .bitcast[ImageSparseMemoryRequirementsInfo2]()
+            .unsafe_bitcast[ImageSparseMemoryRequirementsInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=sparse_memory_requirement_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_sparse_memory_requirements).bitcast[
+            Ptr(to=p_sparse_memory_requirements).unsafe_bitcast[
                 Optional[
                     Ptr[SparseImageMemoryRequirements2, MutUntrackedOrigin]
                 ]
@@ -19355,10 +19355,10 @@ struct DeviceFunctionsV1_4(Copyable):
         self._v1_1.get_image_sparse_memory_requirements_2(
             device,
             Ptr(to=info)
-            .bitcast[ImageSparseMemoryRequirementsInfo2]()
+            .unsafe_bitcast[ImageSparseMemoryRequirementsInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[SparseImageMemoryRequirements2, MutUntrackedOrigin]](),
         )
@@ -19366,10 +19366,10 @@ struct DeviceFunctionsV1_4(Copyable):
         self._v1_1.get_image_sparse_memory_requirements_2(
             device,
             Ptr(to=info)
-            .bitcast[ImageSparseMemoryRequirementsInfo2]()
+            .unsafe_bitcast[ImageSparseMemoryRequirementsInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -19398,10 +19398,10 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_1.get_device_queue_2(
             device,
             Ptr(to=queue_info)
-            .bitcast[DeviceQueueInfo2]()
+            .unsafe_bitcast[DeviceQueueInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=queue)
-            .bitcast[Queue]()
+            .unsafe_bitcast[Queue]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -19445,13 +19445,13 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_1.create_descriptor_update_template(
             device,
             Ptr(to=create_info)
-            .bitcast[DescriptorUpdateTemplateCreateInfo]()
+            .unsafe_bitcast[DescriptorUpdateTemplateCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=descriptor_update_template)
-            .bitcast[DescriptorUpdateTemplate]()
+            .unsafe_bitcast[DescriptorUpdateTemplate]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -19470,7 +19470,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_1.destroy_descriptor_update_template(
             device,
             descriptor_update_template,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -19492,7 +19492,7 @@ struct DeviceFunctionsV1_4(Copyable):
             device,
             descriptor_set,
             descriptor_update_template,
-            Ptr(to=p_data).bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_data).unsafe_bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
         )
 
     def get_descriptor_set_layout_support(
@@ -19508,10 +19508,10 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_1.get_descriptor_set_layout_support(
             device,
             Ptr(to=create_info)
-            .bitcast[DescriptorSetLayoutCreateInfo]()
+            .unsafe_bitcast[DescriptorSetLayoutCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=support)
-            .bitcast[DescriptorSetLayoutSupport]()
+            .unsafe_bitcast[DescriptorSetLayoutSupport]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -19531,13 +19531,13 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_1.create_sampler_ycbcr_conversion(
             device,
             Ptr(to=create_info)
-            .bitcast[SamplerYcbcrConversionCreateInfo]()
+            .unsafe_bitcast[SamplerYcbcrConversionCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=ycbcr_conversion)
-            .bitcast[SamplerYcbcrConversion]()
+            .unsafe_bitcast[SamplerYcbcrConversion]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -19556,7 +19556,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_1.destroy_sampler_ycbcr_conversion(
             device,
             ycbcr_conversion,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -19587,7 +19587,7 @@ struct DeviceFunctionsV1_4(Copyable):
             device,
             semaphore,
             Ptr(to=value)
-            .bitcast[UInt64]()
+            .unsafe_bitcast[UInt64]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -19601,7 +19601,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_2.wait_semaphores(
             device,
             Ptr(to=wait_info)
-            .bitcast[SemaphoreWaitInfo]()
+            .unsafe_bitcast[SemaphoreWaitInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             timeout,
         )
@@ -19616,7 +19616,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_2.signal_semaphore(
             device,
             Ptr(to=signal_info)
-            .bitcast[SemaphoreSignalInfo]()
+            .unsafe_bitcast[SemaphoreSignalInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -19630,7 +19630,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_2.get_buffer_device_address(
             device,
             Ptr(to=info)
-            .bitcast[BufferDeviceAddressInfo]()
+            .unsafe_bitcast[BufferDeviceAddressInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -19644,7 +19644,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_2.get_buffer_opaque_capture_address(
             device,
             Ptr(to=info)
-            .bitcast[BufferDeviceAddressInfo]()
+            .unsafe_bitcast[BufferDeviceAddressInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -19658,7 +19658,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_2.get_device_memory_opaque_capture_address(
             device,
             Ptr(to=info)
-            .bitcast[DeviceMemoryOpaqueCaptureAddressInfo]()
+            .unsafe_bitcast[DeviceMemoryOpaqueCaptureAddressInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -19726,13 +19726,13 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_2.create_render_pass_2(
             device,
             Ptr(to=create_info)
-            .bitcast[RenderPassCreateInfo2]()
+            .unsafe_bitcast[RenderPassCreateInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=render_pass)
-            .bitcast[RenderPass]()
+            .unsafe_bitcast[RenderPass]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -19749,10 +19749,10 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_2.cmd_begin_render_pass_2(
             command_buffer,
             Ptr(to=render_pass_begin)
-            .bitcast[RenderPassBeginInfo]()
+            .unsafe_bitcast[RenderPassBeginInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=subpass_begin_info)
-            .bitcast[SubpassBeginInfo]()
+            .unsafe_bitcast[SubpassBeginInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -19769,10 +19769,10 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_2.cmd_next_subpass_2(
             command_buffer,
             Ptr(to=subpass_begin_info)
-            .bitcast[SubpassBeginInfo]()
+            .unsafe_bitcast[SubpassBeginInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=subpass_end_info)
-            .bitcast[SubpassEndInfo]()
+            .unsafe_bitcast[SubpassEndInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -19786,7 +19786,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_2.cmd_end_render_pass_2(
             command_buffer,
             Ptr(to=subpass_end_info)
-            .bitcast[SubpassEndInfo]()
+            .unsafe_bitcast[SubpassEndInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -19806,13 +19806,13 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_3.create_private_data_slot(
             device,
             Ptr(to=create_info)
-            .bitcast[PrivateDataSlotCreateInfo]()
+            .unsafe_bitcast[PrivateDataSlotCreateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=private_data_slot)
-            .bitcast[PrivateDataSlot]()
+            .unsafe_bitcast[PrivateDataSlot]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -19831,7 +19831,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_3.destroy_private_data_slot(
             device,
             private_data_slot,
-            Ptr(to=p_allocator).bitcast[
+            Ptr(to=p_allocator).unsafe_bitcast[
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -19870,7 +19870,7 @@ struct DeviceFunctionsV1_4(Copyable):
             object_handle,
             private_data_slot,
             Ptr(to=data)
-            .bitcast[UInt64]()
+            .unsafe_bitcast[UInt64]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -19884,7 +19884,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_3.cmd_pipeline_barrier_2(
             command_buffer,
             Ptr(to=dependency_info)
-            .bitcast[DependencyInfo]()
+            .unsafe_bitcast[DependencyInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -19919,7 +19919,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_3.queue_submit_2(
             queue,
             submit_count,
-            Ptr(to=p_submits).bitcast[Ptr[SubmitInfo2, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_submits).unsafe_bitcast[Ptr[SubmitInfo2, ImmUntrackedOrigin]]()[],
             fence,
         )
 
@@ -19933,7 +19933,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_3.cmd_copy_buffer_2(
             command_buffer,
             Ptr(to=copy_buffer_info)
-            .bitcast[CopyBufferInfo2]()
+            .unsafe_bitcast[CopyBufferInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -19947,7 +19947,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_3.cmd_copy_image_2(
             command_buffer,
             Ptr(to=copy_image_info)
-            .bitcast[CopyImageInfo2]()
+            .unsafe_bitcast[CopyImageInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -19963,7 +19963,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_3.cmd_copy_buffer_to_image_2(
             command_buffer,
             Ptr(to=copy_buffer_to_image_info)
-            .bitcast[CopyBufferToImageInfo2]()
+            .unsafe_bitcast[CopyBufferToImageInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -19979,7 +19979,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_3.cmd_copy_image_to_buffer_2(
             command_buffer,
             Ptr(to=copy_image_to_buffer_info)
-            .bitcast[CopyImageToBufferInfo2]()
+            .unsafe_bitcast[CopyImageToBufferInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -19996,10 +19996,10 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_3.get_device_buffer_memory_requirements(
             device,
             Ptr(to=info)
-            .bitcast[DeviceBufferMemoryRequirements]()
+            .unsafe_bitcast[DeviceBufferMemoryRequirements]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=memory_requirements)
-            .bitcast[MemoryRequirements2]()
+            .unsafe_bitcast[MemoryRequirements2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -20016,10 +20016,10 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_3.get_device_image_memory_requirements(
             device,
             Ptr(to=info)
-            .bitcast[DeviceImageMemoryRequirements]()
+            .unsafe_bitcast[DeviceImageMemoryRequirements]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=memory_requirements)
-            .bitcast[MemoryRequirements2]()
+            .unsafe_bitcast[MemoryRequirements2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -20044,12 +20044,12 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_3.get_device_image_sparse_memory_requirements(
             device,
             Ptr(to=info)
-            .bitcast[DeviceImageMemoryRequirements]()
+            .unsafe_bitcast[DeviceImageMemoryRequirements]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=sparse_memory_requirement_count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
-            Ptr(to=p_sparse_memory_requirements).bitcast[
+            Ptr(to=p_sparse_memory_requirements).unsafe_bitcast[
                 Optional[
                     Ptr[SparseImageMemoryRequirements2, MutUntrackedOrigin]
                 ]
@@ -20070,10 +20070,10 @@ struct DeviceFunctionsV1_4(Copyable):
         self._v1_3.get_device_image_sparse_memory_requirements(
             device,
             Ptr(to=info)
-            .bitcast[DeviceImageMemoryRequirements]()
+            .unsafe_bitcast[DeviceImageMemoryRequirements]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             Optional[Ptr[SparseImageMemoryRequirements2, MutUntrackedOrigin]](),
         )
@@ -20081,10 +20081,10 @@ struct DeviceFunctionsV1_4(Copyable):
         self._v1_3.get_device_image_sparse_memory_requirements(
             device,
             Ptr(to=info)
-            .bitcast[DeviceImageMemoryRequirements]()
+            .unsafe_bitcast[DeviceImageMemoryRequirements]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=count)
-            .bitcast[UInt32]()
+            .unsafe_bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
             list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
         )
@@ -20105,7 +20105,7 @@ struct DeviceFunctionsV1_4(Copyable):
             command_buffer,
             event,
             Ptr(to=dependency_info)
-            .bitcast[DependencyInfo]()
+            .unsafe_bitcast[DependencyInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -20138,8 +20138,8 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_3.cmd_wait_events_2(
             command_buffer,
             event_count,
-            Ptr(to=p_events).bitcast[Ptr[Event, ImmUntrackedOrigin]]()[],
-            Ptr(to=p_dependency_infos).bitcast[
+            Ptr(to=p_events).unsafe_bitcast[Ptr[Event, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_dependency_infos).unsafe_bitcast[
                 Ptr[DependencyInfo, ImmUntrackedOrigin]
             ]()[],
         )
@@ -20154,7 +20154,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_3.cmd_blit_image_2(
             command_buffer,
             Ptr(to=blit_image_info)
-            .bitcast[BlitImageInfo2]()
+            .unsafe_bitcast[BlitImageInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -20170,7 +20170,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_3.cmd_resolve_image_2(
             command_buffer,
             Ptr(to=resolve_image_info)
-            .bitcast[ResolveImageInfo2]()
+            .unsafe_bitcast[ResolveImageInfo2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -20184,7 +20184,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_3.cmd_begin_rendering(
             command_buffer,
             Ptr(to=rendering_info)
-            .bitcast[RenderingInfo]()
+            .unsafe_bitcast[RenderingInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -20241,7 +20241,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_3.cmd_set_viewport_with_count(
             command_buffer,
             viewport_count,
-            Ptr(to=p_viewports).bitcast[Ptr[Viewport, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_viewports).unsafe_bitcast[Ptr[Viewport, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_set_scissor_with_count[
@@ -20259,7 +20259,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_3.cmd_set_scissor_with_count(
             command_buffer,
             scissor_count,
-            Ptr(to=p_scissors).bitcast[Ptr[Rect2D, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_scissors).unsafe_bitcast[Ptr[Rect2D, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_bind_vertex_buffers_2[
@@ -20285,12 +20285,12 @@ struct DeviceFunctionsV1_4(Copyable):
             command_buffer,
             first_binding,
             binding_count,
-            Ptr(to=p_buffers).bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
-            Ptr(to=p_offsets).bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
-            Ptr(to=p_sizes).bitcast[
+            Ptr(to=p_buffers).unsafe_bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_offsets).unsafe_bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_sizes).unsafe_bitcast[
                 Optional[Ptr[DeviceSize, ImmUntrackedOrigin]]
             ]()[],
-            Ptr(to=p_strides).bitcast[
+            Ptr(to=p_strides).unsafe_bitcast[
                 Optional[Ptr[DeviceSize, ImmUntrackedOrigin]]
             ]()[],
         )
@@ -20420,10 +20420,10 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_4.map_memory_2(
             device,
             Ptr(to=memory_map_info)
-            .bitcast[MemoryMapInfo]()
+            .unsafe_bitcast[MemoryMapInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=p_data)
-            .bitcast[Ptr[NoneType, MutUntrackedOrigin]]()
+            .unsafe_bitcast[Ptr[NoneType, MutUntrackedOrigin]]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -20437,7 +20437,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_4.unmap_memory_2(
             device,
             Ptr(to=memory_unmap_info)
-            .bitcast[MemoryUnmapInfo]()
+            .unsafe_bitcast[MemoryUnmapInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -20454,10 +20454,10 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_4.get_device_image_subresource_layout(
             device,
             Ptr(to=info)
-            .bitcast[DeviceImageSubresourceInfo]()
+            .unsafe_bitcast[DeviceImageSubresourceInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=layout)
-            .bitcast[SubresourceLayout2]()
+            .unsafe_bitcast[SubresourceLayout2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -20476,10 +20476,10 @@ struct DeviceFunctionsV1_4(Copyable):
             device,
             image,
             Ptr(to=subresource)
-            .bitcast[ImageSubresource2]()
+            .unsafe_bitcast[ImageSubresource2]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=layout)
-            .bitcast[SubresourceLayout2]()
+            .unsafe_bitcast[SubresourceLayout2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -20493,7 +20493,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_4.copy_memory_to_image(
             device,
             Ptr(to=copy_memory_to_image_info)
-            .bitcast[CopyMemoryToImageInfo]()
+            .unsafe_bitcast[CopyMemoryToImageInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -20507,7 +20507,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_4.copy_image_to_memory(
             device,
             Ptr(to=copy_image_to_memory_info)
-            .bitcast[CopyImageToMemoryInfo]()
+            .unsafe_bitcast[CopyImageToMemoryInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -20521,7 +20521,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_4.copy_image_to_image(
             device,
             Ptr(to=copy_image_to_image_info)
-            .bitcast[CopyImageToImageInfo]()
+            .unsafe_bitcast[CopyImageToImageInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -20540,7 +20540,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_4.transition_image_layout(
             device,
             transition_count,
-            Ptr(to=p_transitions).bitcast[
+            Ptr(to=p_transitions).unsafe_bitcast[
                 Ptr[HostImageLayoutTransitionInfo, ImmUntrackedOrigin]
             ]()[],
         )
@@ -20568,7 +20568,7 @@ struct DeviceFunctionsV1_4(Copyable):
             layout,
             set,
             descriptor_write_count,
-            Ptr(to=p_descriptor_writes).bitcast[
+            Ptr(to=p_descriptor_writes).unsafe_bitcast[
                 Ptr[WriteDescriptorSet, ImmUntrackedOrigin]
             ]()[],
         )
@@ -20592,7 +20592,7 @@ struct DeviceFunctionsV1_4(Copyable):
             descriptor_update_template,
             layout,
             set,
-            Ptr(to=p_data).bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
+            Ptr(to=p_data).unsafe_bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_bind_descriptor_sets_2(
@@ -20607,7 +20607,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_4.cmd_bind_descriptor_sets_2(
             command_buffer,
             Ptr(to=bind_descriptor_sets_info)
-            .bitcast[BindDescriptorSetsInfo]()
+            .unsafe_bitcast[BindDescriptorSetsInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -20623,7 +20623,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_4.cmd_push_constants_2(
             command_buffer,
             Ptr(to=push_constants_info)
-            .bitcast[PushConstantsInfo]()
+            .unsafe_bitcast[PushConstantsInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -20639,7 +20639,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_4.cmd_push_descriptor_set_2(
             command_buffer,
             Ptr(to=push_descriptor_set_info)
-            .bitcast[PushDescriptorSetInfo]()
+            .unsafe_bitcast[PushDescriptorSetInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -20655,7 +20655,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_4.cmd_push_descriptor_set_with_template_2(
             command_buffer,
             Ptr(to=push_descriptor_set_with_template_info)
-            .bitcast[PushDescriptorSetWithTemplateInfo]()
+            .unsafe_bitcast[PushDescriptorSetWithTemplateInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -20702,10 +20702,10 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_4.get_rendering_area_granularity(
             device,
             Ptr(to=rendering_area_info)
-            .bitcast[RenderingAreaInfo]()
+            .unsafe_bitcast[RenderingAreaInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=granularity)
-            .bitcast[Extent2D]()
+            .unsafe_bitcast[Extent2D]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
@@ -20721,7 +20721,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_4.cmd_set_rendering_attachment_locations(
             command_buffer,
             Ptr(to=location_info)
-            .bitcast[RenderingAttachmentLocationInfo]()
+            .unsafe_bitcast[RenderingAttachmentLocationInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -20737,7 +20737,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_4.cmd_set_rendering_input_attachment_indices(
             command_buffer,
             Ptr(to=input_attachment_index_info)
-            .bitcast[RenderingInputAttachmentIndexInfo]()
+            .unsafe_bitcast[RenderingInputAttachmentIndexInfo]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
@@ -20768,19 +20768,19 @@ struct GlobalFunctionsAdditionsV1_0(Copyable):
             to=get_instance_proc_addr(
                 Instance.NULL, "vkCreateInstance".as_c_string_span()
             )
-        ).bitcast[type_of(self.create_instance)]()[]
+        ).unsafe_bitcast[type_of(self.create_instance)]()[]
         self.enumerate_instance_extension_properties = Ptr(
             to=get_instance_proc_addr(
                 Instance.NULL,
                 "vkEnumerateInstanceExtensionProperties".as_c_string_span(),
             )
-        ).bitcast[type_of(self.enumerate_instance_extension_properties)]()[]
+        ).unsafe_bitcast[type_of(self.enumerate_instance_extension_properties)]()[]
         self.enumerate_instance_layer_properties = Ptr(
             to=get_instance_proc_addr(
                 Instance.NULL,
                 "vkEnumerateInstanceLayerProperties".as_c_string_span(),
             )
-        ).bitcast[type_of(self.enumerate_instance_layer_properties)]()[]
+        ).unsafe_bitcast[type_of(self.enumerate_instance_layer_properties)]()[]
 
 
 struct GlobalFunctionsAdditionsV1_1(Copyable):
@@ -20798,7 +20798,7 @@ struct GlobalFunctionsAdditionsV1_1(Copyable):
             to=get_instance_proc_addr(
                 Instance.NULL, "vkEnumerateInstanceVersion".as_c_string_span()
             )
-        ).bitcast[type_of(self.enumerate_instance_version)]()[]
+        ).unsafe_bitcast[type_of(self.enumerate_instance_version)]()[]
 
 
 struct InstanceFunctionsAdditionsV1_0(Copyable):
@@ -20893,74 +20893,74 @@ struct InstanceFunctionsAdditionsV1_0(Copyable):
             to=get_instance_proc_addr(
                 instance, "vkDestroyInstance".as_c_string_span()
             )
-        ).bitcast[type_of(self.destroy_instance)]()[]
+        ).unsafe_bitcast[type_of(self.destroy_instance)]()[]
         self.enumerate_physical_devices = Ptr(
             to=get_instance_proc_addr(
                 instance, "vkEnumeratePhysicalDevices".as_c_string_span()
             )
-        ).bitcast[type_of(self.enumerate_physical_devices)]()[]
+        ).unsafe_bitcast[type_of(self.enumerate_physical_devices)]()[]
         self.get_physical_device_features = Ptr(
             to=get_instance_proc_addr(
                 instance, "vkGetPhysicalDeviceFeatures".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_physical_device_features)]()[]
+        ).unsafe_bitcast[type_of(self.get_physical_device_features)]()[]
         self.get_physical_device_format_properties = Ptr(
             to=get_instance_proc_addr(
                 instance,
                 "vkGetPhysicalDeviceFormatProperties".as_c_string_span(),
             )
-        ).bitcast[type_of(self.get_physical_device_format_properties)]()[]
+        ).unsafe_bitcast[type_of(self.get_physical_device_format_properties)]()[]
         self.get_physical_device_image_format_properties = Ptr(
             to=get_instance_proc_addr(
                 instance,
                 "vkGetPhysicalDeviceImageFormatProperties".as_c_string_span(),
             )
-        ).bitcast[type_of(self.get_physical_device_image_format_properties)]()[]
+        ).unsafe_bitcast[type_of(self.get_physical_device_image_format_properties)]()[]
         self.get_physical_device_properties = Ptr(
             to=get_instance_proc_addr(
                 instance, "vkGetPhysicalDeviceProperties".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_physical_device_properties)]()[]
+        ).unsafe_bitcast[type_of(self.get_physical_device_properties)]()[]
         self.get_physical_device_queue_family_properties = Ptr(
             to=get_instance_proc_addr(
                 instance,
                 "vkGetPhysicalDeviceQueueFamilyProperties".as_c_string_span(),
             )
-        ).bitcast[type_of(self.get_physical_device_queue_family_properties)]()[]
+        ).unsafe_bitcast[type_of(self.get_physical_device_queue_family_properties)]()[]
         self.get_physical_device_memory_properties = Ptr(
             to=get_instance_proc_addr(
                 instance,
                 "vkGetPhysicalDeviceMemoryProperties".as_c_string_span(),
             )
-        ).bitcast[type_of(self.get_physical_device_memory_properties)]()[]
+        ).unsafe_bitcast[type_of(self.get_physical_device_memory_properties)]()[]
         self.get_instance_proc_addr = Ptr(
             to=get_instance_proc_addr(
                 instance, "vkGetInstanceProcAddr".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_instance_proc_addr)]()[]
+        ).unsafe_bitcast[type_of(self.get_instance_proc_addr)]()[]
         self.create_device = Ptr(
             to=get_instance_proc_addr(
                 instance, "vkCreateDevice".as_c_string_span()
             )
-        ).bitcast[type_of(self.create_device)]()[]
+        ).unsafe_bitcast[type_of(self.create_device)]()[]
         self.enumerate_device_extension_properties = Ptr(
             to=get_instance_proc_addr(
                 instance,
                 "vkEnumerateDeviceExtensionProperties".as_c_string_span(),
             )
-        ).bitcast[type_of(self.enumerate_device_extension_properties)]()[]
+        ).unsafe_bitcast[type_of(self.enumerate_device_extension_properties)]()[]
         self.enumerate_device_layer_properties = Ptr(
             to=get_instance_proc_addr(
                 instance, "vkEnumerateDeviceLayerProperties".as_c_string_span()
             )
-        ).bitcast[type_of(self.enumerate_device_layer_properties)]()[]
+        ).unsafe_bitcast[type_of(self.enumerate_device_layer_properties)]()[]
         self.get_physical_device_sparse_image_format_properties = Ptr(
             to=get_instance_proc_addr(
                 instance,
                 "vkGetPhysicalDeviceSparseImageFormatProperties"
                 .as_c_string_span(),
             )
-        ).bitcast[
+        ).unsafe_bitcast[
             type_of(self.get_physical_device_sparse_image_format_properties)
         ]()[]
 
@@ -21058,29 +21058,29 @@ struct InstanceFunctionsAdditionsV1_1(Copyable):
             to=get_instance_proc_addr(
                 instance, "vkEnumeratePhysicalDeviceGroups".as_c_string_span()
             )
-        ).bitcast[type_of(self.enumerate_physical_device_groups)]()[]
+        ).unsafe_bitcast[type_of(self.enumerate_physical_device_groups)]()[]
         self.get_physical_device_features_2 = Ptr(
             to=get_instance_proc_addr(
                 instance, "vkGetPhysicalDeviceFeatures2".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_physical_device_features_2)]()[]
+        ).unsafe_bitcast[type_of(self.get_physical_device_features_2)]()[]
         self.get_physical_device_properties_2 = Ptr(
             to=get_instance_proc_addr(
                 instance, "vkGetPhysicalDeviceProperties2".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_physical_device_properties_2)]()[]
+        ).unsafe_bitcast[type_of(self.get_physical_device_properties_2)]()[]
         self.get_physical_device_format_properties_2 = Ptr(
             to=get_instance_proc_addr(
                 instance,
                 "vkGetPhysicalDeviceFormatProperties2".as_c_string_span(),
             )
-        ).bitcast[type_of(self.get_physical_device_format_properties_2)]()[]
+        ).unsafe_bitcast[type_of(self.get_physical_device_format_properties_2)]()[]
         self.get_physical_device_image_format_properties_2 = Ptr(
             to=get_instance_proc_addr(
                 instance,
                 "vkGetPhysicalDeviceImageFormatProperties2".as_c_string_span(),
             )
-        ).bitcast[
+        ).unsafe_bitcast[
             type_of(self.get_physical_device_image_format_properties_2)
         ]()[]
         self.get_physical_device_queue_family_properties_2 = Ptr(
@@ -21088,7 +21088,7 @@ struct InstanceFunctionsAdditionsV1_1(Copyable):
                 instance,
                 "vkGetPhysicalDeviceQueueFamilyProperties2".as_c_string_span(),
             )
-        ).bitcast[
+        ).unsafe_bitcast[
             type_of(self.get_physical_device_queue_family_properties_2)
         ]()[]
         self.get_physical_device_memory_properties_2 = Ptr(
@@ -21096,14 +21096,14 @@ struct InstanceFunctionsAdditionsV1_1(Copyable):
                 instance,
                 "vkGetPhysicalDeviceMemoryProperties2".as_c_string_span(),
             )
-        ).bitcast[type_of(self.get_physical_device_memory_properties_2)]()[]
+        ).unsafe_bitcast[type_of(self.get_physical_device_memory_properties_2)]()[]
         self.get_physical_device_sparse_image_format_properties_2 = Ptr(
             to=get_instance_proc_addr(
                 instance,
                 "vkGetPhysicalDeviceSparseImageFormatProperties2"
                 .as_c_string_span(),
             )
-        ).bitcast[
+        ).unsafe_bitcast[
             type_of(self.get_physical_device_sparse_image_format_properties_2)
         ]()[]
         self.get_physical_device_external_buffer_properties = Ptr(
@@ -21111,7 +21111,7 @@ struct InstanceFunctionsAdditionsV1_1(Copyable):
                 instance,
                 "vkGetPhysicalDeviceExternalBufferProperties".as_c_string_span(),
             )
-        ).bitcast[
+        ).unsafe_bitcast[
             type_of(self.get_physical_device_external_buffer_properties)
         ]()[]
         self.get_physical_device_external_fence_properties = Ptr(
@@ -21119,7 +21119,7 @@ struct InstanceFunctionsAdditionsV1_1(Copyable):
                 instance,
                 "vkGetPhysicalDeviceExternalFenceProperties".as_c_string_span(),
             )
-        ).bitcast[
+        ).unsafe_bitcast[
             type_of(self.get_physical_device_external_fence_properties)
         ]()[]
         self.get_physical_device_external_semaphore_properties = Ptr(
@@ -21128,7 +21128,7 @@ struct InstanceFunctionsAdditionsV1_1(Copyable):
                 "vkGetPhysicalDeviceExternalSemaphoreProperties"
                 .as_c_string_span(),
             )
-        ).bitcast[
+        ).unsafe_bitcast[
             type_of(self.get_physical_device_external_semaphore_properties)
         ]()[]
 
@@ -21155,7 +21155,7 @@ struct InstanceFunctionsAdditionsV1_3(Copyable):
                 instance,
                 "vkGetPhysicalDeviceToolProperties".as_c_string_span(),
             )
-        ).bitcast[type_of(self.get_physical_device_tool_properties)]()[]
+        ).unsafe_bitcast[type_of(self.get_physical_device_tool_properties)]()[]
 
 
 struct DeviceFunctionsAdditionsV1_0(Copyable):
@@ -21857,567 +21857,567 @@ struct DeviceFunctionsAdditionsV1_0(Copyable):
             to=get_device_proc_addr(
                 device, "vkGetDeviceProcAddr".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_device_proc_addr)]()[]
+        ).unsafe_bitcast[type_of(self.get_device_proc_addr)]()[]
         self.destroy_device = Ptr(
             to=get_device_proc_addr(
                 device, "vkDestroyDevice".as_c_string_span()
             )
-        ).bitcast[type_of(self.destroy_device)]()[]
+        ).unsafe_bitcast[type_of(self.destroy_device)]()[]
         self.get_device_queue = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetDeviceQueue".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_device_queue)]()[]
+        ).unsafe_bitcast[type_of(self.get_device_queue)]()[]
         self.queue_submit = Ptr(
             to=get_device_proc_addr(device, "vkQueueSubmit".as_c_string_span())
-        ).bitcast[type_of(self.queue_submit)]()[]
+        ).unsafe_bitcast[type_of(self.queue_submit)]()[]
         self.queue_wait_idle = Ptr(
             to=get_device_proc_addr(
                 device, "vkQueueWaitIdle".as_c_string_span()
             )
-        ).bitcast[type_of(self.queue_wait_idle)]()[]
+        ).unsafe_bitcast[type_of(self.queue_wait_idle)]()[]
         self.device_wait_idle = Ptr(
             to=get_device_proc_addr(
                 device, "vkDeviceWaitIdle".as_c_string_span()
             )
-        ).bitcast[type_of(self.device_wait_idle)]()[]
+        ).unsafe_bitcast[type_of(self.device_wait_idle)]()[]
         self.allocate_memory = Ptr(
             to=get_device_proc_addr(
                 device, "vkAllocateMemory".as_c_string_span()
             )
-        ).bitcast[type_of(self.allocate_memory)]()[]
+        ).unsafe_bitcast[type_of(self.allocate_memory)]()[]
         self.free_memory = Ptr(
             to=get_device_proc_addr(device, "vkFreeMemory".as_c_string_span())
-        ).bitcast[type_of(self.free_memory)]()[]
+        ).unsafe_bitcast[type_of(self.free_memory)]()[]
         self.map_memory = Ptr(
             to=get_device_proc_addr(device, "vkMapMemory".as_c_string_span())
-        ).bitcast[type_of(self.map_memory)]()[]
+        ).unsafe_bitcast[type_of(self.map_memory)]()[]
         self.unmap_memory = Ptr(
             to=get_device_proc_addr(device, "vkUnmapMemory".as_c_string_span())
-        ).bitcast[type_of(self.unmap_memory)]()[]
+        ).unsafe_bitcast[type_of(self.unmap_memory)]()[]
         self.flush_mapped_memory_ranges = Ptr(
             to=get_device_proc_addr(
                 device, "vkFlushMappedMemoryRanges".as_c_string_span()
             )
-        ).bitcast[type_of(self.flush_mapped_memory_ranges)]()[]
+        ).unsafe_bitcast[type_of(self.flush_mapped_memory_ranges)]()[]
         self.invalidate_mapped_memory_ranges = Ptr(
             to=get_device_proc_addr(
                 device, "vkInvalidateMappedMemoryRanges".as_c_string_span()
             )
-        ).bitcast[type_of(self.invalidate_mapped_memory_ranges)]()[]
+        ).unsafe_bitcast[type_of(self.invalidate_mapped_memory_ranges)]()[]
         self.get_device_memory_commitment = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetDeviceMemoryCommitment".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_device_memory_commitment)]()[]
+        ).unsafe_bitcast[type_of(self.get_device_memory_commitment)]()[]
         self.bind_buffer_memory = Ptr(
             to=get_device_proc_addr(
                 device, "vkBindBufferMemory".as_c_string_span()
             )
-        ).bitcast[type_of(self.bind_buffer_memory)]()[]
+        ).unsafe_bitcast[type_of(self.bind_buffer_memory)]()[]
         self.bind_image_memory = Ptr(
             to=get_device_proc_addr(
                 device, "vkBindImageMemory".as_c_string_span()
             )
-        ).bitcast[type_of(self.bind_image_memory)]()[]
+        ).unsafe_bitcast[type_of(self.bind_image_memory)]()[]
         self.get_buffer_memory_requirements = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetBufferMemoryRequirements".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_buffer_memory_requirements)]()[]
+        ).unsafe_bitcast[type_of(self.get_buffer_memory_requirements)]()[]
         self.get_image_memory_requirements = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetImageMemoryRequirements".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_image_memory_requirements)]()[]
+        ).unsafe_bitcast[type_of(self.get_image_memory_requirements)]()[]
         self.get_image_sparse_memory_requirements = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetImageSparseMemoryRequirements".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_image_sparse_memory_requirements)]()[]
+        ).unsafe_bitcast[type_of(self.get_image_sparse_memory_requirements)]()[]
         self.queue_bind_sparse = Ptr(
             to=get_device_proc_addr(
                 device, "vkQueueBindSparse".as_c_string_span()
             )
-        ).bitcast[type_of(self.queue_bind_sparse)]()[]
+        ).unsafe_bitcast[type_of(self.queue_bind_sparse)]()[]
         self.create_fence = Ptr(
             to=get_device_proc_addr(device, "vkCreateFence".as_c_string_span())
-        ).bitcast[type_of(self.create_fence)]()[]
+        ).unsafe_bitcast[type_of(self.create_fence)]()[]
         self.destroy_fence = Ptr(
             to=get_device_proc_addr(device, "vkDestroyFence".as_c_string_span())
-        ).bitcast[type_of(self.destroy_fence)]()[]
+        ).unsafe_bitcast[type_of(self.destroy_fence)]()[]
         self.reset_fences = Ptr(
             to=get_device_proc_addr(device, "vkResetFences".as_c_string_span())
-        ).bitcast[type_of(self.reset_fences)]()[]
+        ).unsafe_bitcast[type_of(self.reset_fences)]()[]
         self.get_fence_status = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetFenceStatus".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_fence_status)]()[]
+        ).unsafe_bitcast[type_of(self.get_fence_status)]()[]
         self.wait_for_fences = Ptr(
             to=get_device_proc_addr(
                 device, "vkWaitForFences".as_c_string_span()
             )
-        ).bitcast[type_of(self.wait_for_fences)]()[]
+        ).unsafe_bitcast[type_of(self.wait_for_fences)]()[]
         self.create_semaphore = Ptr(
             to=get_device_proc_addr(
                 device, "vkCreateSemaphore".as_c_string_span()
             )
-        ).bitcast[type_of(self.create_semaphore)]()[]
+        ).unsafe_bitcast[type_of(self.create_semaphore)]()[]
         self.destroy_semaphore = Ptr(
             to=get_device_proc_addr(
                 device, "vkDestroySemaphore".as_c_string_span()
             )
-        ).bitcast[type_of(self.destroy_semaphore)]()[]
+        ).unsafe_bitcast[type_of(self.destroy_semaphore)]()[]
         self.create_query_pool = Ptr(
             to=get_device_proc_addr(
                 device, "vkCreateQueryPool".as_c_string_span()
             )
-        ).bitcast[type_of(self.create_query_pool)]()[]
+        ).unsafe_bitcast[type_of(self.create_query_pool)]()[]
         self.destroy_query_pool = Ptr(
             to=get_device_proc_addr(
                 device, "vkDestroyQueryPool".as_c_string_span()
             )
-        ).bitcast[type_of(self.destroy_query_pool)]()[]
+        ).unsafe_bitcast[type_of(self.destroy_query_pool)]()[]
         self.get_query_pool_results = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetQueryPoolResults".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_query_pool_results)]()[]
+        ).unsafe_bitcast[type_of(self.get_query_pool_results)]()[]
         self.create_buffer = Ptr(
             to=get_device_proc_addr(device, "vkCreateBuffer".as_c_string_span())
-        ).bitcast[type_of(self.create_buffer)]()[]
+        ).unsafe_bitcast[type_of(self.create_buffer)]()[]
         self.destroy_buffer = Ptr(
             to=get_device_proc_addr(
                 device, "vkDestroyBuffer".as_c_string_span()
             )
-        ).bitcast[type_of(self.destroy_buffer)]()[]
+        ).unsafe_bitcast[type_of(self.destroy_buffer)]()[]
         self.create_image = Ptr(
             to=get_device_proc_addr(device, "vkCreateImage".as_c_string_span())
-        ).bitcast[type_of(self.create_image)]()[]
+        ).unsafe_bitcast[type_of(self.create_image)]()[]
         self.destroy_image = Ptr(
             to=get_device_proc_addr(device, "vkDestroyImage".as_c_string_span())
-        ).bitcast[type_of(self.destroy_image)]()[]
+        ).unsafe_bitcast[type_of(self.destroy_image)]()[]
         self.get_image_subresource_layout = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetImageSubresourceLayout".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_image_subresource_layout)]()[]
+        ).unsafe_bitcast[type_of(self.get_image_subresource_layout)]()[]
         self.create_image_view = Ptr(
             to=get_device_proc_addr(
                 device, "vkCreateImageView".as_c_string_span()
             )
-        ).bitcast[type_of(self.create_image_view)]()[]
+        ).unsafe_bitcast[type_of(self.create_image_view)]()[]
         self.destroy_image_view = Ptr(
             to=get_device_proc_addr(
                 device, "vkDestroyImageView".as_c_string_span()
             )
-        ).bitcast[type_of(self.destroy_image_view)]()[]
+        ).unsafe_bitcast[type_of(self.destroy_image_view)]()[]
         self.create_command_pool = Ptr(
             to=get_device_proc_addr(
                 device, "vkCreateCommandPool".as_c_string_span()
             )
-        ).bitcast[type_of(self.create_command_pool)]()[]
+        ).unsafe_bitcast[type_of(self.create_command_pool)]()[]
         self.destroy_command_pool = Ptr(
             to=get_device_proc_addr(
                 device, "vkDestroyCommandPool".as_c_string_span()
             )
-        ).bitcast[type_of(self.destroy_command_pool)]()[]
+        ).unsafe_bitcast[type_of(self.destroy_command_pool)]()[]
         self.reset_command_pool = Ptr(
             to=get_device_proc_addr(
                 device, "vkResetCommandPool".as_c_string_span()
             )
-        ).bitcast[type_of(self.reset_command_pool)]()[]
+        ).unsafe_bitcast[type_of(self.reset_command_pool)]()[]
         self.allocate_command_buffers = Ptr(
             to=get_device_proc_addr(
                 device, "vkAllocateCommandBuffers".as_c_string_span()
             )
-        ).bitcast[type_of(self.allocate_command_buffers)]()[]
+        ).unsafe_bitcast[type_of(self.allocate_command_buffers)]()[]
         self.free_command_buffers = Ptr(
             to=get_device_proc_addr(
                 device, "vkFreeCommandBuffers".as_c_string_span()
             )
-        ).bitcast[type_of(self.free_command_buffers)]()[]
+        ).unsafe_bitcast[type_of(self.free_command_buffers)]()[]
         self.begin_command_buffer = Ptr(
             to=get_device_proc_addr(
                 device, "vkBeginCommandBuffer".as_c_string_span()
             )
-        ).bitcast[type_of(self.begin_command_buffer)]()[]
+        ).unsafe_bitcast[type_of(self.begin_command_buffer)]()[]
         self.end_command_buffer = Ptr(
             to=get_device_proc_addr(
                 device, "vkEndCommandBuffer".as_c_string_span()
             )
-        ).bitcast[type_of(self.end_command_buffer)]()[]
+        ).unsafe_bitcast[type_of(self.end_command_buffer)]()[]
         self.reset_command_buffer = Ptr(
             to=get_device_proc_addr(
                 device, "vkResetCommandBuffer".as_c_string_span()
             )
-        ).bitcast[type_of(self.reset_command_buffer)]()[]
+        ).unsafe_bitcast[type_of(self.reset_command_buffer)]()[]
         self.cmd_copy_buffer = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdCopyBuffer".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_copy_buffer)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_copy_buffer)]()[]
         self.cmd_copy_image = Ptr(
             to=get_device_proc_addr(device, "vkCmdCopyImage".as_c_string_span())
-        ).bitcast[type_of(self.cmd_copy_image)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_copy_image)]()[]
         self.cmd_copy_buffer_to_image = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdCopyBufferToImage".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_copy_buffer_to_image)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_copy_buffer_to_image)]()[]
         self.cmd_copy_image_to_buffer = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdCopyImageToBuffer".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_copy_image_to_buffer)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_copy_image_to_buffer)]()[]
         self.cmd_update_buffer = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdUpdateBuffer".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_update_buffer)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_update_buffer)]()[]
         self.cmd_fill_buffer = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdFillBuffer".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_fill_buffer)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_fill_buffer)]()[]
         self.cmd_pipeline_barrier = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdPipelineBarrier".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_pipeline_barrier)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_pipeline_barrier)]()[]
         self.cmd_begin_query = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdBeginQuery".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_begin_query)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_begin_query)]()[]
         self.cmd_end_query = Ptr(
             to=get_device_proc_addr(device, "vkCmdEndQuery".as_c_string_span())
-        ).bitcast[type_of(self.cmd_end_query)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_end_query)]()[]
         self.cmd_reset_query_pool = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdResetQueryPool".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_reset_query_pool)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_reset_query_pool)]()[]
         self.cmd_write_timestamp = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdWriteTimestamp".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_write_timestamp)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_write_timestamp)]()[]
         self.cmd_copy_query_pool_results = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdCopyQueryPoolResults".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_copy_query_pool_results)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_copy_query_pool_results)]()[]
         self.cmd_execute_commands = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdExecuteCommands".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_execute_commands)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_execute_commands)]()[]
         self.create_event = Ptr(
             to=get_device_proc_addr(device, "vkCreateEvent".as_c_string_span())
-        ).bitcast[type_of(self.create_event)]()[]
+        ).unsafe_bitcast[type_of(self.create_event)]()[]
         self.destroy_event = Ptr(
             to=get_device_proc_addr(device, "vkDestroyEvent".as_c_string_span())
-        ).bitcast[type_of(self.destroy_event)]()[]
+        ).unsafe_bitcast[type_of(self.destroy_event)]()[]
         self.get_event_status = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetEventStatus".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_event_status)]()[]
+        ).unsafe_bitcast[type_of(self.get_event_status)]()[]
         self.set_event = Ptr(
             to=get_device_proc_addr(device, "vkSetEvent".as_c_string_span())
-        ).bitcast[type_of(self.set_event)]()[]
+        ).unsafe_bitcast[type_of(self.set_event)]()[]
         self.reset_event = Ptr(
             to=get_device_proc_addr(device, "vkResetEvent".as_c_string_span())
-        ).bitcast[type_of(self.reset_event)]()[]
+        ).unsafe_bitcast[type_of(self.reset_event)]()[]
         self.create_buffer_view = Ptr(
             to=get_device_proc_addr(
                 device, "vkCreateBufferView".as_c_string_span()
             )
-        ).bitcast[type_of(self.create_buffer_view)]()[]
+        ).unsafe_bitcast[type_of(self.create_buffer_view)]()[]
         self.destroy_buffer_view = Ptr(
             to=get_device_proc_addr(
                 device, "vkDestroyBufferView".as_c_string_span()
             )
-        ).bitcast[type_of(self.destroy_buffer_view)]()[]
+        ).unsafe_bitcast[type_of(self.destroy_buffer_view)]()[]
         self.create_shader_module = Ptr(
             to=get_device_proc_addr(
                 device, "vkCreateShaderModule".as_c_string_span()
             )
-        ).bitcast[type_of(self.create_shader_module)]()[]
+        ).unsafe_bitcast[type_of(self.create_shader_module)]()[]
         self.destroy_shader_module = Ptr(
             to=get_device_proc_addr(
                 device, "vkDestroyShaderModule".as_c_string_span()
             )
-        ).bitcast[type_of(self.destroy_shader_module)]()[]
+        ).unsafe_bitcast[type_of(self.destroy_shader_module)]()[]
         self.create_pipeline_cache = Ptr(
             to=get_device_proc_addr(
                 device, "vkCreatePipelineCache".as_c_string_span()
             )
-        ).bitcast[type_of(self.create_pipeline_cache)]()[]
+        ).unsafe_bitcast[type_of(self.create_pipeline_cache)]()[]
         self.destroy_pipeline_cache = Ptr(
             to=get_device_proc_addr(
                 device, "vkDestroyPipelineCache".as_c_string_span()
             )
-        ).bitcast[type_of(self.destroy_pipeline_cache)]()[]
+        ).unsafe_bitcast[type_of(self.destroy_pipeline_cache)]()[]
         self.get_pipeline_cache_data = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetPipelineCacheData".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_pipeline_cache_data)]()[]
+        ).unsafe_bitcast[type_of(self.get_pipeline_cache_data)]()[]
         self.merge_pipeline_caches = Ptr(
             to=get_device_proc_addr(
                 device, "vkMergePipelineCaches".as_c_string_span()
             )
-        ).bitcast[type_of(self.merge_pipeline_caches)]()[]
+        ).unsafe_bitcast[type_of(self.merge_pipeline_caches)]()[]
         self.create_compute_pipelines = Ptr(
             to=get_device_proc_addr(
                 device, "vkCreateComputePipelines".as_c_string_span()
             )
-        ).bitcast[type_of(self.create_compute_pipelines)]()[]
+        ).unsafe_bitcast[type_of(self.create_compute_pipelines)]()[]
         self.destroy_pipeline = Ptr(
             to=get_device_proc_addr(
                 device, "vkDestroyPipeline".as_c_string_span()
             )
-        ).bitcast[type_of(self.destroy_pipeline)]()[]
+        ).unsafe_bitcast[type_of(self.destroy_pipeline)]()[]
         self.create_pipeline_layout = Ptr(
             to=get_device_proc_addr(
                 device, "vkCreatePipelineLayout".as_c_string_span()
             )
-        ).bitcast[type_of(self.create_pipeline_layout)]()[]
+        ).unsafe_bitcast[type_of(self.create_pipeline_layout)]()[]
         self.destroy_pipeline_layout = Ptr(
             to=get_device_proc_addr(
                 device, "vkDestroyPipelineLayout".as_c_string_span()
             )
-        ).bitcast[type_of(self.destroy_pipeline_layout)]()[]
+        ).unsafe_bitcast[type_of(self.destroy_pipeline_layout)]()[]
         self.create_sampler = Ptr(
             to=get_device_proc_addr(
                 device, "vkCreateSampler".as_c_string_span()
             )
-        ).bitcast[type_of(self.create_sampler)]()[]
+        ).unsafe_bitcast[type_of(self.create_sampler)]()[]
         self.destroy_sampler = Ptr(
             to=get_device_proc_addr(
                 device, "vkDestroySampler".as_c_string_span()
             )
-        ).bitcast[type_of(self.destroy_sampler)]()[]
+        ).unsafe_bitcast[type_of(self.destroy_sampler)]()[]
         self.create_descriptor_set_layout = Ptr(
             to=get_device_proc_addr(
                 device, "vkCreateDescriptorSetLayout".as_c_string_span()
             )
-        ).bitcast[type_of(self.create_descriptor_set_layout)]()[]
+        ).unsafe_bitcast[type_of(self.create_descriptor_set_layout)]()[]
         self.destroy_descriptor_set_layout = Ptr(
             to=get_device_proc_addr(
                 device, "vkDestroyDescriptorSetLayout".as_c_string_span()
             )
-        ).bitcast[type_of(self.destroy_descriptor_set_layout)]()[]
+        ).unsafe_bitcast[type_of(self.destroy_descriptor_set_layout)]()[]
         self.create_descriptor_pool = Ptr(
             to=get_device_proc_addr(
                 device, "vkCreateDescriptorPool".as_c_string_span()
             )
-        ).bitcast[type_of(self.create_descriptor_pool)]()[]
+        ).unsafe_bitcast[type_of(self.create_descriptor_pool)]()[]
         self.destroy_descriptor_pool = Ptr(
             to=get_device_proc_addr(
                 device, "vkDestroyDescriptorPool".as_c_string_span()
             )
-        ).bitcast[type_of(self.destroy_descriptor_pool)]()[]
+        ).unsafe_bitcast[type_of(self.destroy_descriptor_pool)]()[]
         self.reset_descriptor_pool = Ptr(
             to=get_device_proc_addr(
                 device, "vkResetDescriptorPool".as_c_string_span()
             )
-        ).bitcast[type_of(self.reset_descriptor_pool)]()[]
+        ).unsafe_bitcast[type_of(self.reset_descriptor_pool)]()[]
         self.allocate_descriptor_sets = Ptr(
             to=get_device_proc_addr(
                 device, "vkAllocateDescriptorSets".as_c_string_span()
             )
-        ).bitcast[type_of(self.allocate_descriptor_sets)]()[]
+        ).unsafe_bitcast[type_of(self.allocate_descriptor_sets)]()[]
         self.free_descriptor_sets = Ptr(
             to=get_device_proc_addr(
                 device, "vkFreeDescriptorSets".as_c_string_span()
             )
-        ).bitcast[type_of(self.free_descriptor_sets)]()[]
+        ).unsafe_bitcast[type_of(self.free_descriptor_sets)]()[]
         self.update_descriptor_sets = Ptr(
             to=get_device_proc_addr(
                 device, "vkUpdateDescriptorSets".as_c_string_span()
             )
-        ).bitcast[type_of(self.update_descriptor_sets)]()[]
+        ).unsafe_bitcast[type_of(self.update_descriptor_sets)]()[]
         self.cmd_bind_pipeline = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdBindPipeline".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_bind_pipeline)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_bind_pipeline)]()[]
         self.cmd_bind_descriptor_sets = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdBindDescriptorSets".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_bind_descriptor_sets)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_bind_descriptor_sets)]()[]
         self.cmd_clear_color_image = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdClearColorImage".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_clear_color_image)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_clear_color_image)]()[]
         self.cmd_dispatch = Ptr(
             to=get_device_proc_addr(device, "vkCmdDispatch".as_c_string_span())
-        ).bitcast[type_of(self.cmd_dispatch)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_dispatch)]()[]
         self.cmd_dispatch_indirect = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdDispatchIndirect".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_dispatch_indirect)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_dispatch_indirect)]()[]
         self.cmd_set_event = Ptr(
             to=get_device_proc_addr(device, "vkCmdSetEvent".as_c_string_span())
-        ).bitcast[type_of(self.cmd_set_event)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_event)]()[]
         self.cmd_reset_event = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdResetEvent".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_reset_event)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_reset_event)]()[]
         self.cmd_wait_events = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdWaitEvents".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_wait_events)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_wait_events)]()[]
         self.cmd_push_constants = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdPushConstants".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_push_constants)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_push_constants)]()[]
         self.create_graphics_pipelines = Ptr(
             to=get_device_proc_addr(
                 device, "vkCreateGraphicsPipelines".as_c_string_span()
             )
-        ).bitcast[type_of(self.create_graphics_pipelines)]()[]
+        ).unsafe_bitcast[type_of(self.create_graphics_pipelines)]()[]
         self.create_framebuffer = Ptr(
             to=get_device_proc_addr(
                 device, "vkCreateFramebuffer".as_c_string_span()
             )
-        ).bitcast[type_of(self.create_framebuffer)]()[]
+        ).unsafe_bitcast[type_of(self.create_framebuffer)]()[]
         self.destroy_framebuffer = Ptr(
             to=get_device_proc_addr(
                 device, "vkDestroyFramebuffer".as_c_string_span()
             )
-        ).bitcast[type_of(self.destroy_framebuffer)]()[]
+        ).unsafe_bitcast[type_of(self.destroy_framebuffer)]()[]
         self.create_render_pass = Ptr(
             to=get_device_proc_addr(
                 device, "vkCreateRenderPass".as_c_string_span()
             )
-        ).bitcast[type_of(self.create_render_pass)]()[]
+        ).unsafe_bitcast[type_of(self.create_render_pass)]()[]
         self.destroy_render_pass = Ptr(
             to=get_device_proc_addr(
                 device, "vkDestroyRenderPass".as_c_string_span()
             )
-        ).bitcast[type_of(self.destroy_render_pass)]()[]
+        ).unsafe_bitcast[type_of(self.destroy_render_pass)]()[]
         self.get_render_area_granularity = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetRenderAreaGranularity".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_render_area_granularity)]()[]
+        ).unsafe_bitcast[type_of(self.get_render_area_granularity)]()[]
         self.cmd_set_viewport = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetViewport".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_set_viewport)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_viewport)]()[]
         self.cmd_set_scissor = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetScissor".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_set_scissor)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_scissor)]()[]
         self.cmd_set_line_width = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetLineWidth".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_set_line_width)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_line_width)]()[]
         self.cmd_set_depth_bias = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetDepthBias".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_set_depth_bias)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_depth_bias)]()[]
         self.cmd_set_blend_constants = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetBlendConstants".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_set_blend_constants)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_blend_constants)]()[]
         self.cmd_set_depth_bounds = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetDepthBounds".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_set_depth_bounds)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_depth_bounds)]()[]
         self.cmd_set_stencil_compare_mask = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetStencilCompareMask".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_set_stencil_compare_mask)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_stencil_compare_mask)]()[]
         self.cmd_set_stencil_write_mask = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetStencilWriteMask".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_set_stencil_write_mask)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_stencil_write_mask)]()[]
         self.cmd_set_stencil_reference = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetStencilReference".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_set_stencil_reference)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_stencil_reference)]()[]
         self.cmd_bind_index_buffer = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdBindIndexBuffer".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_bind_index_buffer)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_bind_index_buffer)]()[]
         self.cmd_bind_vertex_buffers = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdBindVertexBuffers".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_bind_vertex_buffers)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_bind_vertex_buffers)]()[]
         self.cmd_draw = Ptr(
             to=get_device_proc_addr(device, "vkCmdDraw".as_c_string_span())
-        ).bitcast[type_of(self.cmd_draw)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_draw)]()[]
         self.cmd_draw_indexed = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdDrawIndexed".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_draw_indexed)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_draw_indexed)]()[]
         self.cmd_draw_indirect = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdDrawIndirect".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_draw_indirect)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_draw_indirect)]()[]
         self.cmd_draw_indexed_indirect = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdDrawIndexedIndirect".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_draw_indexed_indirect)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_draw_indexed_indirect)]()[]
         self.cmd_blit_image = Ptr(
             to=get_device_proc_addr(device, "vkCmdBlitImage".as_c_string_span())
-        ).bitcast[type_of(self.cmd_blit_image)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_blit_image)]()[]
         self.cmd_clear_depth_stencil_image = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdClearDepthStencilImage".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_clear_depth_stencil_image)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_clear_depth_stencil_image)]()[]
         self.cmd_clear_attachments = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdClearAttachments".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_clear_attachments)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_clear_attachments)]()[]
         self.cmd_resolve_image = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdResolveImage".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_resolve_image)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_resolve_image)]()[]
         self.cmd_begin_render_pass = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdBeginRenderPass".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_begin_render_pass)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_begin_render_pass)]()[]
         self.cmd_next_subpass = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdNextSubpass".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_next_subpass)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_next_subpass)]()[]
         self.cmd_end_render_pass = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdEndRenderPass".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_end_render_pass)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_end_render_pass)]()[]
 
 
 struct DeviceFunctionsAdditionsV1_1(Copyable):
@@ -22526,83 +22526,83 @@ struct DeviceFunctionsAdditionsV1_1(Copyable):
             to=get_device_proc_addr(
                 device, "vkBindBufferMemory2".as_c_string_span()
             )
-        ).bitcast[type_of(self.bind_buffer_memory_2)]()[]
+        ).unsafe_bitcast[type_of(self.bind_buffer_memory_2)]()[]
         self.bind_image_memory_2 = Ptr(
             to=get_device_proc_addr(
                 device, "vkBindImageMemory2".as_c_string_span()
             )
-        ).bitcast[type_of(self.bind_image_memory_2)]()[]
+        ).unsafe_bitcast[type_of(self.bind_image_memory_2)]()[]
         self.get_device_group_peer_memory_features = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetDeviceGroupPeerMemoryFeatures".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_device_group_peer_memory_features)]()[]
+        ).unsafe_bitcast[type_of(self.get_device_group_peer_memory_features)]()[]
         self.cmd_set_device_mask = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetDeviceMask".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_set_device_mask)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_device_mask)]()[]
         self.get_image_memory_requirements_2 = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetImageMemoryRequirements2".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_image_memory_requirements_2)]()[]
+        ).unsafe_bitcast[type_of(self.get_image_memory_requirements_2)]()[]
         self.get_buffer_memory_requirements_2 = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetBufferMemoryRequirements2".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_buffer_memory_requirements_2)]()[]
+        ).unsafe_bitcast[type_of(self.get_buffer_memory_requirements_2)]()[]
         self.get_image_sparse_memory_requirements_2 = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkGetImageSparseMemoryRequirements2".as_c_string_span(),
             )
-        ).bitcast[type_of(self.get_image_sparse_memory_requirements_2)]()[]
+        ).unsafe_bitcast[type_of(self.get_image_sparse_memory_requirements_2)]()[]
         self.trim_command_pool = Ptr(
             to=get_device_proc_addr(
                 device, "vkTrimCommandPool".as_c_string_span()
             )
-        ).bitcast[type_of(self.trim_command_pool)]()[]
+        ).unsafe_bitcast[type_of(self.trim_command_pool)]()[]
         self.get_device_queue_2 = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetDeviceQueue2".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_device_queue_2)]()[]
+        ).unsafe_bitcast[type_of(self.get_device_queue_2)]()[]
         self.cmd_dispatch_base = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdDispatchBase".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_dispatch_base)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_dispatch_base)]()[]
         self.create_descriptor_update_template = Ptr(
             to=get_device_proc_addr(
                 device, "vkCreateDescriptorUpdateTemplate".as_c_string_span()
             )
-        ).bitcast[type_of(self.create_descriptor_update_template)]()[]
+        ).unsafe_bitcast[type_of(self.create_descriptor_update_template)]()[]
         self.destroy_descriptor_update_template = Ptr(
             to=get_device_proc_addr(
                 device, "vkDestroyDescriptorUpdateTemplate".as_c_string_span()
             )
-        ).bitcast[type_of(self.destroy_descriptor_update_template)]()[]
+        ).unsafe_bitcast[type_of(self.destroy_descriptor_update_template)]()[]
         self.update_descriptor_set_with_template = Ptr(
             to=get_device_proc_addr(
                 device, "vkUpdateDescriptorSetWithTemplate".as_c_string_span()
             )
-        ).bitcast[type_of(self.update_descriptor_set_with_template)]()[]
+        ).unsafe_bitcast[type_of(self.update_descriptor_set_with_template)]()[]
         self.get_descriptor_set_layout_support = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetDescriptorSetLayoutSupport".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_descriptor_set_layout_support)]()[]
+        ).unsafe_bitcast[type_of(self.get_descriptor_set_layout_support)]()[]
         self.create_sampler_ycbcr_conversion = Ptr(
             to=get_device_proc_addr(
                 device, "vkCreateSamplerYcbcrConversion".as_c_string_span()
             )
-        ).bitcast[type_of(self.create_sampler_ycbcr_conversion)]()[]
+        ).unsafe_bitcast[type_of(self.create_sampler_ycbcr_conversion)]()[]
         self.destroy_sampler_ycbcr_conversion = Ptr(
             to=get_device_proc_addr(
                 device, "vkDestroySamplerYcbcrConversion".as_c_string_span()
             )
-        ).bitcast[type_of(self.destroy_sampler_ycbcr_conversion)]()[]
+        ).unsafe_bitcast[type_of(self.destroy_sampler_ycbcr_conversion)]()[]
 
 
 struct DeviceFunctionsAdditionsV1_2(Copyable):
@@ -22687,68 +22687,68 @@ struct DeviceFunctionsAdditionsV1_2(Copyable):
             to=get_device_proc_addr(
                 device, "vkResetQueryPool".as_c_string_span()
             )
-        ).bitcast[type_of(self.reset_query_pool)]()[]
+        ).unsafe_bitcast[type_of(self.reset_query_pool)]()[]
         self.get_semaphore_counter_value = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetSemaphoreCounterValue".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_semaphore_counter_value)]()[]
+        ).unsafe_bitcast[type_of(self.get_semaphore_counter_value)]()[]
         self.wait_semaphores = Ptr(
             to=get_device_proc_addr(
                 device, "vkWaitSemaphores".as_c_string_span()
             )
-        ).bitcast[type_of(self.wait_semaphores)]()[]
+        ).unsafe_bitcast[type_of(self.wait_semaphores)]()[]
         self.signal_semaphore = Ptr(
             to=get_device_proc_addr(
                 device, "vkSignalSemaphore".as_c_string_span()
             )
-        ).bitcast[type_of(self.signal_semaphore)]()[]
+        ).unsafe_bitcast[type_of(self.signal_semaphore)]()[]
         self.get_buffer_device_address = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetBufferDeviceAddress".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_buffer_device_address)]()[]
+        ).unsafe_bitcast[type_of(self.get_buffer_device_address)]()[]
         self.get_buffer_opaque_capture_address = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetBufferOpaqueCaptureAddress".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_buffer_opaque_capture_address)]()[]
+        ).unsafe_bitcast[type_of(self.get_buffer_opaque_capture_address)]()[]
         self.get_device_memory_opaque_capture_address = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkGetDeviceMemoryOpaqueCaptureAddress".as_c_string_span(),
             )
-        ).bitcast[type_of(self.get_device_memory_opaque_capture_address)]()[]
+        ).unsafe_bitcast[type_of(self.get_device_memory_opaque_capture_address)]()[]
         self.cmd_draw_indirect_count = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdDrawIndirectCount".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_draw_indirect_count)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_draw_indirect_count)]()[]
         self.cmd_draw_indexed_indirect_count = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdDrawIndexedIndirectCount".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_draw_indexed_indirect_count)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_draw_indexed_indirect_count)]()[]
         self.create_render_pass_2 = Ptr(
             to=get_device_proc_addr(
                 device, "vkCreateRenderPass2".as_c_string_span()
             )
-        ).bitcast[type_of(self.create_render_pass_2)]()[]
+        ).unsafe_bitcast[type_of(self.create_render_pass_2)]()[]
         self.cmd_begin_render_pass_2 = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdBeginRenderPass2".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_begin_render_pass_2)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_begin_render_pass_2)]()[]
         self.cmd_next_subpass_2 = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdNextSubpass2".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_next_subpass_2)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_next_subpass_2)]()[]
         self.cmd_end_render_pass_2 = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdEndRenderPass2".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_end_render_pass_2)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_end_render_pass_2)]()[]
 
 
 struct DeviceFunctionsAdditionsV1_3(Copyable):
@@ -22931,180 +22931,180 @@ struct DeviceFunctionsAdditionsV1_3(Copyable):
             to=get_device_proc_addr(
                 device, "vkCreatePrivateDataSlot".as_c_string_span()
             )
-        ).bitcast[type_of(self.create_private_data_slot)]()[]
+        ).unsafe_bitcast[type_of(self.create_private_data_slot)]()[]
         self.destroy_private_data_slot = Ptr(
             to=get_device_proc_addr(
                 device, "vkDestroyPrivateDataSlot".as_c_string_span()
             )
-        ).bitcast[type_of(self.destroy_private_data_slot)]()[]
+        ).unsafe_bitcast[type_of(self.destroy_private_data_slot)]()[]
         self.set_private_data = Ptr(
             to=get_device_proc_addr(
                 device, "vkSetPrivateData".as_c_string_span()
             )
-        ).bitcast[type_of(self.set_private_data)]()[]
+        ).unsafe_bitcast[type_of(self.set_private_data)]()[]
         self.get_private_data = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetPrivateData".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_private_data)]()[]
+        ).unsafe_bitcast[type_of(self.get_private_data)]()[]
         self.cmd_pipeline_barrier_2 = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdPipelineBarrier2".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_pipeline_barrier_2)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_pipeline_barrier_2)]()[]
         self.cmd_write_timestamp_2 = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdWriteTimestamp2".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_write_timestamp_2)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_write_timestamp_2)]()[]
         self.queue_submit_2 = Ptr(
             to=get_device_proc_addr(device, "vkQueueSubmit2".as_c_string_span())
-        ).bitcast[type_of(self.queue_submit_2)]()[]
+        ).unsafe_bitcast[type_of(self.queue_submit_2)]()[]
         self.cmd_copy_buffer_2 = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdCopyBuffer2".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_copy_buffer_2)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_copy_buffer_2)]()[]
         self.cmd_copy_image_2 = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdCopyImage2".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_copy_image_2)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_copy_image_2)]()[]
         self.cmd_copy_buffer_to_image_2 = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdCopyBufferToImage2".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_copy_buffer_to_image_2)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_copy_buffer_to_image_2)]()[]
         self.cmd_copy_image_to_buffer_2 = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdCopyImageToBuffer2".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_copy_image_to_buffer_2)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_copy_image_to_buffer_2)]()[]
         self.get_device_buffer_memory_requirements = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkGetDeviceBufferMemoryRequirements".as_c_string_span(),
             )
-        ).bitcast[type_of(self.get_device_buffer_memory_requirements)]()[]
+        ).unsafe_bitcast[type_of(self.get_device_buffer_memory_requirements)]()[]
         self.get_device_image_memory_requirements = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetDeviceImageMemoryRequirements".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_device_image_memory_requirements)]()[]
+        ).unsafe_bitcast[type_of(self.get_device_image_memory_requirements)]()[]
         self.get_device_image_sparse_memory_requirements = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkGetDeviceImageSparseMemoryRequirements".as_c_string_span(),
             )
-        ).bitcast[type_of(self.get_device_image_sparse_memory_requirements)]()[]
+        ).unsafe_bitcast[type_of(self.get_device_image_sparse_memory_requirements)]()[]
         self.cmd_set_event_2 = Ptr(
             to=get_device_proc_addr(device, "vkCmdSetEvent2".as_c_string_span())
-        ).bitcast[type_of(self.cmd_set_event_2)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_event_2)]()[]
         self.cmd_reset_event_2 = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdResetEvent2".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_reset_event_2)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_reset_event_2)]()[]
         self.cmd_wait_events_2 = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdWaitEvents2".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_wait_events_2)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_wait_events_2)]()[]
         self.cmd_blit_image_2 = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdBlitImage2".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_blit_image_2)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_blit_image_2)]()[]
         self.cmd_resolve_image_2 = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdResolveImage2".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_resolve_image_2)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_resolve_image_2)]()[]
         self.cmd_begin_rendering = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdBeginRendering".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_begin_rendering)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_begin_rendering)]()[]
         self.cmd_end_rendering = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdEndRendering".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_end_rendering)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_end_rendering)]()[]
         self.cmd_set_cull_mode = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetCullMode".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_set_cull_mode)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_cull_mode)]()[]
         self.cmd_set_front_face = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetFrontFace".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_set_front_face)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_front_face)]()[]
         self.cmd_set_primitive_topology = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetPrimitiveTopology".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_set_primitive_topology)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_primitive_topology)]()[]
         self.cmd_set_viewport_with_count = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetViewportWithCount".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_set_viewport_with_count)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_viewport_with_count)]()[]
         self.cmd_set_scissor_with_count = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetScissorWithCount".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_set_scissor_with_count)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_scissor_with_count)]()[]
         self.cmd_bind_vertex_buffers_2 = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdBindVertexBuffers2".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_bind_vertex_buffers_2)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_bind_vertex_buffers_2)]()[]
         self.cmd_set_depth_test_enable = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetDepthTestEnable".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_set_depth_test_enable)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_depth_test_enable)]()[]
         self.cmd_set_depth_write_enable = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetDepthWriteEnable".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_set_depth_write_enable)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_depth_write_enable)]()[]
         self.cmd_set_depth_compare_op = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetDepthCompareOp".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_set_depth_compare_op)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_depth_compare_op)]()[]
         self.cmd_set_depth_bounds_test_enable = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetDepthBoundsTestEnable".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_set_depth_bounds_test_enable)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_depth_bounds_test_enable)]()[]
         self.cmd_set_stencil_test_enable = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetStencilTestEnable".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_set_stencil_test_enable)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_stencil_test_enable)]()[]
         self.cmd_set_stencil_op = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetStencilOp".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_set_stencil_op)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_stencil_op)]()[]
         self.cmd_set_rasterizer_discard_enable = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetRasterizerDiscardEnable".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_set_rasterizer_discard_enable)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_rasterizer_discard_enable)]()[]
         self.cmd_set_depth_bias_enable = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetDepthBiasEnable".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_set_depth_bias_enable)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_depth_bias_enable)]()[]
         self.cmd_set_primitive_restart_enable = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetPrimitiveRestartEnable".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_set_primitive_restart_enable)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_primitive_restart_enable)]()[]
 
 
 struct DeviceFunctionsAdditionsV1_4(Copyable):
@@ -23226,95 +23226,95 @@ struct DeviceFunctionsAdditionsV1_4(Copyable):
         ]("vkGetDeviceProcAddr")
         self.map_memory_2 = Ptr(
             to=get_device_proc_addr(device, "vkMapMemory2".as_c_string_span())
-        ).bitcast[type_of(self.map_memory_2)]()[]
+        ).unsafe_bitcast[type_of(self.map_memory_2)]()[]
         self.unmap_memory_2 = Ptr(
             to=get_device_proc_addr(device, "vkUnmapMemory2".as_c_string_span())
-        ).bitcast[type_of(self.unmap_memory_2)]()[]
+        ).unsafe_bitcast[type_of(self.unmap_memory_2)]()[]
         self.get_device_image_subresource_layout = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetDeviceImageSubresourceLayout".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_device_image_subresource_layout)]()[]
+        ).unsafe_bitcast[type_of(self.get_device_image_subresource_layout)]()[]
         self.get_image_subresource_layout_2 = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetImageSubresourceLayout2".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_image_subresource_layout_2)]()[]
+        ).unsafe_bitcast[type_of(self.get_image_subresource_layout_2)]()[]
         self.copy_memory_to_image = Ptr(
             to=get_device_proc_addr(
                 device, "vkCopyMemoryToImage".as_c_string_span()
             )
-        ).bitcast[type_of(self.copy_memory_to_image)]()[]
+        ).unsafe_bitcast[type_of(self.copy_memory_to_image)]()[]
         self.copy_image_to_memory = Ptr(
             to=get_device_proc_addr(
                 device, "vkCopyImageToMemory".as_c_string_span()
             )
-        ).bitcast[type_of(self.copy_image_to_memory)]()[]
+        ).unsafe_bitcast[type_of(self.copy_image_to_memory)]()[]
         self.copy_image_to_image = Ptr(
             to=get_device_proc_addr(
                 device, "vkCopyImageToImage".as_c_string_span()
             )
-        ).bitcast[type_of(self.copy_image_to_image)]()[]
+        ).unsafe_bitcast[type_of(self.copy_image_to_image)]()[]
         self.transition_image_layout = Ptr(
             to=get_device_proc_addr(
                 device, "vkTransitionImageLayout".as_c_string_span()
             )
-        ).bitcast[type_of(self.transition_image_layout)]()[]
+        ).unsafe_bitcast[type_of(self.transition_image_layout)]()[]
         self.cmd_push_descriptor_set = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdPushDescriptorSet".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_push_descriptor_set)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_push_descriptor_set)]()[]
         self.cmd_push_descriptor_set_with_template = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdPushDescriptorSetWithTemplate".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_push_descriptor_set_with_template)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_push_descriptor_set_with_template)]()[]
         self.cmd_bind_descriptor_sets_2 = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdBindDescriptorSets2".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_bind_descriptor_sets_2)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_bind_descriptor_sets_2)]()[]
         self.cmd_push_constants_2 = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdPushConstants2".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_push_constants_2)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_push_constants_2)]()[]
         self.cmd_push_descriptor_set_2 = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdPushDescriptorSet2".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_push_descriptor_set_2)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_push_descriptor_set_2)]()[]
         self.cmd_push_descriptor_set_with_template_2 = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkCmdPushDescriptorSetWithTemplate2".as_c_string_span(),
             )
-        ).bitcast[type_of(self.cmd_push_descriptor_set_with_template_2)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_push_descriptor_set_with_template_2)]()[]
         self.cmd_set_line_stipple = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdSetLineStipple".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_set_line_stipple)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_line_stipple)]()[]
         self.cmd_bind_index_buffer_2 = Ptr(
             to=get_device_proc_addr(
                 device, "vkCmdBindIndexBuffer2".as_c_string_span()
             )
-        ).bitcast[type_of(self.cmd_bind_index_buffer_2)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_bind_index_buffer_2)]()[]
         self.get_rendering_area_granularity = Ptr(
             to=get_device_proc_addr(
                 device, "vkGetRenderingAreaGranularity".as_c_string_span()
             )
-        ).bitcast[type_of(self.get_rendering_area_granularity)]()[]
+        ).unsafe_bitcast[type_of(self.get_rendering_area_granularity)]()[]
         self.cmd_set_rendering_attachment_locations = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkCmdSetRenderingAttachmentLocations".as_c_string_span(),
             )
-        ).bitcast[type_of(self.cmd_set_rendering_attachment_locations)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_rendering_attachment_locations)]()[]
         self.cmd_set_rendering_input_attachment_indices = Ptr(
             to=get_device_proc_addr(
                 device,
                 "vkCmdSetRenderingInputAttachmentIndices".as_c_string_span(),
             )
-        ).bitcast[type_of(self.cmd_set_rendering_input_attachment_indices)]()[]
+        ).unsafe_bitcast[type_of(self.cmd_set_rendering_input_attachment_indices)]()[]
