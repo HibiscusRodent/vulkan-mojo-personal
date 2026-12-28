@@ -23,7 +23,7 @@ struct StreamDescriptorSurface(Copyable):
             global_functions.get_dlhandle()[].get_function[
                 def(
                     instance: Instance,
-                    p_name: CStringSpan[StaticConstantOrigin],
+                    p_name: CStringSpan[ImmStaticOrigin],
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetInstanceProcAddr")
         )

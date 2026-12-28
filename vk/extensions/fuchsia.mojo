@@ -23,7 +23,7 @@ struct ImagepipeSurface(Copyable):
             global_functions.get_dlhandle()[].get_function[
                 def(
                     instance: Instance,
-                    p_name: CStringSpan[StaticConstantOrigin],
+                    p_name: CStringSpan[ImmStaticOrigin],
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetInstanceProcAddr")
         )
@@ -85,7 +85,7 @@ struct ExternalMemory(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[ImmStaticOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
@@ -165,7 +165,7 @@ struct ExternalSemaphore(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[ImmStaticOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
@@ -262,7 +262,7 @@ struct BufferCollection(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[ImmStaticOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )

@@ -53,7 +53,7 @@ struct PerformanceQuery(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[ImmStaticOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )

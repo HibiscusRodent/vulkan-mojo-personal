@@ -20761,7 +20761,7 @@ struct GlobalFunctionsAdditionsV1_0(Copyable):
     def __init__(out self, dlhandle: ArcPointer[OwnedDLHandle]):
         var get_instance_proc_addr = dlhandle[].get_function[
             def(
-                instance: Instance, p_name: CStringSpan[StaticConstantOrigin]
+                instance: Instance, p_name: CStringSpan[ImmStaticOrigin]
             ) thin abi("C") -> PFN_vkVoidFunction
         ]("vkGetInstanceProcAddr")
         self.create_instance = Ptr(
@@ -20791,7 +20791,7 @@ struct GlobalFunctionsAdditionsV1_1(Copyable):
     def __init__(out self, dlhandle: ArcPointer[OwnedDLHandle]):
         var get_instance_proc_addr = dlhandle[].get_function[
             def(
-                instance: Instance, p_name: CStringSpan[StaticConstantOrigin]
+                instance: Instance, p_name: CStringSpan[ImmStaticOrigin]
             ) thin abi("C") -> PFN_vkVoidFunction
         ]("vkGetInstanceProcAddr")
         self.enumerate_instance_version = Ptr(
@@ -20886,7 +20886,7 @@ struct InstanceFunctionsAdditionsV1_0(Copyable):
     ):
         var get_instance_proc_addr = dlhandle[].get_function[
             def(
-                instance: Instance, p_name: CStringSpan[StaticConstantOrigin]
+                instance: Instance, p_name: CStringSpan[ImmStaticOrigin]
             ) thin abi("C") -> PFN_vkVoidFunction
         ]("vkGetInstanceProcAddr")
         self.destroy_instance = Ptr(
@@ -21051,7 +21051,7 @@ struct InstanceFunctionsAdditionsV1_1(Copyable):
     ):
         var get_instance_proc_addr = dlhandle[].get_function[
             def(
-                instance: Instance, p_name: CStringSpan[StaticConstantOrigin]
+                instance: Instance, p_name: CStringSpan[ImmStaticOrigin]
             ) thin abi("C") -> PFN_vkVoidFunction
         ]("vkGetInstanceProcAddr")
         self.enumerate_physical_device_groups = Ptr(
@@ -21147,7 +21147,7 @@ struct InstanceFunctionsAdditionsV1_3(Copyable):
     ):
         var get_instance_proc_addr = dlhandle[].get_function[
             def(
-                instance: Instance, p_name: CStringSpan[StaticConstantOrigin]
+                instance: Instance, p_name: CStringSpan[ImmStaticOrigin]
             ) thin abi("C") -> PFN_vkVoidFunction
         ]("vkGetInstanceProcAddr")
         self.get_physical_device_tool_properties = Ptr(
@@ -21850,7 +21850,7 @@ struct DeviceFunctionsAdditionsV1_0(Copyable):
     def __init__(out self, dlhandle: ArcPointer[OwnedDLHandle], device: Device):
         var get_device_proc_addr = dlhandle[].get_function[
             def(
-                device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                device: Device, p_name: CStringSpan[ImmStaticOrigin]
             ) thin abi("C") -> PFN_vkVoidFunction
         ]("vkGetDeviceProcAddr")
         self.get_device_proc_addr = Ptr(
@@ -22519,7 +22519,7 @@ struct DeviceFunctionsAdditionsV1_1(Copyable):
     def __init__(out self, dlhandle: ArcPointer[OwnedDLHandle], device: Device):
         var get_device_proc_addr = dlhandle[].get_function[
             def(
-                device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                device: Device, p_name: CStringSpan[ImmStaticOrigin]
             ) thin abi("C") -> PFN_vkVoidFunction
         ]("vkGetDeviceProcAddr")
         self.bind_buffer_memory_2 = Ptr(
@@ -22680,7 +22680,7 @@ struct DeviceFunctionsAdditionsV1_2(Copyable):
     def __init__(out self, dlhandle: ArcPointer[OwnedDLHandle], device: Device):
         var get_device_proc_addr = dlhandle[].get_function[
             def(
-                device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                device: Device, p_name: CStringSpan[ImmStaticOrigin]
             ) thin abi("C") -> PFN_vkVoidFunction
         ]("vkGetDeviceProcAddr")
         self.reset_query_pool = Ptr(
@@ -22924,7 +22924,7 @@ struct DeviceFunctionsAdditionsV1_3(Copyable):
     def __init__(out self, dlhandle: ArcPointer[OwnedDLHandle], device: Device):
         var get_device_proc_addr = dlhandle[].get_function[
             def(
-                device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                device: Device, p_name: CStringSpan[ImmStaticOrigin]
             ) thin abi("C") -> PFN_vkVoidFunction
         ]("vkGetDeviceProcAddr")
         self.create_private_data_slot = Ptr(
@@ -23221,7 +23221,7 @@ struct DeviceFunctionsAdditionsV1_4(Copyable):
     def __init__(out self, dlhandle: ArcPointer[OwnedDLHandle], device: Device):
         var get_device_proc_addr = dlhandle[].get_function[
             def(
-                device: Device, p_name: CStringSpan[StaticConstantOrigin]
+                device: Device, p_name: CStringSpan[ImmStaticOrigin]
             ) thin abi("C") -> PFN_vkVoidFunction
         ]("vkGetDeviceProcAddr")
         self.map_memory_2 = Ptr(
