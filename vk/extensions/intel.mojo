@@ -32,7 +32,7 @@ struct PerformanceQuery(Copyable):
         p_acquire_info: Ptr[
             PerformanceConfigurationAcquireInfoINTEL, ImmUntrackedOrigin
         ],
-        p_configuration: Ptr[PerformanceConfigurationINTEL, MutUntrackedOrigin],
+        p_configuration: Ptr[PerformanceConfigurationINTEL, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
     var _release_performance_configuration: def(
         device: Device, configuration: PerformanceConfigurationINTEL
@@ -43,7 +43,7 @@ struct PerformanceQuery(Copyable):
     var _get_performance_parameter: def(
         device: Device,
         parameter: PerformanceParameterTypeINTEL,
-        p_value: Ptr[PerformanceValueINTEL, MutUntrackedOrigin],
+        p_value: Ptr[PerformanceValueINTEL, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
 
     def __init__[
@@ -193,7 +193,7 @@ struct PerformanceQuery(Copyable):
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=configuration)
             .unsafe_bitcast[PerformanceConfigurationINTEL]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
     def release_performance_configuration(
@@ -229,5 +229,5 @@ struct PerformanceQuery(Copyable):
             parameter,
             Ptr(to=value)
             .unsafe_bitcast[PerformanceValueINTEL]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )

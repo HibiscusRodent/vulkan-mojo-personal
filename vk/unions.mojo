@@ -83,19 +83,19 @@ struct ClusterAccelerationStructureOpInputNV(ImplicitlyCopyable):
         size_of[
             Ptr[
                 ClusterAccelerationStructureClustersBottomLevelInputNV,
-                MutUntrackedOrigin,
+                MutUnsafeUntrackedOrigin,
             ]
         ](),
         size_of[
             Ptr[
                 ClusterAccelerationStructureTriangleClusterInputNV,
-                MutUntrackedOrigin,
+                MutUnsafeUntrackedOrigin,
             ]
         ](),
         size_of[
             Ptr[
                 ClusterAccelerationStructureMoveObjectsInputNV,
-                MutUntrackedOrigin,
+                MutUnsafeUntrackedOrigin,
             ]
         ](),
     )
@@ -109,7 +109,7 @@ struct ClusterAccelerationStructureOpInputNV(ImplicitlyCopyable):
         out self,
         value: Ptr[
             ClusterAccelerationStructureClustersBottomLevelInputNV,
-            MutUntrackedOrigin,
+            MutUnsafeUntrackedOrigin,
         ],
     ):
         self._value = zero_init[Self._InnerType]()
@@ -119,7 +119,7 @@ struct ClusterAccelerationStructureOpInputNV(ImplicitlyCopyable):
             count=size_of[
                 Ptr[
                     ClusterAccelerationStructureClustersBottomLevelInputNV,
-                    MutUntrackedOrigin,
+                    MutUnsafeUntrackedOrigin,
                 ]
             ](),
         )
@@ -128,7 +128,7 @@ struct ClusterAccelerationStructureOpInputNV(ImplicitlyCopyable):
         out self,
         value: Ptr[
             ClusterAccelerationStructureTriangleClusterInputNV,
-            MutUntrackedOrigin,
+            MutUnsafeUntrackedOrigin,
         ],
     ):
         self._value = zero_init[Self._InnerType]()
@@ -138,7 +138,7 @@ struct ClusterAccelerationStructureOpInputNV(ImplicitlyCopyable):
             count=size_of[
                 Ptr[
                     ClusterAccelerationStructureTriangleClusterInputNV,
-                    MutUntrackedOrigin,
+                    MutUnsafeUntrackedOrigin,
                 ]
             ](),
         )
@@ -146,7 +146,7 @@ struct ClusterAccelerationStructureOpInputNV(ImplicitlyCopyable):
     def __init__(
         out self,
         value: Ptr[
-            ClusterAccelerationStructureMoveObjectsInputNV, MutUntrackedOrigin
+            ClusterAccelerationStructureMoveObjectsInputNV, MutUnsafeUntrackedOrigin
         ],
     ):
         self._value = zero_init[Self._InnerType]()
@@ -156,7 +156,7 @@ struct ClusterAccelerationStructureOpInputNV(ImplicitlyCopyable):
             count=size_of[
                 Ptr[
                     ClusterAccelerationStructureMoveObjectsInputNV,
-                    MutUntrackedOrigin,
+                    MutUnsafeUntrackedOrigin,
                 ]
             ](),
         )
@@ -342,7 +342,7 @@ struct PipelineExecutableStatisticValueKHR(ImplicitlyCopyable):
 struct DeviceOrHostAddressKHR(ImplicitlyCopyable):
     comptime _size = max(
         size_of[DeviceAddress](),
-        size_of[Ptr[NoneType, MutUntrackedOrigin]](),
+        size_of[Ptr[NoneType, MutUnsafeUntrackedOrigin]](),
     )
     comptime _AlignType = UInt64
     comptime _InnerType = Array[
@@ -358,12 +358,12 @@ struct DeviceOrHostAddressKHR(ImplicitlyCopyable):
             count=size_of[DeviceAddress](),
         )
 
-    def __init__(out self, value: Ptr[NoneType, MutUntrackedOrigin]):
+    def __init__(out self, value: Ptr[NoneType, MutUnsafeUntrackedOrigin]):
         self._value = zero_init[Self._InnerType]()
         unsafe_memcpy(
             dest=Ptr(to=self._value).unsafe_bitcast[Byte](),
             src=Ptr(to=value).unsafe_bitcast[Byte](),
-            count=size_of[Ptr[NoneType, MutUntrackedOrigin]](),
+            count=size_of[Ptr[NoneType, MutUnsafeUntrackedOrigin]](),
         )
 
     def __init__(out self, *, copy: Self):

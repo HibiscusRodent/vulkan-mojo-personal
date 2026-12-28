@@ -9,7 +9,7 @@ struct SubpassShading(Copyable):
     var _get_device_subpass_shading_max_workgroup_size: def(
         device: Device,
         renderpass: RenderPass,
-        p_max_workgroup_size: Ptr[Extent2D, MutUntrackedOrigin],
+        p_max_workgroup_size: Ptr[Extent2D, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
     var _cmd_subpass_shading: def(command_buffer: CommandBuffer) thin abi("C")
 
@@ -40,7 +40,7 @@ struct SubpassShading(Copyable):
         ).unsafe_bitcast[type_of(self._cmd_subpass_shading)]()[]
 
     def get_device_subpass_shading_max_workgroup_size[
-        p_max_workgroup_size_origin: MutOrigin = MutUntrackedOrigin
+        p_max_workgroup_size_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](
         self,
         device: Device,
@@ -55,7 +55,7 @@ struct SubpassShading(Copyable):
             device,
             renderpass,
             Ptr(to=p_max_workgroup_size).unsafe_bitcast[
-                Ptr[Extent2D, MutUntrackedOrigin]
+                Ptr[Extent2D, MutUnsafeUntrackedOrigin]
             ]()[],
         )
 

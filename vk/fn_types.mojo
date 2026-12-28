@@ -2,7 +2,7 @@ from .structs import *
 
 
 comptime PFN_vkInternalAllocationNotification = def(
-    p_user_data: Ptr[NoneType, MutUntrackedOrigin],
+    p_user_data: Ptr[NoneType, MutUnsafeUntrackedOrigin],
     size: UInt,
     allocation_type: InternalAllocationType,
     allocation_scope: SystemAllocationScope,
@@ -10,7 +10,7 @@ comptime PFN_vkInternalAllocationNotification = def(
 
 
 comptime PFN_vkInternalFreeNotification = def(
-    p_user_data: Ptr[NoneType, MutUntrackedOrigin],
+    p_user_data: Ptr[NoneType, MutUnsafeUntrackedOrigin],
     size: UInt,
     allocation_type: InternalAllocationType,
     allocation_scope: SystemAllocationScope,
@@ -18,25 +18,25 @@ comptime PFN_vkInternalFreeNotification = def(
 
 
 comptime PFN_vkReallocationFunction = def(
-    p_user_data: Ptr[NoneType, MutUntrackedOrigin],
-    p_original: Ptr[NoneType, MutUntrackedOrigin],
+    p_user_data: Ptr[NoneType, MutUnsafeUntrackedOrigin],
+    p_original: Ptr[NoneType, MutUnsafeUntrackedOrigin],
     size: UInt,
     alignment: UInt,
     allocation_scope: SystemAllocationScope,
-) thin abi("C") -> Ptr[NoneType, MutUntrackedOrigin]
+) thin abi("C") -> Ptr[NoneType, MutUnsafeUntrackedOrigin]
 
 
 comptime PFN_vkAllocationFunction = def(
-    p_user_data: Ptr[NoneType, MutUntrackedOrigin],
+    p_user_data: Ptr[NoneType, MutUnsafeUntrackedOrigin],
     size: UInt,
     alignment: UInt,
     allocation_scope: SystemAllocationScope,
-) thin abi("C") -> Ptr[NoneType, MutUntrackedOrigin]
+) thin abi("C") -> Ptr[NoneType, MutUnsafeUntrackedOrigin]
 
 
 comptime PFN_vkFreeFunction = def(
-    p_user_data: Ptr[NoneType, MutUntrackedOrigin],
-    p_memory: Ptr[NoneType, MutUntrackedOrigin],
+    p_user_data: Ptr[NoneType, MutUnsafeUntrackedOrigin],
+    p_memory: Ptr[NoneType, MutUnsafeUntrackedOrigin],
 ) thin abi("C")
 
 
@@ -51,7 +51,7 @@ comptime PFN_vkDebugReportCallbackEXT = def(
     message_code: Int32,
     p_layer_prefix: CStringSpan[ImmUntrackedOrigin],
     p_message: CStringSpan[ImmUntrackedOrigin],
-    p_user_data: Ptr[NoneType, MutUntrackedOrigin],
+    p_user_data: Ptr[NoneType, MutUnsafeUntrackedOrigin],
 ) thin abi("C") -> Bool32
 
 
@@ -61,7 +61,7 @@ comptime PFN_vkDebugUtilsMessengerCallbackEXT = def(
     p_callback_data: Ptr[
         DebugUtilsMessengerCallbackDataEXT, ImmUntrackedOrigin
     ],
-    p_user_data: Ptr[NoneType, MutUntrackedOrigin],
+    p_user_data: Ptr[NoneType, MutUnsafeUntrackedOrigin],
 ) thin abi("C") -> Bool32
 
 
@@ -74,7 +74,7 @@ comptime PFN_vkFaultCallbackFunction = def(
 
 comptime PFN_vkDeviceMemoryReportCallbackEXT = def(
     p_callback_data: Ptr[DeviceMemoryReportCallbackDataEXT, ImmUntrackedOrigin],
-    p_user_data: Ptr[NoneType, MutUntrackedOrigin],
+    p_user_data: Ptr[NoneType, MutUnsafeUntrackedOrigin],
 ) thin abi("C")
 
 

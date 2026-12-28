@@ -10,7 +10,7 @@ struct IosSurface(Copyable):
         instance: Instance,
         p_create_info: Ptr[IOSSurfaceCreateInfoMVK, ImmUntrackedOrigin],
         p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
-        p_surface: Ptr[SurfaceKHR, MutUntrackedOrigin],
+        p_surface: Ptr[SurfaceKHR, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
 
     def __init__[
@@ -54,7 +54,7 @@ struct IosSurface(Copyable):
             ]()[],
             Ptr(to=surface)
             .unsafe_bitcast[SurfaceKHR]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
 
@@ -64,7 +64,7 @@ struct MacosSurface(Copyable):
         instance: Instance,
         p_create_info: Ptr[MacOSSurfaceCreateInfoMVK, ImmUntrackedOrigin],
         p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
-        p_surface: Ptr[SurfaceKHR, MutUntrackedOrigin],
+        p_surface: Ptr[SurfaceKHR, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
 
     def __init__[
@@ -108,5 +108,5 @@ struct MacosSurface(Copyable):
             ]()[],
             Ptr(to=surface)
             .unsafe_bitcast[SurfaceKHR]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )

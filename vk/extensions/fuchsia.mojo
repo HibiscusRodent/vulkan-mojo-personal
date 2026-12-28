@@ -12,7 +12,7 @@ struct ImagepipeSurface(Copyable):
             ImagePipeSurfaceCreateInfoFUCHSIA, ImmUntrackedOrigin
         ],
         p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
-        p_surface: Ptr[SurfaceKHR, MutUntrackedOrigin],
+        p_surface: Ptr[SurfaceKHR, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
 
     def __init__[
@@ -56,7 +56,7 @@ struct ImagepipeSurface(Copyable):
             ]()[],
             Ptr(to=surface)
             .unsafe_bitcast[SurfaceKHR]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
 
@@ -67,14 +67,14 @@ struct ExternalMemory(Copyable):
         p_get_zircon_handle_info: Ptr[
             MemoryGetZirconHandleInfoFUCHSIA, ImmUntrackedOrigin
         ],
-        p_zircon_handle: Ptr[zx_handle_t, MutUntrackedOrigin],
+        p_zircon_handle: Ptr[zx_handle_t, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
     var _get_memory_zircon_handle_properties: def(
         device: Device,
         handle_type: ExternalMemoryHandleTypeFlagBits,
         zircon_handle: zx_handle_t,
         p_memory_zircon_handle_properties: Ptr[
-            MemoryZirconHandlePropertiesFUCHSIA, MutUntrackedOrigin
+            MemoryZirconHandlePropertiesFUCHSIA, MutUnsafeUntrackedOrigin
         ],
     ) thin abi("C") -> Result
 
@@ -118,7 +118,7 @@ struct ExternalMemory(Copyable):
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=zircon_handle)
             .unsafe_bitcast[zx_handle_t]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
     def get_memory_zircon_handle_properties(
@@ -138,7 +138,7 @@ struct ExternalMemory(Copyable):
             zircon_handle,
             Ptr(to=memory_zircon_handle_properties)
             .unsafe_bitcast[MemoryZirconHandlePropertiesFUCHSIA]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
 
@@ -155,7 +155,7 @@ struct ExternalSemaphore(Copyable):
         p_get_zircon_handle_info: Ptr[
             SemaphoreGetZirconHandleInfoFUCHSIA, ImmUntrackedOrigin
         ],
-        p_zircon_handle: Ptr[zx_handle_t, MutUntrackedOrigin],
+        p_zircon_handle: Ptr[zx_handle_t, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
 
     def __init__[
@@ -214,7 +214,7 @@ struct ExternalSemaphore(Copyable):
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=zircon_handle)
             .unsafe_bitcast[zx_handle_t]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
 
@@ -226,7 +226,7 @@ struct BufferCollection(Copyable):
             BufferCollectionCreateInfoFUCHSIA, ImmUntrackedOrigin
         ],
         p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
-        p_collection: Ptr[BufferCollectionFUCHSIA, MutUntrackedOrigin],
+        p_collection: Ptr[BufferCollectionFUCHSIA, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
     var _set_buffer_collection_image_constraints: def(
         device: Device,
@@ -251,7 +251,7 @@ struct BufferCollection(Copyable):
         device: Device,
         collection: BufferCollectionFUCHSIA,
         p_properties: Ptr[
-            BufferCollectionPropertiesFUCHSIA, MutUntrackedOrigin
+            BufferCollectionPropertiesFUCHSIA, MutUnsafeUntrackedOrigin
         ],
     ) thin abi("C") -> Result
 
@@ -323,7 +323,7 @@ struct BufferCollection(Copyable):
             ]()[],
             Ptr(to=collection)
             .unsafe_bitcast[BufferCollectionFUCHSIA]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
     def set_buffer_collection_image_constraints(
@@ -397,5 +397,5 @@ struct BufferCollection(Copyable):
             collection,
             Ptr(to=properties)
             .unsafe_bitcast[BufferCollectionPropertiesFUCHSIA]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )

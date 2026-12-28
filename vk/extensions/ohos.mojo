@@ -9,13 +9,13 @@ struct ExternalMemory(Copyable):
     var _get_native_buffer_properties: def(
         device: Device,
         buffer: Ptr[OH_NativeBuffer, ImmUntrackedOrigin],
-        p_properties: Ptr[NativeBufferPropertiesOHOS, MutUntrackedOrigin],
+        p_properties: Ptr[NativeBufferPropertiesOHOS, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
     var _get_memory_native_buffer: def(
         device: Device,
         p_info: Ptr[MemoryGetNativeBufferInfoOHOS, ImmUntrackedOrigin],
         p_buffer: Ptr[
-            Ptr[OH_NativeBuffer, MutUntrackedOrigin], MutUntrackedOrigin
+            Ptr[OH_NativeBuffer, MutUnsafeUntrackedOrigin], MutUnsafeUntrackedOrigin
         ],
     ) thin abi("C") -> Result
 
@@ -58,11 +58,11 @@ struct ExternalMemory(Copyable):
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=properties)
             .unsafe_bitcast[NativeBufferPropertiesOHOS]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
     def get_memory_native_buffer[
-        buffer_origin: MutOrigin = MutUntrackedOrigin
+        buffer_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](
         self,
         device: Device,
@@ -79,8 +79,8 @@ struct ExternalMemory(Copyable):
             .unsafe_bitcast[MemoryGetNativeBufferInfoOHOS]()
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=buffer)
-            .unsafe_bitcast[Ptr[OH_NativeBuffer, MutUntrackedOrigin]]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_bitcast[Ptr[OH_NativeBuffer, MutUnsafeUntrackedOrigin]]()
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
 
@@ -90,7 +90,7 @@ struct Surface(Copyable):
         instance: Instance,
         p_create_info: Ptr[SurfaceCreateInfoOHOS, ImmUntrackedOrigin],
         p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
-        p_surface: Ptr[SurfaceKHR, MutUntrackedOrigin],
+        p_surface: Ptr[SurfaceKHR, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
 
     def __init__[
@@ -134,5 +134,5 @@ struct Surface(Copyable):
             ]()[],
             Ptr(to=surface)
             .unsafe_bitcast[SurfaceKHR]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )

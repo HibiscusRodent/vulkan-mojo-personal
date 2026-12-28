@@ -100,13 +100,13 @@ struct TileProperties(Copyable):
     var _get_framebuffer_tile_properties: def(
         device: Device,
         framebuffer: Framebuffer,
-        p_properties_count: Ptr[UInt32, MutUntrackedOrigin],
-        p_properties: Optional[Ptr[TilePropertiesQCOM, MutUntrackedOrigin]],
+        p_properties_count: Ptr[UInt32, MutUnsafeUntrackedOrigin],
+        p_properties: Optional[Ptr[TilePropertiesQCOM, MutUnsafeUntrackedOrigin]],
     ) thin abi("C") -> Result
     var _get_dynamic_rendering_tile_properties: def(
         device: Device,
         p_rendering_info: Ptr[RenderingInfo, ImmUntrackedOrigin],
-        p_properties: Ptr[TilePropertiesQCOM, MutUntrackedOrigin],
+        p_properties: Ptr[TilePropertiesQCOM, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
 
     def __init__[
@@ -135,7 +135,7 @@ struct TileProperties(Copyable):
         ]()[]
 
     def get_framebuffer_tile_properties[
-        p_properties_origin: MutOrigin = MutUntrackedOrigin
+        p_properties_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](
         self,
         device: Device,
@@ -152,14 +152,14 @@ struct TileProperties(Copyable):
             framebuffer,
             Ptr(to=properties_count)
             .unsafe_bitcast[UInt32]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_properties).unsafe_bitcast[
-                Optional[Ptr[TilePropertiesQCOM, MutUntrackedOrigin]]
+                Optional[Ptr[TilePropertiesQCOM, MutUnsafeUntrackedOrigin]]
             ]()[],
         )
 
     def get_framebuffer_tile_properties[
-        p_properties_origin: MutOrigin = MutUntrackedOrigin
+        p_properties_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](self, device: Device, framebuffer: Framebuffer) -> ListResult[
         TilePropertiesQCOM
     ]:
@@ -176,8 +176,8 @@ struct TileProperties(Copyable):
                 framebuffer,
                 Ptr(to=count)
                 .unsafe_bitcast[UInt32]()
-                .unsafe_origin_cast[MutUntrackedOrigin](),
-                Optional[Ptr[TilePropertiesQCOM, MutUntrackedOrigin]](),
+                .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                Optional[Ptr[TilePropertiesQCOM, MutUnsafeUntrackedOrigin]](),
             )
             if result == Result.SUCCESS:
                 list.reserve(Int(count))
@@ -186,8 +186,8 @@ struct TileProperties(Copyable):
                     framebuffer,
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
-                    .unsafe_origin_cast[MutUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
+                    .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -209,7 +209,7 @@ struct TileProperties(Copyable):
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=properties)
             .unsafe_bitcast[TilePropertiesQCOM]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
 

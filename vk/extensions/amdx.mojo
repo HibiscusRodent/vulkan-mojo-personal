@@ -14,13 +14,13 @@ struct ShaderEnqueue(Copyable):
             ExecutionGraphPipelineCreateInfoAMDX, ImmUntrackedOrigin
         ],
         p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
-        p_pipelines: Ptr[Pipeline, MutUntrackedOrigin],
+        p_pipelines: Ptr[Pipeline, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
     var _get_execution_graph_pipeline_scratch_size: def(
         device: Device,
         execution_graph: Pipeline,
         p_size_info: Ptr[
-            ExecutionGraphPipelineScratchSizeAMDX, MutUntrackedOrigin
+            ExecutionGraphPipelineScratchSizeAMDX, MutUnsafeUntrackedOrigin
         ],
     ) thin abi("C") -> Result
     var _get_execution_graph_pipeline_node_index: def(
@@ -29,7 +29,7 @@ struct ShaderEnqueue(Copyable):
         p_node_info: Ptr[
             PipelineShaderStageNodeCreateInfoAMDX, ImmUntrackedOrigin
         ],
-        p_node_index: Ptr[UInt32, MutUntrackedOrigin],
+        p_node_index: Ptr[UInt32, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
     var _cmd_initialize_graph_scratch_memory: def(
         command_buffer: CommandBuffer,
@@ -115,7 +115,7 @@ struct ShaderEnqueue(Copyable):
     def create_execution_graph_pipelines[
         p_create_infos_origin: ImmOrigin = ImmUntrackedOrigin,
         p_allocator_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_pipelines_origin: MutOrigin = MutUntrackedOrigin,
+        p_pipelines_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         self,
         device: Device,
@@ -142,7 +142,7 @@ struct ShaderEnqueue(Copyable):
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=p_pipelines).unsafe_bitcast[
-                Ptr[Pipeline, MutUntrackedOrigin]
+                Ptr[Pipeline, MutUnsafeUntrackedOrigin]
             ]()[],
         )
 
@@ -161,7 +161,7 @@ struct ShaderEnqueue(Copyable):
             execution_graph,
             Ptr(to=size_info)
             .unsafe_bitcast[ExecutionGraphPipelineScratchSizeAMDX]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
     def get_execution_graph_pipeline_node_index(
@@ -183,7 +183,7 @@ struct ShaderEnqueue(Copyable):
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=node_index)
             .unsafe_bitcast[UInt32]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
     def cmd_initialize_graph_scratch_memory(

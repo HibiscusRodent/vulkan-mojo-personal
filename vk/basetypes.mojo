@@ -4,4 +4,4 @@ comptime Ptr = Pointer
 comptime SampleMask = UInt32
 comptime DeviceSize = UInt64
 comptime DeviceAddress = UInt64
-comptime RemoteAddressNV = Ptr[NoneType, MutUntrackedOrigin]
+comptime RemoteAddressNV = Ptr[NoneType, MutUnsafeUntrackedOrigin]

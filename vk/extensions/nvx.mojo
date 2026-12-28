@@ -10,13 +10,13 @@ struct BinaryImport(Copyable):
         device: Device,
         p_create_info: Ptr[CuModuleCreateInfoNVX, ImmUntrackedOrigin],
         p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
-        p_module: Ptr[CuModuleNVX, MutUntrackedOrigin],
+        p_module: Ptr[CuModuleNVX, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
     var _create_cu_function: def(
         device: Device,
         p_create_info: Ptr[CuFunctionCreateInfoNVX, ImmUntrackedOrigin],
         p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
-        p_function: Ptr[CuFunctionNVX, MutUntrackedOrigin],
+        p_function: Ptr[CuFunctionNVX, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
     var _destroy_cu_module: def(
         device: Device,
@@ -93,7 +93,7 @@ struct BinaryImport(Copyable):
             ]()[],
             Ptr(to=module)
             .unsafe_bitcast[CuModuleNVX]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
     def create_cu_function[
@@ -119,7 +119,7 @@ struct BinaryImport(Copyable):
             ]()[],
             Ptr(to=function)
             .unsafe_bitcast[CuFunctionNVX]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
     def destroy_cu_module[
@@ -190,7 +190,7 @@ struct ImageViewHandle(Copyable):
     var _get_image_view_address: def(
         device: Device,
         image_view: ImageView,
-        p_properties: Ptr[ImageViewAddressPropertiesNVX, MutUntrackedOrigin],
+        p_properties: Ptr[ImageViewAddressPropertiesNVX, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
     var _get_device_combined_image_sampler_index: def(
         device: Device, image_view_index: UInt64, sampler_index: UInt64
@@ -274,7 +274,7 @@ struct ImageViewHandle(Copyable):
             image_view,
             Ptr(to=properties)
             .unsafe_bitcast[ImageViewAddressPropertiesNVX]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
     def get_device_combined_image_sampler_index(

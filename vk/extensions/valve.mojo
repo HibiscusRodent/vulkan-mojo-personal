@@ -12,13 +12,13 @@ struct DescriptorSetHostMapping(Copyable):
             DescriptorSetBindingReferenceVALVE, ImmUntrackedOrigin
         ],
         p_host_mapping: Ptr[
-            DescriptorSetLayoutHostMappingInfoVALVE, MutUntrackedOrigin
+            DescriptorSetLayoutHostMappingInfoVALVE, MutUnsafeUntrackedOrigin
         ],
     ) thin abi("C")
     var _get_descriptor_set_host_mapping: def(
         device: Device,
         descriptor_set: DescriptorSet,
-        pp_data: Ptr[Ptr[NoneType, MutUntrackedOrigin], MutUntrackedOrigin],
+        pp_data: Ptr[Ptr[NoneType, MutUnsafeUntrackedOrigin], MutUnsafeUntrackedOrigin],
     ) thin abi("C")
 
     def __init__[
@@ -63,11 +63,11 @@ struct DescriptorSetHostMapping(Copyable):
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=host_mapping)
             .unsafe_bitcast[DescriptorSetLayoutHostMappingInfoVALVE]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
     def get_descriptor_set_host_mapping[
-        p_data_origin: MutOrigin = MutUntrackedOrigin
+        p_data_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](
         self,
         device: Device,
@@ -82,6 +82,6 @@ struct DescriptorSetHostMapping(Copyable):
             device,
             descriptor_set,
             Ptr(to=p_data)
-            .unsafe_bitcast[Ptr[NoneType, MutUntrackedOrigin]]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_bitcast[Ptr[NoneType, MutUnsafeUntrackedOrigin]]()
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )

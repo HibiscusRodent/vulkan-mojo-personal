@@ -10,7 +10,7 @@ struct ScreenSurface(Copyable):
         instance: Instance,
         p_create_info: Ptr[ScreenSurfaceCreateInfoQNX, ImmUntrackedOrigin],
         p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
-        p_surface: Ptr[SurfaceKHR, MutUntrackedOrigin],
+        p_surface: Ptr[SurfaceKHR, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
     var _get_physical_device_screen_presentation_support: def(
         physical_device: PhysicalDevice,
@@ -68,7 +68,7 @@ struct ScreenSurface(Copyable):
             ]()[],
             Ptr(to=surface)
             .unsafe_bitcast[SurfaceKHR]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
     def get_physical_device_screen_presentation_support(
@@ -91,7 +91,7 @@ struct ExternalMemoryScreenBuffer(Copyable):
     var _get_screen_buffer_properties: def(
         device: Device,
         buffer: screen_buffer_t,
-        p_properties: Ptr[ScreenBufferPropertiesQNX, MutUntrackedOrigin],
+        p_properties: Ptr[ScreenBufferPropertiesQNX, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
 
     def __init__[
@@ -126,5 +126,5 @@ struct ExternalMemoryScreenBuffer(Copyable):
             buffer,
             Ptr(to=properties)
             .unsafe_bitcast[ScreenBufferPropertiesQNX]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )

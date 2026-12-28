@@ -103,8 +103,8 @@ struct ShaderInfo(Copyable):
         pipeline: Pipeline,
         shader_stage: ShaderStageFlagBits,
         info_type: ShaderInfoTypeAMD,
-        p_info_size: Ptr[UInt, MutUntrackedOrigin],
-        p_info: Optional[Ptr[NoneType, MutUntrackedOrigin]],
+        p_info_size: Ptr[UInt, MutUnsafeUntrackedOrigin],
+        p_info: Optional[Ptr[NoneType, MutUnsafeUntrackedOrigin]],
     ) thin abi("C") -> Result
 
     def __init__[
@@ -125,7 +125,7 @@ struct ShaderInfo(Copyable):
         ).unsafe_bitcast[type_of(self._get_shader_info)]()[]
 
     def get_shader_info[
-        p_info_origin: MutOrigin = MutUntrackedOrigin
+        p_info_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](
         self,
         device: Device,
@@ -146,14 +146,14 @@ struct ShaderInfo(Copyable):
             info_type,
             Ptr(to=info_size)
             .unsafe_bitcast[UInt]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_info).unsafe_bitcast[
-                Optional[Ptr[NoneType, MutUntrackedOrigin]]
+                Optional[Ptr[NoneType, MutUnsafeUntrackedOrigin]]
             ]()[],
         )
 
     def get_shader_info[
-        p_info_origin: MutOrigin = MutUntrackedOrigin
+        p_info_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](
         self,
         device: Device,
@@ -176,8 +176,8 @@ struct ShaderInfo(Copyable):
                 info_type,
                 Ptr(to=count)
                 .unsafe_bitcast[UInt]()
-                .unsafe_origin_cast[MutUntrackedOrigin](),
-                Optional[Ptr[NoneType, MutUntrackedOrigin]](),
+                .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                Optional[Ptr[NoneType, MutUnsafeUntrackedOrigin]](),
             )
             if result == Result.SUCCESS:
                 list.reserve(Int(count))
@@ -188,10 +188,10 @@ struct ShaderInfo(Copyable):
                     info_type,
                     Ptr(to=count)
                     .unsafe_bitcast[UInt]()
-                    .unsafe_origin_cast[MutUntrackedOrigin](),
+                    .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
                     list.unsafe_ptr()
                     .unsafe_bitcast[NoneType]()
-                    .unsafe_origin_cast[MutUntrackedOrigin](),
+                    .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)

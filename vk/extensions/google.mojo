@@ -10,15 +10,15 @@ struct DisplayTiming(Copyable):
         device: Device,
         swapchain: SwapchainKHR,
         p_display_timing_properties: Ptr[
-            RefreshCycleDurationGOOGLE, MutUntrackedOrigin
+            RefreshCycleDurationGOOGLE, MutUnsafeUntrackedOrigin
         ],
     ) thin abi("C") -> Result
     var _get_past_presentation_timing: def(
         device: Device,
         swapchain: SwapchainKHR,
-        p_presentation_timing_count: Ptr[UInt32, MutUntrackedOrigin],
+        p_presentation_timing_count: Ptr[UInt32, MutUnsafeUntrackedOrigin],
         p_presentation_timings: Optional[
-            Ptr[PastPresentationTimingGOOGLE, MutUntrackedOrigin]
+            Ptr[PastPresentationTimingGOOGLE, MutUnsafeUntrackedOrigin]
         ],
     ) thin abi("C") -> Result
 
@@ -59,11 +59,11 @@ struct DisplayTiming(Copyable):
             swapchain,
             Ptr(to=display_timing_properties)
             .unsafe_bitcast[RefreshCycleDurationGOOGLE]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
     def get_past_presentation_timing[
-        p_presentation_timings_origin: MutOrigin = MutUntrackedOrigin
+        p_presentation_timings_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](
         self,
         device: Device,
@@ -82,14 +82,14 @@ struct DisplayTiming(Copyable):
             swapchain,
             Ptr(to=presentation_timing_count)
             .unsafe_bitcast[UInt32]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_presentation_timings).unsafe_bitcast[
-                Optional[Ptr[PastPresentationTimingGOOGLE, MutUntrackedOrigin]]
+                Optional[Ptr[PastPresentationTimingGOOGLE, MutUnsafeUntrackedOrigin]]
             ]()[],
         )
 
     def get_past_presentation_timing[
-        p_presentation_timings_origin: MutOrigin = MutUntrackedOrigin
+        p_presentation_timings_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](self, device: Device, swapchain: SwapchainKHR) -> ListResult[
         PastPresentationTimingGOOGLE
     ]:
@@ -106,9 +106,9 @@ struct DisplayTiming(Copyable):
                 swapchain,
                 Ptr(to=count)
                 .unsafe_bitcast[UInt32]()
-                .unsafe_origin_cast[MutUntrackedOrigin](),
+                .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
                 Optional[
-                    Ptr[PastPresentationTimingGOOGLE, MutUntrackedOrigin]
+                    Ptr[PastPresentationTimingGOOGLE, MutUnsafeUntrackedOrigin]
                 ](),
             )
             if result == Result.SUCCESS:
@@ -118,8 +118,8 @@ struct DisplayTiming(Copyable):
                     swapchain,
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
-                    .unsafe_origin_cast[MutUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
+                    .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)

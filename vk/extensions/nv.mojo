@@ -15,7 +15,7 @@ struct ExternalMemoryCapabilities(Copyable):
         flags: ImageCreateFlags,
         external_handle_type: ExternalMemoryHandleTypeFlagsNV,
         p_external_image_format_properties: Ptr[
-            ExternalImageFormatPropertiesNV, MutUntrackedOrigin
+            ExternalImageFormatPropertiesNV, MutUnsafeUntrackedOrigin
         ],
     ) thin abi("C") -> Result
 
@@ -66,7 +66,7 @@ struct ExternalMemoryCapabilities(Copyable):
             external_handle_type,
             Ptr(to=external_image_format_properties)
             .unsafe_bitcast[ExternalImageFormatPropertiesNV]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
 
@@ -76,7 +76,7 @@ struct ExternalMemoryWin32(Copyable):
         device: Device,
         memory: DeviceMemory,
         handle_type: ExternalMemoryHandleTypeFlagsNV,
-        p_handle: Ptr[HANDLE, MutUntrackedOrigin],
+        p_handle: Ptr[HANDLE, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
 
     def __init__[
@@ -113,7 +113,7 @@ struct ExternalMemoryWin32(Copyable):
             handle_type,
             Ptr(to=handle)
             .unsafe_bitcast[HANDLE]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
 
@@ -292,7 +292,7 @@ struct RayTracing(Copyable):
         ],
         p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
         p_acceleration_structure: Ptr[
-            AccelerationStructureNV, MutUntrackedOrigin
+            AccelerationStructureNV, MutUnsafeUntrackedOrigin
         ],
     ) thin abi("C") -> Result
     var _destroy_acceleration_structure: def(
@@ -305,7 +305,7 @@ struct RayTracing(Copyable):
         p_info: Ptr[
             AccelerationStructureMemoryRequirementsInfoNV, ImmUntrackedOrigin
         ],
-        p_memory_requirements: Ptr[MemoryRequirements2KHR, MutUntrackedOrigin],
+        p_memory_requirements: Ptr[MemoryRequirements2KHR, MutUnsafeUntrackedOrigin],
     ) thin abi("C")
     var _bind_acceleration_structure_memory: def(
         device: Device,
@@ -354,7 +354,7 @@ struct RayTracing(Copyable):
         create_info_count: UInt32,
         p_create_infos: Ptr[RayTracingPipelineCreateInfoNV, ImmUntrackedOrigin],
         p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
-        p_pipelines: Ptr[Pipeline, MutUntrackedOrigin],
+        p_pipelines: Ptr[Pipeline, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
     var _get_ray_tracing_shader_group_handles: def(
         device: Device,
@@ -362,13 +362,13 @@ struct RayTracing(Copyable):
         first_group: UInt32,
         group_count: UInt32,
         data_size: UInt,
-        p_data: Ptr[NoneType, MutUntrackedOrigin],
+        p_data: Ptr[NoneType, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
     var _get_acceleration_structure_handle: def(
         device: Device,
         acceleration_structure: AccelerationStructureNV,
         data_size: UInt,
-        p_data: Ptr[NoneType, MutUntrackedOrigin],
+        p_data: Ptr[NoneType, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
     var _cmd_write_acceleration_structures_properties: def(
         command_buffer: CommandBuffer,
@@ -490,7 +490,7 @@ struct RayTracing(Copyable):
             ]()[],
             Ptr(to=acceleration_structure)
             .unsafe_bitcast[AccelerationStructureNV]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
     def destroy_acceleration_structure[
@@ -530,7 +530,7 @@ struct RayTracing(Copyable):
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=memory_requirements)
             .unsafe_bitcast[MemoryRequirements2KHR]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
     def bind_acceleration_structure_memory[
@@ -643,7 +643,7 @@ struct RayTracing(Copyable):
     def create_ray_tracing_pipelines[
         p_create_infos_origin: ImmOrigin = ImmUntrackedOrigin,
         p_allocator_origin: ImmOrigin = ImmUntrackedOrigin,
-        p_pipelines_origin: MutOrigin = MutUntrackedOrigin,
+        p_pipelines_origin: MutOrigin = MutUnsafeUntrackedOrigin,
     ](
         self,
         device: Device,
@@ -670,12 +670,12 @@ struct RayTracing(Copyable):
                 Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=p_pipelines).unsafe_bitcast[
-                Ptr[Pipeline, MutUntrackedOrigin]
+                Ptr[Pipeline, MutUnsafeUntrackedOrigin]
             ]()[],
         )
 
     def get_ray_tracing_shader_group_handles[
-        p_data_origin: MutOrigin = MutUntrackedOrigin
+        p_data_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](
         self,
         device: Device,
@@ -696,12 +696,12 @@ struct RayTracing(Copyable):
             group_count,
             data_size,
             Ptr(to=p_data).unsafe_bitcast[
-                Ptr[NoneType, MutUntrackedOrigin]
+                Ptr[NoneType, MutUnsafeUntrackedOrigin]
             ]()[],
         )
 
     def get_acceleration_structure_handle[
-        p_data_origin: MutOrigin = MutUntrackedOrigin
+        p_data_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](
         self,
         device: Device,
@@ -718,7 +718,7 @@ struct RayTracing(Copyable):
             acceleration_structure,
             data_size,
             Ptr(to=p_data).unsafe_bitcast[
-                Ptr[NoneType, MutUntrackedOrigin]
+                Ptr[NoneType, MutUnsafeUntrackedOrigin]
             ]()[],
         )
 
@@ -954,13 +954,13 @@ struct DeviceDiagnosticCheckpoints(Copyable):
     ) thin abi("C")
     var _get_queue_checkpoint_data: def(
         queue: Queue,
-        p_checkpoint_data_count: Ptr[UInt32, MutUntrackedOrigin],
-        p_checkpoint_data: Optional[Ptr[CheckpointDataNV, MutUntrackedOrigin]],
+        p_checkpoint_data_count: Ptr[UInt32, MutUnsafeUntrackedOrigin],
+        p_checkpoint_data: Optional[Ptr[CheckpointDataNV, MutUnsafeUntrackedOrigin]],
     ) thin abi("C")
     var _get_queue_checkpoint_data_2: def(
         queue: Queue,
-        p_checkpoint_data_count: Ptr[UInt32, MutUntrackedOrigin],
-        p_checkpoint_data: Optional[Ptr[CheckpointData2NV, MutUntrackedOrigin]],
+        p_checkpoint_data_count: Ptr[UInt32, MutUnsafeUntrackedOrigin],
+        p_checkpoint_data: Optional[Ptr[CheckpointData2NV, MutUnsafeUntrackedOrigin]],
     ) thin abi("C")
 
     def __init__[
@@ -1009,7 +1009,7 @@ struct DeviceDiagnosticCheckpoints(Copyable):
         )
 
     def get_queue_checkpoint_data[
-        p_checkpoint_data_origin: MutOrigin = MutUntrackedOrigin
+        p_checkpoint_data_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](
         self,
         queue: Queue,
@@ -1026,14 +1026,14 @@ struct DeviceDiagnosticCheckpoints(Copyable):
             queue,
             Ptr(to=checkpoint_data_count)
             .unsafe_bitcast[UInt32]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_checkpoint_data).unsafe_bitcast[
-                Optional[Ptr[CheckpointDataNV, MutUntrackedOrigin]]
+                Optional[Ptr[CheckpointDataNV, MutUnsafeUntrackedOrigin]]
             ]()[],
         )
 
     def get_queue_checkpoint_data[
-        p_checkpoint_data_origin: MutOrigin = MutUntrackedOrigin
+        p_checkpoint_data_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](self, queue: Queue) -> List[CheckpointDataNV]:
         """See official vulkan docs for details.
 
@@ -1045,22 +1045,22 @@ struct DeviceDiagnosticCheckpoints(Copyable):
             queue,
             Ptr(to=count)
             .unsafe_bitcast[UInt32]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
-            Optional[Ptr[CheckpointDataNV, MutUntrackedOrigin]](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+            Optional[Ptr[CheckpointDataNV, MutUnsafeUntrackedOrigin]](),
         )
         list.reserve(Int(count))
         self._get_queue_checkpoint_data(
             queue,
             Ptr(to=count)
             .unsafe_bitcast[UInt32]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
-            list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+            list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
         list._len = Int(count)
         return list^
 
     def get_queue_checkpoint_data_2[
-        p_checkpoint_data_origin: MutOrigin = MutUntrackedOrigin
+        p_checkpoint_data_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](
         self,
         queue: Queue,
@@ -1077,14 +1077,14 @@ struct DeviceDiagnosticCheckpoints(Copyable):
             queue,
             Ptr(to=checkpoint_data_count)
             .unsafe_bitcast[UInt32]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_checkpoint_data).unsafe_bitcast[
-                Optional[Ptr[CheckpointData2NV, MutUntrackedOrigin]]
+                Optional[Ptr[CheckpointData2NV, MutUnsafeUntrackedOrigin]]
             ]()[],
         )
 
     def get_queue_checkpoint_data_2[
-        p_checkpoint_data_origin: MutOrigin = MutUntrackedOrigin
+        p_checkpoint_data_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](self, queue: Queue) -> List[CheckpointData2NV]:
         """See official vulkan docs for details.
 
@@ -1096,16 +1096,16 @@ struct DeviceDiagnosticCheckpoints(Copyable):
             queue,
             Ptr(to=count)
             .unsafe_bitcast[UInt32]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
-            Optional[Ptr[CheckpointData2NV, MutUntrackedOrigin]](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+            Optional[Ptr[CheckpointData2NV, MutUnsafeUntrackedOrigin]](),
         )
         list.reserve(Int(count))
         self._get_queue_checkpoint_data_2(
             queue,
             Ptr(to=count)
             .unsafe_bitcast[UInt32]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
-            list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+            list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
         list._len = Int(count)
         return list^
@@ -1115,9 +1115,9 @@ struct CooperativeMatrix(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _get_physical_device_cooperative_matrix_properties: def(
         physical_device: PhysicalDevice,
-        p_property_count: Ptr[UInt32, MutUntrackedOrigin],
+        p_property_count: Ptr[UInt32, MutUnsafeUntrackedOrigin],
         p_properties: Optional[
-            Ptr[CooperativeMatrixPropertiesNV, MutUntrackedOrigin]
+            Ptr[CooperativeMatrixPropertiesNV, MutUnsafeUntrackedOrigin]
         ],
     ) thin abi("C") -> Result
 
@@ -1144,7 +1144,7 @@ struct CooperativeMatrix(Copyable):
         ]()[]
 
     def get_physical_device_cooperative_matrix_properties[
-        p_properties_origin: MutOrigin = MutUntrackedOrigin
+        p_properties_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](
         self,
         physical_device: PhysicalDevice,
@@ -1161,14 +1161,14 @@ struct CooperativeMatrix(Copyable):
             physical_device,
             Ptr(to=property_count)
             .unsafe_bitcast[UInt32]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_properties).unsafe_bitcast[
-                Optional[Ptr[CooperativeMatrixPropertiesNV, MutUntrackedOrigin]]
+                Optional[Ptr[CooperativeMatrixPropertiesNV, MutUnsafeUntrackedOrigin]]
             ]()[],
         )
 
     def get_physical_device_cooperative_matrix_properties[
-        p_properties_origin: MutOrigin = MutUntrackedOrigin
+        p_properties_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](self, physical_device: PhysicalDevice) -> ListResult[
         CooperativeMatrixPropertiesNV
     ]:
@@ -1184,9 +1184,9 @@ struct CooperativeMatrix(Copyable):
                 physical_device,
                 Ptr(to=count)
                 .unsafe_bitcast[UInt32]()
-                .unsafe_origin_cast[MutUntrackedOrigin](),
+                .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
                 Optional[
-                    Ptr[CooperativeMatrixPropertiesNV, MutUntrackedOrigin]
+                    Ptr[CooperativeMatrixPropertiesNV, MutUnsafeUntrackedOrigin]
                 ](),
             )
             if result == Result.SUCCESS:
@@ -1196,9 +1196,9 @@ struct CooperativeMatrix(Copyable):
                         physical_device,
                         Ptr(to=count)
                         .unsafe_bitcast[UInt32]()
-                        .unsafe_origin_cast[MutUntrackedOrigin](),
+                        .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
                         list.unsafe_ptr().unsafe_origin_cast[
-                            MutUntrackedOrigin
+                            MutUnsafeUntrackedOrigin
                         ](),
                     )
                 )
@@ -1210,9 +1210,9 @@ struct CoverageReductionMode(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _get_physical_device_supported_framebuffer_mixed_samples_combinations: def(
         physical_device: PhysicalDevice,
-        p_combination_count: Ptr[UInt32, MutUntrackedOrigin],
+        p_combination_count: Ptr[UInt32, MutUnsafeUntrackedOrigin],
         p_combinations: Optional[
-            Ptr[FramebufferMixedSamplesCombinationNV, MutUntrackedOrigin]
+            Ptr[FramebufferMixedSamplesCombinationNV, MutUnsafeUntrackedOrigin]
         ],
     ) thin abi(
         "C"
@@ -1243,7 +1243,7 @@ struct CoverageReductionMode(Copyable):
         ]()[]
 
     def get_physical_device_supported_framebuffer_mixed_samples_combinations[
-        p_combinations_origin: MutOrigin = MutUntrackedOrigin
+        p_combinations_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](
         self,
         physical_device: PhysicalDevice,
@@ -1260,18 +1260,18 @@ struct CoverageReductionMode(Copyable):
             physical_device,
             Ptr(to=combination_count)
             .unsafe_bitcast[UInt32]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_combinations).unsafe_bitcast[
                 Optional[
                     Ptr[
-                        FramebufferMixedSamplesCombinationNV, MutUntrackedOrigin
+                        FramebufferMixedSamplesCombinationNV, MutUnsafeUntrackedOrigin
                     ]
                 ]
             ]()[],
         )
 
     def get_physical_device_supported_framebuffer_mixed_samples_combinations[
-        p_combinations_origin: MutOrigin = MutUntrackedOrigin
+        p_combinations_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](self, physical_device: PhysicalDevice) -> ListResult[
         FramebufferMixedSamplesCombinationNV
     ]:
@@ -1287,10 +1287,10 @@ struct CoverageReductionMode(Copyable):
                 physical_device,
                 Ptr(to=count)
                 .unsafe_bitcast[UInt32]()
-                .unsafe_origin_cast[MutUntrackedOrigin](),
+                .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
                 Optional[
                     Ptr[
-                        FramebufferMixedSamplesCombinationNV, MutUntrackedOrigin
+                        FramebufferMixedSamplesCombinationNV, MutUnsafeUntrackedOrigin
                     ]
                 ](),
             )
@@ -1300,8 +1300,8 @@ struct CoverageReductionMode(Copyable):
                     physical_device,
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
-                    .unsafe_origin_cast[MutUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
+                    .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -1314,7 +1314,7 @@ struct DeviceGeneratedCommands(Copyable):
         p_info: Ptr[
             GeneratedCommandsMemoryRequirementsInfoNV, ImmUntrackedOrigin
         ],
-        p_memory_requirements: Ptr[MemoryRequirements2, MutUntrackedOrigin],
+        p_memory_requirements: Ptr[MemoryRequirements2, MutUnsafeUntrackedOrigin],
     ) thin abi("C")
     var _cmd_preprocess_generated_commands: def(
         command_buffer: CommandBuffer,
@@ -1342,7 +1342,7 @@ struct DeviceGeneratedCommands(Copyable):
         ],
         p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
         p_indirect_commands_layout: Ptr[
-            IndirectCommandsLayoutNV, MutUntrackedOrigin
+            IndirectCommandsLayoutNV, MutUnsafeUntrackedOrigin
         ],
     ) thin abi("C") -> Result
     var _destroy_indirect_commands_layout: def(
@@ -1413,7 +1413,7 @@ struct DeviceGeneratedCommands(Copyable):
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=memory_requirements)
             .unsafe_bitcast[MemoryRequirements2]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
     def cmd_preprocess_generated_commands(
@@ -1488,7 +1488,7 @@ struct DeviceGeneratedCommands(Copyable):
             ]()[],
             Ptr(to=indirect_commands_layout)
             .unsafe_bitcast[IndirectCommandsLayoutNV]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
     def destroy_indirect_commands_layout[
@@ -1518,19 +1518,19 @@ struct CudaKernelLaunch(Copyable):
         device: Device,
         p_create_info: Ptr[CudaModuleCreateInfoNV, ImmUntrackedOrigin],
         p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
-        p_module: Ptr[CudaModuleNV, MutUntrackedOrigin],
+        p_module: Ptr[CudaModuleNV, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
     var _get_cuda_module_cache: def(
         device: Device,
         module: CudaModuleNV,
-        p_cache_size: Ptr[UInt, MutUntrackedOrigin],
-        p_cache_data: Optional[Ptr[NoneType, MutUntrackedOrigin]],
+        p_cache_size: Ptr[UInt, MutUnsafeUntrackedOrigin],
+        p_cache_data: Optional[Ptr[NoneType, MutUnsafeUntrackedOrigin]],
     ) thin abi("C") -> Result
     var _create_cuda_function: def(
         device: Device,
         p_create_info: Ptr[CudaFunctionCreateInfoNV, ImmUntrackedOrigin],
         p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
-        p_function: Ptr[CudaFunctionNV, MutUntrackedOrigin],
+        p_function: Ptr[CudaFunctionNV, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
     var _destroy_cuda_module: def(
         device: Device,
@@ -1612,11 +1612,11 @@ struct CudaKernelLaunch(Copyable):
             ]()[],
             Ptr(to=module)
             .unsafe_bitcast[CudaModuleNV]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
     def get_cuda_module_cache[
-        p_cache_data_origin: MutOrigin = MutUntrackedOrigin
+        p_cache_data_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](
         self,
         device: Device,
@@ -1633,14 +1633,14 @@ struct CudaKernelLaunch(Copyable):
             module,
             Ptr(to=cache_size)
             .unsafe_bitcast[UInt]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_cache_data).unsafe_bitcast[
-                Optional[Ptr[NoneType, MutUntrackedOrigin]]
+                Optional[Ptr[NoneType, MutUnsafeUntrackedOrigin]]
             ]()[],
         )
 
     def get_cuda_module_cache[
-        p_cache_data_origin: MutOrigin = MutUntrackedOrigin
+        p_cache_data_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](self, device: Device, module: CudaModuleNV) -> ListResult[UInt8]:
         """See official vulkan docs for details.
 
@@ -1655,8 +1655,8 @@ struct CudaKernelLaunch(Copyable):
                 module,
                 Ptr(to=count)
                 .unsafe_bitcast[UInt]()
-                .unsafe_origin_cast[MutUntrackedOrigin](),
-                Optional[Ptr[NoneType, MutUntrackedOrigin]](),
+                .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                Optional[Ptr[NoneType, MutUnsafeUntrackedOrigin]](),
             )
             if result == Result.SUCCESS:
                 list.reserve(Int(count))
@@ -1665,10 +1665,10 @@ struct CudaKernelLaunch(Copyable):
                     module,
                     Ptr(to=count)
                     .unsafe_bitcast[UInt]()
-                    .unsafe_origin_cast[MutUntrackedOrigin](),
+                    .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
                     list.unsafe_ptr()
                     .unsafe_bitcast[NoneType]()
-                    .unsafe_origin_cast[MutUntrackedOrigin](),
+                    .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -1696,7 +1696,7 @@ struct CudaKernelLaunch(Copyable):
             ]()[],
             Ptr(to=function)
             .unsafe_bitcast[CudaFunctionNV]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
     def destroy_cuda_module[
@@ -1802,7 +1802,7 @@ struct AcquireWinrtDisplay(Copyable):
     var _get_winrt_display: def(
         physical_device: PhysicalDevice,
         device_relative_id: UInt32,
-        p_display: Ptr[DisplayKHR, MutUntrackedOrigin],
+        p_display: Ptr[DisplayKHR, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
 
     def __init__[
@@ -1852,7 +1852,7 @@ struct AcquireWinrtDisplay(Copyable):
             device_relative_id,
             Ptr(to=display)
             .unsafe_bitcast[DisplayKHR]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
 
@@ -1863,7 +1863,7 @@ struct ExternalMemoryRdma(Copyable):
         p_memory_get_remote_address_info: Ptr[
             MemoryGetRemoteAddressInfoNV, ImmUntrackedOrigin
         ],
-        p_address: Ptr[RemoteAddressNV, MutUntrackedOrigin],
+        p_address: Ptr[RemoteAddressNV, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
 
     def __init__[
@@ -1900,7 +1900,7 @@ struct ExternalMemoryRdma(Copyable):
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=address)
             .unsafe_bitcast[RemoteAddressNV]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
 
@@ -2077,7 +2077,7 @@ struct DeviceGeneratedCommandsCompute(Copyable):
     var _get_pipeline_indirect_memory_requirements: def(
         device: Device,
         p_create_info: Ptr[ComputePipelineCreateInfo, ImmUntrackedOrigin],
-        p_memory_requirements: Ptr[MemoryRequirements2, MutUntrackedOrigin],
+        p_memory_requirements: Ptr[MemoryRequirements2, MutUnsafeUntrackedOrigin],
     ) thin abi("C")
     var _cmd_update_pipeline_indirect_buffer: def(
         command_buffer: CommandBuffer,
@@ -2140,7 +2140,7 @@ struct DeviceGeneratedCommandsCompute(Copyable):
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=memory_requirements)
             .unsafe_bitcast[MemoryRequirements2]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
     def cmd_update_pipeline_indirect_buffer(
@@ -2179,16 +2179,16 @@ struct OpticalFlow(Copyable):
         p_optical_flow_image_format_info: Ptr[
             OpticalFlowImageFormatInfoNV, ImmUntrackedOrigin
         ],
-        p_format_count: Ptr[UInt32, MutUntrackedOrigin],
+        p_format_count: Ptr[UInt32, MutUnsafeUntrackedOrigin],
         p_image_format_properties: Optional[
-            Ptr[OpticalFlowImageFormatPropertiesNV, MutUntrackedOrigin]
+            Ptr[OpticalFlowImageFormatPropertiesNV, MutUnsafeUntrackedOrigin]
         ],
     ) thin abi("C") -> Result
     var _create_optical_flow_session: def(
         device: Device,
         p_create_info: Ptr[OpticalFlowSessionCreateInfoNV, ImmUntrackedOrigin],
         p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
-        p_session: Ptr[OpticalFlowSessionNV, MutUntrackedOrigin],
+        p_session: Ptr[OpticalFlowSessionNV, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
     var _destroy_optical_flow_session: def(
         device: Device,
@@ -2257,7 +2257,7 @@ struct OpticalFlow(Copyable):
         ).unsafe_bitcast[type_of(self._cmd_optical_flow_execute)]()[]
 
     def get_physical_device_optical_flow_image_formats[
-        p_image_format_properties_origin: MutOrigin = MutUntrackedOrigin
+        p_image_format_properties_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](
         self,
         physical_device: PhysicalDevice,
@@ -2281,16 +2281,16 @@ struct OpticalFlow(Copyable):
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=format_count)
             .unsafe_bitcast[UInt32]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_image_format_properties).unsafe_bitcast[
                 Optional[
-                    Ptr[OpticalFlowImageFormatPropertiesNV, MutUntrackedOrigin]
+                    Ptr[OpticalFlowImageFormatPropertiesNV, MutUnsafeUntrackedOrigin]
                 ]
             ]()[],
         )
 
     def get_physical_device_optical_flow_image_formats[
-        p_image_format_properties_origin: MutOrigin = MutUntrackedOrigin
+        p_image_format_properties_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](
         self,
         physical_device: PhysicalDevice,
@@ -2311,9 +2311,9 @@ struct OpticalFlow(Copyable):
                 .unsafe_origin_cast[ImmUntrackedOrigin](),
                 Ptr(to=count)
                 .unsafe_bitcast[UInt32]()
-                .unsafe_origin_cast[MutUntrackedOrigin](),
+                .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
                 Optional[
-                    Ptr[OpticalFlowImageFormatPropertiesNV, MutUntrackedOrigin]
+                    Ptr[OpticalFlowImageFormatPropertiesNV, MutUnsafeUntrackedOrigin]
                 ](),
             )
             if result == Result.SUCCESS:
@@ -2325,8 +2325,8 @@ struct OpticalFlow(Copyable):
                     .unsafe_origin_cast[ImmUntrackedOrigin](),
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
-                    .unsafe_origin_cast[MutUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
+                    .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
@@ -2354,7 +2354,7 @@ struct OpticalFlow(Copyable):
             ]()[],
             Ptr(to=session)
             .unsafe_bitcast[OpticalFlowSessionNV]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
     def destroy_optical_flow_session[
@@ -2416,9 +2416,9 @@ struct CooperativeVector(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _get_physical_device_cooperative_vector_properties: def(
         physical_device: PhysicalDevice,
-        p_property_count: Ptr[UInt32, MutUntrackedOrigin],
+        p_property_count: Ptr[UInt32, MutUnsafeUntrackedOrigin],
         p_properties: Optional[
-            Ptr[CooperativeVectorPropertiesNV, MutUntrackedOrigin]
+            Ptr[CooperativeVectorPropertiesNV, MutUnsafeUntrackedOrigin]
         ],
     ) thin abi("C") -> Result
     var _convert_cooperative_vector_matrix: def(
@@ -2474,7 +2474,7 @@ struct CooperativeVector(Copyable):
         ]()[]
 
     def get_physical_device_cooperative_vector_properties[
-        p_properties_origin: MutOrigin = MutUntrackedOrigin
+        p_properties_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](
         self,
         physical_device: PhysicalDevice,
@@ -2491,14 +2491,14 @@ struct CooperativeVector(Copyable):
             physical_device,
             Ptr(to=property_count)
             .unsafe_bitcast[UInt32]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_properties).unsafe_bitcast[
-                Optional[Ptr[CooperativeVectorPropertiesNV, MutUntrackedOrigin]]
+                Optional[Ptr[CooperativeVectorPropertiesNV, MutUnsafeUntrackedOrigin]]
             ]()[],
         )
 
     def get_physical_device_cooperative_vector_properties[
-        p_properties_origin: MutOrigin = MutUntrackedOrigin
+        p_properties_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](self, physical_device: PhysicalDevice) -> ListResult[
         CooperativeVectorPropertiesNV
     ]:
@@ -2514,9 +2514,9 @@ struct CooperativeVector(Copyable):
                 physical_device,
                 Ptr(to=count)
                 .unsafe_bitcast[UInt32]()
-                .unsafe_origin_cast[MutUntrackedOrigin](),
+                .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
                 Optional[
-                    Ptr[CooperativeVectorPropertiesNV, MutUntrackedOrigin]
+                    Ptr[CooperativeVectorPropertiesNV, MutUnsafeUntrackedOrigin]
                 ](),
             )
             if result == Result.SUCCESS:
@@ -2526,9 +2526,9 @@ struct CooperativeVector(Copyable):
                         physical_device,
                         Ptr(to=count)
                         .unsafe_bitcast[UInt32]()
-                        .unsafe_origin_cast[MutUntrackedOrigin](),
+                        .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
                         list.unsafe_ptr().unsafe_origin_cast[
-                            MutUntrackedOrigin
+                            MutUnsafeUntrackedOrigin
                         ](),
                     )
                 )
@@ -2590,7 +2590,7 @@ struct LowLatency2(Copyable):
     var _get_latency_timings: def(
         device: Device,
         swapchain: SwapchainKHR,
-        p_latency_marker_info: Ptr[GetLatencyMarkerInfoNV, MutUntrackedOrigin],
+        p_latency_marker_info: Ptr[GetLatencyMarkerInfoNV, MutUnsafeUntrackedOrigin],
     ) thin abi("C")
     var _queue_notify_out_of_band: def(
         queue: Queue,
@@ -2703,7 +2703,7 @@ struct LowLatency2(Copyable):
             swapchain,
             Ptr(to=latency_marker_info)
             .unsafe_bitcast[GetLatencyMarkerInfoNV]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
     def queue_notify_out_of_band(
@@ -2729,7 +2729,7 @@ struct ExternalComputeQueue(Copyable):
             ExternalComputeQueueCreateInfoNV, ImmUntrackedOrigin
         ],
         p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
-        p_external_queue: Ptr[ExternalComputeQueueNV, MutUntrackedOrigin],
+        p_external_queue: Ptr[ExternalComputeQueueNV, MutUnsafeUntrackedOrigin],
     ) thin abi("C") -> Result
     var _destroy_external_compute_queue: def(
         device: Device,
@@ -2738,8 +2738,8 @@ struct ExternalComputeQueue(Copyable):
     ) thin abi("C")
     var _get_external_compute_queue_data: def(
         external_queue: ExternalComputeQueueNV,
-        params: Ptr[ExternalComputeQueueDataParamsNV, MutUntrackedOrigin],
-        p_data: Ptr[NoneType, MutUntrackedOrigin],
+        params: Ptr[ExternalComputeQueueDataParamsNV, MutUnsafeUntrackedOrigin],
+        p_data: Ptr[NoneType, MutUnsafeUntrackedOrigin],
     ) thin abi("C")
 
     def __init__[
@@ -2800,7 +2800,7 @@ struct ExternalComputeQueue(Copyable):
             ]()[],
             Ptr(to=external_queue)
             .unsafe_bitcast[ExternalComputeQueueNV]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
     def destroy_external_compute_queue[
@@ -2824,7 +2824,7 @@ struct ExternalComputeQueue(Copyable):
         )
 
     def get_external_compute_queue_data[
-        p_data_origin: MutOrigin = MutUntrackedOrigin
+        p_data_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](
         self,
         external_queue: ExternalComputeQueueNV,
@@ -2839,9 +2839,9 @@ struct ExternalComputeQueue(Copyable):
             external_queue,
             Ptr(to=params)
             .unsafe_bitcast[ExternalComputeQueueDataParamsNV]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_data).unsafe_bitcast[
-                Ptr[NoneType, MutUntrackedOrigin]
+                Ptr[NoneType, MutUnsafeUntrackedOrigin]
             ]()[],
         )
 
@@ -2854,7 +2854,7 @@ struct ClusterAccelerationStructure(Copyable):
             ClusterAccelerationStructureInputInfoNV, ImmUntrackedOrigin
         ],
         p_size_info: Ptr[
-            AccelerationStructureBuildSizesInfoKHR, MutUntrackedOrigin
+            AccelerationStructureBuildSizesInfoKHR, MutUnsafeUntrackedOrigin
         ],
     ) thin abi("C")
     var _cmd_build_cluster_acceleration_structure_indirect: def(
@@ -2911,7 +2911,7 @@ struct ClusterAccelerationStructure(Copyable):
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=size_info)
             .unsafe_bitcast[AccelerationStructureBuildSizesInfoKHR]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
     def cmd_build_cluster_acceleration_structure_indirect(
@@ -2940,7 +2940,7 @@ struct PartitionedAccelerationStructure(Copyable):
             ImmUntrackedOrigin,
         ],
         p_size_info: Ptr[
-            AccelerationStructureBuildSizesInfoKHR, MutUntrackedOrigin
+            AccelerationStructureBuildSizesInfoKHR, MutUnsafeUntrackedOrigin
         ],
     ) thin abi("C")
     var _cmd_build_partitioned_acceleration_structures: def(
@@ -2997,7 +2997,7 @@ struct PartitionedAccelerationStructure(Copyable):
             .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=size_info)
             .unsafe_bitcast[AccelerationStructureBuildSizesInfoKHR]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
         )
 
     def cmd_build_partitioned_acceleration_structures(
@@ -3021,11 +3021,11 @@ struct CooperativeMatrix2(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _get_physical_device_cooperative_matrix_flexible_dimensions_properties: def(
         physical_device: PhysicalDevice,
-        p_property_count: Ptr[UInt32, MutUntrackedOrigin],
+        p_property_count: Ptr[UInt32, MutUnsafeUntrackedOrigin],
         p_properties: Optional[
             Ptr[
                 CooperativeMatrixFlexibleDimensionsPropertiesNV,
-                MutUntrackedOrigin,
+                MutUnsafeUntrackedOrigin,
             ]
         ],
     ) thin abi(
@@ -3057,7 +3057,7 @@ struct CooperativeMatrix2(Copyable):
         ]()[]
 
     def get_physical_device_cooperative_matrix_flexible_dimensions_properties[
-        p_properties_origin: MutOrigin = MutUntrackedOrigin
+        p_properties_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](
         self,
         physical_device: PhysicalDevice,
@@ -3077,19 +3077,19 @@ struct CooperativeMatrix2(Copyable):
             physical_device,
             Ptr(to=property_count)
             .unsafe_bitcast[UInt32]()
-            .unsafe_origin_cast[MutUntrackedOrigin](),
+            .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
             Ptr(to=p_properties).unsafe_bitcast[
                 Optional[
                     Ptr[
                         CooperativeMatrixFlexibleDimensionsPropertiesNV,
-                        MutUntrackedOrigin,
+                        MutUnsafeUntrackedOrigin,
                     ]
                 ]
             ]()[],
         )
 
     def get_physical_device_cooperative_matrix_flexible_dimensions_properties[
-        p_properties_origin: MutOrigin = MutUntrackedOrigin
+        p_properties_origin: MutOrigin = MutUnsafeUntrackedOrigin
     ](self, physical_device: PhysicalDevice) -> ListResult[
         CooperativeMatrixFlexibleDimensionsPropertiesNV
     ]:
@@ -3105,11 +3105,11 @@ struct CooperativeMatrix2(Copyable):
                 physical_device,
                 Ptr(to=count)
                 .unsafe_bitcast[UInt32]()
-                .unsafe_origin_cast[MutUntrackedOrigin](),
+                .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
                 Optional[
                     Ptr[
                         CooperativeMatrixFlexibleDimensionsPropertiesNV,
-                        MutUntrackedOrigin,
+                        MutUnsafeUntrackedOrigin,
                     ]
                 ](),
             )
@@ -3119,8 +3119,8 @@ struct CooperativeMatrix2(Copyable):
                     physical_device,
                     Ptr(to=count)
                     .unsafe_bitcast[UInt32]()
-                    .unsafe_origin_cast[MutUntrackedOrigin](),
-                    list.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin](),
+                    .unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
+                    list.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin](),
                 )
                 list._len = Int(count)
         return ListResult(list^, result)
