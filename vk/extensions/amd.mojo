@@ -1,4 +1,4 @@
-from std.ffi import OwnedDLHandle, CStringSlice, c_char
+from std.ffi import OwnedDLHandle, CStringSpan, c_char
 from std.memory import ArcPointer
 from vk.core_functions import GlobalFunctions
 from vk.structs import *
@@ -32,7 +32,7 @@ struct DrawIndirectCount(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
@@ -114,7 +114,7 @@ struct ShaderInfo(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
@@ -221,7 +221,7 @@ struct BufferMarker(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
@@ -282,7 +282,7 @@ struct DisplayNativeHdr(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
@@ -318,7 +318,7 @@ struct AntiLag(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )

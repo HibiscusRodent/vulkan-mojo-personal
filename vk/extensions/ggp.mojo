@@ -1,4 +1,4 @@
-from std.ffi import OwnedDLHandle, CStringSlice, c_char
+from std.ffi import OwnedDLHandle, CStringSpan, c_char
 from std.memory import ArcPointer
 from vk.core_functions import GlobalFunctions
 from vk.structs import *
@@ -23,7 +23,7 @@ struct StreamDescriptorSurface(Copyable):
             global_functions.get_dlhandle()[].get_function[
                 def(
                     instance: Instance,
-                    p_name: CStringSlice[StaticConstantOrigin],
+                    p_name: CStringSpan[StaticConstantOrigin],
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetInstanceProcAddr")
         )

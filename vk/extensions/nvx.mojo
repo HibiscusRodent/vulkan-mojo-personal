@@ -1,4 +1,4 @@
-from std.ffi import OwnedDLHandle, CStringSlice, c_char
+from std.ffi import OwnedDLHandle, CStringSpan, c_char
 from std.memory import ArcPointer
 from vk.core_functions import GlobalFunctions
 from vk.structs import *
@@ -40,7 +40,7 @@ struct BinaryImport(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
@@ -203,7 +203,7 @@ struct ImageViewHandle(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )

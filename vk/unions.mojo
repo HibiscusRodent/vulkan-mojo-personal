@@ -238,7 +238,7 @@ struct PerformanceValueDataINTEL(ImplicitlyCopyable):
         size_of[UInt64](),
         size_of[Float32](),
         size_of[Bool32](),
-        size_of[CStringSlice[ImmUntrackedOrigin]](),
+        size_of[CStringSpan[ImmUntrackedOrigin]](),
     )
     comptime _AlignType = UInt64
     comptime _InnerType = Array[
@@ -278,12 +278,12 @@ struct PerformanceValueDataINTEL(ImplicitlyCopyable):
             count=size_of[Bool32](),
         )
 
-    def __init__(out self, value: CStringSlice[ImmUntrackedOrigin]):
+    def __init__(out self, value: CStringSpan[ImmUntrackedOrigin]):
         self._value = zero_init[Self._InnerType]()
         memcpy(
             dest=Ptr(to=self._value).bitcast[Byte](),
             src=Ptr(to=value).bitcast[Byte](),
-            count=size_of[CStringSlice[ImmUntrackedOrigin]](),
+            count=size_of[CStringSpan[ImmUntrackedOrigin]](),
         )
 
     def __init__(out self, *, copy: Self):

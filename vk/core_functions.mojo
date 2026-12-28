@@ -1,4 +1,4 @@
-from std.ffi import OwnedDLHandle, RTLD, CStringSlice, c_char
+from std.ffi import OwnedDLHandle, RTLD, CStringSpan, c_char
 from std.memory import ArcPointer
 from .fn_types import *
 from .handles import *
@@ -56,7 +56,7 @@ struct GlobalFunctionsV1_0(GlobalFunctions, Movable):
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
-        p_layer_name: CStringSlice[p_layer_name_origin],
+        p_layer_name: CStringSpan[p_layer_name_origin],
         mut property_count: UInt32,
         p_properties: Optional[Ptr[ExtensionProperties, p_properties_origin]],
     ) -> Result:
@@ -65,7 +65,7 @@ struct GlobalFunctionsV1_0(GlobalFunctions, Movable):
         https://registry.khronos.org/vulkan/specs/latest/man/html/vkEnumerateInstanceExtensionProperties.html
         """
         return self._v1_0.enumerate_instance_extension_properties(
-            Ptr(to=p_layer_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_layer_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
             .bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -77,7 +77,7 @@ struct GlobalFunctionsV1_0(GlobalFunctions, Movable):
     def enumerate_instance_extension_properties[
         p_layer_name_origin: ImmOrigin = ImmUntrackedOrigin,
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
-    ](self, p_layer_name: CStringSlice[p_layer_name_origin]) -> ListResult[
+    ](self, p_layer_name: CStringSpan[p_layer_name_origin]) -> ListResult[
         ExtensionProperties
     ]:
         """See official vulkan docs for details.
@@ -90,7 +90,7 @@ struct GlobalFunctionsV1_0(GlobalFunctions, Movable):
         while result == Result.INCOMPLETE:
             result = self._v1_0.enumerate_instance_extension_properties(
                 Ptr(to=p_layer_name).bitcast[
-                    CStringSlice[ImmUntrackedOrigin]
+                    CStringSpan[ImmUntrackedOrigin]
                 ]()[],
                 Ptr(to=count)
                 .bitcast[UInt32]()
@@ -101,7 +101,7 @@ struct GlobalFunctionsV1_0(GlobalFunctions, Movable):
                 list.reserve(Int(count))
                 result = self._v1_0.enumerate_instance_extension_properties(
                     Ptr(to=p_layer_name).bitcast[
-                        CStringSlice[ImmUntrackedOrigin]
+                        CStringSpan[ImmUntrackedOrigin]
                     ]()[],
                     Ptr(to=count)
                     .bitcast[UInt32]()
@@ -204,7 +204,7 @@ struct GlobalFunctionsV1_1(GlobalFunctions, Movable):
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
-        p_layer_name: CStringSlice[p_layer_name_origin],
+        p_layer_name: CStringSpan[p_layer_name_origin],
         mut property_count: UInt32,
         p_properties: Optional[Ptr[ExtensionProperties, p_properties_origin]],
     ) -> Result:
@@ -213,7 +213,7 @@ struct GlobalFunctionsV1_1(GlobalFunctions, Movable):
         https://registry.khronos.org/vulkan/specs/latest/man/html/vkEnumerateInstanceExtensionProperties.html
         """
         return self._v1_0.enumerate_instance_extension_properties(
-            Ptr(to=p_layer_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_layer_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
             .bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -225,7 +225,7 @@ struct GlobalFunctionsV1_1(GlobalFunctions, Movable):
     def enumerate_instance_extension_properties[
         p_layer_name_origin: ImmOrigin = ImmUntrackedOrigin,
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
-    ](self, p_layer_name: CStringSlice[p_layer_name_origin]) -> ListResult[
+    ](self, p_layer_name: CStringSpan[p_layer_name_origin]) -> ListResult[
         ExtensionProperties
     ]:
         """See official vulkan docs for details.
@@ -238,7 +238,7 @@ struct GlobalFunctionsV1_1(GlobalFunctions, Movable):
         while result == Result.INCOMPLETE:
             result = self._v1_0.enumerate_instance_extension_properties(
                 Ptr(to=p_layer_name).bitcast[
-                    CStringSlice[ImmUntrackedOrigin]
+                    CStringSpan[ImmUntrackedOrigin]
                 ]()[],
                 Ptr(to=count)
                 .bitcast[UInt32]()
@@ -249,7 +249,7 @@ struct GlobalFunctionsV1_1(GlobalFunctions, Movable):
                 list.reserve(Int(count))
                 result = self._v1_0.enumerate_instance_extension_properties(
                     Ptr(to=p_layer_name).bitcast[
-                        CStringSlice[ImmUntrackedOrigin]
+                        CStringSpan[ImmUntrackedOrigin]
                     ]()[],
                     Ptr(to=count)
                     .bitcast[UInt32]()
@@ -363,7 +363,7 @@ struct GlobalFunctionsV1_2(GlobalFunctions, Movable):
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
-        p_layer_name: CStringSlice[p_layer_name_origin],
+        p_layer_name: CStringSpan[p_layer_name_origin],
         mut property_count: UInt32,
         p_properties: Optional[Ptr[ExtensionProperties, p_properties_origin]],
     ) -> Result:
@@ -372,7 +372,7 @@ struct GlobalFunctionsV1_2(GlobalFunctions, Movable):
         https://registry.khronos.org/vulkan/specs/latest/man/html/vkEnumerateInstanceExtensionProperties.html
         """
         return self._v1_0.enumerate_instance_extension_properties(
-            Ptr(to=p_layer_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_layer_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
             .bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -384,7 +384,7 @@ struct GlobalFunctionsV1_2(GlobalFunctions, Movable):
     def enumerate_instance_extension_properties[
         p_layer_name_origin: ImmOrigin = ImmUntrackedOrigin,
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
-    ](self, p_layer_name: CStringSlice[p_layer_name_origin]) -> ListResult[
+    ](self, p_layer_name: CStringSpan[p_layer_name_origin]) -> ListResult[
         ExtensionProperties
     ]:
         """See official vulkan docs for details.
@@ -397,7 +397,7 @@ struct GlobalFunctionsV1_2(GlobalFunctions, Movable):
         while result == Result.INCOMPLETE:
             result = self._v1_0.enumerate_instance_extension_properties(
                 Ptr(to=p_layer_name).bitcast[
-                    CStringSlice[ImmUntrackedOrigin]
+                    CStringSpan[ImmUntrackedOrigin]
                 ]()[],
                 Ptr(to=count)
                 .bitcast[UInt32]()
@@ -408,7 +408,7 @@ struct GlobalFunctionsV1_2(GlobalFunctions, Movable):
                 list.reserve(Int(count))
                 result = self._v1_0.enumerate_instance_extension_properties(
                     Ptr(to=p_layer_name).bitcast[
-                        CStringSlice[ImmUntrackedOrigin]
+                        CStringSpan[ImmUntrackedOrigin]
                     ]()[],
                     Ptr(to=count)
                     .bitcast[UInt32]()
@@ -522,7 +522,7 @@ struct GlobalFunctionsV1_3(GlobalFunctions, Movable):
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
-        p_layer_name: CStringSlice[p_layer_name_origin],
+        p_layer_name: CStringSpan[p_layer_name_origin],
         mut property_count: UInt32,
         p_properties: Optional[Ptr[ExtensionProperties, p_properties_origin]],
     ) -> Result:
@@ -531,7 +531,7 @@ struct GlobalFunctionsV1_3(GlobalFunctions, Movable):
         https://registry.khronos.org/vulkan/specs/latest/man/html/vkEnumerateInstanceExtensionProperties.html
         """
         return self._v1_0.enumerate_instance_extension_properties(
-            Ptr(to=p_layer_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_layer_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
             .bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -543,7 +543,7 @@ struct GlobalFunctionsV1_3(GlobalFunctions, Movable):
     def enumerate_instance_extension_properties[
         p_layer_name_origin: ImmOrigin = ImmUntrackedOrigin,
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
-    ](self, p_layer_name: CStringSlice[p_layer_name_origin]) -> ListResult[
+    ](self, p_layer_name: CStringSpan[p_layer_name_origin]) -> ListResult[
         ExtensionProperties
     ]:
         """See official vulkan docs for details.
@@ -556,7 +556,7 @@ struct GlobalFunctionsV1_3(GlobalFunctions, Movable):
         while result == Result.INCOMPLETE:
             result = self._v1_0.enumerate_instance_extension_properties(
                 Ptr(to=p_layer_name).bitcast[
-                    CStringSlice[ImmUntrackedOrigin]
+                    CStringSpan[ImmUntrackedOrigin]
                 ]()[],
                 Ptr(to=count)
                 .bitcast[UInt32]()
@@ -567,7 +567,7 @@ struct GlobalFunctionsV1_3(GlobalFunctions, Movable):
                 list.reserve(Int(count))
                 result = self._v1_0.enumerate_instance_extension_properties(
                     Ptr(to=p_layer_name).bitcast[
-                        CStringSlice[ImmUntrackedOrigin]
+                        CStringSpan[ImmUntrackedOrigin]
                     ]()[],
                     Ptr(to=count)
                     .bitcast[UInt32]()
@@ -681,7 +681,7 @@ struct GlobalFunctionsV1_4(GlobalFunctions, Movable):
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
-        p_layer_name: CStringSlice[p_layer_name_origin],
+        p_layer_name: CStringSpan[p_layer_name_origin],
         mut property_count: UInt32,
         p_properties: Optional[Ptr[ExtensionProperties, p_properties_origin]],
     ) -> Result:
@@ -690,7 +690,7 @@ struct GlobalFunctionsV1_4(GlobalFunctions, Movable):
         https://registry.khronos.org/vulkan/specs/latest/man/html/vkEnumerateInstanceExtensionProperties.html
         """
         return self._v1_0.enumerate_instance_extension_properties(
-            Ptr(to=p_layer_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_layer_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
             .bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -702,7 +702,7 @@ struct GlobalFunctionsV1_4(GlobalFunctions, Movable):
     def enumerate_instance_extension_properties[
         p_layer_name_origin: ImmOrigin = ImmUntrackedOrigin,
         p_properties_origin: MutOrigin = MutUntrackedOrigin,
-    ](self, p_layer_name: CStringSlice[p_layer_name_origin]) -> ListResult[
+    ](self, p_layer_name: CStringSpan[p_layer_name_origin]) -> ListResult[
         ExtensionProperties
     ]:
         """See official vulkan docs for details.
@@ -715,7 +715,7 @@ struct GlobalFunctionsV1_4(GlobalFunctions, Movable):
         while result == Result.INCOMPLETE:
             result = self._v1_0.enumerate_instance_extension_properties(
                 Ptr(to=p_layer_name).bitcast[
-                    CStringSlice[ImmUntrackedOrigin]
+                    CStringSpan[ImmUntrackedOrigin]
                 ]()[],
                 Ptr(to=count)
                 .bitcast[UInt32]()
@@ -726,7 +726,7 @@ struct GlobalFunctionsV1_4(GlobalFunctions, Movable):
                 list.reserve(Int(count))
                 result = self._v1_0.enumerate_instance_extension_properties(
                     Ptr(to=p_layer_name).bitcast[
-                        CStringSlice[ImmUntrackedOrigin]
+                        CStringSpan[ImmUntrackedOrigin]
                     ]()[],
                     Ptr(to=count)
                     .bitcast[UInt32]()
@@ -1024,7 +1024,7 @@ struct InstanceFunctionsV1_0(Copyable):
     def get_instance_proc_addr[
         p_name_origin: ImmOrigin = ImmUntrackedOrigin
     ](
-        self, instance: Instance, p_name: CStringSlice[p_name_origin]
+        self, instance: Instance, p_name: CStringSpan[p_name_origin]
     ) -> PFN_vkVoidFunction:
         """See official vulkan docs for details.
 
@@ -1032,7 +1032,7 @@ struct InstanceFunctionsV1_0(Copyable):
         """
         return self._v1_0.get_instance_proc_addr(
             instance,
-            Ptr(to=p_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
         )
 
     def create_device[
@@ -1067,7 +1067,7 @@ struct InstanceFunctionsV1_0(Copyable):
     ](
         self,
         physical_device: PhysicalDevice,
-        p_layer_name: CStringSlice[p_layer_name_origin],
+        p_layer_name: CStringSpan[p_layer_name_origin],
         mut property_count: UInt32,
         p_properties: Optional[Ptr[ExtensionProperties, p_properties_origin]],
     ) -> Result:
@@ -1077,7 +1077,7 @@ struct InstanceFunctionsV1_0(Copyable):
         """
         return self._v1_0.enumerate_device_extension_properties(
             physical_device,
-            Ptr(to=p_layer_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_layer_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
             .bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -1092,7 +1092,7 @@ struct InstanceFunctionsV1_0(Copyable):
     ](
         self,
         physical_device: PhysicalDevice,
-        p_layer_name: CStringSlice[p_layer_name_origin],
+        p_layer_name: CStringSpan[p_layer_name_origin],
     ) -> ListResult[ExtensionProperties]:
         """See official vulkan docs for details.
 
@@ -1105,7 +1105,7 @@ struct InstanceFunctionsV1_0(Copyable):
             result = self._v1_0.enumerate_device_extension_properties(
                 physical_device,
                 Ptr(to=p_layer_name).bitcast[
-                    CStringSlice[ImmUntrackedOrigin]
+                    CStringSpan[ImmUntrackedOrigin]
                 ]()[],
                 Ptr(to=count)
                 .bitcast[UInt32]()
@@ -1117,7 +1117,7 @@ struct InstanceFunctionsV1_0(Copyable):
                 result = self._v1_0.enumerate_device_extension_properties(
                     physical_device,
                     Ptr(to=p_layer_name).bitcast[
-                        CStringSlice[ImmUntrackedOrigin]
+                        CStringSpan[ImmUntrackedOrigin]
                     ]()[],
                     Ptr(to=count)
                     .bitcast[UInt32]()
@@ -1489,7 +1489,7 @@ struct InstanceFunctionsV1_1(Copyable):
     def get_instance_proc_addr[
         p_name_origin: ImmOrigin = ImmUntrackedOrigin
     ](
-        self, instance: Instance, p_name: CStringSlice[p_name_origin]
+        self, instance: Instance, p_name: CStringSpan[p_name_origin]
     ) -> PFN_vkVoidFunction:
         """See official vulkan docs for details.
 
@@ -1497,7 +1497,7 @@ struct InstanceFunctionsV1_1(Copyable):
         """
         return self._v1_0.get_instance_proc_addr(
             instance,
-            Ptr(to=p_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
         )
 
     def create_device[
@@ -1532,7 +1532,7 @@ struct InstanceFunctionsV1_1(Copyable):
     ](
         self,
         physical_device: PhysicalDevice,
-        p_layer_name: CStringSlice[p_layer_name_origin],
+        p_layer_name: CStringSpan[p_layer_name_origin],
         mut property_count: UInt32,
         p_properties: Optional[Ptr[ExtensionProperties, p_properties_origin]],
     ) -> Result:
@@ -1542,7 +1542,7 @@ struct InstanceFunctionsV1_1(Copyable):
         """
         return self._v1_0.enumerate_device_extension_properties(
             physical_device,
-            Ptr(to=p_layer_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_layer_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
             .bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -1557,7 +1557,7 @@ struct InstanceFunctionsV1_1(Copyable):
     ](
         self,
         physical_device: PhysicalDevice,
-        p_layer_name: CStringSlice[p_layer_name_origin],
+        p_layer_name: CStringSpan[p_layer_name_origin],
     ) -> ListResult[ExtensionProperties]:
         """See official vulkan docs for details.
 
@@ -1570,7 +1570,7 @@ struct InstanceFunctionsV1_1(Copyable):
             result = self._v1_0.enumerate_device_extension_properties(
                 physical_device,
                 Ptr(to=p_layer_name).bitcast[
-                    CStringSlice[ImmUntrackedOrigin]
+                    CStringSpan[ImmUntrackedOrigin]
                 ]()[],
                 Ptr(to=count)
                 .bitcast[UInt32]()
@@ -1582,7 +1582,7 @@ struct InstanceFunctionsV1_1(Copyable):
                 result = self._v1_0.enumerate_device_extension_properties(
                     physical_device,
                     Ptr(to=p_layer_name).bitcast[
-                        CStringSlice[ImmUntrackedOrigin]
+                        CStringSpan[ImmUntrackedOrigin]
                     ]()[],
                     Ptr(to=count)
                     .bitcast[UInt32]()
@@ -2275,7 +2275,7 @@ struct InstanceFunctionsV1_2(Copyable):
     def get_instance_proc_addr[
         p_name_origin: ImmOrigin = ImmUntrackedOrigin
     ](
-        self, instance: Instance, p_name: CStringSlice[p_name_origin]
+        self, instance: Instance, p_name: CStringSpan[p_name_origin]
     ) -> PFN_vkVoidFunction:
         """See official vulkan docs for details.
 
@@ -2283,7 +2283,7 @@ struct InstanceFunctionsV1_2(Copyable):
         """
         return self._v1_0.get_instance_proc_addr(
             instance,
-            Ptr(to=p_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
         )
 
     def create_device[
@@ -2318,7 +2318,7 @@ struct InstanceFunctionsV1_2(Copyable):
     ](
         self,
         physical_device: PhysicalDevice,
-        p_layer_name: CStringSlice[p_layer_name_origin],
+        p_layer_name: CStringSpan[p_layer_name_origin],
         mut property_count: UInt32,
         p_properties: Optional[Ptr[ExtensionProperties, p_properties_origin]],
     ) -> Result:
@@ -2328,7 +2328,7 @@ struct InstanceFunctionsV1_2(Copyable):
         """
         return self._v1_0.enumerate_device_extension_properties(
             physical_device,
-            Ptr(to=p_layer_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_layer_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
             .bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -2343,7 +2343,7 @@ struct InstanceFunctionsV1_2(Copyable):
     ](
         self,
         physical_device: PhysicalDevice,
-        p_layer_name: CStringSlice[p_layer_name_origin],
+        p_layer_name: CStringSpan[p_layer_name_origin],
     ) -> ListResult[ExtensionProperties]:
         """See official vulkan docs for details.
 
@@ -2356,7 +2356,7 @@ struct InstanceFunctionsV1_2(Copyable):
             result = self._v1_0.enumerate_device_extension_properties(
                 physical_device,
                 Ptr(to=p_layer_name).bitcast[
-                    CStringSlice[ImmUntrackedOrigin]
+                    CStringSpan[ImmUntrackedOrigin]
                 ]()[],
                 Ptr(to=count)
                 .bitcast[UInt32]()
@@ -2368,7 +2368,7 @@ struct InstanceFunctionsV1_2(Copyable):
                 result = self._v1_0.enumerate_device_extension_properties(
                     physical_device,
                     Ptr(to=p_layer_name).bitcast[
-                        CStringSlice[ImmUntrackedOrigin]
+                        CStringSpan[ImmUntrackedOrigin]
                     ]()[],
                     Ptr(to=count)
                     .bitcast[UInt32]()
@@ -3063,7 +3063,7 @@ struct InstanceFunctionsV1_3(Copyable):
     def get_instance_proc_addr[
         p_name_origin: ImmOrigin = ImmUntrackedOrigin
     ](
-        self, instance: Instance, p_name: CStringSlice[p_name_origin]
+        self, instance: Instance, p_name: CStringSpan[p_name_origin]
     ) -> PFN_vkVoidFunction:
         """See official vulkan docs for details.
 
@@ -3071,7 +3071,7 @@ struct InstanceFunctionsV1_3(Copyable):
         """
         return self._v1_0.get_instance_proc_addr(
             instance,
-            Ptr(to=p_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
         )
 
     def create_device[
@@ -3106,7 +3106,7 @@ struct InstanceFunctionsV1_3(Copyable):
     ](
         self,
         physical_device: PhysicalDevice,
-        p_layer_name: CStringSlice[p_layer_name_origin],
+        p_layer_name: CStringSpan[p_layer_name_origin],
         mut property_count: UInt32,
         p_properties: Optional[Ptr[ExtensionProperties, p_properties_origin]],
     ) -> Result:
@@ -3116,7 +3116,7 @@ struct InstanceFunctionsV1_3(Copyable):
         """
         return self._v1_0.enumerate_device_extension_properties(
             physical_device,
-            Ptr(to=p_layer_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_layer_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
             .bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -3131,7 +3131,7 @@ struct InstanceFunctionsV1_3(Copyable):
     ](
         self,
         physical_device: PhysicalDevice,
-        p_layer_name: CStringSlice[p_layer_name_origin],
+        p_layer_name: CStringSpan[p_layer_name_origin],
     ) -> ListResult[ExtensionProperties]:
         """See official vulkan docs for details.
 
@@ -3144,7 +3144,7 @@ struct InstanceFunctionsV1_3(Copyable):
             result = self._v1_0.enumerate_device_extension_properties(
                 physical_device,
                 Ptr(to=p_layer_name).bitcast[
-                    CStringSlice[ImmUntrackedOrigin]
+                    CStringSpan[ImmUntrackedOrigin]
                 ]()[],
                 Ptr(to=count)
                 .bitcast[UInt32]()
@@ -3156,7 +3156,7 @@ struct InstanceFunctionsV1_3(Copyable):
                 result = self._v1_0.enumerate_device_extension_properties(
                     physical_device,
                     Ptr(to=p_layer_name).bitcast[
-                        CStringSlice[ImmUntrackedOrigin]
+                        CStringSpan[ImmUntrackedOrigin]
                     ]()[],
                     Ptr(to=count)
                     .bitcast[UInt32]()
@@ -3909,7 +3909,7 @@ struct InstanceFunctionsV1_4(Copyable):
     def get_instance_proc_addr[
         p_name_origin: ImmOrigin = ImmUntrackedOrigin
     ](
-        self, instance: Instance, p_name: CStringSlice[p_name_origin]
+        self, instance: Instance, p_name: CStringSpan[p_name_origin]
     ) -> PFN_vkVoidFunction:
         """See official vulkan docs for details.
 
@@ -3917,7 +3917,7 @@ struct InstanceFunctionsV1_4(Copyable):
         """
         return self._v1_0.get_instance_proc_addr(
             instance,
-            Ptr(to=p_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
         )
 
     def create_device[
@@ -3952,7 +3952,7 @@ struct InstanceFunctionsV1_4(Copyable):
     ](
         self,
         physical_device: PhysicalDevice,
-        p_layer_name: CStringSlice[p_layer_name_origin],
+        p_layer_name: CStringSpan[p_layer_name_origin],
         mut property_count: UInt32,
         p_properties: Optional[Ptr[ExtensionProperties, p_properties_origin]],
     ) -> Result:
@@ -3962,7 +3962,7 @@ struct InstanceFunctionsV1_4(Copyable):
         """
         return self._v1_0.enumerate_device_extension_properties(
             physical_device,
-            Ptr(to=p_layer_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_layer_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
             .bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -3977,7 +3977,7 @@ struct InstanceFunctionsV1_4(Copyable):
     ](
         self,
         physical_device: PhysicalDevice,
-        p_layer_name: CStringSlice[p_layer_name_origin],
+        p_layer_name: CStringSpan[p_layer_name_origin],
     ) -> ListResult[ExtensionProperties]:
         """See official vulkan docs for details.
 
@@ -3990,7 +3990,7 @@ struct InstanceFunctionsV1_4(Copyable):
             result = self._v1_0.enumerate_device_extension_properties(
                 physical_device,
                 Ptr(to=p_layer_name).bitcast[
-                    CStringSlice[ImmUntrackedOrigin]
+                    CStringSpan[ImmUntrackedOrigin]
                 ]()[],
                 Ptr(to=count)
                 .bitcast[UInt32]()
@@ -4002,7 +4002,7 @@ struct InstanceFunctionsV1_4(Copyable):
                 result = self._v1_0.enumerate_device_extension_properties(
                     physical_device,
                     Ptr(to=p_layer_name).bitcast[
-                        CStringSlice[ImmUntrackedOrigin]
+                        CStringSpan[ImmUntrackedOrigin]
                     ]()[],
                     Ptr(to=count)
                     .bitcast[UInt32]()
@@ -4536,7 +4536,7 @@ struct DeviceFunctionsV1_0(Copyable):
     def get_device_proc_addr[
         p_name_origin: ImmOrigin = ImmUntrackedOrigin
     ](
-        self, device: Device, p_name: CStringSlice[p_name_origin]
+        self, device: Device, p_name: CStringSpan[p_name_origin]
     ) -> PFN_vkVoidFunction:
         """See official vulkan docs for details.
 
@@ -4544,7 +4544,7 @@ struct DeviceFunctionsV1_0(Copyable):
         """
         return self._v1_0.get_device_proc_addr(
             device,
-            Ptr(to=p_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
         )
 
     def destroy_device[
@@ -7036,7 +7036,7 @@ struct DeviceFunctionsV1_1(Copyable):
     def get_device_proc_addr[
         p_name_origin: ImmOrigin = ImmUntrackedOrigin
     ](
-        self, device: Device, p_name: CStringSlice[p_name_origin]
+        self, device: Device, p_name: CStringSpan[p_name_origin]
     ) -> PFN_vkVoidFunction:
         """See official vulkan docs for details.
 
@@ -7044,7 +7044,7 @@ struct DeviceFunctionsV1_1(Copyable):
         """
         return self._v1_0.get_device_proc_addr(
             device,
-            Ptr(to=p_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
         )
 
     def destroy_device[
@@ -9902,7 +9902,7 @@ struct DeviceFunctionsV1_2(Copyable):
     def get_device_proc_addr[
         p_name_origin: ImmOrigin = ImmUntrackedOrigin
     ](
-        self, device: Device, p_name: CStringSlice[p_name_origin]
+        self, device: Device, p_name: CStringSpan[p_name_origin]
     ) -> PFN_vkVoidFunction:
         """See official vulkan docs for details.
 
@@ -9910,7 +9910,7 @@ struct DeviceFunctionsV1_2(Copyable):
         """
         return self._v1_0.get_device_proc_addr(
             device,
-            Ptr(to=p_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
         )
 
     def destroy_device[
@@ -12999,7 +12999,7 @@ struct DeviceFunctionsV1_3(Copyable):
     def get_device_proc_addr[
         p_name_origin: ImmOrigin = ImmUntrackedOrigin
     ](
-        self, device: Device, p_name: CStringSlice[p_name_origin]
+        self, device: Device, p_name: CStringSpan[p_name_origin]
     ) -> PFN_vkVoidFunction:
         """See official vulkan docs for details.
 
@@ -13007,7 +13007,7 @@ struct DeviceFunctionsV1_3(Copyable):
         """
         return self._v1_0.get_device_proc_addr(
             device,
-            Ptr(to=p_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
         )
 
     def destroy_device[
@@ -16713,7 +16713,7 @@ struct DeviceFunctionsV1_4(Copyable):
     def get_device_proc_addr[
         p_name_origin: ImmOrigin = ImmUntrackedOrigin
     ](
-        self, device: Device, p_name: CStringSlice[p_name_origin]
+        self, device: Device, p_name: CStringSpan[p_name_origin]
     ) -> PFN_vkVoidFunction:
         """See official vulkan docs for details.
 
@@ -16721,7 +16721,7 @@ struct DeviceFunctionsV1_4(Copyable):
         """
         return self._v1_0.get_device_proc_addr(
             device,
-            Ptr(to=p_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
+            Ptr(to=p_name).bitcast[CStringSpan[ImmUntrackedOrigin]]()[],
         )
 
     def destroy_device[
@@ -20749,7 +20749,7 @@ struct GlobalFunctionsAdditionsV1_0(Copyable):
         p_instance: Ptr[Instance, MutUntrackedOrigin],
     ) thin abi("C") -> Result
     var enumerate_instance_extension_properties: def(
-        p_layer_name: CStringSlice[ImmUntrackedOrigin],
+        p_layer_name: CStringSpan[ImmUntrackedOrigin],
         p_property_count: Ptr[UInt32, MutUntrackedOrigin],
         p_properties: Optional[Ptr[ExtensionProperties, MutUntrackedOrigin]],
     ) thin abi("C") -> Result
@@ -20761,7 +20761,7 @@ struct GlobalFunctionsAdditionsV1_0(Copyable):
     def __init__(out self, dlhandle: ArcPointer[OwnedDLHandle]):
         var get_instance_proc_addr = dlhandle[].get_function[
             def(
-                instance: Instance, p_name: CStringSlice[StaticConstantOrigin]
+                instance: Instance, p_name: CStringSpan[StaticConstantOrigin]
             ) thin abi("C") -> PFN_vkVoidFunction
         ]("vkGetInstanceProcAddr")
         self.create_instance = Ptr(
@@ -20791,7 +20791,7 @@ struct GlobalFunctionsAdditionsV1_1(Copyable):
     def __init__(out self, dlhandle: ArcPointer[OwnedDLHandle]):
         var get_instance_proc_addr = dlhandle[].get_function[
             def(
-                instance: Instance, p_name: CStringSlice[StaticConstantOrigin]
+                instance: Instance, p_name: CStringSpan[StaticConstantOrigin]
             ) thin abi("C") -> PFN_vkVoidFunction
         ]("vkGetInstanceProcAddr")
         self.enumerate_instance_version = Ptr(
@@ -20849,7 +20849,7 @@ struct InstanceFunctionsAdditionsV1_0(Copyable):
         ],
     ) thin abi("C")
     var get_instance_proc_addr: def(
-        instance: Instance, p_name: CStringSlice[ImmUntrackedOrigin]
+        instance: Instance, p_name: CStringSpan[ImmUntrackedOrigin]
     ) thin abi("C") -> PFN_vkVoidFunction
     var create_device: def(
         physical_device: PhysicalDevice,
@@ -20859,7 +20859,7 @@ struct InstanceFunctionsAdditionsV1_0(Copyable):
     ) thin abi("C") -> Result
     var enumerate_device_extension_properties: def(
         physical_device: PhysicalDevice,
-        p_layer_name: CStringSlice[ImmUntrackedOrigin],
+        p_layer_name: CStringSpan[ImmUntrackedOrigin],
         p_property_count: Ptr[UInt32, MutUntrackedOrigin],
         p_properties: Optional[Ptr[ExtensionProperties, MutUntrackedOrigin]],
     ) thin abi("C") -> Result
@@ -20886,7 +20886,7 @@ struct InstanceFunctionsAdditionsV1_0(Copyable):
     ):
         var get_instance_proc_addr = dlhandle[].get_function[
             def(
-                instance: Instance, p_name: CStringSlice[StaticConstantOrigin]
+                instance: Instance, p_name: CStringSpan[StaticConstantOrigin]
             ) thin abi("C") -> PFN_vkVoidFunction
         ]("vkGetInstanceProcAddr")
         self.destroy_instance = Ptr(
@@ -21051,7 +21051,7 @@ struct InstanceFunctionsAdditionsV1_1(Copyable):
     ):
         var get_instance_proc_addr = dlhandle[].get_function[
             def(
-                instance: Instance, p_name: CStringSlice[StaticConstantOrigin]
+                instance: Instance, p_name: CStringSpan[StaticConstantOrigin]
             ) thin abi("C") -> PFN_vkVoidFunction
         ]("vkGetInstanceProcAddr")
         self.enumerate_physical_device_groups = Ptr(
@@ -21147,7 +21147,7 @@ struct InstanceFunctionsAdditionsV1_3(Copyable):
     ):
         var get_instance_proc_addr = dlhandle[].get_function[
             def(
-                instance: Instance, p_name: CStringSlice[StaticConstantOrigin]
+                instance: Instance, p_name: CStringSpan[StaticConstantOrigin]
             ) thin abi("C") -> PFN_vkVoidFunction
         ]("vkGetInstanceProcAddr")
         self.get_physical_device_tool_properties = Ptr(
@@ -21160,7 +21160,7 @@ struct InstanceFunctionsAdditionsV1_3(Copyable):
 
 struct DeviceFunctionsAdditionsV1_0(Copyable):
     var get_device_proc_addr: def(
-        device: Device, p_name: CStringSlice[ImmUntrackedOrigin]
+        device: Device, p_name: CStringSpan[ImmUntrackedOrigin]
     ) thin abi("C") -> PFN_vkVoidFunction
     var destroy_device: def(
         device: Device,
@@ -21850,7 +21850,7 @@ struct DeviceFunctionsAdditionsV1_0(Copyable):
     def __init__(out self, dlhandle: ArcPointer[OwnedDLHandle], device: Device):
         var get_device_proc_addr = dlhandle[].get_function[
             def(
-                device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                device: Device, p_name: CStringSpan[StaticConstantOrigin]
             ) thin abi("C") -> PFN_vkVoidFunction
         ]("vkGetDeviceProcAddr")
         self.get_device_proc_addr = Ptr(
@@ -22519,7 +22519,7 @@ struct DeviceFunctionsAdditionsV1_1(Copyable):
     def __init__(out self, dlhandle: ArcPointer[OwnedDLHandle], device: Device):
         var get_device_proc_addr = dlhandle[].get_function[
             def(
-                device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                device: Device, p_name: CStringSpan[StaticConstantOrigin]
             ) thin abi("C") -> PFN_vkVoidFunction
         ]("vkGetDeviceProcAddr")
         self.bind_buffer_memory_2 = Ptr(
@@ -22680,7 +22680,7 @@ struct DeviceFunctionsAdditionsV1_2(Copyable):
     def __init__(out self, dlhandle: ArcPointer[OwnedDLHandle], device: Device):
         var get_device_proc_addr = dlhandle[].get_function[
             def(
-                device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                device: Device, p_name: CStringSpan[StaticConstantOrigin]
             ) thin abi("C") -> PFN_vkVoidFunction
         ]("vkGetDeviceProcAddr")
         self.reset_query_pool = Ptr(
@@ -22924,7 +22924,7 @@ struct DeviceFunctionsAdditionsV1_3(Copyable):
     def __init__(out self, dlhandle: ArcPointer[OwnedDLHandle], device: Device):
         var get_device_proc_addr = dlhandle[].get_function[
             def(
-                device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                device: Device, p_name: CStringSpan[StaticConstantOrigin]
             ) thin abi("C") -> PFN_vkVoidFunction
         ]("vkGetDeviceProcAddr")
         self.create_private_data_slot = Ptr(
@@ -23221,7 +23221,7 @@ struct DeviceFunctionsAdditionsV1_4(Copyable):
     def __init__(out self, dlhandle: ArcPointer[OwnedDLHandle], device: Device):
         var get_device_proc_addr = dlhandle[].get_function[
             def(
-                device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                device: Device, p_name: CStringSpan[StaticConstantOrigin]
             ) thin abi("C") -> PFN_vkVoidFunction
         ]("vkGetDeviceProcAddr")
         self.map_memory_2 = Ptr(

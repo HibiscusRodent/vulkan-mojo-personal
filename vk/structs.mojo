@@ -1,4 +1,4 @@
-from std.ffi import CStringSlice, c_char
+from std.ffi import CStringSpan, c_char
 from .constants import *
 from .basetypes import *
 from .external_types import *
@@ -480,8 +480,8 @@ struct PhysicalDeviceProperties(Copyable, Equatable):
         self.limits = limits.copy()
         self.sparse_properties = sparse_properties.copy()
 
-    def device_name_slice(self) -> CStringSlice[origin_of(self.device_name)]:
-        return CStringSlice[origin_of(self.device_name)](
+    def device_name_slice(self) -> CStringSpan[origin_of(self.device_name)]:
+        return CStringSpan[origin_of(self.device_name)](
             unsafe_from_ptr=self.device_name.unsafe_ptr()
         )
 
@@ -502,8 +502,8 @@ struct ExtensionProperties(Copyable, Equatable):
 
     def extension_name_slice(
         self,
-    ) -> CStringSlice[origin_of(self.extension_name)]:
-        return CStringSlice[origin_of(self.extension_name)](
+    ) -> CStringSpan[origin_of(self.extension_name)]:
+        return CStringSpan[origin_of(self.extension_name)](
             unsafe_from_ptr=self.extension_name.unsafe_ptr()
         )
 
@@ -530,13 +530,13 @@ struct LayerProperties(Copyable, Equatable):
         self.implementation_version = implementation_version
         self.description = description.copy()
 
-    def layer_name_slice(self) -> CStringSlice[origin_of(self.layer_name)]:
-        return CStringSlice[origin_of(self.layer_name)](
+    def layer_name_slice(self) -> CStringSpan[origin_of(self.layer_name)]:
+        return CStringSpan[origin_of(self.layer_name)](
             unsafe_from_ptr=self.layer_name.unsafe_ptr()
         )
 
-    def description_slice(self) -> CStringSlice[origin_of(self.description)]:
-        return CStringSlice[origin_of(self.description)](
+    def description_slice(self) -> CStringSpan[origin_of(self.description)]:
+        return CStringSpan[origin_of(self.description)](
             unsafe_from_ptr=self.description.unsafe_ptr()
         )
 
@@ -544,9 +544,9 @@ struct LayerProperties(Copyable, Equatable):
 struct ApplicationInfo(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
-    var p_application_name: CStringSlice[ImmUntrackedOrigin]
+    var p_application_name: CStringSpan[ImmUntrackedOrigin]
     var application_version: Version
-    var p_engine_name: CStringSlice[ImmUntrackedOrigin]
+    var p_engine_name: CStringSpan[ImmUntrackedOrigin]
     var engine_version: Version
     var api_version: Version
 
@@ -560,12 +560,12 @@ struct ApplicationInfo(Copyable, Equatable):
         p_next: Optional[Ptr[NoneType, p_next_origin]] = zero_init[
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
-        p_application_name: CStringSlice[p_application_name_origin] = zero_init[
-            CStringSlice[p_application_name_origin]
+        p_application_name: CStringSpan[p_application_name_origin] = zero_init[
+            CStringSpan[p_application_name_origin]
         ](),
         application_version: Version = zero_init[Version](),
-        p_engine_name: CStringSlice[p_engine_name_origin] = zero_init[
-            CStringSlice[p_engine_name_origin]
+        p_engine_name: CStringSpan[p_engine_name_origin] = zero_init[
+            CStringSpan[p_engine_name_origin]
         ](),
         engine_version: Version = zero_init[Version](),
         api_version: Version = zero_init[Version](),
@@ -664,11 +664,11 @@ struct DeviceCreateInfo(Copyable, Equatable):
     var p_queue_create_infos: Ptr[DeviceQueueCreateInfo, ImmUntrackedOrigin]
     var enabled_layer_count: UInt32
     var pp_enabled_layer_names: Ptr[
-        CStringSlice[ImmUntrackedOrigin], ImmUntrackedOrigin
+        CStringSpan[ImmUntrackedOrigin], ImmUntrackedOrigin
     ]
     var enabled_extension_count: UInt32
     var pp_enabled_extension_names: Ptr[
-        CStringSlice[ImmUntrackedOrigin], ImmUntrackedOrigin
+        CStringSpan[ImmUntrackedOrigin], ImmUntrackedOrigin
     ]
     var p_enabled_features: Optional[
         Ptr[PhysicalDeviceFeatures, ImmUntrackedOrigin]
@@ -697,21 +697,21 @@ struct DeviceCreateInfo(Copyable, Equatable):
         ](),
         enabled_layer_count: UInt32 = zero_init[UInt32](),
         pp_enabled_layer_names: Ptr[
-            CStringSlice[pp_enabled_layer_names_origin_2],
+            CStringSpan[pp_enabled_layer_names_origin_2],
             pp_enabled_layer_names_origin,
         ] = zero_init[
             Ptr[
-                CStringSlice[pp_enabled_layer_names_origin_2],
+                CStringSpan[pp_enabled_layer_names_origin_2],
                 pp_enabled_layer_names_origin,
             ]
         ](),
         enabled_extension_count: UInt32 = zero_init[UInt32](),
         pp_enabled_extension_names: Ptr[
-            CStringSlice[pp_enabled_extension_names_origin_2],
+            CStringSpan[pp_enabled_extension_names_origin_2],
             pp_enabled_extension_names_origin,
         ] = zero_init[
             Ptr[
-                CStringSlice[pp_enabled_extension_names_origin_2],
+                CStringSpan[pp_enabled_extension_names_origin_2],
                 pp_enabled_extension_names_origin,
             ]
         ](),
@@ -748,11 +748,11 @@ struct InstanceCreateInfo(Copyable, Equatable):
     var p_application_info: Optional[Ptr[ApplicationInfo, ImmUntrackedOrigin]]
     var enabled_layer_count: UInt32
     var pp_enabled_layer_names: Ptr[
-        CStringSlice[ImmUntrackedOrigin], ImmUntrackedOrigin
+        CStringSpan[ImmUntrackedOrigin], ImmUntrackedOrigin
     ]
     var enabled_extension_count: UInt32
     var pp_enabled_extension_names: Ptr[
-        CStringSlice[ImmUntrackedOrigin], ImmUntrackedOrigin
+        CStringSpan[ImmUntrackedOrigin], ImmUntrackedOrigin
     ]
 
     def __init__[
@@ -776,21 +776,21 @@ struct InstanceCreateInfo(Copyable, Equatable):
         ](),
         enabled_layer_count: UInt32 = zero_init[UInt32](),
         pp_enabled_layer_names: Ptr[
-            CStringSlice[pp_enabled_layer_names_origin_2],
+            CStringSpan[pp_enabled_layer_names_origin_2],
             pp_enabled_layer_names_origin,
         ] = zero_init[
             Ptr[
-                CStringSlice[pp_enabled_layer_names_origin_2],
+                CStringSpan[pp_enabled_layer_names_origin_2],
                 pp_enabled_layer_names_origin,
             ]
         ](),
         enabled_extension_count: UInt32 = zero_init[UInt32](),
         pp_enabled_extension_names: Ptr[
-            CStringSlice[pp_enabled_extension_names_origin_2],
+            CStringSpan[pp_enabled_extension_names_origin_2],
             pp_enabled_extension_names_origin,
         ] = zero_init[
             Ptr[
-                CStringSlice[pp_enabled_extension_names_origin_2],
+                CStringSpan[pp_enabled_extension_names_origin_2],
                 pp_enabled_extension_names_origin,
             ]
         ](),
@@ -2186,7 +2186,7 @@ struct PipelineShaderStageCreateInfo(Copyable, Equatable):
     var flags: PipelineShaderStageCreateFlags
     var stage: ShaderStageFlagBits
     var module: ShaderModule
-    var p_name: CStringSlice[ImmUntrackedOrigin]
+    var p_name: CStringSpan[ImmUntrackedOrigin]
     var p_specialization_info: Optional[
         Ptr[SpecializationInfo, ImmUntrackedOrigin]
     ]
@@ -2206,8 +2206,8 @@ struct PipelineShaderStageCreateInfo(Copyable, Equatable):
         ](),
         stage: ShaderStageFlagBits = zero_init[ShaderStageFlagBits](),
         module: ShaderModule = zero_init[ShaderModule](),
-        p_name: CStringSlice[p_name_origin] = zero_init[
-            CStringSlice[p_name_origin]
+        p_name: CStringSpan[p_name_origin] = zero_init[
+            CStringSpan[p_name_origin]
         ](),
         p_specialization_info: Optional[
             Ptr[SpecializationInfo, p_specialization_info_origin]
@@ -4879,7 +4879,7 @@ struct SubmitInfo(Copyable, Equatable):
 
 struct DisplayPropertiesKHR(Copyable, Equatable):
     var display: DisplayKHR
-    var display_name: CStringSlice[ImmUntrackedOrigin]
+    var display_name: CStringSpan[ImmUntrackedOrigin]
     var physical_dimensions: Extent2D
     var physical_resolution: Extent2D
     var supported_transforms: SurfaceTransformFlagsKHR
@@ -4891,8 +4891,8 @@ struct DisplayPropertiesKHR(Copyable, Equatable):
     ](
         out self,
         display: DisplayKHR = zero_init[DisplayKHR](),
-        display_name: CStringSlice[display_name_origin] = zero_init[
-            CStringSlice[display_name_origin]
+        display_name: CStringSpan[display_name_origin] = zero_init[
+            CStringSpan[display_name_origin]
         ](),
         physical_dimensions: Extent2D = zero_init[Extent2D](),
         physical_resolution: Extent2D = zero_init[Extent2D](),
@@ -5733,8 +5733,8 @@ struct LayerSettingsCreateInfoEXT(Copyable, Equatable):
 
 
 struct LayerSettingEXT(Copyable, Equatable):
-    var p_layer_name: CStringSlice[ImmUntrackedOrigin]
-    var p_setting_name: CStringSlice[ImmUntrackedOrigin]
+    var p_layer_name: CStringSpan[ImmUntrackedOrigin]
+    var p_setting_name: CStringSpan[ImmUntrackedOrigin]
     var type: LayerSettingTypeEXT
     var value_count: UInt32
     var p_values: Ptr[NoneType, ImmUntrackedOrigin]
@@ -5745,11 +5745,11 @@ struct LayerSettingEXT(Copyable, Equatable):
         p_values_origin: ImmOrigin = ImmUntrackedOrigin,
     ](
         out self,
-        p_layer_name: CStringSlice[p_layer_name_origin] = zero_init[
-            CStringSlice[p_layer_name_origin]
+        p_layer_name: CStringSpan[p_layer_name_origin] = zero_init[
+            CStringSpan[p_layer_name_origin]
         ](),
-        p_setting_name: CStringSlice[p_setting_name_origin] = zero_init[
-            CStringSlice[p_setting_name_origin]
+        p_setting_name: CStringSpan[p_setting_name_origin] = zero_init[
+            CStringSpan[p_setting_name_origin]
         ](),
         type: LayerSettingTypeEXT = zero_init[LayerSettingTypeEXT](),
         value_count: UInt32 = zero_init[UInt32](),
@@ -5795,7 +5795,7 @@ struct DebugMarkerObjectNameInfoEXT(Copyable, Equatable):
     var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
     var object_type: DebugReportObjectTypeEXT
     var object: UInt64
-    var p_object_name: CStringSlice[ImmUntrackedOrigin]
+    var p_object_name: CStringSpan[ImmUntrackedOrigin]
 
     def __init__[
         p_next_origin: ImmOrigin = ImmUntrackedOrigin,
@@ -5810,8 +5810,8 @@ struct DebugMarkerObjectNameInfoEXT(Copyable, Equatable):
             DebugReportObjectTypeEXT
         ](),
         object: UInt64 = zero_init[UInt64](),
-        p_object_name: CStringSlice[p_object_name_origin] = zero_init[
-            CStringSlice[p_object_name_origin]
+        p_object_name: CStringSpan[p_object_name_origin] = zero_init[
+            CStringSpan[p_object_name_origin]
         ](),
     ):
         self.s_type = s_type
@@ -5863,7 +5863,7 @@ struct DebugMarkerObjectTagInfoEXT(Copyable, Equatable):
 struct DebugMarkerMarkerInfoEXT(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
-    var p_marker_name: CStringSlice[ImmUntrackedOrigin]
+    var p_marker_name: CStringSpan[ImmUntrackedOrigin]
     var color: Array[Float32, Int(4)]
 
     def __init__[
@@ -5875,8 +5875,8 @@ struct DebugMarkerMarkerInfoEXT(Copyable, Equatable):
         p_next: Optional[Ptr[NoneType, p_next_origin]] = zero_init[
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
-        p_marker_name: CStringSlice[p_marker_name_origin] = zero_init[
-            CStringSlice[p_marker_name_origin]
+        p_marker_name: CStringSpan[p_marker_name_origin] = zero_init[
+            CStringSpan[p_marker_name_origin]
         ](),
         color: Array[Float32, Int(4)] = zero_init[Array[Float32, Int(4)]](),
     ):
@@ -7714,13 +7714,13 @@ struct PhysicalDeviceDriverProperties(Copyable, Equatable):
         self.driver_info = driver_info.copy()
         self.conformance_version = conformance_version.copy()
 
-    def driver_name_slice(self) -> CStringSlice[origin_of(self.driver_name)]:
-        return CStringSlice[origin_of(self.driver_name)](
+    def driver_name_slice(self) -> CStringSpan[origin_of(self.driver_name)]:
+        return CStringSpan[origin_of(self.driver_name)](
             unsafe_from_ptr=self.driver_name.unsafe_ptr()
         )
 
-    def driver_info_slice(self) -> CStringSlice[origin_of(self.driver_info)]:
-        return CStringSlice[origin_of(self.driver_info)](
+    def driver_info_slice(self) -> CStringSpan[origin_of(self.driver_info)]:
+        return CStringSpan[origin_of(self.driver_info)](
             unsafe_from_ptr=self.driver_info.unsafe_ptr()
         )
 
@@ -12646,8 +12646,8 @@ struct PhysicalDeviceLayeredApiPropertiesKHR(Copyable, Equatable):
         self.layered_api = layered_api
         self.device_name = device_name.copy()
 
-    def device_name_slice(self) -> CStringSlice[origin_of(self.device_name)]:
-        return CStringSlice[origin_of(self.device_name)](
+    def device_name_slice(self) -> CStringSpan[origin_of(self.device_name)]:
+        return CStringSpan[origin_of(self.device_name)](
             unsafe_from_ptr=self.device_name.unsafe_ptr()
         )
 
@@ -13163,7 +13163,7 @@ struct DebugUtilsObjectNameInfoEXT(Copyable, Equatable):
     var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
     var object_type: ObjectType
     var object_handle: UInt64
-    var p_object_name: CStringSlice[ImmUntrackedOrigin]
+    var p_object_name: CStringSpan[ImmUntrackedOrigin]
 
     def __init__[
         p_next_origin: ImmOrigin = ImmUntrackedOrigin,
@@ -13176,8 +13176,8 @@ struct DebugUtilsObjectNameInfoEXT(Copyable, Equatable):
         ](),
         object_type: ObjectType = zero_init[ObjectType](),
         object_handle: UInt64 = zero_init[UInt64](),
-        p_object_name: CStringSlice[p_object_name_origin] = zero_init[
-            CStringSlice[p_object_name_origin]
+        p_object_name: CStringSpan[p_object_name_origin] = zero_init[
+            CStringSpan[p_object_name_origin]
         ](),
     ):
         self.s_type = s_type
@@ -13227,7 +13227,7 @@ struct DebugUtilsObjectTagInfoEXT(Copyable, Equatable):
 struct DebugUtilsLabelEXT(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
-    var p_label_name: CStringSlice[ImmUntrackedOrigin]
+    var p_label_name: CStringSpan[ImmUntrackedOrigin]
     var color: Array[Float32, Int(4)]
 
     def __init__[
@@ -13239,8 +13239,8 @@ struct DebugUtilsLabelEXT(Copyable, Equatable):
         p_next: Optional[Ptr[NoneType, p_next_origin]] = zero_init[
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
-        p_label_name: CStringSlice[p_label_name_origin] = zero_init[
-            CStringSlice[p_label_name_origin]
+        p_label_name: CStringSpan[p_label_name_origin] = zero_init[
+            CStringSpan[p_label_name_origin]
         ](),
         color: Array[Float32, Int(4)] = zero_init[Array[Float32, Int(4)]](),
     ):
@@ -13301,9 +13301,9 @@ struct DebugUtilsMessengerCallbackDataEXT(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
     var flags: DebugUtilsMessengerCallbackDataFlagsEXT
-    var p_message_id_name: CStringSlice[ImmUntrackedOrigin]
+    var p_message_id_name: CStringSpan[ImmUntrackedOrigin]
     var message_id_number: Int32
-    var p_message: CStringSlice[ImmUntrackedOrigin]
+    var p_message: CStringSpan[ImmUntrackedOrigin]
     var queue_label_count: UInt32
     var p_queue_labels: Ptr[DebugUtilsLabelEXT, ImmUntrackedOrigin]
     var cmd_buf_label_count: UInt32
@@ -13327,12 +13327,12 @@ struct DebugUtilsMessengerCallbackDataEXT(Copyable, Equatable):
         flags: DebugUtilsMessengerCallbackDataFlagsEXT = zero_init[
             DebugUtilsMessengerCallbackDataFlagsEXT
         ](),
-        p_message_id_name: CStringSlice[p_message_id_name_origin] = zero_init[
-            CStringSlice[p_message_id_name_origin]
+        p_message_id_name: CStringSpan[p_message_id_name_origin] = zero_init[
+            CStringSpan[p_message_id_name_origin]
         ](),
         message_id_number: Int32 = zero_init[Int32](),
-        p_message: CStringSlice[p_message_origin] = zero_init[
-            CStringSlice[p_message_origin]
+        p_message: CStringSpan[p_message_origin] = zero_init[
+            CStringSpan[p_message_origin]
         ](),
         queue_label_count: UInt32 = zero_init[UInt32](),
         p_queue_labels: Ptr[
@@ -18566,18 +18566,18 @@ struct PerformanceCounterDescriptionKHR(Copyable, Equatable):
         self.category = category.copy()
         self.description = description.copy()
 
-    def name_slice(self) -> CStringSlice[origin_of(self.name)]:
-        return CStringSlice[origin_of(self.name)](
+    def name_slice(self) -> CStringSpan[origin_of(self.name)]:
+        return CStringSpan[origin_of(self.name)](
             unsafe_from_ptr=self.name.unsafe_ptr()
         )
 
-    def category_slice(self) -> CStringSlice[origin_of(self.category)]:
-        return CStringSlice[origin_of(self.category)](
+    def category_slice(self) -> CStringSpan[origin_of(self.category)]:
+        return CStringSpan[origin_of(self.category)](
             unsafe_from_ptr=self.category.unsafe_ptr()
         )
 
-    def description_slice(self) -> CStringSlice[origin_of(self.description)]:
-        return CStringSlice[origin_of(self.description)](
+    def description_slice(self) -> CStringSpan[origin_of(self.description)]:
+        return CStringSpan[origin_of(self.description)](
             unsafe_from_ptr=self.description.unsafe_ptr()
         )
 
@@ -19232,13 +19232,13 @@ struct PipelineExecutablePropertiesKHR(Copyable, Equatable):
         self.description = description.copy()
         self.subgroup_size = subgroup_size
 
-    def name_slice(self) -> CStringSlice[origin_of(self.name)]:
-        return CStringSlice[origin_of(self.name)](
+    def name_slice(self) -> CStringSpan[origin_of(self.name)]:
+        return CStringSpan[origin_of(self.name)](
             unsafe_from_ptr=self.name.unsafe_ptr()
         )
 
-    def description_slice(self) -> CStringSlice[origin_of(self.description)]:
-        return CStringSlice[origin_of(self.description)](
+    def description_slice(self) -> CStringSpan[origin_of(self.description)]:
+        return CStringSpan[origin_of(self.description)](
             unsafe_from_ptr=self.description.unsafe_ptr()
         )
 
@@ -19302,13 +19302,13 @@ struct PipelineExecutableStatisticKHR(Copyable, Equatable):
         self.format = format
         self.value = value
 
-    def name_slice(self) -> CStringSlice[origin_of(self.name)]:
-        return CStringSlice[origin_of(self.name)](
+    def name_slice(self) -> CStringSpan[origin_of(self.name)]:
+        return CStringSpan[origin_of(self.name)](
             unsafe_from_ptr=self.name.unsafe_ptr()
         )
 
-    def description_slice(self) -> CStringSlice[origin_of(self.description)]:
-        return CStringSlice[origin_of(self.description)](
+    def description_slice(self) -> CStringSpan[origin_of(self.description)]:
+        return CStringSpan[origin_of(self.description)](
             unsafe_from_ptr=self.description.unsafe_ptr()
         )
 
@@ -19351,13 +19351,13 @@ struct PipelineExecutableInternalRepresentationKHR(Copyable, Equatable):
         self.data_size = data_size
         self.p_data = Ptr(to=p_data).bitcast[type_of(self.p_data)]()[]
 
-    def name_slice(self) -> CStringSlice[origin_of(self.name)]:
-        return CStringSlice[origin_of(self.name)](
+    def name_slice(self) -> CStringSpan[origin_of(self.name)]:
+        return CStringSpan[origin_of(self.name)](
             unsafe_from_ptr=self.name.unsafe_ptr()
         )
 
-    def description_slice(self) -> CStringSlice[origin_of(self.description)]:
-        return CStringSlice[origin_of(self.description)](
+    def description_slice(self) -> CStringSpan[origin_of(self.description)]:
+        return CStringSpan[origin_of(self.description)](
             unsafe_from_ptr=self.description.unsafe_ptr()
         )
 
@@ -20434,13 +20434,13 @@ struct PhysicalDeviceVulkan12Properties(Copyable, Equatable):
             framebuffer_integer_color_sample_counts
         )
 
-    def driver_name_slice(self) -> CStringSlice[origin_of(self.driver_name)]:
-        return CStringSlice[origin_of(self.driver_name)](
+    def driver_name_slice(self) -> CStringSpan[origin_of(self.driver_name)]:
+        return CStringSpan[origin_of(self.driver_name)](
             unsafe_from_ptr=self.driver_name.unsafe_ptr()
         )
 
-    def driver_info_slice(self) -> CStringSlice[origin_of(self.driver_info)]:
-        return CStringSlice[origin_of(self.driver_info)](
+    def driver_info_slice(self) -> CStringSpan[origin_of(self.driver_info)]:
+        return CStringSpan[origin_of(self.driver_info)](
             unsafe_from_ptr=self.driver_info.unsafe_ptr()
         )
 
@@ -21166,23 +21166,23 @@ struct PhysicalDeviceToolProperties(Copyable, Equatable):
         self.description = description.copy()
         self.layer = layer.copy()
 
-    def name_slice(self) -> CStringSlice[origin_of(self.name)]:
-        return CStringSlice[origin_of(self.name)](
+    def name_slice(self) -> CStringSpan[origin_of(self.name)]:
+        return CStringSpan[origin_of(self.name)](
             unsafe_from_ptr=self.name.unsafe_ptr()
         )
 
-    def version_slice(self) -> CStringSlice[origin_of(self.version)]:
-        return CStringSlice[origin_of(self.version)](
+    def version_slice(self) -> CStringSpan[origin_of(self.version)]:
+        return CStringSpan[origin_of(self.version)](
             unsafe_from_ptr=self.version.unsafe_ptr()
         )
 
-    def description_slice(self) -> CStringSlice[origin_of(self.description)]:
-        return CStringSlice[origin_of(self.description)](
+    def description_slice(self) -> CStringSpan[origin_of(self.description)]:
+        return CStringSpan[origin_of(self.description)](
             unsafe_from_ptr=self.description.unsafe_ptr()
         )
 
-    def layer_slice(self) -> CStringSlice[origin_of(self.layer)]:
-        return CStringSlice[origin_of(self.layer)](
+    def layer_slice(self) -> CStringSpan[origin_of(self.layer)]:
+        return CStringSpan[origin_of(self.layer)](
             unsafe_from_ptr=self.layer.unsafe_ptr()
         )
 
@@ -30353,7 +30353,7 @@ struct CuFunctionCreateInfoNVX(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
     var module: CuModuleNVX
-    var p_name: CStringSlice[ImmUntrackedOrigin]
+    var p_name: CStringSpan[ImmUntrackedOrigin]
 
     def __init__[
         p_next_origin: ImmOrigin = ImmUntrackedOrigin,
@@ -30365,8 +30365,8 @@ struct CuFunctionCreateInfoNVX(Copyable, Equatable):
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
         module: CuModuleNVX = zero_init[CuModuleNVX](),
-        p_name: CStringSlice[p_name_origin] = zero_init[
-            CStringSlice[p_name_origin]
+        p_name: CStringSpan[p_name_origin] = zero_init[
+            CStringSpan[p_name_origin]
         ](),
     ):
         self.s_type = s_type
@@ -31929,7 +31929,7 @@ struct CudaFunctionCreateInfoNV(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
     var module: CudaModuleNV
-    var p_name: CStringSlice[ImmUntrackedOrigin]
+    var p_name: CStringSpan[ImmUntrackedOrigin]
 
     def __init__[
         p_next_origin: ImmOrigin = ImmUntrackedOrigin,
@@ -31941,8 +31941,8 @@ struct CudaFunctionCreateInfoNV(Copyable, Equatable):
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
         module: CudaModuleNV = zero_init[CudaModuleNV](),
-        p_name: CStringSlice[p_name_origin] = zero_init[
-            CStringSlice[p_name_origin]
+        p_name: CStringSpan[p_name_origin] = zero_init[
+            CStringSpan[p_name_origin]
         ](),
     ):
         self.s_type = s_type
@@ -33205,8 +33205,8 @@ struct RenderPassSubpassFeedbackInfoEXT(Copyable, Equatable):
         self.description = description.copy()
         self.post_merge_index = post_merge_index
 
-    def description_slice(self) -> CStringSlice[origin_of(self.description)]:
-        return CStringSlice[origin_of(self.description)](
+    def description_slice(self) -> CStringSpan[origin_of(self.description)]:
+        return CStringSpan[origin_of(self.description)](
             unsafe_from_ptr=self.description.unsafe_ptr()
         )
 
@@ -34908,8 +34908,8 @@ struct DeviceFaultVendorInfoEXT(Copyable, Equatable):
         self.vendor_fault_code = vendor_fault_code
         self.vendor_fault_data = vendor_fault_data
 
-    def description_slice(self) -> CStringSlice[origin_of(self.description)]:
-        return CStringSlice[origin_of(self.description)](
+    def description_slice(self) -> CStringSpan[origin_of(self.description)]:
+        return CStringSpan[origin_of(self.description)](
             unsafe_from_ptr=self.description.unsafe_ptr()
         )
 
@@ -34993,8 +34993,8 @@ struct DeviceFaultInfoEXT(Copyable, Equatable):
             type_of(self.p_vendor_binary_data)
         ]()[]
 
-    def description_slice(self) -> CStringSlice[origin_of(self.description)]:
-        return CStringSlice[origin_of(self.description)](
+    def description_slice(self) -> CStringSpan[origin_of(self.description)]:
+        return CStringSpan[origin_of(self.description)](
             unsafe_from_ptr=self.description.unsafe_ptr()
         )
 
@@ -36136,7 +36136,7 @@ struct ShaderCreateInfoEXT(Copyable, Equatable):
     var code_type: ShaderCodeTypeEXT
     var code_size: UInt
     var p_code: Ptr[NoneType, ImmUntrackedOrigin]
-    var p_name: CStringSlice[ImmUntrackedOrigin]
+    var p_name: CStringSpan[ImmUntrackedOrigin]
     var set_layout_count: UInt32
     var p_set_layouts: Optional[Ptr[DescriptorSetLayout, ImmUntrackedOrigin]]
     var push_constant_range_count: UInt32
@@ -36168,8 +36168,8 @@ struct ShaderCreateInfoEXT(Copyable, Equatable):
         p_code: Ptr[NoneType, p_code_origin] = zero_init[
             Ptr[NoneType, p_code_origin]
         ](),
-        p_name: CStringSlice[p_name_origin] = zero_init[
-            CStringSlice[p_name_origin]
+        p_name: CStringSpan[p_name_origin] = zero_init[
+            CStringSpan[p_name_origin]
         ](),
         set_layout_count: UInt32 = zero_init[UInt32](),
         p_set_layouts: Optional[
@@ -36641,7 +36641,7 @@ struct ExecutionGraphPipelineCreateInfoAMDX(Copyable, Equatable):
 struct PipelineShaderStageNodeCreateInfoAMDX(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
-    var p_name: CStringSlice[ImmUntrackedOrigin]
+    var p_name: CStringSpan[ImmUntrackedOrigin]
     var index: UInt32
 
     def __init__[
@@ -36653,8 +36653,8 @@ struct PipelineShaderStageNodeCreateInfoAMDX(Copyable, Equatable):
         p_next: Optional[Ptr[NoneType, p_next_origin]] = zero_init[
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
-        p_name: CStringSlice[p_name_origin] = zero_init[
-            CStringSlice[p_name_origin]
+        p_name: CStringSpan[p_name_origin] = zero_init[
+            CStringSpan[p_name_origin]
         ](),
         index: UInt32 = zero_init[UInt32](),
     ):
@@ -40209,7 +40209,7 @@ struct DataGraphPipelineResourceInfoARM(Copyable, Equatable):
 struct DataGraphPipelineCompilerControlCreateInfoARM(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
-    var p_vendor_options: CStringSlice[ImmUntrackedOrigin]
+    var p_vendor_options: CStringSpan[ImmUntrackedOrigin]
 
     def __init__[
         p_next_origin: ImmOrigin = ImmUntrackedOrigin,
@@ -40220,8 +40220,8 @@ struct DataGraphPipelineCompilerControlCreateInfoARM(Copyable, Equatable):
         p_next: Optional[Ptr[NoneType, p_next_origin]] = zero_init[
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
-        p_vendor_options: CStringSlice[p_vendor_options_origin] = zero_init[
-            CStringSlice[p_vendor_options_origin]
+        p_vendor_options: CStringSpan[p_vendor_options_origin] = zero_init[
+            CStringSpan[p_vendor_options_origin]
         ](),
     ):
         self.s_type = s_type
@@ -40273,7 +40273,7 @@ struct DataGraphPipelineShaderModuleCreateInfoARM(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
     var module: ShaderModule
-    var p_name: CStringSlice[ImmUntrackedOrigin]
+    var p_name: CStringSpan[ImmUntrackedOrigin]
     var p_specialization_info: Optional[
         Ptr[SpecializationInfo, ImmUntrackedOrigin]
     ]
@@ -40294,8 +40294,8 @@ struct DataGraphPipelineShaderModuleCreateInfoARM(Copyable, Equatable):
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
         module: ShaderModule = zero_init[ShaderModule](),
-        p_name: CStringSlice[p_name_origin] = zero_init[
-            CStringSlice[p_name_origin]
+        p_name: CStringSpan[p_name_origin] = zero_init[
+            CStringSpan[p_name_origin]
         ](),
         p_specialization_info: Optional[
             Ptr[SpecializationInfo, p_specialization_info_origin]
@@ -40613,8 +40613,8 @@ struct PhysicalDeviceDataGraphOperationSupportARM(Copyable, Equatable):
         self.name = name.copy()
         self.version = version
 
-    def name_slice(self) -> CStringSlice[origin_of(self.name)]:
-        return CStringSlice[origin_of(self.name)](
+    def name_slice(self) -> CStringSpan[origin_of(self.name)]:
+        return CStringSpan[origin_of(self.name)](
             unsafe_from_ptr=self.name.unsafe_ptr()
         )
 
@@ -41222,8 +41222,8 @@ struct PerformanceCounterDescriptionARM(Copyable, Equatable):
         self.flags = flags
         self.name = name.copy()
 
-    def name_slice(self) -> CStringSlice[origin_of(self.name)]:
-        return CStringSlice[origin_of(self.name)](
+    def name_slice(self) -> CStringSpan[origin_of(self.name)]:
+        return CStringSpan[origin_of(self.name)](
             unsafe_from_ptr=self.name.unsafe_ptr()
         )
 

@@ -49,8 +49,8 @@ comptime PFN_vkDebugReportCallbackEXT = def(
     object: UInt64,
     location: UInt,
     message_code: Int32,
-    p_layer_prefix: CStringSlice[ImmUntrackedOrigin],
-    p_message: CStringSlice[ImmUntrackedOrigin],
+    p_layer_prefix: CStringSpan[ImmUntrackedOrigin],
+    p_message: CStringSpan[ImmUntrackedOrigin],
     p_user_data: Ptr[NoneType, MutUntrackedOrigin],
 ) thin abi("C") -> Bool32
 
@@ -79,5 +79,5 @@ comptime PFN_vkDeviceMemoryReportCallbackEXT = def(
 
 
 comptime PFN_vkGetInstanceProcAddrLUNARG = def(
-    instance: Instance, p_name: CStringSlice[ImmUntrackedOrigin]
+    instance: Instance, p_name: CStringSpan[ImmUntrackedOrigin]
 ) thin abi("C") -> PFN_vkVoidFunction

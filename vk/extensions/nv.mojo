@@ -1,4 +1,4 @@
-from std.ffi import OwnedDLHandle, CStringSlice, c_char
+from std.ffi import OwnedDLHandle, CStringSpan, c_char
 from std.memory import ArcPointer
 from vk.core_functions import GlobalFunctions
 from vk.structs import *
@@ -27,7 +27,7 @@ struct ExternalMemoryCapabilities(Copyable):
             global_functions.get_dlhandle()[].get_function[
                 def(
                     instance: Instance,
-                    p_name: CStringSlice[StaticConstantOrigin],
+                    p_name: CStringSpan[StaticConstantOrigin],
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetInstanceProcAddr")
         )
@@ -86,7 +86,7 @@ struct ExternalMemoryWin32(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
@@ -133,7 +133,7 @@ struct ClipSpaceWScaling(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
@@ -197,7 +197,7 @@ struct ShadingRateImage(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
@@ -389,7 +389,7 @@ struct RayTracing(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
@@ -779,7 +779,7 @@ struct MeshShader(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
@@ -874,7 +874,7 @@ struct ScissorExclusive(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
@@ -960,7 +960,7 @@ struct DeviceDiagnosticCheckpoints(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
@@ -1119,7 +1119,7 @@ struct CooperativeMatrix(Copyable):
             global_functions.get_dlhandle()[].get_function[
                 def(
                     instance: Instance,
-                    p_name: CStringSlice[StaticConstantOrigin],
+                    p_name: CStringSpan[StaticConstantOrigin],
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetInstanceProcAddr")
         )
@@ -1216,7 +1216,7 @@ struct CoverageReductionMode(Copyable):
             global_functions.get_dlhandle()[].get_function[
                 def(
                     instance: Instance,
-                    p_name: CStringSlice[StaticConstantOrigin],
+                    p_name: CStringSpan[StaticConstantOrigin],
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetInstanceProcAddr")
         )
@@ -1348,7 +1348,7 @@ struct DeviceGeneratedCommands(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
@@ -1542,7 +1542,7 @@ struct CudaKernelLaunch(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
@@ -1757,7 +1757,7 @@ struct FragmentShadingRateEnums(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
@@ -1801,7 +1801,7 @@ struct AcquireWinrtDisplay(Copyable):
             global_functions.get_dlhandle()[].get_function[
                 def(
                     instance: Instance,
-                    p_name: CStringSlice[StaticConstantOrigin],
+                    p_name: CStringSpan[StaticConstantOrigin],
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetInstanceProcAddr")
         )
@@ -1861,7 +1861,7 @@ struct ExternalMemoryRdma(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
@@ -1917,7 +1917,7 @@ struct CopyMemoryIndirect(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
@@ -2001,7 +2001,7 @@ struct MemoryDecompression(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
@@ -2082,7 +2082,7 @@ struct DeviceGeneratedCommandsCompute(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
@@ -2198,14 +2198,14 @@ struct OpticalFlow(Copyable):
             global_functions.get_dlhandle()[].get_function[
                 def(
                     instance: Instance,
-                    p_name: CStringSlice[StaticConstantOrigin],
+                    p_name: CStringSpan[StaticConstantOrigin],
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetInstanceProcAddr")
         )
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
@@ -2421,14 +2421,14 @@ struct CooperativeVector(Copyable):
             global_functions.get_dlhandle()[].get_function[
                 def(
                     instance: Instance,
-                    p_name: CStringSlice[StaticConstantOrigin],
+                    p_name: CStringSpan[StaticConstantOrigin],
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetInstanceProcAddr")
         )
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
@@ -2584,7 +2584,7 @@ struct LowLatency2(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
@@ -2730,14 +2730,14 @@ struct ExternalComputeQueue(Copyable):
             global_functions.get_dlhandle()[].get_function[
                 def(
                     instance: Instance,
-                    p_name: CStringSlice[StaticConstantOrigin],
+                    p_name: CStringSpan[StaticConstantOrigin],
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetInstanceProcAddr")
         )
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
@@ -2849,7 +2849,7 @@ struct ClusterAccelerationStructure(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
@@ -2935,7 +2935,7 @@ struct PartitionedAccelerationStructure(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
@@ -3018,7 +3018,7 @@ struct CooperativeMatrix2(Copyable):
             global_functions.get_dlhandle()[].get_function[
                 def(
                     instance: Instance,
-                    p_name: CStringSlice[StaticConstantOrigin],
+                    p_name: CStringSpan[StaticConstantOrigin],
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetInstanceProcAddr")
         )
@@ -3120,7 +3120,7 @@ struct ComputeOccupancyPriority(Copyable):
         var get_device_proc_addr = (
             global_functions.get_dlhandle()[].get_function[
                 def(
-                    device: Device, p_name: CStringSlice[StaticConstantOrigin]
+                    device: Device, p_name: CStringSpan[StaticConstantOrigin]
                 ) thin abi("C") -> PFN_vkVoidFunction
             ]("vkGetDeviceProcAddr")
         )
