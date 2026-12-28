@@ -1,4 +1,4 @@
-from std.memory import memset_zero, memcpy
+from std.memory import unsafe_memset_zero, memcpy
 from std.os import abort
 from .enums import Result
 
@@ -9,7 +9,7 @@ def uninitialized[T: AnyType](out value: T):
 
 def zero_init[T: AnyType](out value: T):
     value = uninitialized[T]()
-    memset_zero(Pointer(to=value), 1)
+    unsafe_memset_zero(Pointer(to=value), 1)
 
 
 def get_packed_value[
