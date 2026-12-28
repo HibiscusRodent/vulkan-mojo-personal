@@ -8,8 +8,8 @@ struct ScreenSurface(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _create_screen_surface: def(
         instance: Instance,
-        p_create_info: Ptr[ScreenSurfaceCreateInfoQNX, ImmutUntrackedOrigin],
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_create_info: Ptr[ScreenSurfaceCreateInfoQNX, ImmUntrackedOrigin],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
         p_surface: Ptr[SurfaceKHR, MutUntrackedOrigin],
     ) thin abi("C") -> Result
     var _get_physical_device_screen_presentation_support: def(
@@ -46,7 +46,7 @@ struct ScreenSurface(Copyable):
         ]()[]
 
     def create_screen_surface[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         instance: Instance,
@@ -62,9 +62,9 @@ struct ScreenSurface(Copyable):
             instance,
             Ptr(to=create_info)
             .bitcast[ScreenSurfaceCreateInfoQNX]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=surface)
             .bitcast[SurfaceKHR]()

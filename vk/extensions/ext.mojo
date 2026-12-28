@@ -9,15 +9,15 @@ struct DebugReport(Copyable):
     var _create_debug_report_callback: def(
         instance: Instance,
         p_create_info: Ptr[
-            DebugReportCallbackCreateInfoEXT, ImmutUntrackedOrigin
+            DebugReportCallbackCreateInfoEXT, ImmUntrackedOrigin
         ],
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
         p_callback: Ptr[DebugReportCallbackEXT, MutUntrackedOrigin],
     ) thin abi("C") -> Result
     var _destroy_debug_report_callback: def(
         instance: Instance,
         callback: DebugReportCallbackEXT,
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
     ) thin abi("C")
     var _debug_report_message: def(
         instance: Instance,
@@ -26,8 +26,8 @@ struct DebugReport(Copyable):
         object: UInt64,
         location: UInt,
         message_code: Int32,
-        p_layer_prefix: CStringSlice[ImmutUntrackedOrigin],
-        p_message: CStringSlice[ImmutUntrackedOrigin],
+        p_layer_prefix: CStringSlice[ImmUntrackedOrigin],
+        p_message: CStringSlice[ImmUntrackedOrigin],
     ) thin abi("C")
 
     def __init__[
@@ -59,7 +59,7 @@ struct DebugReport(Copyable):
         ).bitcast[type_of(self._debug_report_message)]()[]
 
     def create_debug_report_callback[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         instance: Instance,
@@ -75,9 +75,9 @@ struct DebugReport(Copyable):
             instance,
             Ptr(to=create_info)
             .bitcast[DebugReportCallbackCreateInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=callback)
             .bitcast[DebugReportCallbackEXT]()
@@ -85,7 +85,7 @@ struct DebugReport(Copyable):
         )
 
     def destroy_debug_report_callback[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         instance: Instance,
@@ -100,13 +100,13 @@ struct DebugReport(Copyable):
             instance,
             callback,
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
 
     def debug_report_message[
-        p_layer_prefix_origin: ImmutOrigin = ImmutUntrackedOrigin,
-        p_message_origin: ImmutOrigin = ImmutUntrackedOrigin,
+        p_layer_prefix_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_message_origin: ImmutOrigin = ImmUntrackedOrigin,
     ](
         self,
         instance: Instance,
@@ -130,9 +130,9 @@ struct DebugReport(Copyable):
             location,
             message_code,
             Ptr(to=p_layer_prefix).bitcast[
-                CStringSlice[ImmutUntrackedOrigin]
+                CStringSlice[ImmUntrackedOrigin]
             ]()[],
-            Ptr(to=p_message).bitcast[CStringSlice[ImmutUntrackedOrigin]]()[],
+            Ptr(to=p_message).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
         )
 
 
@@ -140,20 +140,20 @@ struct DebugMarker(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _debug_marker_set_object_tag: def(
         device: Device,
-        p_tag_info: Ptr[DebugMarkerObjectTagInfoEXT, ImmutUntrackedOrigin],
+        p_tag_info: Ptr[DebugMarkerObjectTagInfoEXT, ImmUntrackedOrigin],
     ) thin abi("C") -> Result
     var _debug_marker_set_object_name: def(
         device: Device,
-        p_name_info: Ptr[DebugMarkerObjectNameInfoEXT, ImmutUntrackedOrigin],
+        p_name_info: Ptr[DebugMarkerObjectNameInfoEXT, ImmUntrackedOrigin],
     ) thin abi("C") -> Result
     var _cmd_debug_marker_begin: def(
         command_buffer: CommandBuffer,
-        p_marker_info: Ptr[DebugMarkerMarkerInfoEXT, ImmutUntrackedOrigin],
+        p_marker_info: Ptr[DebugMarkerMarkerInfoEXT, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_debug_marker_end: def(command_buffer: CommandBuffer) thin abi("C")
     var _cmd_debug_marker_insert: def(
         command_buffer: CommandBuffer,
-        p_marker_info: Ptr[DebugMarkerMarkerInfoEXT, ImmutUntrackedOrigin],
+        p_marker_info: Ptr[DebugMarkerMarkerInfoEXT, ImmUntrackedOrigin],
     ) thin abi("C")
 
     def __init__[
@@ -204,7 +204,7 @@ struct DebugMarker(Copyable):
             device,
             Ptr(to=tag_info)
             .bitcast[DebugMarkerObjectTagInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def debug_marker_set_object_name(
@@ -218,7 +218,7 @@ struct DebugMarker(Copyable):
             device,
             Ptr(to=name_info)
             .bitcast[DebugMarkerObjectNameInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def cmd_debug_marker_begin(
@@ -234,7 +234,7 @@ struct DebugMarker(Copyable):
             command_buffer,
             Ptr(to=marker_info)
             .bitcast[DebugMarkerMarkerInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def cmd_debug_marker_end(self, command_buffer: CommandBuffer):
@@ -257,7 +257,7 @@ struct DebugMarker(Copyable):
             command_buffer,
             Ptr(to=marker_info)
             .bitcast[DebugMarkerMarkerInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
 
@@ -267,26 +267,26 @@ struct TransformFeedback(Copyable):
         command_buffer: CommandBuffer,
         first_binding: UInt32,
         binding_count: UInt32,
-        p_buffers: Ptr[Buffer, ImmutUntrackedOrigin],
-        p_offsets: Ptr[DeviceSize, ImmutUntrackedOrigin],
-        p_sizes: Optional[Ptr[DeviceSize, ImmutUntrackedOrigin]],
+        p_buffers: Ptr[Buffer, ImmUntrackedOrigin],
+        p_offsets: Ptr[DeviceSize, ImmUntrackedOrigin],
+        p_sizes: Optional[Ptr[DeviceSize, ImmUntrackedOrigin]],
     ) thin abi("C")
     var _cmd_begin_transform_feedback: def(
         command_buffer: CommandBuffer,
         first_counter_buffer: UInt32,
         counter_buffer_count: UInt32,
-        p_counter_buffers: Ptr[Buffer, ImmutUntrackedOrigin],
+        p_counter_buffers: Ptr[Buffer, ImmUntrackedOrigin],
         p_counter_buffer_offsets: Optional[
-            Ptr[DeviceSize, ImmutUntrackedOrigin]
+            Ptr[DeviceSize, ImmUntrackedOrigin]
         ],
     ) thin abi("C")
     var _cmd_end_transform_feedback: def(
         command_buffer: CommandBuffer,
         first_counter_buffer: UInt32,
         counter_buffer_count: UInt32,
-        p_counter_buffers: Ptr[Buffer, ImmutUntrackedOrigin],
+        p_counter_buffers: Ptr[Buffer, ImmUntrackedOrigin],
         p_counter_buffer_offsets: Optional[
-            Ptr[DeviceSize, ImmutUntrackedOrigin]
+            Ptr[DeviceSize, ImmUntrackedOrigin]
         ],
     ) thin abi("C")
     var _cmd_begin_query_indexed: def(
@@ -356,9 +356,9 @@ struct TransformFeedback(Copyable):
         ).bitcast[type_of(self._cmd_draw_indirect_byte_count)]()[]
 
     def cmd_bind_transform_feedback_buffers[
-        p_buffers_origin: ImmutOrigin = ImmutUntrackedOrigin,
-        p_offsets_origin: ImmutOrigin = ImmutUntrackedOrigin,
-        p_sizes_origin: ImmutOrigin = ImmutUntrackedOrigin,
+        p_buffers_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_offsets_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_sizes_origin: ImmutOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -376,18 +376,18 @@ struct TransformFeedback(Copyable):
             command_buffer,
             first_binding,
             binding_count,
-            Ptr(to=p_buffers).bitcast[Ptr[Buffer, ImmutUntrackedOrigin]]()[],
+            Ptr(to=p_buffers).bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
             Ptr(to=p_offsets).bitcast[
-                Ptr[DeviceSize, ImmutUntrackedOrigin]
+                Ptr[DeviceSize, ImmUntrackedOrigin]
             ]()[],
             Ptr(to=p_sizes).bitcast[
-                Optional[Ptr[DeviceSize, ImmutUntrackedOrigin]]
+                Optional[Ptr[DeviceSize, ImmUntrackedOrigin]]
             ]()[],
         )
 
     def cmd_begin_transform_feedback[
-        p_counter_buffers_origin: ImmutOrigin = ImmutUntrackedOrigin,
-        p_counter_buffer_offsets_origin: ImmutOrigin = ImmutUntrackedOrigin,
+        p_counter_buffers_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_counter_buffer_offsets_origin: ImmutOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -407,16 +407,16 @@ struct TransformFeedback(Copyable):
             first_counter_buffer,
             counter_buffer_count,
             Ptr(to=p_counter_buffers).bitcast[
-                Ptr[Buffer, ImmutUntrackedOrigin]
+                Ptr[Buffer, ImmUntrackedOrigin]
             ]()[],
             Ptr(to=p_counter_buffer_offsets).bitcast[
-                Optional[Ptr[DeviceSize, ImmutUntrackedOrigin]]
+                Optional[Ptr[DeviceSize, ImmUntrackedOrigin]]
             ]()[],
         )
 
     def cmd_end_transform_feedback[
-        p_counter_buffers_origin: ImmutOrigin = ImmutUntrackedOrigin,
-        p_counter_buffer_offsets_origin: ImmutOrigin = ImmutUntrackedOrigin,
+        p_counter_buffers_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_counter_buffer_offsets_origin: ImmutOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -436,10 +436,10 @@ struct TransformFeedback(Copyable):
             first_counter_buffer,
             counter_buffer_count,
             Ptr(to=p_counter_buffers).bitcast[
-                Ptr[Buffer, ImmutUntrackedOrigin]
+                Ptr[Buffer, ImmUntrackedOrigin]
             ]()[],
             Ptr(to=p_counter_buffer_offsets).bitcast[
-                Optional[Ptr[DeviceSize, ImmutUntrackedOrigin]]
+                Optional[Ptr[DeviceSize, ImmUntrackedOrigin]]
             ]()[],
         )
 
@@ -504,7 +504,7 @@ struct ConditionalRendering(Copyable):
     var _cmd_begin_conditional_rendering: def(
         command_buffer: CommandBuffer,
         p_conditional_rendering_begin: Ptr[
-            ConditionalRenderingBeginInfoEXT, ImmutUntrackedOrigin
+            ConditionalRenderingBeginInfoEXT, ImmUntrackedOrigin
         ],
     ) thin abi("C")
     var _cmd_end_conditional_rendering: def(
@@ -546,7 +546,7 @@ struct ConditionalRendering(Copyable):
             command_buffer,
             Ptr(to=conditional_rendering_begin)
             .bitcast[ConditionalRenderingBeginInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def cmd_end_conditional_rendering(self, command_buffer: CommandBuffer):
@@ -722,19 +722,19 @@ struct DisplayControl(Copyable):
     var _display_power_control: def(
         device: Device,
         display: DisplayKHR,
-        p_display_power_info: Ptr[DisplayPowerInfoEXT, ImmutUntrackedOrigin],
+        p_display_power_info: Ptr[DisplayPowerInfoEXT, ImmUntrackedOrigin],
     ) thin abi("C") -> Result
     var _register_device_event: def(
         device: Device,
-        p_device_event_info: Ptr[DeviceEventInfoEXT, ImmutUntrackedOrigin],
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_device_event_info: Ptr[DeviceEventInfoEXT, ImmUntrackedOrigin],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
         p_fence: Ptr[Fence, MutUntrackedOrigin],
     ) thin abi("C") -> Result
     var _register_display_event: def(
         device: Device,
         display: DisplayKHR,
-        p_display_event_info: Ptr[DisplayEventInfoEXT, ImmutUntrackedOrigin],
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_display_event_info: Ptr[DisplayEventInfoEXT, ImmUntrackedOrigin],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
         p_fence: Ptr[Fence, MutUntrackedOrigin],
     ) thin abi("C") -> Result
     var _get_swapchain_counter: def(
@@ -791,11 +791,11 @@ struct DisplayControl(Copyable):
             display,
             Ptr(to=display_power_info)
             .bitcast[DisplayPowerInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def register_device_event[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -811,9 +811,9 @@ struct DisplayControl(Copyable):
             device,
             Ptr(to=device_event_info)
             .bitcast[DeviceEventInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=fence)
             .bitcast[Fence]()
@@ -821,7 +821,7 @@ struct DisplayControl(Copyable):
         )
 
     def register_display_event[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -839,9 +839,9 @@ struct DisplayControl(Copyable):
             display,
             Ptr(to=display_event_info)
             .bitcast[DisplayEventInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=fence)
             .bitcast[Fence]()
@@ -875,7 +875,7 @@ struct DiscardRectangles(Copyable):
         command_buffer: CommandBuffer,
         first_discard_rectangle: UInt32,
         discard_rectangle_count: UInt32,
-        p_discard_rectangles: Ptr[Rect2D, ImmutUntrackedOrigin],
+        p_discard_rectangles: Ptr[Rect2D, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_set_discard_rectangle_enable: def(
         command_buffer: CommandBuffer, discard_rectangle_enable: Bool32
@@ -913,7 +913,7 @@ struct DiscardRectangles(Copyable):
         ).bitcast[type_of(self._cmd_set_discard_rectangle_mode)]()[]
 
     def cmd_set_discard_rectangle[
-        p_discard_rectangles_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_discard_rectangles_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -930,7 +930,7 @@ struct DiscardRectangles(Copyable):
             first_discard_rectangle,
             discard_rectangle_count,
             Ptr(to=p_discard_rectangles).bitcast[
-                Ptr[Rect2D, ImmutUntrackedOrigin]
+                Ptr[Rect2D, ImmUntrackedOrigin]
             ]()[],
         )
 
@@ -964,8 +964,8 @@ struct HdrMetadata(Copyable):
     var _set_hdr_metadata: def(
         device: Device,
         swapchain_count: UInt32,
-        p_swapchains: Ptr[SwapchainKHR, ImmutUntrackedOrigin],
-        p_metadata: Ptr[HdrMetadataEXT, ImmutUntrackedOrigin],
+        p_swapchains: Ptr[SwapchainKHR, ImmUntrackedOrigin],
+        p_metadata: Ptr[HdrMetadataEXT, ImmUntrackedOrigin],
     ) thin abi("C")
 
     def __init__[
@@ -986,8 +986,8 @@ struct HdrMetadata(Copyable):
         ).bitcast[type_of(self._set_hdr_metadata)]()[]
 
     def set_hdr_metadata[
-        p_swapchains_origin: ImmutOrigin = ImmutUntrackedOrigin,
-        p_metadata_origin: ImmutOrigin = ImmutUntrackedOrigin,
+        p_swapchains_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_metadata_origin: ImmutOrigin = ImmUntrackedOrigin,
     ](
         self,
         device: Device,
@@ -1003,10 +1003,10 @@ struct HdrMetadata(Copyable):
             device,
             swapchain_count,
             Ptr(to=p_swapchains).bitcast[
-                Ptr[SwapchainKHR, ImmutUntrackedOrigin]
+                Ptr[SwapchainKHR, ImmUntrackedOrigin]
             ]()[],
             Ptr(to=p_metadata).bitcast[
-                Ptr[HdrMetadataEXT, ImmutUntrackedOrigin]
+                Ptr[HdrMetadataEXT, ImmUntrackedOrigin]
             ]()[],
         )
 
@@ -1015,51 +1015,51 @@ struct DebugUtils(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _set_debug_utils_object_name: def(
         device: Device,
-        p_name_info: Ptr[DebugUtilsObjectNameInfoEXT, ImmutUntrackedOrigin],
+        p_name_info: Ptr[DebugUtilsObjectNameInfoEXT, ImmUntrackedOrigin],
     ) thin abi("C") -> Result
     var _set_debug_utils_object_tag: def(
         device: Device,
-        p_tag_info: Ptr[DebugUtilsObjectTagInfoEXT, ImmutUntrackedOrigin],
+        p_tag_info: Ptr[DebugUtilsObjectTagInfoEXT, ImmUntrackedOrigin],
     ) thin abi("C") -> Result
     var _queue_begin_debug_utils_label: def(
         queue: Queue,
-        p_label_info: Ptr[DebugUtilsLabelEXT, ImmutUntrackedOrigin],
+        p_label_info: Ptr[DebugUtilsLabelEXT, ImmUntrackedOrigin],
     ) thin abi("C")
     var _queue_end_debug_utils_label: def(queue: Queue) thin abi("C")
     var _queue_insert_debug_utils_label: def(
         queue: Queue,
-        p_label_info: Ptr[DebugUtilsLabelEXT, ImmutUntrackedOrigin],
+        p_label_info: Ptr[DebugUtilsLabelEXT, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_begin_debug_utils_label: def(
         command_buffer: CommandBuffer,
-        p_label_info: Ptr[DebugUtilsLabelEXT, ImmutUntrackedOrigin],
+        p_label_info: Ptr[DebugUtilsLabelEXT, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_end_debug_utils_label: def(command_buffer: CommandBuffer) thin abi(
         "C"
     )
     var _cmd_insert_debug_utils_label: def(
         command_buffer: CommandBuffer,
-        p_label_info: Ptr[DebugUtilsLabelEXT, ImmutUntrackedOrigin],
+        p_label_info: Ptr[DebugUtilsLabelEXT, ImmUntrackedOrigin],
     ) thin abi("C")
     var _create_debug_utils_messenger: def(
         instance: Instance,
         p_create_info: Ptr[
-            DebugUtilsMessengerCreateInfoEXT, ImmutUntrackedOrigin
+            DebugUtilsMessengerCreateInfoEXT, ImmUntrackedOrigin
         ],
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
         p_messenger: Ptr[DebugUtilsMessengerEXT, MutUntrackedOrigin],
     ) thin abi("C") -> Result
     var _destroy_debug_utils_messenger: def(
         instance: Instance,
         messenger: DebugUtilsMessengerEXT,
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
     ) thin abi("C")
     var _submit_debug_utils_message: def(
         instance: Instance,
         message_severity: DebugUtilsMessageSeverityFlagBitsEXT,
         message_types: DebugUtilsMessageTypeFlagsEXT,
         p_callback_data: Ptr[
-            DebugUtilsMessengerCallbackDataEXT, ImmutUntrackedOrigin
+            DebugUtilsMessengerCallbackDataEXT, ImmUntrackedOrigin
         ],
     ) thin abi("C")
 
@@ -1149,7 +1149,7 @@ struct DebugUtils(Copyable):
             device,
             Ptr(to=name_info)
             .bitcast[DebugUtilsObjectNameInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def set_debug_utils_object_tag(
@@ -1163,7 +1163,7 @@ struct DebugUtils(Copyable):
             device,
             Ptr(to=tag_info)
             .bitcast[DebugUtilsObjectTagInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def queue_begin_debug_utils_label(
@@ -1177,7 +1177,7 @@ struct DebugUtils(Copyable):
             queue,
             Ptr(to=label_info)
             .bitcast[DebugUtilsLabelEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def queue_end_debug_utils_label(self, queue: Queue):
@@ -1198,7 +1198,7 @@ struct DebugUtils(Copyable):
             queue,
             Ptr(to=label_info)
             .bitcast[DebugUtilsLabelEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def cmd_begin_debug_utils_label(
@@ -1212,7 +1212,7 @@ struct DebugUtils(Copyable):
             command_buffer,
             Ptr(to=label_info)
             .bitcast[DebugUtilsLabelEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def cmd_end_debug_utils_label(self, command_buffer: CommandBuffer):
@@ -1233,11 +1233,11 @@ struct DebugUtils(Copyable):
             command_buffer,
             Ptr(to=label_info)
             .bitcast[DebugUtilsLabelEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def create_debug_utils_messenger[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         instance: Instance,
@@ -1253,9 +1253,9 @@ struct DebugUtils(Copyable):
             instance,
             Ptr(to=create_info)
             .bitcast[DebugUtilsMessengerCreateInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=messenger)
             .bitcast[DebugUtilsMessengerEXT]()
@@ -1263,7 +1263,7 @@ struct DebugUtils(Copyable):
         )
 
     def destroy_debug_utils_messenger[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         instance: Instance,
@@ -1278,7 +1278,7 @@ struct DebugUtils(Copyable):
             instance,
             messenger,
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
 
@@ -1299,7 +1299,7 @@ struct DebugUtils(Copyable):
             message_types,
             Ptr(to=callback_data)
             .bitcast[DebugUtilsMessengerCallbackDataEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
 
@@ -1308,31 +1308,31 @@ struct DescriptorHeap(Copyable):
     var _write_sampler_descriptors: def(
         device: Device,
         sampler_count: UInt32,
-        p_samplers: Ptr[SamplerCreateInfo, ImmutUntrackedOrigin],
-        p_descriptors: Ptr[HostAddressRangeEXT, ImmutUntrackedOrigin],
+        p_samplers: Ptr[SamplerCreateInfo, ImmUntrackedOrigin],
+        p_descriptors: Ptr[HostAddressRangeEXT, ImmUntrackedOrigin],
     ) thin abi("C") -> Result
     var _write_resource_descriptors: def(
         device: Device,
         resource_count: UInt32,
-        p_resources: Ptr[ResourceDescriptorInfoEXT, ImmutUntrackedOrigin],
-        p_descriptors: Ptr[HostAddressRangeEXT, ImmutUntrackedOrigin],
+        p_resources: Ptr[ResourceDescriptorInfoEXT, ImmUntrackedOrigin],
+        p_descriptors: Ptr[HostAddressRangeEXT, ImmUntrackedOrigin],
     ) thin abi("C") -> Result
     var _cmd_bind_sampler_heap: def(
         command_buffer: CommandBuffer,
-        p_bind_info: Ptr[BindHeapInfoEXT, ImmutUntrackedOrigin],
+        p_bind_info: Ptr[BindHeapInfoEXT, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_bind_resource_heap: def(
         command_buffer: CommandBuffer,
-        p_bind_info: Ptr[BindHeapInfoEXT, ImmutUntrackedOrigin],
+        p_bind_info: Ptr[BindHeapInfoEXT, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_push_data: def(
         command_buffer: CommandBuffer,
-        p_push_data_info: Ptr[PushDataInfoEXT, ImmutUntrackedOrigin],
+        p_push_data_info: Ptr[PushDataInfoEXT, ImmUntrackedOrigin],
     ) thin abi("C")
     var _get_image_opaque_capture_data: def(
         device: Device,
         image_count: UInt32,
-        p_images: Ptr[Image, ImmutUntrackedOrigin],
+        p_images: Ptr[Image, ImmUntrackedOrigin],
         p_datas: Ptr[HostAddressRangeEXT, MutUntrackedOrigin],
     ) thin abi("C") -> Result
     var _get_physical_device_descriptor_size: def(
@@ -1341,7 +1341,7 @@ struct DescriptorHeap(Copyable):
     var _register_custom_border_color: def(
         device: Device,
         p_border_color: Ptr[
-            SamplerCustomBorderColorCreateInfoEXT, ImmutUntrackedOrigin
+            SamplerCustomBorderColorCreateInfoEXT, ImmUntrackedOrigin
         ],
         request_index: Bool32,
         p_index: Ptr[UInt32, MutUntrackedOrigin],
@@ -1352,7 +1352,7 @@ struct DescriptorHeap(Copyable):
     var _get_tensor_opaque_capture_data: def(
         device: Device,
         tensor_count: UInt32,
-        p_tensors: Ptr[TensorARM, ImmutUntrackedOrigin],
+        p_tensors: Ptr[TensorARM, ImmUntrackedOrigin],
         p_datas: Ptr[HostAddressRangeEXT, MutUntrackedOrigin],
     ) thin abi("C") -> Result
 
@@ -1428,8 +1428,8 @@ struct DescriptorHeap(Copyable):
         ).bitcast[type_of(self._get_tensor_opaque_capture_data)]()[]
 
     def write_sampler_descriptors[
-        p_samplers_origin: ImmutOrigin = ImmutUntrackedOrigin,
-        p_descriptors_origin: ImmutOrigin = ImmutUntrackedOrigin,
+        p_samplers_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_descriptors_origin: ImmutOrigin = ImmUntrackedOrigin,
     ](
         self,
         device: Device,
@@ -1445,16 +1445,16 @@ struct DescriptorHeap(Copyable):
             device,
             sampler_count,
             Ptr(to=p_samplers).bitcast[
-                Ptr[SamplerCreateInfo, ImmutUntrackedOrigin]
+                Ptr[SamplerCreateInfo, ImmUntrackedOrigin]
             ]()[],
             Ptr(to=p_descriptors).bitcast[
-                Ptr[HostAddressRangeEXT, ImmutUntrackedOrigin]
+                Ptr[HostAddressRangeEXT, ImmUntrackedOrigin]
             ]()[],
         )
 
     def write_resource_descriptors[
-        p_resources_origin: ImmutOrigin = ImmutUntrackedOrigin,
-        p_descriptors_origin: ImmutOrigin = ImmutUntrackedOrigin,
+        p_resources_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_descriptors_origin: ImmutOrigin = ImmUntrackedOrigin,
     ](
         self,
         device: Device,
@@ -1470,10 +1470,10 @@ struct DescriptorHeap(Copyable):
             device,
             resource_count,
             Ptr(to=p_resources).bitcast[
-                Ptr[ResourceDescriptorInfoEXT, ImmutUntrackedOrigin]
+                Ptr[ResourceDescriptorInfoEXT, ImmUntrackedOrigin]
             ]()[],
             Ptr(to=p_descriptors).bitcast[
-                Ptr[HostAddressRangeEXT, ImmutUntrackedOrigin]
+                Ptr[HostAddressRangeEXT, ImmUntrackedOrigin]
             ]()[],
         )
 
@@ -1488,7 +1488,7 @@ struct DescriptorHeap(Copyable):
             command_buffer,
             Ptr(to=bind_info)
             .bitcast[BindHeapInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def cmd_bind_resource_heap(
@@ -1502,7 +1502,7 @@ struct DescriptorHeap(Copyable):
             command_buffer,
             Ptr(to=bind_info)
             .bitcast[BindHeapInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def cmd_push_data(
@@ -1516,11 +1516,11 @@ struct DescriptorHeap(Copyable):
             command_buffer,
             Ptr(to=push_data_info)
             .bitcast[PushDataInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def get_image_opaque_capture_data[
-        p_images_origin: ImmutOrigin = ImmutUntrackedOrigin,
+        p_images_origin: ImmutOrigin = ImmUntrackedOrigin,
         p_datas_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -1536,7 +1536,7 @@ struct DescriptorHeap(Copyable):
         return self._get_image_opaque_capture_data(
             device,
             image_count,
-            Ptr(to=p_images).bitcast[Ptr[Image, ImmutUntrackedOrigin]]()[],
+            Ptr(to=p_images).bitcast[Ptr[Image, ImmUntrackedOrigin]]()[],
             Ptr(to=p_datas).bitcast[
                 Ptr[HostAddressRangeEXT, MutUntrackedOrigin]
             ]()[],
@@ -1568,7 +1568,7 @@ struct DescriptorHeap(Copyable):
             device,
             Ptr(to=border_color)
             .bitcast[SamplerCustomBorderColorCreateInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             request_index,
             Ptr(to=index)
             .bitcast[UInt32]()
@@ -1583,7 +1583,7 @@ struct DescriptorHeap(Copyable):
         return self._unregister_custom_border_color(device, index)
 
     def get_tensor_opaque_capture_data[
-        p_tensors_origin: ImmutOrigin = ImmutUntrackedOrigin,
+        p_tensors_origin: ImmutOrigin = ImmUntrackedOrigin,
         p_datas_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -1599,7 +1599,7 @@ struct DescriptorHeap(Copyable):
         return self._get_tensor_opaque_capture_data(
             device,
             tensor_count,
-            Ptr(to=p_tensors).bitcast[Ptr[TensorARM, ImmutUntrackedOrigin]]()[],
+            Ptr(to=p_tensors).bitcast[Ptr[TensorARM, ImmUntrackedOrigin]]()[],
             Ptr(to=p_datas).bitcast[
                 Ptr[HostAddressRangeEXT, MutUntrackedOrigin]
             ]()[],
@@ -1611,7 +1611,7 @@ struct SampleLocations(Copyable):
     var _cmd_set_sample_locations: def(
         command_buffer: CommandBuffer,
         p_sample_locations_info: Ptr[
-            SampleLocationsInfoEXT, ImmutUntrackedOrigin
+            SampleLocationsInfoEXT, ImmUntrackedOrigin
         ],
     ) thin abi("C")
     var _get_physical_device_multisample_properties: def(
@@ -1666,7 +1666,7 @@ struct SampleLocations(Copyable):
             command_buffer,
             Ptr(to=sample_locations_info)
             .bitcast[SampleLocationsInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def get_physical_device_multisample_properties(
@@ -1739,20 +1739,20 @@ struct ValidationCache(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _create_validation_cache: def(
         device: Device,
-        p_create_info: Ptr[ValidationCacheCreateInfoEXT, ImmutUntrackedOrigin],
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_create_info: Ptr[ValidationCacheCreateInfoEXT, ImmUntrackedOrigin],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
         p_validation_cache: Ptr[ValidationCacheEXT, MutUntrackedOrigin],
     ) thin abi("C") -> Result
     var _destroy_validation_cache: def(
         device: Device,
         validation_cache: ValidationCacheEXT,
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
     ) thin abi("C")
     var _merge_validation_caches: def(
         device: Device,
         dst_cache: ValidationCacheEXT,
         src_cache_count: UInt32,
-        p_src_caches: Ptr[ValidationCacheEXT, ImmutUntrackedOrigin],
+        p_src_caches: Ptr[ValidationCacheEXT, ImmUntrackedOrigin],
     ) thin abi("C") -> Result
     var _get_validation_cache_data: def(
         device: Device,
@@ -1794,7 +1794,7 @@ struct ValidationCache(Copyable):
         ).bitcast[type_of(self._get_validation_cache_data)]()[]
 
     def create_validation_cache[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -1810,9 +1810,9 @@ struct ValidationCache(Copyable):
             device,
             Ptr(to=create_info)
             .bitcast[ValidationCacheCreateInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=validation_cache)
             .bitcast[ValidationCacheEXT]()
@@ -1820,7 +1820,7 @@ struct ValidationCache(Copyable):
         )
 
     def destroy_validation_cache[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -1835,12 +1835,12 @@ struct ValidationCache(Copyable):
             device,
             validation_cache,
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
 
     def merge_validation_caches[
-        p_src_caches_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_src_caches_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -1857,7 +1857,7 @@ struct ValidationCache(Copyable):
             dst_cache,
             src_cache_count,
             Ptr(to=p_src_caches).bitcast[
-                Ptr[ValidationCacheEXT, ImmutUntrackedOrigin]
+                Ptr[ValidationCacheEXT, ImmUntrackedOrigin]
             ]()[],
         )
 
@@ -1927,7 +1927,7 @@ struct ExternalMemoryHost(Copyable):
     var _get_memory_host_pointer_properties: def(
         device: Device,
         handle_type: ExternalMemoryHandleTypeFlagBits,
-        p_host_pointer: Ptr[NoneType, ImmutUntrackedOrigin],
+        p_host_pointer: Ptr[NoneType, ImmUntrackedOrigin],
         p_memory_host_pointer_properties: Ptr[
             MemoryHostPointerPropertiesEXT, MutUntrackedOrigin
         ],
@@ -1952,7 +1952,7 @@ struct ExternalMemoryHost(Copyable):
         ).bitcast[type_of(self._get_memory_host_pointer_properties)]()[]
 
     def get_memory_host_pointer_properties[
-        p_host_pointer_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_host_pointer_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -1968,7 +1968,7 @@ struct ExternalMemoryHost(Copyable):
             device,
             handle_type,
             Ptr(to=p_host_pointer).bitcast[
-                Ptr[NoneType, ImmutUntrackedOrigin]
+                Ptr[NoneType, ImmUntrackedOrigin]
             ]()[],
             Ptr(to=memory_host_pointer_properties)
             .bitcast[MemoryHostPointerPropertiesEXT]()
@@ -1987,7 +1987,7 @@ struct CalibratedTimestamps(Copyable):
         device: Device,
         timestamp_count: UInt32,
         p_timestamp_infos: Ptr[
-            CalibratedTimestampInfoKHR, ImmutUntrackedOrigin
+            CalibratedTimestampInfoKHR, ImmUntrackedOrigin
         ],
         p_timestamps: Ptr[UInt64, MutUntrackedOrigin],
         p_max_deviation: Ptr[UInt64, MutUntrackedOrigin],
@@ -2080,7 +2080,7 @@ struct CalibratedTimestamps(Copyable):
         return ListResult(list^, result)
 
     def get_calibrated_timestamps[
-        p_timestamp_infos_origin: ImmutOrigin = ImmutUntrackedOrigin,
+        p_timestamp_infos_origin: ImmutOrigin = ImmUntrackedOrigin,
         p_timestamps_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -2100,7 +2100,7 @@ struct CalibratedTimestamps(Copyable):
             device,
             timestamp_count,
             Ptr(to=p_timestamp_infos).bitcast[
-                Ptr[CalibratedTimestampInfoKHR, ImmutUntrackedOrigin]
+                Ptr[CalibratedTimestampInfoKHR, ImmUntrackedOrigin]
             ]()[],
             Ptr(to=p_timestamps).bitcast[Ptr[UInt64, MutUntrackedOrigin]]()[],
             Ptr(to=max_deviation)
@@ -2135,7 +2135,7 @@ struct PresentTiming(Copyable):
     var _get_past_presentation_timing: def(
         device: Device,
         p_past_presentation_timing_info: Ptr[
-            PastPresentationTimingInfoEXT, ImmutUntrackedOrigin
+            PastPresentationTimingInfoEXT, ImmUntrackedOrigin
         ],
         p_past_presentation_timing_properties: Ptr[
             PastPresentationTimingPropertiesEXT, MutUntrackedOrigin
@@ -2253,7 +2253,7 @@ struct PresentTiming(Copyable):
             device,
             Ptr(to=past_presentation_timing_info)
             .bitcast[PastPresentationTimingInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=past_presentation_timing_properties)
             .bitcast[PastPresentationTimingPropertiesEXT]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -2264,8 +2264,8 @@ struct MetalSurface(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _create_metal_surface: def(
         instance: Instance,
-        p_create_info: Ptr[MetalSurfaceCreateInfoEXT, ImmutUntrackedOrigin],
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_create_info: Ptr[MetalSurfaceCreateInfoEXT, ImmUntrackedOrigin],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
         p_surface: Ptr[SurfaceKHR, MutUntrackedOrigin],
     ) thin abi("C") -> Result
 
@@ -2288,7 +2288,7 @@ struct MetalSurface(Copyable):
         ).bitcast[type_of(self._create_metal_surface)]()[]
 
     def create_metal_surface[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         instance: Instance,
@@ -2304,9 +2304,9 @@ struct MetalSurface(Copyable):
             instance,
             Ptr(to=create_info)
             .bitcast[MetalSurfaceCreateInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=surface)
             .bitcast[SurfaceKHR]()
@@ -2318,7 +2318,7 @@ struct BufferDeviceAddress(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _get_buffer_device_address: def(
         device: Device,
-        p_info: Ptr[BufferDeviceAddressInfo, ImmutUntrackedOrigin],
+        p_info: Ptr[BufferDeviceAddressInfo, ImmUntrackedOrigin],
     ) thin abi("C") -> DeviceAddress
 
     def __init__[
@@ -2349,7 +2349,7 @@ struct BufferDeviceAddress(Copyable):
             device,
             Ptr(to=info)
             .bitcast[BufferDeviceAddressInfo]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
 
@@ -2446,7 +2446,7 @@ struct FullScreenExclusive(Copyable):
     var _get_physical_device_surface_present_modes_2: def(
         physical_device: PhysicalDevice,
         p_surface_info: Ptr[
-            PhysicalDeviceSurfaceInfo2KHR, ImmutUntrackedOrigin
+            PhysicalDeviceSurfaceInfo2KHR, ImmUntrackedOrigin
         ],
         p_present_mode_count: Ptr[UInt32, MutUntrackedOrigin],
         p_present_modes: Optional[Ptr[PresentModeKHR, MutUntrackedOrigin]],
@@ -2460,7 +2460,7 @@ struct FullScreenExclusive(Copyable):
     var _get_device_group_surface_present_modes_2: def(
         device: Device,
         p_surface_info: Ptr[
-            PhysicalDeviceSurfaceInfo2KHR, ImmutUntrackedOrigin
+            PhysicalDeviceSurfaceInfo2KHR, ImmUntrackedOrigin
         ],
         p_modes: Ptr[DeviceGroupPresentModeFlagsKHR, MutUntrackedOrigin],
     ) thin abi("C") -> Result
@@ -2528,7 +2528,7 @@ struct FullScreenExclusive(Copyable):
             physical_device,
             Ptr(to=surface_info)
             .bitcast[PhysicalDeviceSurfaceInfo2KHR]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=present_mode_count)
             .bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -2556,7 +2556,7 @@ struct FullScreenExclusive(Copyable):
                 physical_device,
                 Ptr(to=surface_info)
                 .bitcast[PhysicalDeviceSurfaceInfo2KHR]()
-                .unsafe_origin_cast[ImmutUntrackedOrigin](),
+                .unsafe_origin_cast[ImmUntrackedOrigin](),
                 Ptr(to=count)
                 .bitcast[UInt32]()
                 .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -2568,7 +2568,7 @@ struct FullScreenExclusive(Copyable):
                     physical_device,
                     Ptr(to=surface_info)
                     .bitcast[PhysicalDeviceSurfaceInfo2KHR]()
-                    .unsafe_origin_cast[ImmutUntrackedOrigin](),
+                    .unsafe_origin_cast[ImmUntrackedOrigin](),
                     Ptr(to=count)
                     .bitcast[UInt32]()
                     .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -2609,7 +2609,7 @@ struct FullScreenExclusive(Copyable):
             device,
             Ptr(to=surface_info)
             .bitcast[PhysicalDeviceSurfaceInfo2KHR]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=modes)
             .bitcast[DeviceGroupPresentModeFlagsKHR]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -2620,8 +2620,8 @@ struct HeadlessSurface(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _create_headless_surface: def(
         instance: Instance,
-        p_create_info: Ptr[HeadlessSurfaceCreateInfoEXT, ImmutUntrackedOrigin],
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_create_info: Ptr[HeadlessSurfaceCreateInfoEXT, ImmUntrackedOrigin],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
         p_surface: Ptr[SurfaceKHR, MutUntrackedOrigin],
     ) thin abi("C") -> Result
 
@@ -2644,7 +2644,7 @@ struct HeadlessSurface(Copyable):
         ).bitcast[type_of(self._create_headless_surface)]()[]
 
     def create_headless_surface[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         instance: Instance,
@@ -2660,9 +2660,9 @@ struct HeadlessSurface(Copyable):
             instance,
             Ptr(to=create_info)
             .bitcast[HeadlessSurfaceCreateInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=surface)
             .bitcast[SurfaceKHR]()
@@ -2766,21 +2766,21 @@ struct ExtendedDynamicState(Copyable):
     var _cmd_set_viewport_with_count: def(
         command_buffer: CommandBuffer,
         viewport_count: UInt32,
-        p_viewports: Ptr[Viewport, ImmutUntrackedOrigin],
+        p_viewports: Ptr[Viewport, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_set_scissor_with_count: def(
         command_buffer: CommandBuffer,
         scissor_count: UInt32,
-        p_scissors: Ptr[Rect2D, ImmutUntrackedOrigin],
+        p_scissors: Ptr[Rect2D, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_bind_vertex_buffers_2: def(
         command_buffer: CommandBuffer,
         first_binding: UInt32,
         binding_count: UInt32,
-        p_buffers: Ptr[Buffer, ImmutUntrackedOrigin],
-        p_offsets: Ptr[DeviceSize, ImmutUntrackedOrigin],
-        p_sizes: Optional[Ptr[DeviceSize, ImmutUntrackedOrigin]],
-        p_strides: Optional[Ptr[DeviceSize, ImmutUntrackedOrigin]],
+        p_buffers: Ptr[Buffer, ImmUntrackedOrigin],
+        p_offsets: Ptr[DeviceSize, ImmUntrackedOrigin],
+        p_sizes: Optional[Ptr[DeviceSize, ImmUntrackedOrigin]],
+        p_strides: Optional[Ptr[DeviceSize, ImmUntrackedOrigin]],
     ) thin abi("C")
     var _cmd_set_depth_test_enable: def(
         command_buffer: CommandBuffer, depth_test_enable: Bool32
@@ -2910,7 +2910,7 @@ struct ExtendedDynamicState(Copyable):
         )
 
     def cmd_set_viewport_with_count[
-        p_viewports_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_viewports_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -2925,12 +2925,12 @@ struct ExtendedDynamicState(Copyable):
             command_buffer,
             viewport_count,
             Ptr(to=p_viewports).bitcast[
-                Ptr[Viewport, ImmutUntrackedOrigin]
+                Ptr[Viewport, ImmUntrackedOrigin]
             ]()[],
         )
 
     def cmd_set_scissor_with_count[
-        p_scissors_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_scissors_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -2944,14 +2944,14 @@ struct ExtendedDynamicState(Copyable):
         return self._cmd_set_scissor_with_count(
             command_buffer,
             scissor_count,
-            Ptr(to=p_scissors).bitcast[Ptr[Rect2D, ImmutUntrackedOrigin]]()[],
+            Ptr(to=p_scissors).bitcast[Ptr[Rect2D, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_bind_vertex_buffers_2[
-        p_buffers_origin: ImmutOrigin = ImmutUntrackedOrigin,
-        p_offsets_origin: ImmutOrigin = ImmutUntrackedOrigin,
-        p_sizes_origin: ImmutOrigin = ImmutUntrackedOrigin,
-        p_strides_origin: ImmutOrigin = ImmutUntrackedOrigin,
+        p_buffers_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_offsets_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_sizes_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_strides_origin: ImmutOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -2970,15 +2970,15 @@ struct ExtendedDynamicState(Copyable):
             command_buffer,
             first_binding,
             binding_count,
-            Ptr(to=p_buffers).bitcast[Ptr[Buffer, ImmutUntrackedOrigin]]()[],
+            Ptr(to=p_buffers).bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
             Ptr(to=p_offsets).bitcast[
-                Ptr[DeviceSize, ImmutUntrackedOrigin]
+                Ptr[DeviceSize, ImmUntrackedOrigin]
             ]()[],
             Ptr(to=p_sizes).bitcast[
-                Optional[Ptr[DeviceSize, ImmutUntrackedOrigin]]
+                Optional[Ptr[DeviceSize, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=p_strides).bitcast[
-                Optional[Ptr[DeviceSize, ImmutUntrackedOrigin]]
+                Optional[Ptr[DeviceSize, ImmUntrackedOrigin]]
             ]()[],
         )
 
@@ -3063,30 +3063,30 @@ struct HostImageCopy(Copyable):
     var _copy_memory_to_image: def(
         device: Device,
         p_copy_memory_to_image_info: Ptr[
-            CopyMemoryToImageInfo, ImmutUntrackedOrigin
+            CopyMemoryToImageInfo, ImmUntrackedOrigin
         ],
     ) thin abi("C") -> Result
     var _copy_image_to_memory: def(
         device: Device,
         p_copy_image_to_memory_info: Ptr[
-            CopyImageToMemoryInfo, ImmutUntrackedOrigin
+            CopyImageToMemoryInfo, ImmUntrackedOrigin
         ],
     ) thin abi("C") -> Result
     var _copy_image_to_image: def(
         device: Device,
         p_copy_image_to_image_info: Ptr[
-            CopyImageToImageInfo, ImmutUntrackedOrigin
+            CopyImageToImageInfo, ImmUntrackedOrigin
         ],
     ) thin abi("C") -> Result
     var _transition_image_layout: def(
         device: Device,
         transition_count: UInt32,
-        p_transitions: Ptr[HostImageLayoutTransitionInfo, ImmutUntrackedOrigin],
+        p_transitions: Ptr[HostImageLayoutTransitionInfo, ImmUntrackedOrigin],
     ) thin abi("C") -> Result
     var _get_image_subresource_layout_2: def(
         device: Device,
         image: Image,
-        p_subresource: Ptr[ImageSubresource2, ImmutUntrackedOrigin],
+        p_subresource: Ptr[ImageSubresource2, ImmUntrackedOrigin],
         p_layout: Ptr[SubresourceLayout2, MutUntrackedOrigin],
     ) thin abi("C")
 
@@ -3138,7 +3138,7 @@ struct HostImageCopy(Copyable):
             device,
             Ptr(to=copy_memory_to_image_info)
             .bitcast[CopyMemoryToImageInfo]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def copy_image_to_memory(
@@ -3152,7 +3152,7 @@ struct HostImageCopy(Copyable):
             device,
             Ptr(to=copy_image_to_memory_info)
             .bitcast[CopyImageToMemoryInfo]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def copy_image_to_image(
@@ -3166,11 +3166,11 @@ struct HostImageCopy(Copyable):
             device,
             Ptr(to=copy_image_to_image_info)
             .bitcast[CopyImageToImageInfo]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def transition_image_layout[
-        p_transitions_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_transitions_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -3185,7 +3185,7 @@ struct HostImageCopy(Copyable):
             device,
             transition_count,
             Ptr(to=p_transitions).bitcast[
-                Ptr[HostImageLayoutTransitionInfo, ImmutUntrackedOrigin]
+                Ptr[HostImageLayoutTransitionInfo, ImmUntrackedOrigin]
             ]()[],
         )
 
@@ -3205,7 +3205,7 @@ struct HostImageCopy(Copyable):
             image,
             Ptr(to=subresource)
             .bitcast[ImageSubresource2]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=layout)
             .bitcast[SubresourceLayout2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -3217,7 +3217,7 @@ struct SwapchainMaintenance1(Copyable):
     var _release_swapchain_images: def(
         device: Device,
         p_release_info: Ptr[
-            ReleaseSwapchainImagesInfoKHR, ImmutUntrackedOrigin
+            ReleaseSwapchainImagesInfoKHR, ImmUntrackedOrigin
         ],
     ) thin abi("C") -> Result
 
@@ -3249,7 +3249,7 @@ struct SwapchainMaintenance1(Copyable):
             device,
             Ptr(to=release_info)
             .bitcast[ReleaseSwapchainImagesInfoKHR]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
 
@@ -3257,7 +3257,7 @@ struct DepthBiasControl(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _cmd_set_depth_bias_2: def(
         command_buffer: CommandBuffer,
-        p_depth_bias_info: Ptr[DepthBiasInfoEXT, ImmutUntrackedOrigin],
+        p_depth_bias_info: Ptr[DepthBiasInfoEXT, ImmUntrackedOrigin],
     ) thin abi("C")
 
     def __init__[
@@ -3288,7 +3288,7 @@ struct DepthBiasControl(Copyable):
             command_buffer,
             Ptr(to=depth_bias_info)
             .bitcast[DepthBiasInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
 
@@ -3364,14 +3364,14 @@ struct PrivateData(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _create_private_data_slot: def(
         device: Device,
-        p_create_info: Ptr[PrivateDataSlotCreateInfo, ImmutUntrackedOrigin],
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_create_info: Ptr[PrivateDataSlotCreateInfo, ImmUntrackedOrigin],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
         p_private_data_slot: Ptr[PrivateDataSlot, MutUntrackedOrigin],
     ) thin abi("C") -> Result
     var _destroy_private_data_slot: def(
         device: Device,
         private_data_slot: PrivateDataSlot,
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
     ) thin abi("C")
     var _set_private_data: def(
         device: Device,
@@ -3421,7 +3421,7 @@ struct PrivateData(Copyable):
         ).bitcast[type_of(self._get_private_data)]()[]
 
     def create_private_data_slot[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -3437,9 +3437,9 @@ struct PrivateData(Copyable):
             device,
             Ptr(to=create_info)
             .bitcast[PrivateDataSlotCreateInfo]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=private_data_slot)
             .bitcast[PrivateDataSlot]()
@@ -3447,7 +3447,7 @@ struct PrivateData(Copyable):
         )
 
     def destroy_private_data_slot[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -3462,7 +3462,7 @@ struct PrivateData(Copyable):
             device,
             private_data_slot,
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
 
@@ -3561,7 +3561,7 @@ struct DescriptorBuffer(Copyable):
     ) thin abi("C")
     var _get_descriptor: def(
         device: Device,
-        p_descriptor_info: Ptr[DescriptorGetInfoEXT, ImmutUntrackedOrigin],
+        p_descriptor_info: Ptr[DescriptorGetInfoEXT, ImmUntrackedOrigin],
         data_size: UInt,
         p_descriptor: Ptr[NoneType, MutUntrackedOrigin],
     ) thin abi("C")
@@ -3569,7 +3569,7 @@ struct DescriptorBuffer(Copyable):
         command_buffer: CommandBuffer,
         buffer_count: UInt32,
         p_binding_infos: Ptr[
-            DescriptorBufferBindingInfoEXT, ImmutUntrackedOrigin
+            DescriptorBufferBindingInfoEXT, ImmUntrackedOrigin
         ],
     ) thin abi("C")
     var _cmd_set_descriptor_buffer_offsets: def(
@@ -3578,8 +3578,8 @@ struct DescriptorBuffer(Copyable):
         layout: PipelineLayout,
         first_set: UInt32,
         set_count: UInt32,
-        p_buffer_indices: Ptr[UInt32, ImmutUntrackedOrigin],
-        p_offsets: Ptr[DeviceSize, ImmutUntrackedOrigin],
+        p_buffer_indices: Ptr[UInt32, ImmUntrackedOrigin],
+        p_offsets: Ptr[DeviceSize, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_bind_descriptor_buffer_embedded_samplers: def(
         command_buffer: CommandBuffer,
@@ -3589,31 +3589,31 @@ struct DescriptorBuffer(Copyable):
     ) thin abi("C")
     var _get_buffer_opaque_capture_descriptor_data: def(
         device: Device,
-        p_info: Ptr[BufferCaptureDescriptorDataInfoEXT, ImmutUntrackedOrigin],
+        p_info: Ptr[BufferCaptureDescriptorDataInfoEXT, ImmUntrackedOrigin],
         p_data: Ptr[NoneType, MutUntrackedOrigin],
     ) thin abi("C") -> Result
     var _get_image_opaque_capture_descriptor_data: def(
         device: Device,
-        p_info: Ptr[ImageCaptureDescriptorDataInfoEXT, ImmutUntrackedOrigin],
+        p_info: Ptr[ImageCaptureDescriptorDataInfoEXT, ImmUntrackedOrigin],
         p_data: Ptr[NoneType, MutUntrackedOrigin],
     ) thin abi("C") -> Result
     var _get_image_view_opaque_capture_descriptor_data: def(
         device: Device,
         p_info: Ptr[
-            ImageViewCaptureDescriptorDataInfoEXT, ImmutUntrackedOrigin
+            ImageViewCaptureDescriptorDataInfoEXT, ImmUntrackedOrigin
         ],
         p_data: Ptr[NoneType, MutUntrackedOrigin],
     ) thin abi("C") -> Result
     var _get_sampler_opaque_capture_descriptor_data: def(
         device: Device,
-        p_info: Ptr[SamplerCaptureDescriptorDataInfoEXT, ImmutUntrackedOrigin],
+        p_info: Ptr[SamplerCaptureDescriptorDataInfoEXT, ImmUntrackedOrigin],
         p_data: Ptr[NoneType, MutUntrackedOrigin],
     ) thin abi("C") -> Result
     var _get_acceleration_structure_opaque_capture_descriptor_data: def(
         device: Device,
         p_info: Ptr[
             AccelerationStructureCaptureDescriptorDataInfoEXT,
-            ImmutUntrackedOrigin,
+            ImmUntrackedOrigin,
         ],
         p_data: Ptr[NoneType, MutUntrackedOrigin],
     ) thin abi("C") -> Result
@@ -3758,13 +3758,13 @@ struct DescriptorBuffer(Copyable):
             device,
             Ptr(to=descriptor_info)
             .bitcast[DescriptorGetInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             data_size,
             Ptr(to=p_descriptor).bitcast[Ptr[NoneType, MutUntrackedOrigin]]()[],
         )
 
     def cmd_bind_descriptor_buffers[
-        p_binding_infos_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_binding_infos_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -3781,13 +3781,13 @@ struct DescriptorBuffer(Copyable):
             command_buffer,
             buffer_count,
             Ptr(to=p_binding_infos).bitcast[
-                Ptr[DescriptorBufferBindingInfoEXT, ImmutUntrackedOrigin]
+                Ptr[DescriptorBufferBindingInfoEXT, ImmUntrackedOrigin]
             ]()[],
         )
 
     def cmd_set_descriptor_buffer_offsets[
-        p_buffer_indices_origin: ImmutOrigin = ImmutUntrackedOrigin,
-        p_offsets_origin: ImmutOrigin = ImmutUntrackedOrigin,
+        p_buffer_indices_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_offsets_origin: ImmutOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -3809,10 +3809,10 @@ struct DescriptorBuffer(Copyable):
             first_set,
             set_count,
             Ptr(to=p_buffer_indices).bitcast[
-                Ptr[UInt32, ImmutUntrackedOrigin]
+                Ptr[UInt32, ImmUntrackedOrigin]
             ]()[],
             Ptr(to=p_offsets).bitcast[
-                Ptr[DeviceSize, ImmutUntrackedOrigin]
+                Ptr[DeviceSize, ImmUntrackedOrigin]
             ]()[],
         )
 
@@ -3847,7 +3847,7 @@ struct DescriptorBuffer(Copyable):
             device,
             Ptr(to=info)
             .bitcast[BufferCaptureDescriptorDataInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=p_data).bitcast[Ptr[NoneType, MutUntrackedOrigin]]()[],
         )
 
@@ -3867,7 +3867,7 @@ struct DescriptorBuffer(Copyable):
             device,
             Ptr(to=info)
             .bitcast[ImageCaptureDescriptorDataInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=p_data).bitcast[Ptr[NoneType, MutUntrackedOrigin]]()[],
         )
 
@@ -3887,7 +3887,7 @@ struct DescriptorBuffer(Copyable):
             device,
             Ptr(to=info)
             .bitcast[ImageViewCaptureDescriptorDataInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=p_data).bitcast[Ptr[NoneType, MutUntrackedOrigin]]()[],
         )
 
@@ -3907,7 +3907,7 @@ struct DescriptorBuffer(Copyable):
             device,
             Ptr(to=info)
             .bitcast[SamplerCaptureDescriptorDataInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=p_data).bitcast[Ptr[NoneType, MutUntrackedOrigin]]()[],
         )
 
@@ -3927,7 +3927,7 @@ struct DescriptorBuffer(Copyable):
             device,
             Ptr(to=info)
             .bitcast[AccelerationStructureCaptureDescriptorDataInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=p_data).bitcast[Ptr[NoneType, MutUntrackedOrigin]]()[],
         )
 
@@ -4045,7 +4045,7 @@ struct ImageCompressionControl(Copyable):
     var _get_image_subresource_layout_2: def(
         device: Device,
         image: Image,
-        p_subresource: Ptr[ImageSubresource2, ImmutUntrackedOrigin],
+        p_subresource: Ptr[ImageSubresource2, ImmUntrackedOrigin],
         p_layout: Ptr[SubresourceLayout2, MutUntrackedOrigin],
     ) thin abi("C")
 
@@ -4082,7 +4082,7 @@ struct ImageCompressionControl(Copyable):
             image,
             Ptr(to=subresource)
             .bitcast[ImageSubresource2]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=layout)
             .bitcast[SubresourceLayout2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -4141,8 +4141,8 @@ struct DirectfbSurface(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _create_direct_fb_surface: def(
         instance: Instance,
-        p_create_info: Ptr[DirectFBSurfaceCreateInfoEXT, ImmutUntrackedOrigin],
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_create_info: Ptr[DirectFBSurfaceCreateInfoEXT, ImmUntrackedOrigin],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
         p_surface: Ptr[SurfaceKHR, MutUntrackedOrigin],
     ) thin abi("C") -> Result
     var _get_physical_device_direct_fb_presentation_support: def(
@@ -4179,7 +4179,7 @@ struct DirectfbSurface(Copyable):
         ]()[]
 
     def create_direct_fb_surface[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         instance: Instance,
@@ -4195,9 +4195,9 @@ struct DirectfbSurface(Copyable):
             instance,
             Ptr(to=create_info)
             .bitcast[DirectFBSurfaceCreateInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=surface)
             .bitcast[SurfaceKHR]()
@@ -4229,11 +4229,11 @@ struct VertexInputDynamicState(Copyable):
         command_buffer: CommandBuffer,
         vertex_binding_description_count: UInt32,
         p_vertex_binding_descriptions: Ptr[
-            VertexInputBindingDescription2EXT, ImmutUntrackedOrigin
+            VertexInputBindingDescription2EXT, ImmUntrackedOrigin
         ],
         vertex_attribute_description_count: UInt32,
         p_vertex_attribute_descriptions: Ptr[
-            VertexInputAttributeDescription2EXT, ImmutUntrackedOrigin
+            VertexInputAttributeDescription2EXT, ImmUntrackedOrigin
         ],
     ) thin abi("C")
 
@@ -4255,8 +4255,8 @@ struct VertexInputDynamicState(Copyable):
         ).bitcast[type_of(self._cmd_set_vertex_input)]()[]
 
     def cmd_set_vertex_input[
-        p_vertex_binding_descriptions_origin: ImmutOrigin = ImmutUntrackedOrigin,
-        p_vertex_attribute_descriptions_origin: ImmutOrigin = ImmutUntrackedOrigin,
+        p_vertex_binding_descriptions_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_vertex_attribute_descriptions_origin: ImmutOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -4279,11 +4279,11 @@ struct VertexInputDynamicState(Copyable):
             command_buffer,
             vertex_binding_description_count,
             Ptr(to=p_vertex_binding_descriptions).bitcast[
-                Ptr[VertexInputBindingDescription2EXT, ImmutUntrackedOrigin]
+                Ptr[VertexInputBindingDescription2EXT, ImmUntrackedOrigin]
             ]()[],
             vertex_attribute_description_count,
             Ptr(to=p_vertex_attribute_descriptions).bitcast[
-                Ptr[VertexInputAttributeDescription2EXT, ImmutUntrackedOrigin]
+                Ptr[VertexInputAttributeDescription2EXT, ImmUntrackedOrigin]
             ]()[],
         )
 
@@ -4292,7 +4292,7 @@ struct PipelineProperties(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _get_pipeline_properties: def(
         device: Device,
-        p_pipeline_info: Ptr[PipelineInfoEXT, ImmutUntrackedOrigin],
+        p_pipeline_info: Ptr[PipelineInfoEXT, ImmUntrackedOrigin],
         p_pipeline_properties: Ptr[BaseOutStructure, MutUntrackedOrigin],
     ) thin abi("C") -> Result
 
@@ -4327,7 +4327,7 @@ struct PipelineProperties(Copyable):
             device,
             Ptr(to=pipeline_info)
             .bitcast[PipelineInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=pipeline_properties)
             .bitcast[BaseOutStructure]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -4448,7 +4448,7 @@ struct ColorWriteEnable(Copyable):
     var _cmd_set_color_write_enable: def(
         command_buffer: CommandBuffer,
         attachment_count: UInt32,
-        p_color_write_enables: Ptr[Bool32, ImmutUntrackedOrigin],
+        p_color_write_enables: Ptr[Bool32, ImmUntrackedOrigin],
     ) thin abi("C")
 
     def __init__[
@@ -4469,7 +4469,7 @@ struct ColorWriteEnable(Copyable):
         ).bitcast[type_of(self._cmd_set_color_write_enable)]()[]
 
     def cmd_set_color_write_enable[
-        p_color_write_enables_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_color_write_enables_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -4484,7 +4484,7 @@ struct ColorWriteEnable(Copyable):
             command_buffer,
             attachment_count,
             Ptr(to=p_color_write_enables).bitcast[
-                Ptr[Bool32, ImmutUntrackedOrigin]
+                Ptr[Bool32, ImmUntrackedOrigin]
             ]()[],
         )
 
@@ -4494,7 +4494,7 @@ struct MultiDraw(Copyable):
     var _cmd_draw_multi: def(
         command_buffer: CommandBuffer,
         draw_count: UInt32,
-        p_vertex_info: Ptr[MultiDrawInfoEXT, ImmutUntrackedOrigin],
+        p_vertex_info: Ptr[MultiDrawInfoEXT, ImmUntrackedOrigin],
         instance_count: UInt32,
         first_instance: UInt32,
         stride: UInt32,
@@ -4502,11 +4502,11 @@ struct MultiDraw(Copyable):
     var _cmd_draw_multi_indexed: def(
         command_buffer: CommandBuffer,
         draw_count: UInt32,
-        p_index_info: Ptr[MultiDrawIndexedInfoEXT, ImmutUntrackedOrigin],
+        p_index_info: Ptr[MultiDrawIndexedInfoEXT, ImmUntrackedOrigin],
         instance_count: UInt32,
         first_instance: UInt32,
         stride: UInt32,
-        p_vertex_offset: Optional[Ptr[Int32, ImmutUntrackedOrigin]],
+        p_vertex_offset: Optional[Ptr[Int32, ImmUntrackedOrigin]],
     ) thin abi("C")
 
     def __init__[
@@ -4532,7 +4532,7 @@ struct MultiDraw(Copyable):
         ).bitcast[type_of(self._cmd_draw_multi_indexed)]()[]
 
     def cmd_draw_multi[
-        p_vertex_info_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_vertex_info_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -4550,7 +4550,7 @@ struct MultiDraw(Copyable):
             command_buffer,
             draw_count,
             Ptr(to=p_vertex_info).bitcast[
-                Ptr[MultiDrawInfoEXT, ImmutUntrackedOrigin]
+                Ptr[MultiDrawInfoEXT, ImmUntrackedOrigin]
             ]()[],
             instance_count,
             first_instance,
@@ -4558,8 +4558,8 @@ struct MultiDraw(Copyable):
         )
 
     def cmd_draw_multi_indexed[
-        p_index_info_origin: ImmutOrigin = ImmutUntrackedOrigin,
-        p_vertex_offset_origin: ImmutOrigin = ImmutUntrackedOrigin,
+        p_index_info_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_vertex_offset_origin: ImmutOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -4578,13 +4578,13 @@ struct MultiDraw(Copyable):
             command_buffer,
             draw_count,
             Ptr(to=p_index_info).bitcast[
-                Ptr[MultiDrawIndexedInfoEXT, ImmutUntrackedOrigin]
+                Ptr[MultiDrawIndexedInfoEXT, ImmUntrackedOrigin]
             ]()[],
             instance_count,
             first_instance,
             stride,
             Ptr(to=p_vertex_offset).bitcast[
-                Optional[Ptr[Int32, ImmutUntrackedOrigin]]
+                Optional[Ptr[Int32, ImmUntrackedOrigin]]
             ]()[],
         )
 
@@ -4593,45 +4593,45 @@ struct OpacityMicromap(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _create_micromap: def(
         device: Device,
-        p_create_info: Ptr[MicromapCreateInfoEXT, ImmutUntrackedOrigin],
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_create_info: Ptr[MicromapCreateInfoEXT, ImmUntrackedOrigin],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
         p_micromap: Ptr[MicromapEXT, MutUntrackedOrigin],
     ) thin abi("C") -> Result
     var _destroy_micromap: def(
         device: Device,
         micromap: MicromapEXT,
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
     ) thin abi("C")
     var _cmd_build_micromaps: def(
         command_buffer: CommandBuffer,
         info_count: UInt32,
-        p_infos: Ptr[MicromapBuildInfoEXT, ImmutUntrackedOrigin],
+        p_infos: Ptr[MicromapBuildInfoEXT, ImmUntrackedOrigin],
     ) thin abi("C")
     var _build_micromaps: def(
         device: Device,
         deferred_operation: DeferredOperationKHR,
         info_count: UInt32,
-        p_infos: Ptr[MicromapBuildInfoEXT, ImmutUntrackedOrigin],
+        p_infos: Ptr[MicromapBuildInfoEXT, ImmUntrackedOrigin],
     ) thin abi("C") -> Result
     var _copy_micromap: def(
         device: Device,
         deferred_operation: DeferredOperationKHR,
-        p_info: Ptr[CopyMicromapInfoEXT, ImmutUntrackedOrigin],
+        p_info: Ptr[CopyMicromapInfoEXT, ImmUntrackedOrigin],
     ) thin abi("C") -> Result
     var _copy_micromap_to_memory: def(
         device: Device,
         deferred_operation: DeferredOperationKHR,
-        p_info: Ptr[CopyMicromapToMemoryInfoEXT, ImmutUntrackedOrigin],
+        p_info: Ptr[CopyMicromapToMemoryInfoEXT, ImmUntrackedOrigin],
     ) thin abi("C") -> Result
     var _copy_memory_to_micromap: def(
         device: Device,
         deferred_operation: DeferredOperationKHR,
-        p_info: Ptr[CopyMemoryToMicromapInfoEXT, ImmutUntrackedOrigin],
+        p_info: Ptr[CopyMemoryToMicromapInfoEXT, ImmUntrackedOrigin],
     ) thin abi("C") -> Result
     var _write_micromaps_properties: def(
         device: Device,
         micromap_count: UInt32,
-        p_micromaps: Ptr[MicromapEXT, ImmutUntrackedOrigin],
+        p_micromaps: Ptr[MicromapEXT, ImmUntrackedOrigin],
         query_type: QueryType,
         data_size: UInt,
         p_data: Ptr[NoneType, MutUntrackedOrigin],
@@ -4639,27 +4639,27 @@ struct OpacityMicromap(Copyable):
     ) thin abi("C") -> Result
     var _cmd_copy_micromap: def(
         command_buffer: CommandBuffer,
-        p_info: Ptr[CopyMicromapInfoEXT, ImmutUntrackedOrigin],
+        p_info: Ptr[CopyMicromapInfoEXT, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_copy_micromap_to_memory: def(
         command_buffer: CommandBuffer,
-        p_info: Ptr[CopyMicromapToMemoryInfoEXT, ImmutUntrackedOrigin],
+        p_info: Ptr[CopyMicromapToMemoryInfoEXT, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_copy_memory_to_micromap: def(
         command_buffer: CommandBuffer,
-        p_info: Ptr[CopyMemoryToMicromapInfoEXT, ImmutUntrackedOrigin],
+        p_info: Ptr[CopyMemoryToMicromapInfoEXT, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_write_micromaps_properties: def(
         command_buffer: CommandBuffer,
         micromap_count: UInt32,
-        p_micromaps: Ptr[MicromapEXT, ImmutUntrackedOrigin],
+        p_micromaps: Ptr[MicromapEXT, ImmUntrackedOrigin],
         query_type: QueryType,
         query_pool: QueryPool,
         first_query: UInt32,
     ) thin abi("C")
     var _get_device_micromap_compatibility: def(
         device: Device,
-        p_version_info: Ptr[MicromapVersionInfoEXT, ImmutUntrackedOrigin],
+        p_version_info: Ptr[MicromapVersionInfoEXT, ImmUntrackedOrigin],
         p_compatibility: Ptr[
             AccelerationStructureCompatibilityKHR, MutUntrackedOrigin
         ],
@@ -4667,7 +4667,7 @@ struct OpacityMicromap(Copyable):
     var _get_micromap_build_sizes: def(
         device: Device,
         build_type: AccelerationStructureBuildTypeKHR,
-        p_build_info: Ptr[MicromapBuildInfoEXT, ImmutUntrackedOrigin],
+        p_build_info: Ptr[MicromapBuildInfoEXT, ImmUntrackedOrigin],
         p_size_info: Ptr[MicromapBuildSizesInfoEXT, MutUntrackedOrigin],
     ) thin abi("C")
 
@@ -4755,7 +4755,7 @@ struct OpacityMicromap(Copyable):
         ).bitcast[type_of(self._get_micromap_build_sizes)]()[]
 
     def create_micromap[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -4771,9 +4771,9 @@ struct OpacityMicromap(Copyable):
             device,
             Ptr(to=create_info)
             .bitcast[MicromapCreateInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=micromap)
             .bitcast[MicromapEXT]()
@@ -4781,7 +4781,7 @@ struct OpacityMicromap(Copyable):
         )
 
     def destroy_micromap[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -4796,12 +4796,12 @@ struct OpacityMicromap(Copyable):
             device,
             micromap,
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
 
     def cmd_build_micromaps[
-        p_infos_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_infos_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -4816,12 +4816,12 @@ struct OpacityMicromap(Copyable):
             command_buffer,
             info_count,
             Ptr(to=p_infos).bitcast[
-                Ptr[MicromapBuildInfoEXT, ImmutUntrackedOrigin]
+                Ptr[MicromapBuildInfoEXT, ImmUntrackedOrigin]
             ]()[],
         )
 
     def build_micromaps[
-        p_infos_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_infos_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -4838,7 +4838,7 @@ struct OpacityMicromap(Copyable):
             deferred_operation,
             info_count,
             Ptr(to=p_infos).bitcast[
-                Ptr[MicromapBuildInfoEXT, ImmutUntrackedOrigin]
+                Ptr[MicromapBuildInfoEXT, ImmUntrackedOrigin]
             ]()[],
         )
 
@@ -4857,7 +4857,7 @@ struct OpacityMicromap(Copyable):
             deferred_operation,
             Ptr(to=info)
             .bitcast[CopyMicromapInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def copy_micromap_to_memory(
@@ -4875,7 +4875,7 @@ struct OpacityMicromap(Copyable):
             deferred_operation,
             Ptr(to=info)
             .bitcast[CopyMicromapToMemoryInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def copy_memory_to_micromap(
@@ -4893,11 +4893,11 @@ struct OpacityMicromap(Copyable):
             deferred_operation,
             Ptr(to=info)
             .bitcast[CopyMemoryToMicromapInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def write_micromaps_properties[
-        p_micromaps_origin: ImmutOrigin = ImmutUntrackedOrigin,
+        p_micromaps_origin: ImmutOrigin = ImmUntrackedOrigin,
         p_data_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -4917,7 +4917,7 @@ struct OpacityMicromap(Copyable):
             device,
             micromap_count,
             Ptr(to=p_micromaps).bitcast[
-                Ptr[MicromapEXT, ImmutUntrackedOrigin]
+                Ptr[MicromapEXT, ImmUntrackedOrigin]
             ]()[],
             query_type,
             data_size,
@@ -4936,7 +4936,7 @@ struct OpacityMicromap(Copyable):
             command_buffer,
             Ptr(to=info)
             .bitcast[CopyMicromapInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def cmd_copy_micromap_to_memory(
@@ -4950,7 +4950,7 @@ struct OpacityMicromap(Copyable):
             command_buffer,
             Ptr(to=info)
             .bitcast[CopyMicromapToMemoryInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def cmd_copy_memory_to_micromap(
@@ -4964,11 +4964,11 @@ struct OpacityMicromap(Copyable):
             command_buffer,
             Ptr(to=info)
             .bitcast[CopyMemoryToMicromapInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def cmd_write_micromaps_properties[
-        p_micromaps_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_micromaps_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -4986,7 +4986,7 @@ struct OpacityMicromap(Copyable):
             command_buffer,
             micromap_count,
             Ptr(to=p_micromaps).bitcast[
-                Ptr[MicromapEXT, ImmutUntrackedOrigin]
+                Ptr[MicromapEXT, ImmUntrackedOrigin]
             ]()[],
             query_type,
             query_pool,
@@ -5007,7 +5007,7 @@ struct OpacityMicromap(Copyable):
             device,
             Ptr(to=version_info)
             .bitcast[MicromapVersionInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=compatibility)
             .bitcast[AccelerationStructureCompatibilityKHR]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -5029,7 +5029,7 @@ struct OpacityMicromap(Copyable):
             build_type,
             Ptr(to=build_info)
             .bitcast[MicromapBuildInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=size_info)
             .bitcast[MicromapBuildSizesInfoEXT]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -5084,7 +5084,7 @@ struct ExtendedDynamicState3(Copyable):
     var _cmd_set_sample_mask: def(
         command_buffer: CommandBuffer,
         samples: SampleCountFlagBits,
-        p_sample_mask: Optional[Ptr[SampleMask, ImmutUntrackedOrigin]],
+        p_sample_mask: Optional[Ptr[SampleMask, ImmUntrackedOrigin]],
     ) thin abi("C")
     var _cmd_set_alpha_to_coverage_enable: def(
         command_buffer: CommandBuffer, alpha_to_coverage_enable: Bool32
@@ -5099,21 +5099,21 @@ struct ExtendedDynamicState3(Copyable):
         command_buffer: CommandBuffer,
         first_attachment: UInt32,
         attachment_count: UInt32,
-        p_color_blend_enables: Ptr[Bool32, ImmutUntrackedOrigin],
+        p_color_blend_enables: Ptr[Bool32, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_set_color_blend_equation: def(
         command_buffer: CommandBuffer,
         first_attachment: UInt32,
         attachment_count: UInt32,
         p_color_blend_equations: Ptr[
-            ColorBlendEquationEXT, ImmutUntrackedOrigin
+            ColorBlendEquationEXT, ImmUntrackedOrigin
         ],
     ) thin abi("C")
     var _cmd_set_color_write_mask: def(
         command_buffer: CommandBuffer,
         first_attachment: UInt32,
         attachment_count: UInt32,
-        p_color_write_masks: Ptr[ColorComponentFlags, ImmutUntrackedOrigin],
+        p_color_write_masks: Ptr[ColorComponentFlags, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_set_tessellation_domain_origin: def(
         command_buffer: CommandBuffer, domain_origin: TessellationDomainOrigin
@@ -5140,7 +5140,7 @@ struct ExtendedDynamicState3(Copyable):
         first_attachment: UInt32,
         attachment_count: UInt32,
         p_color_blend_advanced: Ptr[
-            ColorBlendAdvancedEXT, ImmutUntrackedOrigin
+            ColorBlendAdvancedEXT, ImmUntrackedOrigin
         ],
     ) thin abi("C")
     var _cmd_set_provoking_vertex_mode: def(
@@ -5164,7 +5164,7 @@ struct ExtendedDynamicState3(Copyable):
         command_buffer: CommandBuffer,
         first_viewport: UInt32,
         viewport_count: UInt32,
-        p_viewport_swizzles: Ptr[ViewportSwizzleNV, ImmutUntrackedOrigin],
+        p_viewport_swizzles: Ptr[ViewportSwizzleNV, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_set_coverage_to_color_enable: def(
         command_buffer: CommandBuffer, coverage_to_color_enable: Bool32
@@ -5182,7 +5182,7 @@ struct ExtendedDynamicState3(Copyable):
     var _cmd_set_coverage_modulation_table: def(
         command_buffer: CommandBuffer,
         coverage_modulation_table_count: UInt32,
-        p_coverage_modulation_table: Ptr[Float32, ImmutUntrackedOrigin],
+        p_coverage_modulation_table: Ptr[Float32, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_set_shading_rate_image_enable: def(
         command_buffer: CommandBuffer, shading_rate_image_enable: Bool32
@@ -5407,7 +5407,7 @@ struct ExtendedDynamicState3(Copyable):
         )
 
     def cmd_set_sample_mask[
-        p_sample_mask_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_sample_mask_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -5422,7 +5422,7 @@ struct ExtendedDynamicState3(Copyable):
             command_buffer,
             samples,
             Ptr(to=p_sample_mask).bitcast[
-                Optional[Ptr[SampleMask, ImmutUntrackedOrigin]]
+                Optional[Ptr[SampleMask, ImmUntrackedOrigin]]
             ]()[],
         )
 
@@ -5458,7 +5458,7 @@ struct ExtendedDynamicState3(Copyable):
         return self._cmd_set_logic_op_enable(command_buffer, logic_op_enable)
 
     def cmd_set_color_blend_enable[
-        p_color_blend_enables_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_color_blend_enables_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -5475,12 +5475,12 @@ struct ExtendedDynamicState3(Copyable):
             first_attachment,
             attachment_count,
             Ptr(to=p_color_blend_enables).bitcast[
-                Ptr[Bool32, ImmutUntrackedOrigin]
+                Ptr[Bool32, ImmUntrackedOrigin]
             ]()[],
         )
 
     def cmd_set_color_blend_equation[
-        p_color_blend_equations_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_color_blend_equations_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -5499,12 +5499,12 @@ struct ExtendedDynamicState3(Copyable):
             first_attachment,
             attachment_count,
             Ptr(to=p_color_blend_equations).bitcast[
-                Ptr[ColorBlendEquationEXT, ImmutUntrackedOrigin]
+                Ptr[ColorBlendEquationEXT, ImmUntrackedOrigin]
             ]()[],
         )
 
     def cmd_set_color_write_mask[
-        p_color_write_masks_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_color_write_masks_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -5523,7 +5523,7 @@ struct ExtendedDynamicState3(Copyable):
             first_attachment,
             attachment_count,
             Ptr(to=p_color_write_masks).bitcast[
-                Ptr[ColorComponentFlags, ImmutUntrackedOrigin]
+                Ptr[ColorComponentFlags, ImmUntrackedOrigin]
             ]()[],
         )
 
@@ -5600,7 +5600,7 @@ struct ExtendedDynamicState3(Copyable):
         )
 
     def cmd_set_color_blend_advanced[
-        p_color_blend_advanced_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_color_blend_advanced_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -5619,7 +5619,7 @@ struct ExtendedDynamicState3(Copyable):
             first_attachment,
             attachment_count,
             Ptr(to=p_color_blend_advanced).bitcast[
-                Ptr[ColorBlendAdvancedEXT, ImmutUntrackedOrigin]
+                Ptr[ColorBlendAdvancedEXT, ImmUntrackedOrigin]
             ]()[],
         )
 
@@ -5683,7 +5683,7 @@ struct ExtendedDynamicState3(Copyable):
         )
 
     def cmd_set_viewport_swizzle[
-        p_viewport_swizzles_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_viewport_swizzles_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -5700,7 +5700,7 @@ struct ExtendedDynamicState3(Copyable):
             first_viewport,
             viewport_count,
             Ptr(to=p_viewport_swizzles).bitcast[
-                Ptr[ViewportSwizzleNV, ImmutUntrackedOrigin]
+                Ptr[ViewportSwizzleNV, ImmUntrackedOrigin]
             ]()[],
         )
 
@@ -5753,7 +5753,7 @@ struct ExtendedDynamicState3(Copyable):
         )
 
     def cmd_set_coverage_modulation_table[
-        p_coverage_modulation_table_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_coverage_modulation_table_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -5770,7 +5770,7 @@ struct ExtendedDynamicState3(Copyable):
             command_buffer,
             coverage_modulation_table_count,
             Ptr(to=p_coverage_modulation_table).bitcast[
-                Ptr[Float32, ImmutUntrackedOrigin]
+                Ptr[Float32, ImmUntrackedOrigin]
             ]()[],
         )
 
@@ -5821,7 +5821,7 @@ struct ShaderModuleIdentifier(Copyable):
     ) thin abi("C")
     var _get_shader_module_create_info_identifier: def(
         device: Device,
-        p_create_info: Ptr[ShaderModuleCreateInfo, ImmutUntrackedOrigin],
+        p_create_info: Ptr[ShaderModuleCreateInfo, ImmUntrackedOrigin],
         p_identifier: Ptr[ShaderModuleIdentifierEXT, MutUntrackedOrigin],
     ) thin abi("C")
 
@@ -5880,7 +5880,7 @@ struct ShaderModuleIdentifier(Copyable):
             device,
             Ptr(to=create_info)
             .bitcast[ShaderModuleCreateInfo]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=identifier)
             .bitcast[ShaderModuleIdentifierEXT]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -5892,14 +5892,14 @@ struct ShaderObject(Copyable):
     var _create_shaders: def(
         device: Device,
         create_info_count: UInt32,
-        p_create_infos: Ptr[ShaderCreateInfoEXT, ImmutUntrackedOrigin],
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_create_infos: Ptr[ShaderCreateInfoEXT, ImmUntrackedOrigin],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
         p_shaders: Ptr[ShaderEXT, MutUntrackedOrigin],
     ) thin abi("C") -> Result
     var _destroy_shader: def(
         device: Device,
         shader: ShaderEXT,
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
     ) thin abi("C")
     var _get_shader_binary_data: def(
         device: Device,
@@ -5910,8 +5910,8 @@ struct ShaderObject(Copyable):
     var _cmd_bind_shaders: def(
         command_buffer: CommandBuffer,
         stage_count: UInt32,
-        p_stages: Ptr[ShaderStageFlagBits, ImmutUntrackedOrigin],
-        p_shaders: Ptr[ShaderEXT, ImmutUntrackedOrigin],
+        p_stages: Ptr[ShaderStageFlagBits, ImmUntrackedOrigin],
+        p_shaders: Ptr[ShaderEXT, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_set_cull_mode: def(
         command_buffer: CommandBuffer, cull_mode: CullModeFlags
@@ -5925,21 +5925,21 @@ struct ShaderObject(Copyable):
     var _cmd_set_viewport_with_count: def(
         command_buffer: CommandBuffer,
         viewport_count: UInt32,
-        p_viewports: Ptr[Viewport, ImmutUntrackedOrigin],
+        p_viewports: Ptr[Viewport, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_set_scissor_with_count: def(
         command_buffer: CommandBuffer,
         scissor_count: UInt32,
-        p_scissors: Ptr[Rect2D, ImmutUntrackedOrigin],
+        p_scissors: Ptr[Rect2D, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_bind_vertex_buffers_2: def(
         command_buffer: CommandBuffer,
         first_binding: UInt32,
         binding_count: UInt32,
-        p_buffers: Ptr[Buffer, ImmutUntrackedOrigin],
-        p_offsets: Ptr[DeviceSize, ImmutUntrackedOrigin],
-        p_sizes: Optional[Ptr[DeviceSize, ImmutUntrackedOrigin]],
-        p_strides: Optional[Ptr[DeviceSize, ImmutUntrackedOrigin]],
+        p_buffers: Ptr[Buffer, ImmUntrackedOrigin],
+        p_offsets: Ptr[DeviceSize, ImmUntrackedOrigin],
+        p_sizes: Optional[Ptr[DeviceSize, ImmUntrackedOrigin]],
+        p_strides: Optional[Ptr[DeviceSize, ImmUntrackedOrigin]],
     ) thin abi("C")
     var _cmd_set_depth_test_enable: def(
         command_buffer: CommandBuffer, depth_test_enable: Bool32
@@ -5968,11 +5968,11 @@ struct ShaderObject(Copyable):
         command_buffer: CommandBuffer,
         vertex_binding_description_count: UInt32,
         p_vertex_binding_descriptions: Ptr[
-            VertexInputBindingDescription2EXT, ImmutUntrackedOrigin
+            VertexInputBindingDescription2EXT, ImmUntrackedOrigin
         ],
         vertex_attribute_description_count: UInt32,
         p_vertex_attribute_descriptions: Ptr[
-            VertexInputAttributeDescription2EXT, ImmutUntrackedOrigin
+            VertexInputAttributeDescription2EXT, ImmUntrackedOrigin
         ],
     ) thin abi("C")
     var _cmd_set_patch_control_points: def(
@@ -6006,7 +6006,7 @@ struct ShaderObject(Copyable):
     var _cmd_set_sample_mask: def(
         command_buffer: CommandBuffer,
         samples: SampleCountFlagBits,
-        p_sample_mask: Optional[Ptr[SampleMask, ImmutUntrackedOrigin]],
+        p_sample_mask: Optional[Ptr[SampleMask, ImmUntrackedOrigin]],
     ) thin abi("C")
     var _cmd_set_alpha_to_coverage_enable: def(
         command_buffer: CommandBuffer, alpha_to_coverage_enable: Bool32
@@ -6021,21 +6021,21 @@ struct ShaderObject(Copyable):
         command_buffer: CommandBuffer,
         first_attachment: UInt32,
         attachment_count: UInt32,
-        p_color_blend_enables: Ptr[Bool32, ImmutUntrackedOrigin],
+        p_color_blend_enables: Ptr[Bool32, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_set_color_blend_equation: def(
         command_buffer: CommandBuffer,
         first_attachment: UInt32,
         attachment_count: UInt32,
         p_color_blend_equations: Ptr[
-            ColorBlendEquationEXT, ImmutUntrackedOrigin
+            ColorBlendEquationEXT, ImmUntrackedOrigin
         ],
     ) thin abi("C")
     var _cmd_set_color_write_mask: def(
         command_buffer: CommandBuffer,
         first_attachment: UInt32,
         attachment_count: UInt32,
-        p_color_write_masks: Ptr[ColorComponentFlags, ImmutUntrackedOrigin],
+        p_color_write_masks: Ptr[ColorComponentFlags, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_set_rasterization_stream: def(
         command_buffer: CommandBuffer, rasterization_stream: UInt32
@@ -6059,7 +6059,7 @@ struct ShaderObject(Copyable):
         first_attachment: UInt32,
         attachment_count: UInt32,
         p_color_blend_advanced: Ptr[
-            ColorBlendAdvancedEXT, ImmutUntrackedOrigin
+            ColorBlendAdvancedEXT, ImmUntrackedOrigin
         ],
     ) thin abi("C")
     var _cmd_set_provoking_vertex_mode: def(
@@ -6083,7 +6083,7 @@ struct ShaderObject(Copyable):
         command_buffer: CommandBuffer,
         first_viewport: UInt32,
         viewport_count: UInt32,
-        p_viewport_swizzles: Ptr[ViewportSwizzleNV, ImmutUntrackedOrigin],
+        p_viewport_swizzles: Ptr[ViewportSwizzleNV, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_set_coverage_to_color_enable: def(
         command_buffer: CommandBuffer, coverage_to_color_enable: Bool32
@@ -6101,7 +6101,7 @@ struct ShaderObject(Copyable):
     var _cmd_set_coverage_modulation_table: def(
         command_buffer: CommandBuffer,
         coverage_modulation_table_count: UInt32,
-        p_coverage_modulation_table: Ptr[Float32, ImmutUntrackedOrigin],
+        p_coverage_modulation_table: Ptr[Float32, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_set_shading_rate_image_enable: def(
         command_buffer: CommandBuffer, shading_rate_image_enable: Bool32
@@ -6118,7 +6118,7 @@ struct ShaderObject(Copyable):
         command_buffer: CommandBuffer,
         depth_clamp_mode: DepthClampModeEXT,
         p_depth_clamp_range: Optional[
-            Ptr[DepthClampRangeEXT, ImmutUntrackedOrigin]
+            Ptr[DepthClampRangeEXT, ImmUntrackedOrigin]
         ],
     ) thin abi("C")
 
@@ -6415,8 +6415,8 @@ struct ShaderObject(Copyable):
         ).bitcast[type_of(self._cmd_set_depth_clamp_range)]()[]
 
     def create_shaders[
-        p_create_infos_origin: ImmutOrigin = ImmutUntrackedOrigin,
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin,
+        p_create_infos_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin,
         p_shaders_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -6434,16 +6434,16 @@ struct ShaderObject(Copyable):
             device,
             create_info_count,
             Ptr(to=p_create_infos).bitcast[
-                Ptr[ShaderCreateInfoEXT, ImmutUntrackedOrigin]
+                Ptr[ShaderCreateInfoEXT, ImmUntrackedOrigin]
             ]()[],
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=p_shaders).bitcast[Ptr[ShaderEXT, MutUntrackedOrigin]]()[],
         )
 
     def destroy_shader[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -6458,7 +6458,7 @@ struct ShaderObject(Copyable):
             device,
             shader,
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
 
@@ -6521,8 +6521,8 @@ struct ShaderObject(Copyable):
         return ListResult(list^, result)
 
     def cmd_bind_shaders[
-        p_stages_origin: ImmutOrigin = ImmutUntrackedOrigin,
-        p_shaders_origin: ImmutOrigin = ImmutUntrackedOrigin,
+        p_stages_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_shaders_origin: ImmutOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -6538,9 +6538,9 @@ struct ShaderObject(Copyable):
             command_buffer,
             stage_count,
             Ptr(to=p_stages).bitcast[
-                Ptr[ShaderStageFlagBits, ImmutUntrackedOrigin]
+                Ptr[ShaderStageFlagBits, ImmUntrackedOrigin]
             ]()[],
-            Ptr(to=p_shaders).bitcast[Ptr[ShaderEXT, ImmutUntrackedOrigin]]()[],
+            Ptr(to=p_shaders).bitcast[Ptr[ShaderEXT, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_set_cull_mode(
@@ -6575,7 +6575,7 @@ struct ShaderObject(Copyable):
         )
 
     def cmd_set_viewport_with_count[
-        p_viewports_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_viewports_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -6590,12 +6590,12 @@ struct ShaderObject(Copyable):
             command_buffer,
             viewport_count,
             Ptr(to=p_viewports).bitcast[
-                Ptr[Viewport, ImmutUntrackedOrigin]
+                Ptr[Viewport, ImmUntrackedOrigin]
             ]()[],
         )
 
     def cmd_set_scissor_with_count[
-        p_scissors_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_scissors_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -6609,14 +6609,14 @@ struct ShaderObject(Copyable):
         return self._cmd_set_scissor_with_count(
             command_buffer,
             scissor_count,
-            Ptr(to=p_scissors).bitcast[Ptr[Rect2D, ImmutUntrackedOrigin]]()[],
+            Ptr(to=p_scissors).bitcast[Ptr[Rect2D, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_bind_vertex_buffers_2[
-        p_buffers_origin: ImmutOrigin = ImmutUntrackedOrigin,
-        p_offsets_origin: ImmutOrigin = ImmutUntrackedOrigin,
-        p_sizes_origin: ImmutOrigin = ImmutUntrackedOrigin,
-        p_strides_origin: ImmutOrigin = ImmutUntrackedOrigin,
+        p_buffers_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_offsets_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_sizes_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_strides_origin: ImmutOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -6635,15 +6635,15 @@ struct ShaderObject(Copyable):
             command_buffer,
             first_binding,
             binding_count,
-            Ptr(to=p_buffers).bitcast[Ptr[Buffer, ImmutUntrackedOrigin]]()[],
+            Ptr(to=p_buffers).bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
             Ptr(to=p_offsets).bitcast[
-                Ptr[DeviceSize, ImmutUntrackedOrigin]
+                Ptr[DeviceSize, ImmUntrackedOrigin]
             ]()[],
             Ptr(to=p_sizes).bitcast[
-                Optional[Ptr[DeviceSize, ImmutUntrackedOrigin]]
+                Optional[Ptr[DeviceSize, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=p_strides).bitcast[
-                Optional[Ptr[DeviceSize, ImmutUntrackedOrigin]]
+                Optional[Ptr[DeviceSize, ImmUntrackedOrigin]]
             ]()[],
         )
 
@@ -6723,8 +6723,8 @@ struct ShaderObject(Copyable):
         )
 
     def cmd_set_vertex_input[
-        p_vertex_binding_descriptions_origin: ImmutOrigin = ImmutUntrackedOrigin,
-        p_vertex_attribute_descriptions_origin: ImmutOrigin = ImmutUntrackedOrigin,
+        p_vertex_binding_descriptions_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_vertex_attribute_descriptions_origin: ImmutOrigin = ImmUntrackedOrigin,
     ](
         self,
         command_buffer: CommandBuffer,
@@ -6747,11 +6747,11 @@ struct ShaderObject(Copyable):
             command_buffer,
             vertex_binding_description_count,
             Ptr(to=p_vertex_binding_descriptions).bitcast[
-                Ptr[VertexInputBindingDescription2EXT, ImmutUntrackedOrigin]
+                Ptr[VertexInputBindingDescription2EXT, ImmUntrackedOrigin]
             ]()[],
             vertex_attribute_description_count,
             Ptr(to=p_vertex_attribute_descriptions).bitcast[
-                Ptr[VertexInputAttributeDescription2EXT, ImmutUntrackedOrigin]
+                Ptr[VertexInputAttributeDescription2EXT, ImmUntrackedOrigin]
             ]()[],
         )
 
@@ -6855,7 +6855,7 @@ struct ShaderObject(Copyable):
         )
 
     def cmd_set_sample_mask[
-        p_sample_mask_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_sample_mask_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -6870,7 +6870,7 @@ struct ShaderObject(Copyable):
             command_buffer,
             samples,
             Ptr(to=p_sample_mask).bitcast[
-                Optional[Ptr[SampleMask, ImmutUntrackedOrigin]]
+                Optional[Ptr[SampleMask, ImmUntrackedOrigin]]
             ]()[],
         )
 
@@ -6906,7 +6906,7 @@ struct ShaderObject(Copyable):
         return self._cmd_set_logic_op_enable(command_buffer, logic_op_enable)
 
     def cmd_set_color_blend_enable[
-        p_color_blend_enables_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_color_blend_enables_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -6923,12 +6923,12 @@ struct ShaderObject(Copyable):
             first_attachment,
             attachment_count,
             Ptr(to=p_color_blend_enables).bitcast[
-                Ptr[Bool32, ImmutUntrackedOrigin]
+                Ptr[Bool32, ImmUntrackedOrigin]
             ]()[],
         )
 
     def cmd_set_color_blend_equation[
-        p_color_blend_equations_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_color_blend_equations_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -6947,12 +6947,12 @@ struct ShaderObject(Copyable):
             first_attachment,
             attachment_count,
             Ptr(to=p_color_blend_equations).bitcast[
-                Ptr[ColorBlendEquationEXT, ImmutUntrackedOrigin]
+                Ptr[ColorBlendEquationEXT, ImmUntrackedOrigin]
             ]()[],
         )
 
     def cmd_set_color_write_mask[
-        p_color_write_masks_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_color_write_masks_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -6971,7 +6971,7 @@ struct ShaderObject(Copyable):
             first_attachment,
             attachment_count,
             Ptr(to=p_color_write_masks).bitcast[
-                Ptr[ColorComponentFlags, ImmutUntrackedOrigin]
+                Ptr[ColorComponentFlags, ImmUntrackedOrigin]
             ]()[],
         )
 
@@ -7035,7 +7035,7 @@ struct ShaderObject(Copyable):
         )
 
     def cmd_set_color_blend_advanced[
-        p_color_blend_advanced_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_color_blend_advanced_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -7054,7 +7054,7 @@ struct ShaderObject(Copyable):
             first_attachment,
             attachment_count,
             Ptr(to=p_color_blend_advanced).bitcast[
-                Ptr[ColorBlendAdvancedEXT, ImmutUntrackedOrigin]
+                Ptr[ColorBlendAdvancedEXT, ImmUntrackedOrigin]
             ]()[],
         )
 
@@ -7118,7 +7118,7 @@ struct ShaderObject(Copyable):
         )
 
     def cmd_set_viewport_swizzle[
-        p_viewport_swizzles_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_viewport_swizzles_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -7135,7 +7135,7 @@ struct ShaderObject(Copyable):
             first_viewport,
             viewport_count,
             Ptr(to=p_viewport_swizzles).bitcast[
-                Ptr[ViewportSwizzleNV, ImmutUntrackedOrigin]
+                Ptr[ViewportSwizzleNV, ImmUntrackedOrigin]
             ]()[],
         )
 
@@ -7188,7 +7188,7 @@ struct ShaderObject(Copyable):
         )
 
     def cmd_set_coverage_modulation_table[
-        p_coverage_modulation_table_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_coverage_modulation_table_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -7205,7 +7205,7 @@ struct ShaderObject(Copyable):
             command_buffer,
             coverage_modulation_table_count,
             Ptr(to=p_coverage_modulation_table).bitcast[
-                Ptr[Float32, ImmutUntrackedOrigin]
+                Ptr[Float32, ImmUntrackedOrigin]
             ]()[],
         )
 
@@ -7247,7 +7247,7 @@ struct ShaderObject(Copyable):
         )
 
     def cmd_set_depth_clamp_range[
-        p_depth_clamp_range_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_depth_clamp_range_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -7264,7 +7264,7 @@ struct ShaderObject(Copyable):
             command_buffer,
             depth_clamp_mode,
             Ptr(to=p_depth_clamp_range).bitcast[
-                Optional[Ptr[DepthClampRangeEXT, ImmutUntrackedOrigin]]
+                Optional[Ptr[DepthClampRangeEXT, ImmUntrackedOrigin]]
             ]()[],
         )
 
@@ -7310,7 +7310,7 @@ struct MemoryDecompression(Copyable):
     var _cmd_decompress_memory: def(
         command_buffer: CommandBuffer,
         p_decompress_memory_info_ext: Ptr[
-            DecompressMemoryInfoEXT, ImmutUntrackedOrigin
+            DecompressMemoryInfoEXT, ImmUntrackedOrigin
         ],
     ) thin abi("C")
     var _cmd_decompress_memory_indirect_count: def(
@@ -7358,7 +7358,7 @@ struct MemoryDecompression(Copyable):
             command_buffer,
             Ptr(to=decompress_memory_info_ext)
             .bitcast[DecompressMemoryInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def cmd_decompress_memory_indirect_count(
@@ -7389,14 +7389,14 @@ struct DeviceGeneratedCommands(Copyable):
     var _get_generated_commands_memory_requirements: def(
         device: Device,
         p_info: Ptr[
-            GeneratedCommandsMemoryRequirementsInfoEXT, ImmutUntrackedOrigin
+            GeneratedCommandsMemoryRequirementsInfoEXT, ImmUntrackedOrigin
         ],
         p_memory_requirements: Ptr[MemoryRequirements2, MutUntrackedOrigin],
     ) thin abi("C")
     var _cmd_preprocess_generated_commands: def(
         command_buffer: CommandBuffer,
         p_generated_commands_info: Ptr[
-            GeneratedCommandsInfoEXT, ImmutUntrackedOrigin
+            GeneratedCommandsInfoEXT, ImmUntrackedOrigin
         ],
         state_command_buffer: CommandBuffer,
     ) thin abi("C")
@@ -7404,15 +7404,15 @@ struct DeviceGeneratedCommands(Copyable):
         command_buffer: CommandBuffer,
         is_preprocessed: Bool32,
         p_generated_commands_info: Ptr[
-            GeneratedCommandsInfoEXT, ImmutUntrackedOrigin
+            GeneratedCommandsInfoEXT, ImmUntrackedOrigin
         ],
     ) thin abi("C")
     var _create_indirect_commands_layout: def(
         device: Device,
         p_create_info: Ptr[
-            IndirectCommandsLayoutCreateInfoEXT, ImmutUntrackedOrigin
+            IndirectCommandsLayoutCreateInfoEXT, ImmUntrackedOrigin
         ],
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
         p_indirect_commands_layout: Ptr[
             IndirectCommandsLayoutEXT, MutUntrackedOrigin
         ],
@@ -7420,14 +7420,14 @@ struct DeviceGeneratedCommands(Copyable):
     var _destroy_indirect_commands_layout: def(
         device: Device,
         indirect_commands_layout: IndirectCommandsLayoutEXT,
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
     ) thin abi("C")
     var _create_indirect_execution_set: def(
         device: Device,
         p_create_info: Ptr[
-            IndirectExecutionSetCreateInfoEXT, ImmutUntrackedOrigin
+            IndirectExecutionSetCreateInfoEXT, ImmUntrackedOrigin
         ],
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
         p_indirect_execution_set: Ptr[
             IndirectExecutionSetEXT, MutUntrackedOrigin
         ],
@@ -7435,14 +7435,14 @@ struct DeviceGeneratedCommands(Copyable):
     var _destroy_indirect_execution_set: def(
         device: Device,
         indirect_execution_set: IndirectExecutionSetEXT,
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
     ) thin abi("C")
     var _update_indirect_execution_set_pipeline: def(
         device: Device,
         indirect_execution_set: IndirectExecutionSetEXT,
         execution_set_write_count: UInt32,
         p_execution_set_writes: Ptr[
-            WriteIndirectExecutionSetPipelineEXT, ImmutUntrackedOrigin
+            WriteIndirectExecutionSetPipelineEXT, ImmUntrackedOrigin
         ],
     ) thin abi("C")
     var _update_indirect_execution_set_shader: def(
@@ -7450,7 +7450,7 @@ struct DeviceGeneratedCommands(Copyable):
         indirect_execution_set: IndirectExecutionSetEXT,
         execution_set_write_count: UInt32,
         p_execution_set_writes: Ptr[
-            WriteIndirectExecutionSetShaderEXT, ImmutUntrackedOrigin
+            WriteIndirectExecutionSetShaderEXT, ImmUntrackedOrigin
         ],
     ) thin abi("C")
 
@@ -7529,7 +7529,7 @@ struct DeviceGeneratedCommands(Copyable):
             device,
             Ptr(to=info)
             .bitcast[GeneratedCommandsMemoryRequirementsInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=memory_requirements)
             .bitcast[MemoryRequirements2]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -7549,7 +7549,7 @@ struct DeviceGeneratedCommands(Copyable):
             command_buffer,
             Ptr(to=generated_commands_info)
             .bitcast[GeneratedCommandsInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             state_command_buffer,
         )
 
@@ -7568,11 +7568,11 @@ struct DeviceGeneratedCommands(Copyable):
             is_preprocessed,
             Ptr(to=generated_commands_info)
             .bitcast[GeneratedCommandsInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def create_indirect_commands_layout[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7588,9 +7588,9 @@ struct DeviceGeneratedCommands(Copyable):
             device,
             Ptr(to=create_info)
             .bitcast[IndirectCommandsLayoutCreateInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=indirect_commands_layout)
             .bitcast[IndirectCommandsLayoutEXT]()
@@ -7598,7 +7598,7 @@ struct DeviceGeneratedCommands(Copyable):
         )
 
     def destroy_indirect_commands_layout[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7613,12 +7613,12 @@ struct DeviceGeneratedCommands(Copyable):
             device,
             indirect_commands_layout,
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
 
     def create_indirect_execution_set[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7634,9 +7634,9 @@ struct DeviceGeneratedCommands(Copyable):
             device,
             Ptr(to=create_info)
             .bitcast[IndirectExecutionSetCreateInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=indirect_execution_set)
             .bitcast[IndirectExecutionSetEXT]()
@@ -7644,7 +7644,7 @@ struct DeviceGeneratedCommands(Copyable):
         )
 
     def destroy_indirect_execution_set[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7659,12 +7659,12 @@ struct DeviceGeneratedCommands(Copyable):
             device,
             indirect_execution_set,
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
 
     def update_indirect_execution_set_pipeline[
-        p_execution_set_writes_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_execution_set_writes_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7683,12 +7683,12 @@ struct DeviceGeneratedCommands(Copyable):
             indirect_execution_set,
             execution_set_write_count,
             Ptr(to=p_execution_set_writes).bitcast[
-                Ptr[WriteIndirectExecutionSetPipelineEXT, ImmutUntrackedOrigin]
+                Ptr[WriteIndirectExecutionSetPipelineEXT, ImmUntrackedOrigin]
             ]()[],
         )
 
     def update_indirect_execution_set_shader[
-        p_execution_set_writes_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_execution_set_writes_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7707,7 +7707,7 @@ struct DeviceGeneratedCommands(Copyable):
             indirect_execution_set,
             execution_set_write_count,
             Ptr(to=p_execution_set_writes).bitcast[
-                Ptr[WriteIndirectExecutionSetShaderEXT, ImmutUntrackedOrigin]
+                Ptr[WriteIndirectExecutionSetShaderEXT, ImmUntrackedOrigin]
             ]()[],
         )
 
@@ -7718,7 +7718,7 @@ struct DepthClampControl(Copyable):
         command_buffer: CommandBuffer,
         depth_clamp_mode: DepthClampModeEXT,
         p_depth_clamp_range: Optional[
-            Ptr[DepthClampRangeEXT, ImmutUntrackedOrigin]
+            Ptr[DepthClampRangeEXT, ImmUntrackedOrigin]
         ],
     ) thin abi("C")
 
@@ -7740,7 +7740,7 @@ struct DepthClampControl(Copyable):
         ).bitcast[type_of(self._cmd_set_depth_clamp_range)]()[]
 
     def cmd_set_depth_clamp_range[
-        p_depth_clamp_range_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_depth_clamp_range_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -7757,7 +7757,7 @@ struct DepthClampControl(Copyable):
             command_buffer,
             depth_clamp_mode,
             Ptr(to=p_depth_clamp_range).bitcast[
-                Optional[Ptr[DepthClampRangeEXT, ImmutUntrackedOrigin]]
+                Optional[Ptr[DepthClampRangeEXT, ImmUntrackedOrigin]]
             ]()[],
         )
 
@@ -7767,14 +7767,14 @@ struct ExternalMemoryMetal(Copyable):
     var _get_memory_metal_handle: def(
         device: Device,
         p_get_metal_handle_info: Ptr[
-            MemoryGetMetalHandleInfoEXT, ImmutUntrackedOrigin
+            MemoryGetMetalHandleInfoEXT, ImmUntrackedOrigin
         ],
         p_handle: Ptr[Ptr[NoneType, MutUntrackedOrigin], MutUntrackedOrigin],
     ) thin abi("C") -> Result
     var _get_memory_metal_handle_properties: def(
         device: Device,
         handle_type: ExternalMemoryHandleTypeFlagBits,
-        p_handle: Ptr[NoneType, ImmutUntrackedOrigin],
+        p_handle: Ptr[NoneType, ImmUntrackedOrigin],
         p_memory_metal_handle_properties: Ptr[
             MemoryMetalHandlePropertiesEXT, MutUntrackedOrigin
         ],
@@ -7819,14 +7819,14 @@ struct ExternalMemoryMetal(Copyable):
             device,
             Ptr(to=get_metal_handle_info)
             .bitcast[MemoryGetMetalHandleInfoEXT]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=handle)
             .bitcast[Ptr[NoneType, MutUntrackedOrigin]]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
         )
 
     def get_memory_metal_handle_properties[
-        p_handle_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_handle_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -7841,7 +7841,7 @@ struct ExternalMemoryMetal(Copyable):
         return self._get_memory_metal_handle_properties(
             device,
             handle_type,
-            Ptr(to=p_handle).bitcast[Ptr[NoneType, ImmutUntrackedOrigin]]()[],
+            Ptr(to=p_handle).bitcast[Ptr[NoneType, ImmUntrackedOrigin]]()[],
             Ptr(to=memory_metal_handle_properties)
             .bitcast[MemoryMetalHandlePropertiesEXT]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -7853,7 +7853,7 @@ struct FragmentDensityMapOffset(Copyable):
     var _cmd_end_rendering_2: def(
         command_buffer: CommandBuffer,
         p_rendering_end_info: Optional[
-            Ptr[RenderingEndInfoKHR, ImmutUntrackedOrigin]
+            Ptr[RenderingEndInfoKHR, ImmUntrackedOrigin]
         ],
     ) thin abi("C")
 
@@ -7875,7 +7875,7 @@ struct FragmentDensityMapOffset(Copyable):
         ).bitcast[type_of(self._cmd_end_rendering_2)]()[]
 
     def cmd_end_rendering_2[
-        p_rendering_end_info_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_rendering_end_info_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -7890,7 +7890,7 @@ struct FragmentDensityMapOffset(Copyable):
         return self._cmd_end_rendering_2(
             command_buffer,
             Ptr(to=p_rendering_end_info).bitcast[
-                Optional[Ptr[RenderingEndInfoKHR, ImmutUntrackedOrigin]]
+                Optional[Ptr[RenderingEndInfoKHR, ImmUntrackedOrigin]]
             ]()[],
         )
 
@@ -7900,7 +7900,7 @@ struct CustomResolve(Copyable):
     var _cmd_begin_custom_resolve: def(
         command_buffer: CommandBuffer,
         p_begin_custom_resolve_info: Optional[
-            Ptr[BeginCustomResolveInfoEXT, ImmutUntrackedOrigin]
+            Ptr[BeginCustomResolveInfoEXT, ImmUntrackedOrigin]
         ],
     ) thin abi("C")
 
@@ -7922,7 +7922,7 @@ struct CustomResolve(Copyable):
         ).bitcast[type_of(self._cmd_begin_custom_resolve)]()[]
 
     def cmd_begin_custom_resolve[
-        p_begin_custom_resolve_info_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_begin_custom_resolve_info_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -7937,6 +7937,6 @@ struct CustomResolve(Copyable):
         return self._cmd_begin_custom_resolve(
             command_buffer,
             Ptr(to=p_begin_custom_resolve_info).bitcast[
-                Optional[Ptr[BeginCustomResolveInfoEXT, ImmutUntrackedOrigin]]
+                Optional[Ptr[BeginCustomResolveInfoEXT, ImmUntrackedOrigin]]
             ]()[],
         )

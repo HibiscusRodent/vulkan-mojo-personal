@@ -308,7 +308,7 @@ struct DisplayNativeHdr(Copyable):
 struct AntiLag(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _anti_lag_update: def(
-        device: Device, p_data: Ptr[AntiLagDataAMD, ImmutUntrackedOrigin]
+        device: Device, p_data: Ptr[AntiLagDataAMD, ImmUntrackedOrigin]
     ) thin abi("C")
 
     def __init__[
@@ -337,5 +337,5 @@ struct AntiLag(Copyable):
             device,
             Ptr(to=data)
             .bitcast[AntiLagDataAMD]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )

@@ -11,9 +11,9 @@ struct ShaderEnqueue(Copyable):
         pipeline_cache: PipelineCache,
         create_info_count: UInt32,
         p_create_infos: Ptr[
-            ExecutionGraphPipelineCreateInfoAMDX, ImmutUntrackedOrigin
+            ExecutionGraphPipelineCreateInfoAMDX, ImmUntrackedOrigin
         ],
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
         p_pipelines: Ptr[Pipeline, MutUntrackedOrigin],
     ) thin abi("C") -> Result
     var _get_execution_graph_pipeline_scratch_size: def(
@@ -27,7 +27,7 @@ struct ShaderEnqueue(Copyable):
         device: Device,
         execution_graph: Pipeline,
         p_node_info: Ptr[
-            PipelineShaderStageNodeCreateInfoAMDX, ImmutUntrackedOrigin
+            PipelineShaderStageNodeCreateInfoAMDX, ImmUntrackedOrigin
         ],
         p_node_index: Ptr[UInt32, MutUntrackedOrigin],
     ) thin abi("C") -> Result
@@ -41,13 +41,13 @@ struct ShaderEnqueue(Copyable):
         command_buffer: CommandBuffer,
         scratch: DeviceAddress,
         scratch_size: DeviceSize,
-        p_count_info: Ptr[DispatchGraphCountInfoAMDX, ImmutUntrackedOrigin],
+        p_count_info: Ptr[DispatchGraphCountInfoAMDX, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_dispatch_graph_indirect: def(
         command_buffer: CommandBuffer,
         scratch: DeviceAddress,
         scratch_size: DeviceSize,
-        p_count_info: Ptr[DispatchGraphCountInfoAMDX, ImmutUntrackedOrigin],
+        p_count_info: Ptr[DispatchGraphCountInfoAMDX, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_dispatch_graph_indirect_count: def(
         command_buffer: CommandBuffer,
@@ -109,8 +109,8 @@ struct ShaderEnqueue(Copyable):
         ).bitcast[type_of(self._cmd_dispatch_graph_indirect_count)]()[]
 
     def create_execution_graph_pipelines[
-        p_create_infos_origin: ImmutOrigin = ImmutUntrackedOrigin,
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin,
+        p_create_infos_origin: ImmutOrigin = ImmUntrackedOrigin,
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin,
         p_pipelines_origin: MutOrigin = MutUntrackedOrigin,
     ](
         self,
@@ -132,10 +132,10 @@ struct ShaderEnqueue(Copyable):
             pipeline_cache,
             create_info_count,
             Ptr(to=p_create_infos).bitcast[
-                Ptr[ExecutionGraphPipelineCreateInfoAMDX, ImmutUntrackedOrigin]
+                Ptr[ExecutionGraphPipelineCreateInfoAMDX, ImmUntrackedOrigin]
             ]()[],
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=p_pipelines).bitcast[Ptr[Pipeline, MutUntrackedOrigin]]()[],
         )
@@ -174,7 +174,7 @@ struct ShaderEnqueue(Copyable):
             execution_graph,
             Ptr(to=node_info)
             .bitcast[PipelineShaderStageNodeCreateInfoAMDX]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=node_index)
             .bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -212,7 +212,7 @@ struct ShaderEnqueue(Copyable):
             scratch_size,
             Ptr(to=count_info)
             .bitcast[DispatchGraphCountInfoAMDX]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def cmd_dispatch_graph_indirect(
@@ -232,7 +232,7 @@ struct ShaderEnqueue(Copyable):
             scratch_size,
             Ptr(to=count_info)
             .bitcast[DispatchGraphCountInfoAMDX]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def cmd_dispatch_graph_indirect_count(

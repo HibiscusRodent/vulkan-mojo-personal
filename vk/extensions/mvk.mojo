@@ -8,8 +8,8 @@ struct IosSurface(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _create_ios_surface: def(
         instance: Instance,
-        p_create_info: Ptr[IOSSurfaceCreateInfoMVK, ImmutUntrackedOrigin],
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_create_info: Ptr[IOSSurfaceCreateInfoMVK, ImmUntrackedOrigin],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
         p_surface: Ptr[SurfaceKHR, MutUntrackedOrigin],
     ) thin abi("C") -> Result
 
@@ -32,7 +32,7 @@ struct IosSurface(Copyable):
         ).bitcast[type_of(self._create_ios_surface)]()[]
 
     def create_ios_surface[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         instance: Instance,
@@ -48,9 +48,9 @@ struct IosSurface(Copyable):
             instance,
             Ptr(to=create_info)
             .bitcast[IOSSurfaceCreateInfoMVK]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=surface)
             .bitcast[SurfaceKHR]()
@@ -62,8 +62,8 @@ struct MacosSurface(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _create_mac_os_surface: def(
         instance: Instance,
-        p_create_info: Ptr[MacOSSurfaceCreateInfoMVK, ImmutUntrackedOrigin],
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_create_info: Ptr[MacOSSurfaceCreateInfoMVK, ImmUntrackedOrigin],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
         p_surface: Ptr[SurfaceKHR, MutUntrackedOrigin],
     ) thin abi("C") -> Result
 
@@ -86,7 +86,7 @@ struct MacosSurface(Copyable):
         ).bitcast[type_of(self._create_mac_os_surface)]()[]
 
     def create_mac_os_surface[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         instance: Instance,
@@ -102,9 +102,9 @@ struct MacosSurface(Copyable):
             instance,
             Ptr(to=create_info)
             .bitcast[MacOSSurfaceCreateInfoMVK]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=surface)
             .bitcast[SurfaceKHR]()

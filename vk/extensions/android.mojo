@@ -8,7 +8,7 @@ struct ExternalMemoryAndroidHardwareBuffer(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _get_android_hardware_buffer_properties: def(
         device: Device,
-        buffer: Ptr[AHardwareBuffer, ImmutUntrackedOrigin],
+        buffer: Ptr[AHardwareBuffer, ImmUntrackedOrigin],
         p_properties: Ptr[
             AndroidHardwareBufferPropertiesANDROID, MutUntrackedOrigin
         ],
@@ -16,7 +16,7 @@ struct ExternalMemoryAndroidHardwareBuffer(Copyable):
     var _get_memory_android_hardware_buffer: def(
         device: Device,
         p_info: Ptr[
-            MemoryGetAndroidHardwareBufferInfoANDROID, ImmutUntrackedOrigin
+            MemoryGetAndroidHardwareBufferInfoANDROID, ImmUntrackedOrigin
         ],
         p_buffer: Ptr[
             Ptr[AHardwareBuffer, MutUntrackedOrigin], MutUntrackedOrigin
@@ -61,7 +61,7 @@ struct ExternalMemoryAndroidHardwareBuffer(Copyable):
             device,
             Ptr(to=buffer)
             .bitcast[AHardwareBuffer]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=properties)
             .bitcast[AndroidHardwareBufferPropertiesANDROID]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -83,7 +83,7 @@ struct ExternalMemoryAndroidHardwareBuffer(Copyable):
             device,
             Ptr(to=info)
             .bitcast[MemoryGetAndroidHardwareBufferInfoANDROID]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=buffer)
             .bitcast[Ptr[AHardwareBuffer, MutUntrackedOrigin]]()
             .unsafe_origin_cast[MutUntrackedOrigin](),

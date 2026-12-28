@@ -8,15 +8,15 @@ struct TileShading(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _cmd_dispatch_tile: def(
         command_buffer: CommandBuffer,
-        p_dispatch_tile_info: Ptr[DispatchTileInfoQCOM, ImmutUntrackedOrigin],
+        p_dispatch_tile_info: Ptr[DispatchTileInfoQCOM, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_begin_per_tile_execution: def(
         command_buffer: CommandBuffer,
-        p_per_tile_begin_info: Ptr[PerTileBeginInfoQCOM, ImmutUntrackedOrigin],
+        p_per_tile_begin_info: Ptr[PerTileBeginInfoQCOM, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_end_per_tile_execution: def(
         command_buffer: CommandBuffer,
-        p_per_tile_end_info: Ptr[PerTileEndInfoQCOM, ImmutUntrackedOrigin],
+        p_per_tile_end_info: Ptr[PerTileEndInfoQCOM, ImmUntrackedOrigin],
     ) thin abi("C")
 
     def __init__[
@@ -59,7 +59,7 @@ struct TileShading(Copyable):
             command_buffer,
             Ptr(to=dispatch_tile_info)
             .bitcast[DispatchTileInfoQCOM]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def cmd_begin_per_tile_execution(
@@ -75,7 +75,7 @@ struct TileShading(Copyable):
             command_buffer,
             Ptr(to=per_tile_begin_info)
             .bitcast[PerTileBeginInfoQCOM]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def cmd_end_per_tile_execution(
@@ -91,7 +91,7 @@ struct TileShading(Copyable):
             command_buffer,
             Ptr(to=per_tile_end_info)
             .bitcast[PerTileEndInfoQCOM]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
 
@@ -105,7 +105,7 @@ struct TileProperties(Copyable):
     ) thin abi("C") -> Result
     var _get_dynamic_rendering_tile_properties: def(
         device: Device,
-        p_rendering_info: Ptr[RenderingInfo, ImmutUntrackedOrigin],
+        p_rendering_info: Ptr[RenderingInfo, ImmUntrackedOrigin],
         p_properties: Ptr[TilePropertiesQCOM, MutUntrackedOrigin],
     ) thin abi("C") -> Result
 
@@ -204,7 +204,7 @@ struct TileProperties(Copyable):
             device,
             Ptr(to=rendering_info)
             .bitcast[RenderingInfo]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=properties)
             .bitcast[TilePropertiesQCOM]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -216,7 +216,7 @@ struct TileMemoryHeap(Copyable):
     var _cmd_bind_tile_memory: def(
         command_buffer: CommandBuffer,
         p_tile_memory_bind_info: Optional[
-            Ptr[TileMemoryBindInfoQCOM, ImmutUntrackedOrigin]
+            Ptr[TileMemoryBindInfoQCOM, ImmUntrackedOrigin]
         ],
     ) thin abi("C")
 
@@ -238,7 +238,7 @@ struct TileMemoryHeap(Copyable):
         ).bitcast[type_of(self._cmd_bind_tile_memory)]()[]
 
     def cmd_bind_tile_memory[
-        p_tile_memory_bind_info_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_tile_memory_bind_info_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         command_buffer: CommandBuffer,
@@ -253,6 +253,6 @@ struct TileMemoryHeap(Copyable):
         return self._cmd_bind_tile_memory(
             command_buffer,
             Ptr(to=p_tile_memory_bind_info).bitcast[
-                Optional[Ptr[TileMemoryBindInfoQCOM, ImmutUntrackedOrigin]]
+                Optional[Ptr[TileMemoryBindInfoQCOM, ImmUntrackedOrigin]]
             ]()[],
         )

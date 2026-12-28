@@ -9,7 +9,7 @@ struct DescriptorSetHostMapping(Copyable):
     var _get_descriptor_set_layout_host_mapping_info: def(
         device: Device,
         p_binding_reference: Ptr[
-            DescriptorSetBindingReferenceVALVE, ImmutUntrackedOrigin
+            DescriptorSetBindingReferenceVALVE, ImmUntrackedOrigin
         ],
         p_host_mapping: Ptr[
             DescriptorSetLayoutHostMappingInfoVALVE, MutUntrackedOrigin
@@ -61,7 +61,7 @@ struct DescriptorSetHostMapping(Copyable):
             device,
             Ptr(to=binding_reference)
             .bitcast[DescriptorSetBindingReferenceVALVE]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=host_mapping)
             .bitcast[DescriptorSetLayoutHostMappingInfoVALVE]()
             .unsafe_origin_cast[MutUntrackedOrigin](),

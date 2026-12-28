@@ -8,29 +8,29 @@ struct BinaryImport(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _create_cu_module: def(
         device: Device,
-        p_create_info: Ptr[CuModuleCreateInfoNVX, ImmutUntrackedOrigin],
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_create_info: Ptr[CuModuleCreateInfoNVX, ImmUntrackedOrigin],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
         p_module: Ptr[CuModuleNVX, MutUntrackedOrigin],
     ) thin abi("C") -> Result
     var _create_cu_function: def(
         device: Device,
-        p_create_info: Ptr[CuFunctionCreateInfoNVX, ImmutUntrackedOrigin],
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_create_info: Ptr[CuFunctionCreateInfoNVX, ImmUntrackedOrigin],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
         p_function: Ptr[CuFunctionNVX, MutUntrackedOrigin],
     ) thin abi("C") -> Result
     var _destroy_cu_module: def(
         device: Device,
         module: CuModuleNVX,
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
     ) thin abi("C")
     var _destroy_cu_function: def(
         device: Device,
         function: CuFunctionNVX,
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
     ) thin abi("C")
     var _cmd_cu_launch_kernel: def(
         command_buffer: CommandBuffer,
-        p_launch_info: Ptr[CuLaunchInfoNVX, ImmutUntrackedOrigin],
+        p_launch_info: Ptr[CuLaunchInfoNVX, ImmUntrackedOrigin],
     ) thin abi("C")
 
     def __init__[
@@ -71,7 +71,7 @@ struct BinaryImport(Copyable):
         ).bitcast[type_of(self._cmd_cu_launch_kernel)]()[]
 
     def create_cu_module[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -87,9 +87,9 @@ struct BinaryImport(Copyable):
             device,
             Ptr(to=create_info)
             .bitcast[CuModuleCreateInfoNVX]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=module)
             .bitcast[CuModuleNVX]()
@@ -97,7 +97,7 @@ struct BinaryImport(Copyable):
         )
 
     def create_cu_function[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -113,9 +113,9 @@ struct BinaryImport(Copyable):
             device,
             Ptr(to=create_info)
             .bitcast[CuFunctionCreateInfoNVX]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=function)
             .bitcast[CuFunctionNVX]()
@@ -123,7 +123,7 @@ struct BinaryImport(Copyable):
         )
 
     def destroy_cu_module[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -138,12 +138,12 @@ struct BinaryImport(Copyable):
             device,
             module,
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
 
     def destroy_cu_function[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         device: Device,
@@ -158,7 +158,7 @@ struct BinaryImport(Copyable):
             device,
             function,
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
         )
 
@@ -173,7 +173,7 @@ struct BinaryImport(Copyable):
             command_buffer,
             Ptr(to=launch_info)
             .bitcast[CuLaunchInfoNVX]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
 
@@ -181,11 +181,11 @@ struct ImageViewHandle(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _get_image_view_handle: def(
         device: Device,
-        p_info: Ptr[ImageViewHandleInfoNVX, ImmutUntrackedOrigin],
+        p_info: Ptr[ImageViewHandleInfoNVX, ImmUntrackedOrigin],
     ) thin abi("C") -> UInt32
     var _get_image_view_handle_64: def(
         device: Device,
-        p_info: Ptr[ImageViewHandleInfoNVX, ImmutUntrackedOrigin],
+        p_info: Ptr[ImageViewHandleInfoNVX, ImmUntrackedOrigin],
     ) thin abi("C") -> UInt64
     var _get_image_view_address: def(
         device: Device,
@@ -240,7 +240,7 @@ struct ImageViewHandle(Copyable):
             device,
             Ptr(to=info)
             .bitcast[ImageViewHandleInfoNVX]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def get_image_view_handle_64(
@@ -254,7 +254,7 @@ struct ImageViewHandle(Copyable):
             device,
             Ptr(to=info)
             .bitcast[ImageViewHandleInfoNVX]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
         )
 
     def get_image_view_address(

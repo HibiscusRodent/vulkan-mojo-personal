@@ -8,12 +8,12 @@ struct ExternalMemory(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _get_native_buffer_properties: def(
         device: Device,
-        buffer: Ptr[OH_NativeBuffer, ImmutUntrackedOrigin],
+        buffer: Ptr[OH_NativeBuffer, ImmUntrackedOrigin],
         p_properties: Ptr[NativeBufferPropertiesOHOS, MutUntrackedOrigin],
     ) thin abi("C") -> Result
     var _get_memory_native_buffer: def(
         device: Device,
-        p_info: Ptr[MemoryGetNativeBufferInfoOHOS, ImmutUntrackedOrigin],
+        p_info: Ptr[MemoryGetNativeBufferInfoOHOS, ImmUntrackedOrigin],
         p_buffer: Ptr[
             Ptr[OH_NativeBuffer, MutUntrackedOrigin], MutUntrackedOrigin
         ],
@@ -55,7 +55,7 @@ struct ExternalMemory(Copyable):
             device,
             Ptr(to=buffer)
             .bitcast[OH_NativeBuffer]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=properties)
             .bitcast[NativeBufferPropertiesOHOS]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -77,7 +77,7 @@ struct ExternalMemory(Copyable):
             device,
             Ptr(to=info)
             .bitcast[MemoryGetNativeBufferInfoOHOS]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=buffer)
             .bitcast[Ptr[OH_NativeBuffer, MutUntrackedOrigin]]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -88,8 +88,8 @@ struct Surface(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _create_surface: def(
         instance: Instance,
-        p_create_info: Ptr[SurfaceCreateInfoOHOS, ImmutUntrackedOrigin],
-        p_allocator: Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]],
+        p_create_info: Ptr[SurfaceCreateInfoOHOS, ImmUntrackedOrigin],
+        p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
         p_surface: Ptr[SurfaceKHR, MutUntrackedOrigin],
     ) thin abi("C") -> Result
 
@@ -112,7 +112,7 @@ struct Surface(Copyable):
         ).bitcast[type_of(self._create_surface)]()[]
 
     def create_surface[
-        p_allocator_origin: ImmutOrigin = ImmutUntrackedOrigin
+        p_allocator_origin: ImmutOrigin = ImmUntrackedOrigin
     ](
         self,
         instance: Instance,
@@ -128,9 +128,9 @@ struct Surface(Copyable):
             instance,
             Ptr(to=create_info)
             .bitcast[SurfaceCreateInfoOHOS]()
-            .unsafe_origin_cast[ImmutUntrackedOrigin](),
+            .unsafe_origin_cast[ImmUntrackedOrigin](),
             Ptr(to=p_allocator).bitcast[
-                Optional[Ptr[AllocationCallbacks, ImmutUntrackedOrigin]]
+                Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]]
             ]()[],
             Ptr(to=surface)
             .bitcast[SurfaceKHR]()
