@@ -1,4 +1,4 @@
-from std.memory import unsafe_memset_zero, memcpy
+from std.memory import unsafe_memset_zero, unsafe_memcpy
 from std.os import abort
 from .enums import Result
 

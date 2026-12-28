@@ -230,7 +230,7 @@ comptime CopyMemoryToImageInfoEXT = CopyMemoryToImageInfo
 comptime CopyImageToMemoryInfoEXT = CopyImageToMemoryInfo
 comptime CopyImageToImageInfoEXT = CopyImageToImageInfo
 comptime HostImageLayoutTransitionInfoEXT = HostImageLayoutTransitionInfo
-comptime SubresourceHostMemcpySizeEXT = SubresourceHostMemcpySize
+comptime SubresourceHostunsafe_memcpySizeEXT = SubresourceHostunsafe_memcpySize
 comptime HostImageCopyDevicePerformanceQueryEXT = HostImageCopyDevicePerformanceQuery
 comptime PhysicalDevicePipelineProtectedAccessFeaturesEXT = PhysicalDevicePipelineProtectedAccessFeatures
 comptime PhysicalDeviceShaderIntegerDotProductFeaturesKHR = PhysicalDeviceShaderIntegerDotProductFeatures
@@ -25720,7 +25720,7 @@ struct HostImageLayoutTransitionInfo(Copyable, Equatable):
         self.subresource_range = subresource_range.copy()
 
 
-struct SubresourceHostMemcpySize(Copyable, Equatable):
+struct SubresourceHostunsafe_memcpySize(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
     var size: DeviceSize
@@ -25729,7 +25729,7 @@ struct SubresourceHostMemcpySize(Copyable, Equatable):
         p_next_origin: MutOrigin = MutUntrackedOrigin
     ](
         out self,
-        s_type: StructureType = StructureType.SUBRESOURCE_HOST_MEMCPY_SIZE,
+        s_type: StructureType = StructureType.SUBRESOURCE_HOST_unsafe_memcpy_SIZE,
         p_next: Optional[Ptr[NoneType, p_next_origin]] = zero_init[
             Optional[Ptr[NoneType, p_next_origin]]
         ](),

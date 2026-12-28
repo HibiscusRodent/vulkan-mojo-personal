@@ -13749,7 +13749,7 @@ struct HostImageCopyFlags(
     def is_superset(self, other: HostImageCopyFlags) -> Bool:
         return self & other == other
 
-    comptime MEMCPY = Self(value=HostImageCopyFlagBits.MEMCPY.value())
+    comptime unsafe_memcpy = Self(value=HostImageCopyFlagBits.unsafe_memcpy.value())
 
 
 struct HostImageCopyFlagBits(Hashable, TrivialRegisterPassable, Writable):
@@ -13764,7 +13764,7 @@ struct HostImageCopyFlagBits(Hashable, TrivialRegisterPassable, Writable):
     def __or__(self, other: Self) -> HostImageCopyFlags:
         return HostImageCopyFlags(value=self._value | other._value)
 
-    comptime MEMCPY = Self(value=1 << 0)
+    comptime unsafe_memcpy = Self(value=1 << 0)
 
 
 struct PartitionedAccelerationStructureInstanceFlagsNV(
