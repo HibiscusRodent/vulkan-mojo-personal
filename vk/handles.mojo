@@ -3,9 +3,11 @@ comptime SamplerYcbcrConversionKHR = SamplerYcbcrConversion
 comptime PrivateDataSlotEXT = PrivateDataSlot
 
 
-struct Instance(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct Instance(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt):
         self._value = value
@@ -20,9 +22,11 @@ struct Instance(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable
         writer.write("Instance(", hex(self._value), ")")
 
 
-struct PhysicalDevice(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct PhysicalDevice(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt):
         self._value = value
@@ -37,9 +41,9 @@ struct PhysicalDevice(TrivialRegisterPassable, Equatable, Hashable, Boolable, Wr
         writer.write("PhysicalDevice(", hex(self._value), ")")
 
 
-struct Device(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct Device(Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt):
         self._value = value
@@ -54,9 +58,9 @@ struct Device(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
         writer.write("Device(", hex(self._value), ")")
 
 
-struct Queue(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct Queue(Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt):
         self._value = value
@@ -71,9 +75,11 @@ struct Queue(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
         writer.write("Queue(", hex(self._value), ")")
 
 
-struct CommandBuffer(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct CommandBuffer(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt):
         self._value = value
@@ -88,9 +94,11 @@ struct CommandBuffer(TrivialRegisterPassable, Equatable, Hashable, Boolable, Wri
         writer.write("CommandBuffer(", hex(self._value), ")")
 
 
-struct DeviceMemory(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct DeviceMemory(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -105,9 +113,11 @@ struct DeviceMemory(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writ
         writer.write("DeviceMemory(", hex(self._value), ")")
 
 
-struct CommandPool(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct CommandPool(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -122,9 +132,9 @@ struct CommandPool(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writa
         writer.write("CommandPool(", hex(self._value), ")")
 
 
-struct Buffer(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct Buffer(Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -139,9 +149,11 @@ struct Buffer(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
         writer.write("Buffer(", hex(self._value), ")")
 
 
-struct BufferView(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct BufferView(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -156,9 +168,9 @@ struct BufferView(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writab
         writer.write("BufferView(", hex(self._value), ")")
 
 
-struct Image(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct Image(Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -173,9 +185,11 @@ struct Image(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
         writer.write("Image(", hex(self._value), ")")
 
 
-struct ImageView(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct ImageView(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -190,9 +204,11 @@ struct ImageView(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writabl
         writer.write("ImageView(", hex(self._value), ")")
 
 
-struct ShaderModule(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct ShaderModule(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -207,9 +223,11 @@ struct ShaderModule(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writ
         writer.write("ShaderModule(", hex(self._value), ")")
 
 
-struct Pipeline(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct Pipeline(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -224,9 +242,11 @@ struct Pipeline(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable
         writer.write("Pipeline(", hex(self._value), ")")
 
 
-struct PipelineLayout(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct PipelineLayout(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -241,9 +261,11 @@ struct PipelineLayout(TrivialRegisterPassable, Equatable, Hashable, Boolable, Wr
         writer.write("PipelineLayout(", hex(self._value), ")")
 
 
-struct Sampler(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct Sampler(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -258,9 +280,11 @@ struct Sampler(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable)
         writer.write("Sampler(", hex(self._value), ")")
 
 
-struct DescriptorSet(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct DescriptorSet(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -275,9 +299,11 @@ struct DescriptorSet(TrivialRegisterPassable, Equatable, Hashable, Boolable, Wri
         writer.write("DescriptorSet(", hex(self._value), ")")
 
 
-struct DescriptorSetLayout(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct DescriptorSetLayout(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -292,9 +318,11 @@ struct DescriptorSetLayout(TrivialRegisterPassable, Equatable, Hashable, Boolabl
         writer.write("DescriptorSetLayout(", hex(self._value), ")")
 
 
-struct DescriptorPool(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct DescriptorPool(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -309,9 +337,9 @@ struct DescriptorPool(TrivialRegisterPassable, Equatable, Hashable, Boolable, Wr
         writer.write("DescriptorPool(", hex(self._value), ")")
 
 
-struct Fence(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct Fence(Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -326,9 +354,11 @@ struct Fence(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
         writer.write("Fence(", hex(self._value), ")")
 
 
-struct Semaphore(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct Semaphore(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -343,9 +373,9 @@ struct Semaphore(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writabl
         writer.write("Semaphore(", hex(self._value), ")")
 
 
-struct Event(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct Event(Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -360,9 +390,11 @@ struct Event(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
         writer.write("Event(", hex(self._value), ")")
 
 
-struct QueryPool(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct QueryPool(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -377,9 +409,11 @@ struct QueryPool(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writabl
         writer.write("QueryPool(", hex(self._value), ")")
 
 
-struct Framebuffer(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct Framebuffer(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -394,9 +428,11 @@ struct Framebuffer(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writa
         writer.write("Framebuffer(", hex(self._value), ")")
 
 
-struct RenderPass(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct RenderPass(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -411,9 +447,11 @@ struct RenderPass(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writab
         writer.write("RenderPass(", hex(self._value), ")")
 
 
-struct PipelineCache(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct PipelineCache(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -428,9 +466,11 @@ struct PipelineCache(TrivialRegisterPassable, Equatable, Hashable, Boolable, Wri
         writer.write("PipelineCache(", hex(self._value), ")")
 
 
-struct PipelineBinaryKHR(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct PipelineBinaryKHR(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -445,9 +485,11 @@ struct PipelineBinaryKHR(TrivialRegisterPassable, Equatable, Hashable, Boolable,
         writer.write("PipelineBinaryKHR(", hex(self._value), ")")
 
 
-struct IndirectCommandsLayoutNV(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct IndirectCommandsLayoutNV(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -462,9 +504,11 @@ struct IndirectCommandsLayoutNV(TrivialRegisterPassable, Equatable, Hashable, Bo
         writer.write("IndirectCommandsLayoutNV(", hex(self._value), ")")
 
 
-struct IndirectCommandsLayoutEXT(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct IndirectCommandsLayoutEXT(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -479,9 +523,11 @@ struct IndirectCommandsLayoutEXT(TrivialRegisterPassable, Equatable, Hashable, B
         writer.write("IndirectCommandsLayoutEXT(", hex(self._value), ")")
 
 
-struct IndirectExecutionSetEXT(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct IndirectExecutionSetEXT(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -496,9 +542,11 @@ struct IndirectExecutionSetEXT(TrivialRegisterPassable, Equatable, Hashable, Boo
         writer.write("IndirectExecutionSetEXT(", hex(self._value), ")")
 
 
-struct DescriptorUpdateTemplate(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct DescriptorUpdateTemplate(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -513,9 +561,11 @@ struct DescriptorUpdateTemplate(TrivialRegisterPassable, Equatable, Hashable, Bo
         writer.write("DescriptorUpdateTemplate(", hex(self._value), ")")
 
 
-struct SamplerYcbcrConversion(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct SamplerYcbcrConversion(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -530,9 +580,11 @@ struct SamplerYcbcrConversion(TrivialRegisterPassable, Equatable, Hashable, Bool
         writer.write("SamplerYcbcrConversion(", hex(self._value), ")")
 
 
-struct ValidationCacheEXT(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct ValidationCacheEXT(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -547,9 +599,11 @@ struct ValidationCacheEXT(TrivialRegisterPassable, Equatable, Hashable, Boolable
         writer.write("ValidationCacheEXT(", hex(self._value), ")")
 
 
-struct AccelerationStructureKHR(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct AccelerationStructureKHR(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -564,9 +618,11 @@ struct AccelerationStructureKHR(TrivialRegisterPassable, Equatable, Hashable, Bo
         writer.write("AccelerationStructureKHR(", hex(self._value), ")")
 
 
-struct AccelerationStructureNV(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct AccelerationStructureNV(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -581,9 +637,11 @@ struct AccelerationStructureNV(TrivialRegisterPassable, Equatable, Hashable, Boo
         writer.write("AccelerationStructureNV(", hex(self._value), ")")
 
 
-struct PerformanceConfigurationINTEL(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct PerformanceConfigurationINTEL(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -598,9 +656,11 @@ struct PerformanceConfigurationINTEL(TrivialRegisterPassable, Equatable, Hashabl
         writer.write("PerformanceConfigurationINTEL(", hex(self._value), ")")
 
 
-struct BufferCollectionFUCHSIA(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct BufferCollectionFUCHSIA(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -615,9 +675,11 @@ struct BufferCollectionFUCHSIA(TrivialRegisterPassable, Equatable, Hashable, Boo
         writer.write("BufferCollectionFUCHSIA(", hex(self._value), ")")
 
 
-struct DeferredOperationKHR(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct DeferredOperationKHR(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -632,9 +694,11 @@ struct DeferredOperationKHR(TrivialRegisterPassable, Equatable, Hashable, Boolab
         writer.write("DeferredOperationKHR(", hex(self._value), ")")
 
 
-struct PrivateDataSlot(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct PrivateDataSlot(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -649,9 +713,11 @@ struct PrivateDataSlot(TrivialRegisterPassable, Equatable, Hashable, Boolable, W
         writer.write("PrivateDataSlot(", hex(self._value), ")")
 
 
-struct CuModuleNVX(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct CuModuleNVX(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -666,9 +732,11 @@ struct CuModuleNVX(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writa
         writer.write("CuModuleNVX(", hex(self._value), ")")
 
 
-struct CuFunctionNVX(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct CuFunctionNVX(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -683,9 +751,11 @@ struct CuFunctionNVX(TrivialRegisterPassable, Equatable, Hashable, Boolable, Wri
         writer.write("CuFunctionNVX(", hex(self._value), ")")
 
 
-struct OpticalFlowSessionNV(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct OpticalFlowSessionNV(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -700,9 +770,11 @@ struct OpticalFlowSessionNV(TrivialRegisterPassable, Equatable, Hashable, Boolab
         writer.write("OpticalFlowSessionNV(", hex(self._value), ")")
 
 
-struct MicromapEXT(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct MicromapEXT(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -717,9 +789,11 @@ struct MicromapEXT(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writa
         writer.write("MicromapEXT(", hex(self._value), ")")
 
 
-struct ShaderEXT(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct ShaderEXT(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -734,9 +808,11 @@ struct ShaderEXT(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writabl
         writer.write("ShaderEXT(", hex(self._value), ")")
 
 
-struct TensorARM(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct TensorARM(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -751,9 +827,11 @@ struct TensorARM(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writabl
         writer.write("TensorARM(", hex(self._value), ")")
 
 
-struct TensorViewARM(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct TensorViewARM(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -768,9 +846,11 @@ struct TensorViewARM(TrivialRegisterPassable, Equatable, Hashable, Boolable, Wri
         writer.write("TensorViewARM(", hex(self._value), ")")
 
 
-struct DataGraphPipelineSessionARM(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct DataGraphPipelineSessionARM(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -785,9 +865,11 @@ struct DataGraphPipelineSessionARM(TrivialRegisterPassable, Equatable, Hashable,
         writer.write("DataGraphPipelineSessionARM(", hex(self._value), ")")
 
 
-struct DisplayKHR(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct DisplayKHR(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -802,9 +884,11 @@ struct DisplayKHR(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writab
         writer.write("DisplayKHR(", hex(self._value), ")")
 
 
-struct DisplayModeKHR(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct DisplayModeKHR(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -819,9 +903,11 @@ struct DisplayModeKHR(TrivialRegisterPassable, Equatable, Hashable, Boolable, Wr
         writer.write("DisplayModeKHR(", hex(self._value), ")")
 
 
-struct SurfaceKHR(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct SurfaceKHR(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -836,9 +922,11 @@ struct SurfaceKHR(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writab
         writer.write("SurfaceKHR(", hex(self._value), ")")
 
 
-struct SwapchainKHR(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct SwapchainKHR(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -853,9 +941,11 @@ struct SwapchainKHR(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writ
         writer.write("SwapchainKHR(", hex(self._value), ")")
 
 
-struct DebugReportCallbackEXT(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct DebugReportCallbackEXT(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -870,9 +960,11 @@ struct DebugReportCallbackEXT(TrivialRegisterPassable, Equatable, Hashable, Bool
         writer.write("DebugReportCallbackEXT(", hex(self._value), ")")
 
 
-struct DebugUtilsMessengerEXT(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct DebugUtilsMessengerEXT(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -887,9 +979,11 @@ struct DebugUtilsMessengerEXT(TrivialRegisterPassable, Equatable, Hashable, Bool
         writer.write("DebugUtilsMessengerEXT(", hex(self._value), ")")
 
 
-struct VideoSessionKHR(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct VideoSessionKHR(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -904,9 +998,11 @@ struct VideoSessionKHR(TrivialRegisterPassable, Equatable, Hashable, Boolable, W
         writer.write("VideoSessionKHR(", hex(self._value), ")")
 
 
-struct VideoSessionParametersKHR(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct VideoSessionParametersKHR(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -921,9 +1017,11 @@ struct VideoSessionParametersKHR(TrivialRegisterPassable, Equatable, Hashable, B
         writer.write("VideoSessionParametersKHR(", hex(self._value), ")")
 
 
-struct SemaphoreSciSyncPoolNV(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct SemaphoreSciSyncPoolNV(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -938,9 +1036,11 @@ struct SemaphoreSciSyncPoolNV(TrivialRegisterPassable, Equatable, Hashable, Bool
         writer.write("SemaphoreSciSyncPoolNV(", hex(self._value), ")")
 
 
-struct CudaModuleNV(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct CudaModuleNV(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -955,9 +1055,11 @@ struct CudaModuleNV(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writ
         writer.write("CudaModuleNV(", hex(self._value), ")")
 
 
-struct CudaFunctionNV(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct CudaFunctionNV(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt64):
         self._value = value
@@ -972,9 +1074,11 @@ struct CudaFunctionNV(TrivialRegisterPassable, Equatable, Hashable, Boolable, Wr
         writer.write("CudaFunctionNV(", hex(self._value), ")")
 
 
-struct ExternalComputeQueueNV(TrivialRegisterPassable, Equatable, Hashable, Boolable, Writable):
+struct ExternalComputeQueueNV(
+    Boolable, Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt
-    comptime NULL = Self(value = 0)
+    comptime NULL = Self(value=0)
 
     def __init__(out self, *, value: UInt):
         self._value = value

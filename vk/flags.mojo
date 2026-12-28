@@ -33,7 +33,9 @@ comptime PresentScalingFlagsEXT = PresentScalingFlagsKHR
 comptime PresentGravityFlagsEXT = PresentGravityFlagsKHR
 
 
-struct FramebufferCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct FramebufferCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -53,19 +55,19 @@ struct FramebufferCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writ
         return Bool(self._value)
 
     def __or__(self, other: FramebufferCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: FramebufferCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: FramebufferCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: FramebufferCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: FramebufferCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: FramebufferCreateFlags):
         self._value &= other.value()
@@ -79,10 +81,10 @@ struct FramebufferCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writ
     def is_superset(self, other: FramebufferCreateFlags) -> Bool:
         return self & other == other
 
-    comptime IMAGELESS = Self(value = FramebufferCreateFlagBits.IMAGELESS.value())
+    comptime IMAGELESS = Self(value=FramebufferCreateFlagBits.IMAGELESS.value())
 
 
-struct FramebufferCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct FramebufferCreateFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -92,12 +94,14 @@ struct FramebufferCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> FramebufferCreateFlags:
-        return FramebufferCreateFlags(value = self._value | other._value)
+        return FramebufferCreateFlags(value=self._value | other._value)
 
-    comptime IMAGELESS = Self(value = 1 << 0)
+    comptime IMAGELESS = Self(value=1 << 0)
 
 
-struct QueryPoolCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct QueryPoolCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -117,19 +121,19 @@ struct QueryPoolCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writab
         return Bool(self._value)
 
     def __or__(self, other: QueryPoolCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: QueryPoolCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: QueryPoolCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: QueryPoolCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: QueryPoolCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: QueryPoolCreateFlags):
         self._value &= other.value()
@@ -143,10 +147,10 @@ struct QueryPoolCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writab
     def is_superset(self, other: QueryPoolCreateFlags) -> Bool:
         return self & other == other
 
-    comptime RESET = Self(value = QueryPoolCreateFlagBits.RESET.value())
+    comptime RESET = Self(value=QueryPoolCreateFlagBits.RESET.value())
 
 
-struct QueryPoolCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct QueryPoolCreateFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -156,12 +160,14 @@ struct QueryPoolCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> QueryPoolCreateFlags:
-        return QueryPoolCreateFlags(value = self._value | other._value)
+        return QueryPoolCreateFlags(value=self._value | other._value)
 
-    comptime RESET = Self(value = 1 << 0)
+    comptime RESET = Self(value=1 << 0)
 
 
-struct RenderPassCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct RenderPassCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -181,19 +187,19 @@ struct RenderPassCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writa
         return Bool(self._value)
 
     def __or__(self, other: RenderPassCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: RenderPassCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: RenderPassCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: RenderPassCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: RenderPassCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: RenderPassCreateFlags):
         self._value &= other.value()
@@ -207,13 +213,19 @@ struct RenderPassCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writa
     def is_superset(self, other: RenderPassCreateFlags) -> Bool:
         return self & other == other
 
-    comptime RESERVED_0 = Self(value = RenderPassCreateFlagBits.RESERVED_0.value())
-    comptime TRANSFORM = Self(value = RenderPassCreateFlagBits.TRANSFORM.value())
-    comptime PER_LAYER_FRAGMENT_DENSITY = Self(value = RenderPassCreateFlagBits.PER_LAYER_FRAGMENT_DENSITY.value())
-    comptime RESERVED_3 = Self(value = RenderPassCreateFlagBits.RESERVED_3.value())
+    comptime RESERVED_0 = Self(
+        value=RenderPassCreateFlagBits.RESERVED_0.value()
+    )
+    comptime TRANSFORM = Self(value=RenderPassCreateFlagBits.TRANSFORM.value())
+    comptime PER_LAYER_FRAGMENT_DENSITY = Self(
+        value=RenderPassCreateFlagBits.PER_LAYER_FRAGMENT_DENSITY.value()
+    )
+    comptime RESERVED_3 = Self(
+        value=RenderPassCreateFlagBits.RESERVED_3.value()
+    )
 
 
-struct RenderPassCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct RenderPassCreateFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -223,15 +235,17 @@ struct RenderPassCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> RenderPassCreateFlags:
-        return RenderPassCreateFlags(value = self._value | other._value)
+        return RenderPassCreateFlags(value=self._value | other._value)
 
-    comptime RESERVED_0 = Self(value = 1 << 0)
-    comptime TRANSFORM = Self(value = 1 << 1)
-    comptime PER_LAYER_FRAGMENT_DENSITY = Self(value = 1 << 2)
-    comptime RESERVED_3 = Self(value = 1 << 3)
+    comptime RESERVED_0 = Self(value=1 << 0)
+    comptime TRANSFORM = Self(value=1 << 1)
+    comptime PER_LAYER_FRAGMENT_DENSITY = Self(value=1 << 2)
+    comptime RESERVED_3 = Self(value=1 << 3)
 
 
-struct SamplerCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct SamplerCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -251,19 +265,19 @@ struct SamplerCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable
         return Bool(self._value)
 
     def __or__(self, other: SamplerCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: SamplerCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: SamplerCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: SamplerCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: SamplerCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: SamplerCreateFlags):
         self._value &= other.value()
@@ -277,14 +291,22 @@ struct SamplerCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable
     def is_superset(self, other: SamplerCreateFlags) -> Bool:
         return self & other == other
 
-    comptime SUBSAMPLED = Self(value = SamplerCreateFlagBits.SUBSAMPLED.value())
-    comptime SUBSAMPLED_COARSE_RECONSTRUCTION = Self(value = SamplerCreateFlagBits.SUBSAMPLED_COARSE_RECONSTRUCTION.value())
-    comptime NON_SEAMLESS_CUBE_MAP = Self(value = SamplerCreateFlagBits.NON_SEAMLESS_CUBE_MAP.value())
-    comptime DESCRIPTOR_BUFFER_CAPTURE_REPLAY = Self(value = SamplerCreateFlagBits.DESCRIPTOR_BUFFER_CAPTURE_REPLAY.value())
-    comptime IMAGE_PROCESSING = Self(value = SamplerCreateFlagBits.IMAGE_PROCESSING.value())
+    comptime SUBSAMPLED = Self(value=SamplerCreateFlagBits.SUBSAMPLED.value())
+    comptime SUBSAMPLED_COARSE_RECONSTRUCTION = Self(
+        value=SamplerCreateFlagBits.SUBSAMPLED_COARSE_RECONSTRUCTION.value()
+    )
+    comptime NON_SEAMLESS_CUBE_MAP = Self(
+        value=SamplerCreateFlagBits.NON_SEAMLESS_CUBE_MAP.value()
+    )
+    comptime DESCRIPTOR_BUFFER_CAPTURE_REPLAY = Self(
+        value=SamplerCreateFlagBits.DESCRIPTOR_BUFFER_CAPTURE_REPLAY.value()
+    )
+    comptime IMAGE_PROCESSING = Self(
+        value=SamplerCreateFlagBits.IMAGE_PROCESSING.value()
+    )
 
 
-struct SamplerCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct SamplerCreateFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -294,16 +316,18 @@ struct SamplerCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> SamplerCreateFlags:
-        return SamplerCreateFlags(value = self._value | other._value)
+        return SamplerCreateFlags(value=self._value | other._value)
 
-    comptime SUBSAMPLED = Self(value = 1 << 0)
-    comptime SUBSAMPLED_COARSE_RECONSTRUCTION = Self(value = 1 << 1)
-    comptime NON_SEAMLESS_CUBE_MAP = Self(value = 1 << 2)
-    comptime DESCRIPTOR_BUFFER_CAPTURE_REPLAY = Self(value = 1 << 3)
-    comptime IMAGE_PROCESSING = Self(value = 1 << 4)
+    comptime SUBSAMPLED = Self(value=1 << 0)
+    comptime SUBSAMPLED_COARSE_RECONSTRUCTION = Self(value=1 << 1)
+    comptime NON_SEAMLESS_CUBE_MAP = Self(value=1 << 2)
+    comptime DESCRIPTOR_BUFFER_CAPTURE_REPLAY = Self(value=1 << 3)
+    comptime IMAGE_PROCESSING = Self(value=1 << 4)
 
 
-struct PipelineLayoutCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PipelineLayoutCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -323,19 +347,19 @@ struct PipelineLayoutCreateFlags(TrivialRegisterPassable, Equatable, Hashable, W
         return Bool(self._value)
 
     def __or__(self, other: PipelineLayoutCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PipelineLayoutCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PipelineLayoutCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: PipelineLayoutCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PipelineLayoutCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PipelineLayoutCreateFlags):
         self._value &= other.value()
@@ -349,11 +373,17 @@ struct PipelineLayoutCreateFlags(TrivialRegisterPassable, Equatable, Hashable, W
     def is_superset(self, other: PipelineLayoutCreateFlags) -> Bool:
         return self & other == other
 
-    comptime RESERVED_0 = Self(value = PipelineLayoutCreateFlagBits.RESERVED_0.value())
-    comptime INDEPENDENT_SETS = Self(value = PipelineLayoutCreateFlagBits.INDEPENDENT_SETS.value())
+    comptime RESERVED_0 = Self(
+        value=PipelineLayoutCreateFlagBits.RESERVED_0.value()
+    )
+    comptime INDEPENDENT_SETS = Self(
+        value=PipelineLayoutCreateFlagBits.INDEPENDENT_SETS.value()
+    )
 
 
-struct PipelineLayoutCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct PipelineLayoutCreateFlagBits(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -363,13 +393,15 @@ struct PipelineLayoutCreateFlagBits(TrivialRegisterPassable, Hashable, Writable)
         return self._value
 
     def __or__(self, other: Self) -> PipelineLayoutCreateFlags:
-        return PipelineLayoutCreateFlags(value = self._value | other._value)
+        return PipelineLayoutCreateFlags(value=self._value | other._value)
 
-    comptime RESERVED_0 = Self(value = 1 << 0)
-    comptime INDEPENDENT_SETS = Self(value = 1 << 1)
+    comptime RESERVED_0 = Self(value=1 << 0)
+    comptime INDEPENDENT_SETS = Self(value=1 << 1)
 
 
-struct PipelineCacheCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PipelineCacheCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -389,19 +421,19 @@ struct PipelineCacheCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Wr
         return Bool(self._value)
 
     def __or__(self, other: PipelineCacheCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PipelineCacheCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PipelineCacheCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: PipelineCacheCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PipelineCacheCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PipelineCacheCreateFlags):
         self._value &= other.value()
@@ -415,13 +447,21 @@ struct PipelineCacheCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Wr
     def is_superset(self, other: PipelineCacheCreateFlags) -> Bool:
         return self & other == other
 
-    comptime EXTERNALLY_SYNCHRONIZED = Self(value = PipelineCacheCreateFlagBits.EXTERNALLY_SYNCHRONIZED.value())
-    comptime READ_ONLY = Self(value = PipelineCacheCreateFlagBits.READ_ONLY.value())
-    comptime USE_APPLICATION_STORAGE = Self(value = PipelineCacheCreateFlagBits.USE_APPLICATION_STORAGE.value())
-    comptime INTERNALLY_SYNCHRONIZED_MERGE = Self(value = PipelineCacheCreateFlagBits.INTERNALLY_SYNCHRONIZED_MERGE.value())
+    comptime EXTERNALLY_SYNCHRONIZED = Self(
+        value=PipelineCacheCreateFlagBits.EXTERNALLY_SYNCHRONIZED.value()
+    )
+    comptime READ_ONLY = Self(
+        value=PipelineCacheCreateFlagBits.READ_ONLY.value()
+    )
+    comptime USE_APPLICATION_STORAGE = Self(
+        value=PipelineCacheCreateFlagBits.USE_APPLICATION_STORAGE.value()
+    )
+    comptime INTERNALLY_SYNCHRONIZED_MERGE = Self(
+        value=PipelineCacheCreateFlagBits.INTERNALLY_SYNCHRONIZED_MERGE.value()
+    )
 
 
-struct PipelineCacheCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct PipelineCacheCreateFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -431,15 +471,17 @@ struct PipelineCacheCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> PipelineCacheCreateFlags:
-        return PipelineCacheCreateFlags(value = self._value | other._value)
+        return PipelineCacheCreateFlags(value=self._value | other._value)
 
-    comptime EXTERNALLY_SYNCHRONIZED = Self(value = 1 << 0)
-    comptime READ_ONLY = Self(value = 1 << 1)
-    comptime USE_APPLICATION_STORAGE = Self(value = 1 << 2)
-    comptime INTERNALLY_SYNCHRONIZED_MERGE = Self(value = 1 << 3)
+    comptime EXTERNALLY_SYNCHRONIZED = Self(value=1 << 0)
+    comptime READ_ONLY = Self(value=1 << 1)
+    comptime USE_APPLICATION_STORAGE = Self(value=1 << 2)
+    comptime INTERNALLY_SYNCHRONIZED_MERGE = Self(value=1 << 3)
 
 
-struct PipelineDepthStencilStateCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PipelineDepthStencilStateCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -459,19 +501,19 @@ struct PipelineDepthStencilStateCreateFlags(TrivialRegisterPassable, Equatable, 
         return Bool(self._value)
 
     def __or__(self, other: PipelineDepthStencilStateCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PipelineDepthStencilStateCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PipelineDepthStencilStateCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: PipelineDepthStencilStateCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PipelineDepthStencilStateCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PipelineDepthStencilStateCreateFlags):
         self._value &= other.value()
@@ -486,7 +528,9 @@ struct PipelineDepthStencilStateCreateFlags(TrivialRegisterPassable, Equatable, 
         return self & other == other
 
 
-struct PipelineDepthStencilStateCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct PipelineDepthStencilStateCreateFlagBits(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -496,10 +540,14 @@ struct PipelineDepthStencilStateCreateFlagBits(TrivialRegisterPassable, Hashable
         return self._value
 
     def __or__(self, other: Self) -> PipelineDepthStencilStateCreateFlags:
-        return PipelineDepthStencilStateCreateFlags(value = self._value | other._value)
+        return PipelineDepthStencilStateCreateFlags(
+            value=self._value | other._value
+        )
 
 
-struct PipelineDynamicStateCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PipelineDynamicStateCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -519,19 +567,19 @@ struct PipelineDynamicStateCreateFlags(TrivialRegisterPassable, Equatable, Hasha
         return Bool(self._value)
 
     def __or__(self, other: PipelineDynamicStateCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PipelineDynamicStateCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PipelineDynamicStateCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: PipelineDynamicStateCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PipelineDynamicStateCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PipelineDynamicStateCreateFlags):
         self._value &= other.value()
@@ -546,7 +594,9 @@ struct PipelineDynamicStateCreateFlags(TrivialRegisterPassable, Equatable, Hasha
         return self & other == other
 
 
-struct PipelineDynamicStateCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct PipelineDynamicStateCreateFlagBits(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -556,10 +606,12 @@ struct PipelineDynamicStateCreateFlagBits(TrivialRegisterPassable, Hashable, Wri
         return self._value
 
     def __or__(self, other: Self) -> PipelineDynamicStateCreateFlags:
-        return PipelineDynamicStateCreateFlags(value = self._value | other._value)
+        return PipelineDynamicStateCreateFlags(value=self._value | other._value)
 
 
-struct PipelineColorBlendStateCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PipelineColorBlendStateCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -579,19 +631,19 @@ struct PipelineColorBlendStateCreateFlags(TrivialRegisterPassable, Equatable, Ha
         return Bool(self._value)
 
     def __or__(self, other: PipelineColorBlendStateCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PipelineColorBlendStateCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PipelineColorBlendStateCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: PipelineColorBlendStateCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PipelineColorBlendStateCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PipelineColorBlendStateCreateFlags):
         self._value &= other.value()
@@ -606,7 +658,9 @@ struct PipelineColorBlendStateCreateFlags(TrivialRegisterPassable, Equatable, Ha
         return self & other == other
 
 
-struct PipelineColorBlendStateCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct PipelineColorBlendStateCreateFlagBits(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -616,10 +670,14 @@ struct PipelineColorBlendStateCreateFlagBits(TrivialRegisterPassable, Hashable, 
         return self._value
 
     def __or__(self, other: Self) -> PipelineColorBlendStateCreateFlags:
-        return PipelineColorBlendStateCreateFlags(value = self._value | other._value)
+        return PipelineColorBlendStateCreateFlags(
+            value=self._value | other._value
+        )
 
 
-struct PipelineMultisampleStateCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PipelineMultisampleStateCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -639,19 +697,19 @@ struct PipelineMultisampleStateCreateFlags(TrivialRegisterPassable, Equatable, H
         return Bool(self._value)
 
     def __or__(self, other: PipelineMultisampleStateCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PipelineMultisampleStateCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PipelineMultisampleStateCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: PipelineMultisampleStateCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PipelineMultisampleStateCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PipelineMultisampleStateCreateFlags):
         self._value &= other.value()
@@ -666,7 +724,9 @@ struct PipelineMultisampleStateCreateFlags(TrivialRegisterPassable, Equatable, H
         return self & other == other
 
 
-struct PipelineMultisampleStateCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct PipelineMultisampleStateCreateFlagBits(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -676,10 +736,14 @@ struct PipelineMultisampleStateCreateFlagBits(TrivialRegisterPassable, Hashable,
         return self._value
 
     def __or__(self, other: Self) -> PipelineMultisampleStateCreateFlags:
-        return PipelineMultisampleStateCreateFlags(value = self._value | other._value)
+        return PipelineMultisampleStateCreateFlags(
+            value=self._value | other._value
+        )
 
 
-struct PipelineRasterizationStateCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PipelineRasterizationStateCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -699,24 +763,26 @@ struct PipelineRasterizationStateCreateFlags(TrivialRegisterPassable, Equatable,
         return Bool(self._value)
 
     def __or__(self, other: PipelineRasterizationStateCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PipelineRasterizationStateCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PipelineRasterizationStateCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: PipelineRasterizationStateCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PipelineRasterizationStateCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PipelineRasterizationStateCreateFlags):
         self._value &= other.value()
 
-    def __contains__(self, other: PipelineRasterizationStateCreateFlags) -> Bool:
+    def __contains__(
+        self, other: PipelineRasterizationStateCreateFlags
+    ) -> Bool:
         return self.is_superset(other)
 
     def is_subset(self, other: PipelineRasterizationStateCreateFlags) -> Bool:
@@ -726,7 +792,9 @@ struct PipelineRasterizationStateCreateFlags(TrivialRegisterPassable, Equatable,
         return self & other == other
 
 
-struct PipelineRasterizationStateCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct PipelineRasterizationStateCreateFlagBits(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -736,10 +804,14 @@ struct PipelineRasterizationStateCreateFlagBits(TrivialRegisterPassable, Hashabl
         return self._value
 
     def __or__(self, other: Self) -> PipelineRasterizationStateCreateFlags:
-        return PipelineRasterizationStateCreateFlags(value = self._value | other._value)
+        return PipelineRasterizationStateCreateFlags(
+            value=self._value | other._value
+        )
 
 
-struct PipelineViewportStateCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PipelineViewportStateCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -759,19 +831,19 @@ struct PipelineViewportStateCreateFlags(TrivialRegisterPassable, Equatable, Hash
         return Bool(self._value)
 
     def __or__(self, other: PipelineViewportStateCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PipelineViewportStateCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PipelineViewportStateCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: PipelineViewportStateCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PipelineViewportStateCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PipelineViewportStateCreateFlags):
         self._value &= other.value()
@@ -786,7 +858,9 @@ struct PipelineViewportStateCreateFlags(TrivialRegisterPassable, Equatable, Hash
         return self & other == other
 
 
-struct PipelineViewportStateCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct PipelineViewportStateCreateFlagBits(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -796,10 +870,14 @@ struct PipelineViewportStateCreateFlagBits(TrivialRegisterPassable, Hashable, Wr
         return self._value
 
     def __or__(self, other: Self) -> PipelineViewportStateCreateFlags:
-        return PipelineViewportStateCreateFlags(value = self._value | other._value)
+        return PipelineViewportStateCreateFlags(
+            value=self._value | other._value
+        )
 
 
-struct PipelineTessellationStateCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PipelineTessellationStateCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -819,19 +897,19 @@ struct PipelineTessellationStateCreateFlags(TrivialRegisterPassable, Equatable, 
         return Bool(self._value)
 
     def __or__(self, other: PipelineTessellationStateCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PipelineTessellationStateCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PipelineTessellationStateCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: PipelineTessellationStateCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PipelineTessellationStateCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PipelineTessellationStateCreateFlags):
         self._value &= other.value()
@@ -846,7 +924,9 @@ struct PipelineTessellationStateCreateFlags(TrivialRegisterPassable, Equatable, 
         return self & other == other
 
 
-struct PipelineTessellationStateCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct PipelineTessellationStateCreateFlagBits(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -856,10 +936,14 @@ struct PipelineTessellationStateCreateFlagBits(TrivialRegisterPassable, Hashable
         return self._value
 
     def __or__(self, other: Self) -> PipelineTessellationStateCreateFlags:
-        return PipelineTessellationStateCreateFlags(value = self._value | other._value)
+        return PipelineTessellationStateCreateFlags(
+            value=self._value | other._value
+        )
 
 
-struct PipelineInputAssemblyStateCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PipelineInputAssemblyStateCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -879,24 +963,26 @@ struct PipelineInputAssemblyStateCreateFlags(TrivialRegisterPassable, Equatable,
         return Bool(self._value)
 
     def __or__(self, other: PipelineInputAssemblyStateCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PipelineInputAssemblyStateCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PipelineInputAssemblyStateCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: PipelineInputAssemblyStateCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PipelineInputAssemblyStateCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PipelineInputAssemblyStateCreateFlags):
         self._value &= other.value()
 
-    def __contains__(self, other: PipelineInputAssemblyStateCreateFlags) -> Bool:
+    def __contains__(
+        self, other: PipelineInputAssemblyStateCreateFlags
+    ) -> Bool:
         return self.is_superset(other)
 
     def is_subset(self, other: PipelineInputAssemblyStateCreateFlags) -> Bool:
@@ -906,7 +992,9 @@ struct PipelineInputAssemblyStateCreateFlags(TrivialRegisterPassable, Equatable,
         return self & other == other
 
 
-struct PipelineInputAssemblyStateCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct PipelineInputAssemblyStateCreateFlagBits(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -916,10 +1004,14 @@ struct PipelineInputAssemblyStateCreateFlagBits(TrivialRegisterPassable, Hashabl
         return self._value
 
     def __or__(self, other: Self) -> PipelineInputAssemblyStateCreateFlags:
-        return PipelineInputAssemblyStateCreateFlags(value = self._value | other._value)
+        return PipelineInputAssemblyStateCreateFlags(
+            value=self._value | other._value
+        )
 
 
-struct PipelineVertexInputStateCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PipelineVertexInputStateCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -939,19 +1031,19 @@ struct PipelineVertexInputStateCreateFlags(TrivialRegisterPassable, Equatable, H
         return Bool(self._value)
 
     def __or__(self, other: PipelineVertexInputStateCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PipelineVertexInputStateCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PipelineVertexInputStateCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: PipelineVertexInputStateCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PipelineVertexInputStateCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PipelineVertexInputStateCreateFlags):
         self._value &= other.value()
@@ -966,7 +1058,9 @@ struct PipelineVertexInputStateCreateFlags(TrivialRegisterPassable, Equatable, H
         return self & other == other
 
 
-struct PipelineVertexInputStateCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct PipelineVertexInputStateCreateFlagBits(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -976,10 +1070,14 @@ struct PipelineVertexInputStateCreateFlagBits(TrivialRegisterPassable, Hashable,
         return self._value
 
     def __or__(self, other: Self) -> PipelineVertexInputStateCreateFlags:
-        return PipelineVertexInputStateCreateFlags(value = self._value | other._value)
+        return PipelineVertexInputStateCreateFlags(
+            value=self._value | other._value
+        )
 
 
-struct PipelineShaderStageCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PipelineShaderStageCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -999,19 +1097,19 @@ struct PipelineShaderStageCreateFlags(TrivialRegisterPassable, Equatable, Hashab
         return Bool(self._value)
 
     def __or__(self, other: PipelineShaderStageCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PipelineShaderStageCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PipelineShaderStageCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: PipelineShaderStageCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PipelineShaderStageCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PipelineShaderStageCreateFlags):
         self._value &= other.value()
@@ -1025,12 +1123,20 @@ struct PipelineShaderStageCreateFlags(TrivialRegisterPassable, Equatable, Hashab
     def is_superset(self, other: PipelineShaderStageCreateFlags) -> Bool:
         return self & other == other
 
-    comptime ALLOW_VARYING_SUBGROUP_SIZE = Self(value = PipelineShaderStageCreateFlagBits.ALLOW_VARYING_SUBGROUP_SIZE.value())
-    comptime REQUIRE_FULL_SUBGROUPS = Self(value = PipelineShaderStageCreateFlagBits.REQUIRE_FULL_SUBGROUPS.value())
-    comptime RESERVED_3 = Self(value = PipelineShaderStageCreateFlagBits.RESERVED_3.value())
+    comptime ALLOW_VARYING_SUBGROUP_SIZE = Self(
+        value=PipelineShaderStageCreateFlagBits.ALLOW_VARYING_SUBGROUP_SIZE.value()
+    )
+    comptime REQUIRE_FULL_SUBGROUPS = Self(
+        value=PipelineShaderStageCreateFlagBits.REQUIRE_FULL_SUBGROUPS.value()
+    )
+    comptime RESERVED_3 = Self(
+        value=PipelineShaderStageCreateFlagBits.RESERVED_3.value()
+    )
 
 
-struct PipelineShaderStageCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct PipelineShaderStageCreateFlagBits(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -1040,14 +1146,16 @@ struct PipelineShaderStageCreateFlagBits(TrivialRegisterPassable, Hashable, Writ
         return self._value
 
     def __or__(self, other: Self) -> PipelineShaderStageCreateFlags:
-        return PipelineShaderStageCreateFlags(value = self._value | other._value)
+        return PipelineShaderStageCreateFlags(value=self._value | other._value)
 
-    comptime ALLOW_VARYING_SUBGROUP_SIZE = Self(value = 1 << 0)
-    comptime REQUIRE_FULL_SUBGROUPS = Self(value = 1 << 1)
-    comptime RESERVED_3 = Self(value = 1 << 3)
+    comptime ALLOW_VARYING_SUBGROUP_SIZE = Self(value=1 << 0)
+    comptime REQUIRE_FULL_SUBGROUPS = Self(value=1 << 1)
+    comptime RESERVED_3 = Self(value=1 << 3)
 
 
-struct DescriptorSetLayoutCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct DescriptorSetLayoutCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -1067,19 +1175,19 @@ struct DescriptorSetLayoutCreateFlags(TrivialRegisterPassable, Equatable, Hashab
         return Bool(self._value)
 
     def __or__(self, other: DescriptorSetLayoutCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: DescriptorSetLayoutCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: DescriptorSetLayoutCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: DescriptorSetLayoutCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: DescriptorSetLayoutCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: DescriptorSetLayoutCreateFlags):
         self._value &= other.value()
@@ -1093,16 +1201,32 @@ struct DescriptorSetLayoutCreateFlags(TrivialRegisterPassable, Equatable, Hashab
     def is_superset(self, other: DescriptorSetLayoutCreateFlags) -> Bool:
         return self & other == other
 
-    comptime PUSH_DESCRIPTOR = Self(value = DescriptorSetLayoutCreateFlagBits.PUSH_DESCRIPTOR.value())
-    comptime UPDATE_AFTER_BIND_POOL = Self(value = DescriptorSetLayoutCreateFlagBits.UPDATE_AFTER_BIND_POOL.value())
-    comptime RESERVED_3 = Self(value = DescriptorSetLayoutCreateFlagBits.RESERVED_3.value())
-    comptime DESCRIPTOR_BUFFER = Self(value = DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_BUFFER.value())
-    comptime EMBEDDED_IMMUTABLE_SAMPLERS = Self(value = DescriptorSetLayoutCreateFlagBits.EMBEDDED_IMMUTABLE_SAMPLERS.value())
-    comptime PER_STAGE = Self(value = DescriptorSetLayoutCreateFlagBits.PER_STAGE.value())
-    comptime INDIRECT_BINDABLE = Self(value = DescriptorSetLayoutCreateFlagBits.INDIRECT_BINDABLE.value())
+    comptime PUSH_DESCRIPTOR = Self(
+        value=DescriptorSetLayoutCreateFlagBits.PUSH_DESCRIPTOR.value()
+    )
+    comptime UPDATE_AFTER_BIND_POOL = Self(
+        value=DescriptorSetLayoutCreateFlagBits.UPDATE_AFTER_BIND_POOL.value()
+    )
+    comptime RESERVED_3 = Self(
+        value=DescriptorSetLayoutCreateFlagBits.RESERVED_3.value()
+    )
+    comptime DESCRIPTOR_BUFFER = Self(
+        value=DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_BUFFER.value()
+    )
+    comptime EMBEDDED_IMMUTABLE_SAMPLERS = Self(
+        value=DescriptorSetLayoutCreateFlagBits.EMBEDDED_IMMUTABLE_SAMPLERS.value()
+    )
+    comptime PER_STAGE = Self(
+        value=DescriptorSetLayoutCreateFlagBits.PER_STAGE.value()
+    )
+    comptime INDIRECT_BINDABLE = Self(
+        value=DescriptorSetLayoutCreateFlagBits.INDIRECT_BINDABLE.value()
+    )
 
 
-struct DescriptorSetLayoutCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct DescriptorSetLayoutCreateFlagBits(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -1112,18 +1236,20 @@ struct DescriptorSetLayoutCreateFlagBits(TrivialRegisterPassable, Hashable, Writ
         return self._value
 
     def __or__(self, other: Self) -> DescriptorSetLayoutCreateFlags:
-        return DescriptorSetLayoutCreateFlags(value = self._value | other._value)
+        return DescriptorSetLayoutCreateFlags(value=self._value | other._value)
 
-    comptime PUSH_DESCRIPTOR = Self(value = 1 << 0)
-    comptime UPDATE_AFTER_BIND_POOL = Self(value = 1 << 1)
-    comptime RESERVED_3 = Self(value = 1 << 3)
-    comptime DESCRIPTOR_BUFFER = Self(value = 1 << 4)
-    comptime EMBEDDED_IMMUTABLE_SAMPLERS = Self(value = 1 << 5)
-    comptime PER_STAGE = Self(value = 1 << 6)
-    comptime INDIRECT_BINDABLE = Self(value = 1 << 7)
+    comptime PUSH_DESCRIPTOR = Self(value=1 << 0)
+    comptime UPDATE_AFTER_BIND_POOL = Self(value=1 << 1)
+    comptime RESERVED_3 = Self(value=1 << 3)
+    comptime DESCRIPTOR_BUFFER = Self(value=1 << 4)
+    comptime EMBEDDED_IMMUTABLE_SAMPLERS = Self(value=1 << 5)
+    comptime PER_STAGE = Self(value=1 << 6)
+    comptime INDIRECT_BINDABLE = Self(value=1 << 7)
 
 
-struct BufferViewCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct BufferViewCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -1143,19 +1269,19 @@ struct BufferViewCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writa
         return Bool(self._value)
 
     def __or__(self, other: BufferViewCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: BufferViewCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: BufferViewCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: BufferViewCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: BufferViewCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: BufferViewCreateFlags):
         self._value &= other.value()
@@ -1170,7 +1296,7 @@ struct BufferViewCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writa
         return self & other == other
 
 
-struct BufferViewCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct BufferViewCreateFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -1180,10 +1306,12 @@ struct BufferViewCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> BufferViewCreateFlags:
-        return BufferViewCreateFlags(value = self._value | other._value)
+        return BufferViewCreateFlags(value=self._value | other._value)
 
 
-struct InstanceCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct InstanceCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -1203,19 +1331,19 @@ struct InstanceCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writabl
         return Bool(self._value)
 
     def __or__(self, other: InstanceCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: InstanceCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: InstanceCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: InstanceCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: InstanceCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: InstanceCreateFlags):
         self._value &= other.value()
@@ -1229,11 +1357,15 @@ struct InstanceCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writabl
     def is_superset(self, other: InstanceCreateFlags) -> Bool:
         return self & other == other
 
-    comptime ENUMERATE_PORTABILITY = Self(value = InstanceCreateFlagBits.ENUMERATE_PORTABILITY.value())
-    comptime RESERVED_616 = Self(value = InstanceCreateFlagBits.RESERVED_616.value())
+    comptime ENUMERATE_PORTABILITY = Self(
+        value=InstanceCreateFlagBits.ENUMERATE_PORTABILITY.value()
+    )
+    comptime RESERVED_616 = Self(
+        value=InstanceCreateFlagBits.RESERVED_616.value()
+    )
 
 
-struct InstanceCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct InstanceCreateFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -1243,13 +1375,15 @@ struct InstanceCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> InstanceCreateFlags:
-        return InstanceCreateFlags(value = self._value | other._value)
+        return InstanceCreateFlags(value=self._value | other._value)
 
-    comptime ENUMERATE_PORTABILITY = Self(value = 1 << 0)
-    comptime RESERVED_616 = Self(value = 1 << 1)
+    comptime ENUMERATE_PORTABILITY = Self(value=1 << 0)
+    comptime RESERVED_616 = Self(value=1 << 1)
 
 
-struct DeviceCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct DeviceCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -1269,19 +1403,19 @@ struct DeviceCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable)
         return Bool(self._value)
 
     def __or__(self, other: DeviceCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: DeviceCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: DeviceCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: DeviceCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: DeviceCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: DeviceCreateFlags):
         self._value &= other.value()
@@ -1296,7 +1430,7 @@ struct DeviceCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable)
         return self & other == other
 
 
-struct DeviceCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct DeviceCreateFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -1306,10 +1440,12 @@ struct DeviceCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> DeviceCreateFlags:
-        return DeviceCreateFlags(value = self._value | other._value)
+        return DeviceCreateFlags(value=self._value | other._value)
 
 
-struct DeviceQueueCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct DeviceQueueCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -1329,19 +1465,19 @@ struct DeviceQueueCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writ
         return Bool(self._value)
 
     def __or__(self, other: DeviceQueueCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: DeviceQueueCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: DeviceQueueCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: DeviceQueueCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: DeviceQueueCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: DeviceQueueCreateFlags):
         self._value &= other.value()
@@ -1355,12 +1491,16 @@ struct DeviceQueueCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writ
     def is_superset(self, other: DeviceQueueCreateFlags) -> Bool:
         return self & other == other
 
-    comptime PROTECTED = Self(value = DeviceQueueCreateFlagBits.PROTECTED.value())
-    comptime RESERVED_1 = Self(value = DeviceQueueCreateFlagBits.RESERVED_1.value())
-    comptime INTERNALLY_SYNCHRONIZED = Self(value = DeviceQueueCreateFlagBits.INTERNALLY_SYNCHRONIZED.value())
+    comptime PROTECTED = Self(value=DeviceQueueCreateFlagBits.PROTECTED.value())
+    comptime RESERVED_1 = Self(
+        value=DeviceQueueCreateFlagBits.RESERVED_1.value()
+    )
+    comptime INTERNALLY_SYNCHRONIZED = Self(
+        value=DeviceQueueCreateFlagBits.INTERNALLY_SYNCHRONIZED.value()
+    )
 
 
-struct DeviceQueueCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct DeviceQueueCreateFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -1370,14 +1510,14 @@ struct DeviceQueueCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> DeviceQueueCreateFlags:
-        return DeviceQueueCreateFlags(value = self._value | other._value)
+        return DeviceQueueCreateFlags(value=self._value | other._value)
 
-    comptime PROTECTED = Self(value = 1 << 0)
-    comptime RESERVED_1 = Self(value = 1 << 1)
-    comptime INTERNALLY_SYNCHRONIZED = Self(value = 1 << 2)
+    comptime PROTECTED = Self(value=1 << 0)
+    comptime RESERVED_1 = Self(value=1 << 1)
+    comptime INTERNALLY_SYNCHRONIZED = Self(value=1 << 2)
 
 
-struct QueueFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct QueueFlags(Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self):
@@ -1397,19 +1537,19 @@ struct QueueFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
         return Bool(self._value)
 
     def __or__(self, other: QueueFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: QueueFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: QueueFlags):
         self._value |= other.value()
 
     def __and__(self, other: QueueFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: QueueFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: QueueFlags):
         self._value &= other.value()
@@ -1423,23 +1563,23 @@ struct QueueFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
     def is_superset(self, other: QueueFlags) -> Bool:
         return self & other == other
 
-    comptime GRAPHICS = Self(value = QueueFlagBits.GRAPHICS.value())
-    comptime COMPUTE = Self(value = QueueFlagBits.COMPUTE.value())
-    comptime TRANSFER = Self(value = QueueFlagBits.TRANSFER.value())
-    comptime SPARSE_BINDING = Self(value = QueueFlagBits.SPARSE_BINDING.value())
-    comptime PROTECTED = Self(value = QueueFlagBits.PROTECTED.value())
-    comptime VIDEO_DECODE = Self(value = QueueFlagBits.VIDEO_DECODE.value())
-    comptime VIDEO_ENCODE = Self(value = QueueFlagBits.VIDEO_ENCODE.value())
-    comptime RESERVED_7 = Self(value = QueueFlagBits.RESERVED_7.value())
-    comptime OPTICAL_FLOW = Self(value = QueueFlagBits.OPTICAL_FLOW.value())
-    comptime RESERVED_9 = Self(value = QueueFlagBits.RESERVED_9.value())
-    comptime DATA_GRAPH = Self(value = QueueFlagBits.DATA_GRAPH.value())
-    comptime RESERVED_11 = Self(value = QueueFlagBits.RESERVED_11.value())
-    comptime RESERVED_12 = Self(value = QueueFlagBits.RESERVED_12.value())
-    comptime RESERVED_13 = Self(value = QueueFlagBits.RESERVED_13.value())
+    comptime GRAPHICS = Self(value=QueueFlagBits.GRAPHICS.value())
+    comptime COMPUTE = Self(value=QueueFlagBits.COMPUTE.value())
+    comptime TRANSFER = Self(value=QueueFlagBits.TRANSFER.value())
+    comptime SPARSE_BINDING = Self(value=QueueFlagBits.SPARSE_BINDING.value())
+    comptime PROTECTED = Self(value=QueueFlagBits.PROTECTED.value())
+    comptime VIDEO_DECODE = Self(value=QueueFlagBits.VIDEO_DECODE.value())
+    comptime VIDEO_ENCODE = Self(value=QueueFlagBits.VIDEO_ENCODE.value())
+    comptime RESERVED_7 = Self(value=QueueFlagBits.RESERVED_7.value())
+    comptime OPTICAL_FLOW = Self(value=QueueFlagBits.OPTICAL_FLOW.value())
+    comptime RESERVED_9 = Self(value=QueueFlagBits.RESERVED_9.value())
+    comptime DATA_GRAPH = Self(value=QueueFlagBits.DATA_GRAPH.value())
+    comptime RESERVED_11 = Self(value=QueueFlagBits.RESERVED_11.value())
+    comptime RESERVED_12 = Self(value=QueueFlagBits.RESERVED_12.value())
+    comptime RESERVED_13 = Self(value=QueueFlagBits.RESERVED_13.value())
 
 
-struct QueueFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct QueueFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -1449,25 +1589,27 @@ struct QueueFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> QueueFlags:
-        return QueueFlags(value = self._value | other._value)
+        return QueueFlags(value=self._value | other._value)
 
-    comptime GRAPHICS = Self(value = 1 << 0)
-    comptime COMPUTE = Self(value = 1 << 1)
-    comptime TRANSFER = Self(value = 1 << 2)
-    comptime SPARSE_BINDING = Self(value = 1 << 3)
-    comptime PROTECTED = Self(value = 1 << 4)
-    comptime VIDEO_DECODE = Self(value = 1 << 5)
-    comptime VIDEO_ENCODE = Self(value = 1 << 6)
-    comptime RESERVED_7 = Self(value = 1 << 7)
-    comptime OPTICAL_FLOW = Self(value = 1 << 8)
-    comptime RESERVED_9 = Self(value = 1 << 9)
-    comptime DATA_GRAPH = Self(value = 1 << 10)
-    comptime RESERVED_11 = Self(value = 1 << 11)
-    comptime RESERVED_12 = Self(value = 1 << 12)
-    comptime RESERVED_13 = Self(value = 1 << 13)
+    comptime GRAPHICS = Self(value=1 << 0)
+    comptime COMPUTE = Self(value=1 << 1)
+    comptime TRANSFER = Self(value=1 << 2)
+    comptime SPARSE_BINDING = Self(value=1 << 3)
+    comptime PROTECTED = Self(value=1 << 4)
+    comptime VIDEO_DECODE = Self(value=1 << 5)
+    comptime VIDEO_ENCODE = Self(value=1 << 6)
+    comptime RESERVED_7 = Self(value=1 << 7)
+    comptime OPTICAL_FLOW = Self(value=1 << 8)
+    comptime RESERVED_9 = Self(value=1 << 9)
+    comptime DATA_GRAPH = Self(value=1 << 10)
+    comptime RESERVED_11 = Self(value=1 << 11)
+    comptime RESERVED_12 = Self(value=1 << 12)
+    comptime RESERVED_13 = Self(value=1 << 13)
 
 
-struct MemoryPropertyFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct MemoryPropertyFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -1487,19 +1629,19 @@ struct MemoryPropertyFlags(TrivialRegisterPassable, Equatable, Hashable, Writabl
         return Bool(self._value)
 
     def __or__(self, other: MemoryPropertyFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: MemoryPropertyFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: MemoryPropertyFlags):
         self._value |= other.value()
 
     def __and__(self, other: MemoryPropertyFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: MemoryPropertyFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: MemoryPropertyFlags):
         self._value &= other.value()
@@ -1513,18 +1655,34 @@ struct MemoryPropertyFlags(TrivialRegisterPassable, Equatable, Hashable, Writabl
     def is_superset(self, other: MemoryPropertyFlags) -> Bool:
         return self & other == other
 
-    comptime DEVICE_LOCAL = Self(value = MemoryPropertyFlagBits.DEVICE_LOCAL.value())
-    comptime HOST_VISIBLE = Self(value = MemoryPropertyFlagBits.HOST_VISIBLE.value())
-    comptime HOST_COHERENT = Self(value = MemoryPropertyFlagBits.HOST_COHERENT.value())
-    comptime HOST_CACHED = Self(value = MemoryPropertyFlagBits.HOST_CACHED.value())
-    comptime LAZILY_ALLOCATED = Self(value = MemoryPropertyFlagBits.LAZILY_ALLOCATED.value())
-    comptime PROTECTED = Self(value = MemoryPropertyFlagBits.PROTECTED.value())
-    comptime DEVICE_COHERENT = Self(value = MemoryPropertyFlagBits.DEVICE_COHERENT.value())
-    comptime DEVICE_UNCACHED = Self(value = MemoryPropertyFlagBits.DEVICE_UNCACHED.value())
-    comptime RDMA_CAPABLE = Self(value = MemoryPropertyFlagBits.RDMA_CAPABLE.value())
+    comptime DEVICE_LOCAL = Self(
+        value=MemoryPropertyFlagBits.DEVICE_LOCAL.value()
+    )
+    comptime HOST_VISIBLE = Self(
+        value=MemoryPropertyFlagBits.HOST_VISIBLE.value()
+    )
+    comptime HOST_COHERENT = Self(
+        value=MemoryPropertyFlagBits.HOST_COHERENT.value()
+    )
+    comptime HOST_CACHED = Self(
+        value=MemoryPropertyFlagBits.HOST_CACHED.value()
+    )
+    comptime LAZILY_ALLOCATED = Self(
+        value=MemoryPropertyFlagBits.LAZILY_ALLOCATED.value()
+    )
+    comptime PROTECTED = Self(value=MemoryPropertyFlagBits.PROTECTED.value())
+    comptime DEVICE_COHERENT = Self(
+        value=MemoryPropertyFlagBits.DEVICE_COHERENT.value()
+    )
+    comptime DEVICE_UNCACHED = Self(
+        value=MemoryPropertyFlagBits.DEVICE_UNCACHED.value()
+    )
+    comptime RDMA_CAPABLE = Self(
+        value=MemoryPropertyFlagBits.RDMA_CAPABLE.value()
+    )
 
 
-struct MemoryPropertyFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct MemoryPropertyFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -1534,20 +1692,20 @@ struct MemoryPropertyFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> MemoryPropertyFlags:
-        return MemoryPropertyFlags(value = self._value | other._value)
+        return MemoryPropertyFlags(value=self._value | other._value)
 
-    comptime DEVICE_LOCAL = Self(value = 1 << 0)
-    comptime HOST_VISIBLE = Self(value = 1 << 1)
-    comptime HOST_COHERENT = Self(value = 1 << 2)
-    comptime HOST_CACHED = Self(value = 1 << 3)
-    comptime LAZILY_ALLOCATED = Self(value = 1 << 4)
-    comptime PROTECTED = Self(value = 1 << 5)
-    comptime DEVICE_COHERENT = Self(value = 1 << 6)
-    comptime DEVICE_UNCACHED = Self(value = 1 << 7)
-    comptime RDMA_CAPABLE = Self(value = 1 << 8)
+    comptime DEVICE_LOCAL = Self(value=1 << 0)
+    comptime HOST_VISIBLE = Self(value=1 << 1)
+    comptime HOST_COHERENT = Self(value=1 << 2)
+    comptime HOST_CACHED = Self(value=1 << 3)
+    comptime LAZILY_ALLOCATED = Self(value=1 << 4)
+    comptime PROTECTED = Self(value=1 << 5)
+    comptime DEVICE_COHERENT = Self(value=1 << 6)
+    comptime DEVICE_UNCACHED = Self(value=1 << 7)
+    comptime RDMA_CAPABLE = Self(value=1 << 8)
 
 
-struct MemoryHeapFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct MemoryHeapFlags(Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self):
@@ -1567,19 +1725,19 @@ struct MemoryHeapFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
         return Bool(self._value)
 
     def __or__(self, other: MemoryHeapFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: MemoryHeapFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: MemoryHeapFlags):
         self._value |= other.value()
 
     def __and__(self, other: MemoryHeapFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: MemoryHeapFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: MemoryHeapFlags):
         self._value &= other.value()
@@ -1593,13 +1751,15 @@ struct MemoryHeapFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
     def is_superset(self, other: MemoryHeapFlags) -> Bool:
         return self & other == other
 
-    comptime DEVICE_LOCAL = Self(value = MemoryHeapFlagBits.DEVICE_LOCAL.value())
-    comptime MULTI_INSTANCE = Self(value = MemoryHeapFlagBits.MULTI_INSTANCE.value())
-    comptime SEU_SAFE = Self(value = MemoryHeapFlagBits.SEU_SAFE.value())
-    comptime TILE_MEMORY = Self(value = MemoryHeapFlagBits.TILE_MEMORY.value())
+    comptime DEVICE_LOCAL = Self(value=MemoryHeapFlagBits.DEVICE_LOCAL.value())
+    comptime MULTI_INSTANCE = Self(
+        value=MemoryHeapFlagBits.MULTI_INSTANCE.value()
+    )
+    comptime SEU_SAFE = Self(value=MemoryHeapFlagBits.SEU_SAFE.value())
+    comptime TILE_MEMORY = Self(value=MemoryHeapFlagBits.TILE_MEMORY.value())
 
 
-struct MemoryHeapFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct MemoryHeapFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -1609,15 +1769,15 @@ struct MemoryHeapFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> MemoryHeapFlags:
-        return MemoryHeapFlags(value = self._value | other._value)
+        return MemoryHeapFlags(value=self._value | other._value)
 
-    comptime DEVICE_LOCAL = Self(value = 1 << 0)
-    comptime MULTI_INSTANCE = Self(value = 1 << 1)
-    comptime SEU_SAFE = Self(value = 1 << 2)
-    comptime TILE_MEMORY = Self(value = 1 << 3)
+    comptime DEVICE_LOCAL = Self(value=1 << 0)
+    comptime MULTI_INSTANCE = Self(value=1 << 1)
+    comptime SEU_SAFE = Self(value=1 << 2)
+    comptime TILE_MEMORY = Self(value=1 << 3)
 
 
-struct AccessFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct AccessFlags(Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self):
@@ -1637,19 +1797,19 @@ struct AccessFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
         return Bool(self._value)
 
     def __or__(self, other: AccessFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: AccessFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: AccessFlags):
         self._value |= other.value()
 
     def __and__(self, other: AccessFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: AccessFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: AccessFlags):
         self._value &= other.value()
@@ -1663,36 +1823,68 @@ struct AccessFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
     def is_superset(self, other: AccessFlags) -> Bool:
         return self & other == other
 
-    comptime NONE = Self(value = AccessFlagBits.NONE.value())
-    comptime INDIRECT_COMMAND_READ = Self(value = AccessFlagBits.INDIRECT_COMMAND_READ.value())
-    comptime INDEX_READ = Self(value = AccessFlagBits.INDEX_READ.value())
-    comptime VERTEX_ATTRIBUTE_READ = Self(value = AccessFlagBits.VERTEX_ATTRIBUTE_READ.value())
-    comptime UNIFORM_READ = Self(value = AccessFlagBits.UNIFORM_READ.value())
-    comptime INPUT_ATTACHMENT_READ = Self(value = AccessFlagBits.INPUT_ATTACHMENT_READ.value())
-    comptime SHADER_READ = Self(value = AccessFlagBits.SHADER_READ.value())
-    comptime SHADER_WRITE = Self(value = AccessFlagBits.SHADER_WRITE.value())
-    comptime COLOR_ATTACHMENT_READ = Self(value = AccessFlagBits.COLOR_ATTACHMENT_READ.value())
-    comptime COLOR_ATTACHMENT_WRITE = Self(value = AccessFlagBits.COLOR_ATTACHMENT_WRITE.value())
-    comptime DEPTH_STENCIL_ATTACHMENT_READ = Self(value = AccessFlagBits.DEPTH_STENCIL_ATTACHMENT_READ.value())
-    comptime DEPTH_STENCIL_ATTACHMENT_WRITE = Self(value = AccessFlagBits.DEPTH_STENCIL_ATTACHMENT_WRITE.value())
-    comptime TRANSFER_READ = Self(value = AccessFlagBits.TRANSFER_READ.value())
-    comptime TRANSFER_WRITE = Self(value = AccessFlagBits.TRANSFER_WRITE.value())
-    comptime HOST_READ = Self(value = AccessFlagBits.HOST_READ.value())
-    comptime HOST_WRITE = Self(value = AccessFlagBits.HOST_WRITE.value())
-    comptime MEMORY_READ = Self(value = AccessFlagBits.MEMORY_READ.value())
-    comptime MEMORY_WRITE = Self(value = AccessFlagBits.MEMORY_WRITE.value())
-    comptime COLOR_ATTACHMENT_READ_NONCOHERENT = Self(value = AccessFlagBits.COLOR_ATTACHMENT_READ_NONCOHERENT.value())
-    comptime CONDITIONAL_RENDERING_READ = Self(value = AccessFlagBits.CONDITIONAL_RENDERING_READ.value())
-    comptime ACCELERATION_STRUCTURE_READ = Self(value = AccessFlagBits.ACCELERATION_STRUCTURE_READ.value())
-    comptime ACCELERATION_STRUCTURE_WRITE = Self(value = AccessFlagBits.ACCELERATION_STRUCTURE_WRITE.value())
-    comptime FRAGMENT_SHADING_RATE_ATTACHMENT_READ = Self(value = AccessFlagBits.FRAGMENT_SHADING_RATE_ATTACHMENT_READ.value())
-    comptime FRAGMENT_DENSITY_MAP_READ = Self(value = AccessFlagBits.FRAGMENT_DENSITY_MAP_READ.value())
-    comptime TRANSFORM_FEEDBACK_WRITE = Self(value = AccessFlagBits.TRANSFORM_FEEDBACK_WRITE.value())
-    comptime TRANSFORM_FEEDBACK_COUNTER_READ = Self(value = AccessFlagBits.TRANSFORM_FEEDBACK_COUNTER_READ.value())
-    comptime TRANSFORM_FEEDBACK_COUNTER_WRITE = Self(value = AccessFlagBits.TRANSFORM_FEEDBACK_COUNTER_WRITE.value())
+    comptime NONE = Self(value=AccessFlagBits.NONE.value())
+    comptime INDIRECT_COMMAND_READ = Self(
+        value=AccessFlagBits.INDIRECT_COMMAND_READ.value()
+    )
+    comptime INDEX_READ = Self(value=AccessFlagBits.INDEX_READ.value())
+    comptime VERTEX_ATTRIBUTE_READ = Self(
+        value=AccessFlagBits.VERTEX_ATTRIBUTE_READ.value()
+    )
+    comptime UNIFORM_READ = Self(value=AccessFlagBits.UNIFORM_READ.value())
+    comptime INPUT_ATTACHMENT_READ = Self(
+        value=AccessFlagBits.INPUT_ATTACHMENT_READ.value()
+    )
+    comptime SHADER_READ = Self(value=AccessFlagBits.SHADER_READ.value())
+    comptime SHADER_WRITE = Self(value=AccessFlagBits.SHADER_WRITE.value())
+    comptime COLOR_ATTACHMENT_READ = Self(
+        value=AccessFlagBits.COLOR_ATTACHMENT_READ.value()
+    )
+    comptime COLOR_ATTACHMENT_WRITE = Self(
+        value=AccessFlagBits.COLOR_ATTACHMENT_WRITE.value()
+    )
+    comptime DEPTH_STENCIL_ATTACHMENT_READ = Self(
+        value=AccessFlagBits.DEPTH_STENCIL_ATTACHMENT_READ.value()
+    )
+    comptime DEPTH_STENCIL_ATTACHMENT_WRITE = Self(
+        value=AccessFlagBits.DEPTH_STENCIL_ATTACHMENT_WRITE.value()
+    )
+    comptime TRANSFER_READ = Self(value=AccessFlagBits.TRANSFER_READ.value())
+    comptime TRANSFER_WRITE = Self(value=AccessFlagBits.TRANSFER_WRITE.value())
+    comptime HOST_READ = Self(value=AccessFlagBits.HOST_READ.value())
+    comptime HOST_WRITE = Self(value=AccessFlagBits.HOST_WRITE.value())
+    comptime MEMORY_READ = Self(value=AccessFlagBits.MEMORY_READ.value())
+    comptime MEMORY_WRITE = Self(value=AccessFlagBits.MEMORY_WRITE.value())
+    comptime COLOR_ATTACHMENT_READ_NONCOHERENT = Self(
+        value=AccessFlagBits.COLOR_ATTACHMENT_READ_NONCOHERENT.value()
+    )
+    comptime CONDITIONAL_RENDERING_READ = Self(
+        value=AccessFlagBits.CONDITIONAL_RENDERING_READ.value()
+    )
+    comptime ACCELERATION_STRUCTURE_READ = Self(
+        value=AccessFlagBits.ACCELERATION_STRUCTURE_READ.value()
+    )
+    comptime ACCELERATION_STRUCTURE_WRITE = Self(
+        value=AccessFlagBits.ACCELERATION_STRUCTURE_WRITE.value()
+    )
+    comptime FRAGMENT_SHADING_RATE_ATTACHMENT_READ = Self(
+        value=AccessFlagBits.FRAGMENT_SHADING_RATE_ATTACHMENT_READ.value()
+    )
+    comptime FRAGMENT_DENSITY_MAP_READ = Self(
+        value=AccessFlagBits.FRAGMENT_DENSITY_MAP_READ.value()
+    )
+    comptime TRANSFORM_FEEDBACK_WRITE = Self(
+        value=AccessFlagBits.TRANSFORM_FEEDBACK_WRITE.value()
+    )
+    comptime TRANSFORM_FEEDBACK_COUNTER_READ = Self(
+        value=AccessFlagBits.TRANSFORM_FEEDBACK_COUNTER_READ.value()
+    )
+    comptime TRANSFORM_FEEDBACK_COUNTER_WRITE = Self(
+        value=AccessFlagBits.TRANSFORM_FEEDBACK_COUNTER_WRITE.value()
+    )
 
 
-struct AccessFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct AccessFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -1702,38 +1894,38 @@ struct AccessFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> AccessFlags:
-        return AccessFlags(value = self._value | other._value)
+        return AccessFlags(value=self._value | other._value)
 
-    comptime NONE = Self(value = 0)
-    comptime INDIRECT_COMMAND_READ = Self(value = 1 << 0)
-    comptime INDEX_READ = Self(value = 1 << 1)
-    comptime VERTEX_ATTRIBUTE_READ = Self(value = 1 << 2)
-    comptime UNIFORM_READ = Self(value = 1 << 3)
-    comptime INPUT_ATTACHMENT_READ = Self(value = 1 << 4)
-    comptime SHADER_READ = Self(value = 1 << 5)
-    comptime SHADER_WRITE = Self(value = 1 << 6)
-    comptime COLOR_ATTACHMENT_READ = Self(value = 1 << 7)
-    comptime COLOR_ATTACHMENT_WRITE = Self(value = 1 << 8)
-    comptime DEPTH_STENCIL_ATTACHMENT_READ = Self(value = 1 << 9)
-    comptime DEPTH_STENCIL_ATTACHMENT_WRITE = Self(value = 1 << 10)
-    comptime TRANSFER_READ = Self(value = 1 << 11)
-    comptime TRANSFER_WRITE = Self(value = 1 << 12)
-    comptime HOST_READ = Self(value = 1 << 13)
-    comptime HOST_WRITE = Self(value = 1 << 14)
-    comptime MEMORY_READ = Self(value = 1 << 15)
-    comptime MEMORY_WRITE = Self(value = 1 << 16)
-    comptime COLOR_ATTACHMENT_READ_NONCOHERENT = Self(value = 1 << 19)
-    comptime CONDITIONAL_RENDERING_READ = Self(value = 1 << 20)
-    comptime ACCELERATION_STRUCTURE_READ = Self(value = 1 << 21)
-    comptime ACCELERATION_STRUCTURE_WRITE = Self(value = 1 << 22)
-    comptime FRAGMENT_SHADING_RATE_ATTACHMENT_READ = Self(value = 1 << 23)
-    comptime FRAGMENT_DENSITY_MAP_READ = Self(value = 1 << 24)
-    comptime TRANSFORM_FEEDBACK_WRITE = Self(value = 1 << 25)
-    comptime TRANSFORM_FEEDBACK_COUNTER_READ = Self(value = 1 << 26)
-    comptime TRANSFORM_FEEDBACK_COUNTER_WRITE = Self(value = 1 << 27)
+    comptime NONE = Self(value=0)
+    comptime INDIRECT_COMMAND_READ = Self(value=1 << 0)
+    comptime INDEX_READ = Self(value=1 << 1)
+    comptime VERTEX_ATTRIBUTE_READ = Self(value=1 << 2)
+    comptime UNIFORM_READ = Self(value=1 << 3)
+    comptime INPUT_ATTACHMENT_READ = Self(value=1 << 4)
+    comptime SHADER_READ = Self(value=1 << 5)
+    comptime SHADER_WRITE = Self(value=1 << 6)
+    comptime COLOR_ATTACHMENT_READ = Self(value=1 << 7)
+    comptime COLOR_ATTACHMENT_WRITE = Self(value=1 << 8)
+    comptime DEPTH_STENCIL_ATTACHMENT_READ = Self(value=1 << 9)
+    comptime DEPTH_STENCIL_ATTACHMENT_WRITE = Self(value=1 << 10)
+    comptime TRANSFER_READ = Self(value=1 << 11)
+    comptime TRANSFER_WRITE = Self(value=1 << 12)
+    comptime HOST_READ = Self(value=1 << 13)
+    comptime HOST_WRITE = Self(value=1 << 14)
+    comptime MEMORY_READ = Self(value=1 << 15)
+    comptime MEMORY_WRITE = Self(value=1 << 16)
+    comptime COLOR_ATTACHMENT_READ_NONCOHERENT = Self(value=1 << 19)
+    comptime CONDITIONAL_RENDERING_READ = Self(value=1 << 20)
+    comptime ACCELERATION_STRUCTURE_READ = Self(value=1 << 21)
+    comptime ACCELERATION_STRUCTURE_WRITE = Self(value=1 << 22)
+    comptime FRAGMENT_SHADING_RATE_ATTACHMENT_READ = Self(value=1 << 23)
+    comptime FRAGMENT_DENSITY_MAP_READ = Self(value=1 << 24)
+    comptime TRANSFORM_FEEDBACK_WRITE = Self(value=1 << 25)
+    comptime TRANSFORM_FEEDBACK_COUNTER_READ = Self(value=1 << 26)
+    comptime TRANSFORM_FEEDBACK_COUNTER_WRITE = Self(value=1 << 27)
 
 
-struct BufferUsageFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct BufferUsageFlags(Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self):
@@ -1753,19 +1945,19 @@ struct BufferUsageFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
         return Bool(self._value)
 
     def __or__(self, other: BufferUsageFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: BufferUsageFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: BufferUsageFlags):
         self._value |= other.value()
 
     def __and__(self, other: BufferUsageFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: BufferUsageFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: BufferUsageFlags):
         self._value &= other.value()
@@ -1779,37 +1971,85 @@ struct BufferUsageFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
     def is_superset(self, other: BufferUsageFlags) -> Bool:
         return self & other == other
 
-    comptime TRANSFER_SRC = Self(value = BufferUsageFlagBits.TRANSFER_SRC.value())
-    comptime TRANSFER_DST = Self(value = BufferUsageFlagBits.TRANSFER_DST.value())
-    comptime UNIFORM_TEXEL_BUFFER = Self(value = BufferUsageFlagBits.UNIFORM_TEXEL_BUFFER.value())
-    comptime STORAGE_TEXEL_BUFFER = Self(value = BufferUsageFlagBits.STORAGE_TEXEL_BUFFER.value())
-    comptime UNIFORM_BUFFER = Self(value = BufferUsageFlagBits.UNIFORM_BUFFER.value())
-    comptime STORAGE_BUFFER = Self(value = BufferUsageFlagBits.STORAGE_BUFFER.value())
-    comptime INDEX_BUFFER = Self(value = BufferUsageFlagBits.INDEX_BUFFER.value())
-    comptime VERTEX_BUFFER = Self(value = BufferUsageFlagBits.VERTEX_BUFFER.value())
-    comptime INDIRECT_BUFFER = Self(value = BufferUsageFlagBits.INDIRECT_BUFFER.value())
-    comptime CONDITIONAL_RENDERING = Self(value = BufferUsageFlagBits.CONDITIONAL_RENDERING.value())
-    comptime SHADER_BINDING_TABLE = Self(value = BufferUsageFlagBits.SHADER_BINDING_TABLE.value())
-    comptime TRANSFORM_FEEDBACK_BUFFER = Self(value = BufferUsageFlagBits.TRANSFORM_FEEDBACK_BUFFER.value())
-    comptime TRANSFORM_FEEDBACK_COUNTER_BUFFER = Self(value = BufferUsageFlagBits.TRANSFORM_FEEDBACK_COUNTER_BUFFER.value())
-    comptime VIDEO_DECODE_SRC = Self(value = BufferUsageFlagBits.VIDEO_DECODE_SRC.value())
-    comptime VIDEO_DECODE_DST = Self(value = BufferUsageFlagBits.VIDEO_DECODE_DST.value())
-    comptime VIDEO_ENCODE_DST = Self(value = BufferUsageFlagBits.VIDEO_ENCODE_DST.value())
-    comptime VIDEO_ENCODE_SRC = Self(value = BufferUsageFlagBits.VIDEO_ENCODE_SRC.value())
-    comptime SHADER_DEVICE_ADDRESS = Self(value = BufferUsageFlagBits.SHADER_DEVICE_ADDRESS.value())
-    comptime ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY = Self(value = BufferUsageFlagBits.ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY.value())
-    comptime ACCELERATION_STRUCTURE_STORAGE = Self(value = BufferUsageFlagBits.ACCELERATION_STRUCTURE_STORAGE.value())
-    comptime SAMPLER_DESCRIPTOR_BUFFER = Self(value = BufferUsageFlagBits.SAMPLER_DESCRIPTOR_BUFFER.value())
-    comptime RESOURCE_DESCRIPTOR_BUFFER = Self(value = BufferUsageFlagBits.RESOURCE_DESCRIPTOR_BUFFER.value())
-    comptime MICROMAP_BUILD_INPUT_READ_ONLY = Self(value = BufferUsageFlagBits.MICROMAP_BUILD_INPUT_READ_ONLY.value())
-    comptime MICROMAP_STORAGE = Self(value = BufferUsageFlagBits.MICROMAP_STORAGE.value())
-    comptime EXECUTION_GRAPH_SCRATCH = Self(value = BufferUsageFlagBits.EXECUTION_GRAPH_SCRATCH.value())
-    comptime PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER = Self(value = BufferUsageFlagBits.PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER.value())
-    comptime TILE_MEMORY = Self(value = BufferUsageFlagBits.TILE_MEMORY.value())
-    comptime DESCRIPTOR_HEAP = Self(value = BufferUsageFlagBits.DESCRIPTOR_HEAP.value())
+    comptime TRANSFER_SRC = Self(value=BufferUsageFlagBits.TRANSFER_SRC.value())
+    comptime TRANSFER_DST = Self(value=BufferUsageFlagBits.TRANSFER_DST.value())
+    comptime UNIFORM_TEXEL_BUFFER = Self(
+        value=BufferUsageFlagBits.UNIFORM_TEXEL_BUFFER.value()
+    )
+    comptime STORAGE_TEXEL_BUFFER = Self(
+        value=BufferUsageFlagBits.STORAGE_TEXEL_BUFFER.value()
+    )
+    comptime UNIFORM_BUFFER = Self(
+        value=BufferUsageFlagBits.UNIFORM_BUFFER.value()
+    )
+    comptime STORAGE_BUFFER = Self(
+        value=BufferUsageFlagBits.STORAGE_BUFFER.value()
+    )
+    comptime INDEX_BUFFER = Self(value=BufferUsageFlagBits.INDEX_BUFFER.value())
+    comptime VERTEX_BUFFER = Self(
+        value=BufferUsageFlagBits.VERTEX_BUFFER.value()
+    )
+    comptime INDIRECT_BUFFER = Self(
+        value=BufferUsageFlagBits.INDIRECT_BUFFER.value()
+    )
+    comptime CONDITIONAL_RENDERING = Self(
+        value=BufferUsageFlagBits.CONDITIONAL_RENDERING.value()
+    )
+    comptime SHADER_BINDING_TABLE = Self(
+        value=BufferUsageFlagBits.SHADER_BINDING_TABLE.value()
+    )
+    comptime TRANSFORM_FEEDBACK_BUFFER = Self(
+        value=BufferUsageFlagBits.TRANSFORM_FEEDBACK_BUFFER.value()
+    )
+    comptime TRANSFORM_FEEDBACK_COUNTER_BUFFER = Self(
+        value=BufferUsageFlagBits.TRANSFORM_FEEDBACK_COUNTER_BUFFER.value()
+    )
+    comptime VIDEO_DECODE_SRC = Self(
+        value=BufferUsageFlagBits.VIDEO_DECODE_SRC.value()
+    )
+    comptime VIDEO_DECODE_DST = Self(
+        value=BufferUsageFlagBits.VIDEO_DECODE_DST.value()
+    )
+    comptime VIDEO_ENCODE_DST = Self(
+        value=BufferUsageFlagBits.VIDEO_ENCODE_DST.value()
+    )
+    comptime VIDEO_ENCODE_SRC = Self(
+        value=BufferUsageFlagBits.VIDEO_ENCODE_SRC.value()
+    )
+    comptime SHADER_DEVICE_ADDRESS = Self(
+        value=BufferUsageFlagBits.SHADER_DEVICE_ADDRESS.value()
+    )
+    comptime ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY = Self(
+        value=BufferUsageFlagBits.ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY.value()
+    )
+    comptime ACCELERATION_STRUCTURE_STORAGE = Self(
+        value=BufferUsageFlagBits.ACCELERATION_STRUCTURE_STORAGE.value()
+    )
+    comptime SAMPLER_DESCRIPTOR_BUFFER = Self(
+        value=BufferUsageFlagBits.SAMPLER_DESCRIPTOR_BUFFER.value()
+    )
+    comptime RESOURCE_DESCRIPTOR_BUFFER = Self(
+        value=BufferUsageFlagBits.RESOURCE_DESCRIPTOR_BUFFER.value()
+    )
+    comptime MICROMAP_BUILD_INPUT_READ_ONLY = Self(
+        value=BufferUsageFlagBits.MICROMAP_BUILD_INPUT_READ_ONLY.value()
+    )
+    comptime MICROMAP_STORAGE = Self(
+        value=BufferUsageFlagBits.MICROMAP_STORAGE.value()
+    )
+    comptime EXECUTION_GRAPH_SCRATCH = Self(
+        value=BufferUsageFlagBits.EXECUTION_GRAPH_SCRATCH.value()
+    )
+    comptime PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER = Self(
+        value=BufferUsageFlagBits.PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER.value()
+    )
+    comptime TILE_MEMORY = Self(value=BufferUsageFlagBits.TILE_MEMORY.value())
+    comptime DESCRIPTOR_HEAP = Self(
+        value=BufferUsageFlagBits.DESCRIPTOR_HEAP.value()
+    )
 
 
-struct BufferUsageFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct BufferUsageFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -1819,39 +2059,41 @@ struct BufferUsageFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> BufferUsageFlags:
-        return BufferUsageFlags(value = self._value | other._value)
+        return BufferUsageFlags(value=self._value | other._value)
 
-    comptime TRANSFER_SRC = Self(value = 1 << 0)
-    comptime TRANSFER_DST = Self(value = 1 << 1)
-    comptime UNIFORM_TEXEL_BUFFER = Self(value = 1 << 2)
-    comptime STORAGE_TEXEL_BUFFER = Self(value = 1 << 3)
-    comptime UNIFORM_BUFFER = Self(value = 1 << 4)
-    comptime STORAGE_BUFFER = Self(value = 1 << 5)
-    comptime INDEX_BUFFER = Self(value = 1 << 6)
-    comptime VERTEX_BUFFER = Self(value = 1 << 7)
-    comptime INDIRECT_BUFFER = Self(value = 1 << 8)
-    comptime CONDITIONAL_RENDERING = Self(value = 1 << 9)
-    comptime SHADER_BINDING_TABLE = Self(value = 1 << 10)
-    comptime TRANSFORM_FEEDBACK_BUFFER = Self(value = 1 << 11)
-    comptime TRANSFORM_FEEDBACK_COUNTER_BUFFER = Self(value = 1 << 12)
-    comptime VIDEO_DECODE_SRC = Self(value = 1 << 13)
-    comptime VIDEO_DECODE_DST = Self(value = 1 << 14)
-    comptime VIDEO_ENCODE_DST = Self(value = 1 << 15)
-    comptime VIDEO_ENCODE_SRC = Self(value = 1 << 16)
-    comptime SHADER_DEVICE_ADDRESS = Self(value = 1 << 17)
-    comptime ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY = Self(value = 1 << 19)
-    comptime ACCELERATION_STRUCTURE_STORAGE = Self(value = 1 << 20)
-    comptime SAMPLER_DESCRIPTOR_BUFFER = Self(value = 1 << 21)
-    comptime RESOURCE_DESCRIPTOR_BUFFER = Self(value = 1 << 22)
-    comptime MICROMAP_BUILD_INPUT_READ_ONLY = Self(value = 1 << 23)
-    comptime MICROMAP_STORAGE = Self(value = 1 << 24)
-    comptime EXECUTION_GRAPH_SCRATCH = Self(value = 1 << 25)
-    comptime PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER = Self(value = 1 << 26)
-    comptime TILE_MEMORY = Self(value = 1 << 27)
-    comptime DESCRIPTOR_HEAP = Self(value = 1 << 28)
+    comptime TRANSFER_SRC = Self(value=1 << 0)
+    comptime TRANSFER_DST = Self(value=1 << 1)
+    comptime UNIFORM_TEXEL_BUFFER = Self(value=1 << 2)
+    comptime STORAGE_TEXEL_BUFFER = Self(value=1 << 3)
+    comptime UNIFORM_BUFFER = Self(value=1 << 4)
+    comptime STORAGE_BUFFER = Self(value=1 << 5)
+    comptime INDEX_BUFFER = Self(value=1 << 6)
+    comptime VERTEX_BUFFER = Self(value=1 << 7)
+    comptime INDIRECT_BUFFER = Self(value=1 << 8)
+    comptime CONDITIONAL_RENDERING = Self(value=1 << 9)
+    comptime SHADER_BINDING_TABLE = Self(value=1 << 10)
+    comptime TRANSFORM_FEEDBACK_BUFFER = Self(value=1 << 11)
+    comptime TRANSFORM_FEEDBACK_COUNTER_BUFFER = Self(value=1 << 12)
+    comptime VIDEO_DECODE_SRC = Self(value=1 << 13)
+    comptime VIDEO_DECODE_DST = Self(value=1 << 14)
+    comptime VIDEO_ENCODE_DST = Self(value=1 << 15)
+    comptime VIDEO_ENCODE_SRC = Self(value=1 << 16)
+    comptime SHADER_DEVICE_ADDRESS = Self(value=1 << 17)
+    comptime ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY = Self(value=1 << 19)
+    comptime ACCELERATION_STRUCTURE_STORAGE = Self(value=1 << 20)
+    comptime SAMPLER_DESCRIPTOR_BUFFER = Self(value=1 << 21)
+    comptime RESOURCE_DESCRIPTOR_BUFFER = Self(value=1 << 22)
+    comptime MICROMAP_BUILD_INPUT_READ_ONLY = Self(value=1 << 23)
+    comptime MICROMAP_STORAGE = Self(value=1 << 24)
+    comptime EXECUTION_GRAPH_SCRATCH = Self(value=1 << 25)
+    comptime PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER = Self(value=1 << 26)
+    comptime TILE_MEMORY = Self(value=1 << 27)
+    comptime DESCRIPTOR_HEAP = Self(value=1 << 28)
 
 
-struct BufferCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct BufferCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -1871,19 +2113,19 @@ struct BufferCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable)
         return Bool(self._value)
 
     def __or__(self, other: BufferCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: BufferCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: BufferCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: BufferCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: BufferCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: BufferCreateFlags):
         self._value &= other.value()
@@ -1897,17 +2139,29 @@ struct BufferCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable)
     def is_superset(self, other: BufferCreateFlags) -> Bool:
         return self & other == other
 
-    comptime SPARSE_BINDING = Self(value = BufferCreateFlagBits.SPARSE_BINDING.value())
-    comptime SPARSE_RESIDENCY = Self(value = BufferCreateFlagBits.SPARSE_RESIDENCY.value())
-    comptime SPARSE_ALIASED = Self(value = BufferCreateFlagBits.SPARSE_ALIASED.value())
-    comptime PROTECTED = Self(value = BufferCreateFlagBits.PROTECTED.value())
-    comptime DEVICE_ADDRESS_CAPTURE_REPLAY = Self(value = BufferCreateFlagBits.DEVICE_ADDRESS_CAPTURE_REPLAY.value())
-    comptime DESCRIPTOR_BUFFER_CAPTURE_REPLAY = Self(value = BufferCreateFlagBits.DESCRIPTOR_BUFFER_CAPTURE_REPLAY.value())
-    comptime VIDEO_PROFILE_INDEPENDENT = Self(value = BufferCreateFlagBits.VIDEO_PROFILE_INDEPENDENT.value())
-    comptime RESERVED_7 = Self(value = BufferCreateFlagBits.RESERVED_7.value())
+    comptime SPARSE_BINDING = Self(
+        value=BufferCreateFlagBits.SPARSE_BINDING.value()
+    )
+    comptime SPARSE_RESIDENCY = Self(
+        value=BufferCreateFlagBits.SPARSE_RESIDENCY.value()
+    )
+    comptime SPARSE_ALIASED = Self(
+        value=BufferCreateFlagBits.SPARSE_ALIASED.value()
+    )
+    comptime PROTECTED = Self(value=BufferCreateFlagBits.PROTECTED.value())
+    comptime DEVICE_ADDRESS_CAPTURE_REPLAY = Self(
+        value=BufferCreateFlagBits.DEVICE_ADDRESS_CAPTURE_REPLAY.value()
+    )
+    comptime DESCRIPTOR_BUFFER_CAPTURE_REPLAY = Self(
+        value=BufferCreateFlagBits.DESCRIPTOR_BUFFER_CAPTURE_REPLAY.value()
+    )
+    comptime VIDEO_PROFILE_INDEPENDENT = Self(
+        value=BufferCreateFlagBits.VIDEO_PROFILE_INDEPENDENT.value()
+    )
+    comptime RESERVED_7 = Self(value=BufferCreateFlagBits.RESERVED_7.value())
 
 
-struct BufferCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct BufferCreateFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -1917,19 +2171,19 @@ struct BufferCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> BufferCreateFlags:
-        return BufferCreateFlags(value = self._value | other._value)
+        return BufferCreateFlags(value=self._value | other._value)
 
-    comptime SPARSE_BINDING = Self(value = 1 << 0)
-    comptime SPARSE_RESIDENCY = Self(value = 1 << 1)
-    comptime SPARSE_ALIASED = Self(value = 1 << 2)
-    comptime PROTECTED = Self(value = 1 << 3)
-    comptime DEVICE_ADDRESS_CAPTURE_REPLAY = Self(value = 1 << 4)
-    comptime DESCRIPTOR_BUFFER_CAPTURE_REPLAY = Self(value = 1 << 5)
-    comptime VIDEO_PROFILE_INDEPENDENT = Self(value = 1 << 6)
-    comptime RESERVED_7 = Self(value = 1 << 7)
+    comptime SPARSE_BINDING = Self(value=1 << 0)
+    comptime SPARSE_RESIDENCY = Self(value=1 << 1)
+    comptime SPARSE_ALIASED = Self(value=1 << 2)
+    comptime PROTECTED = Self(value=1 << 3)
+    comptime DEVICE_ADDRESS_CAPTURE_REPLAY = Self(value=1 << 4)
+    comptime DESCRIPTOR_BUFFER_CAPTURE_REPLAY = Self(value=1 << 5)
+    comptime VIDEO_PROFILE_INDEPENDENT = Self(value=1 << 6)
+    comptime RESERVED_7 = Self(value=1 << 7)
 
 
-struct ShaderStageFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ShaderStageFlags(Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self):
@@ -1949,19 +2203,19 @@ struct ShaderStageFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
         return Bool(self._value)
 
     def __or__(self, other: ShaderStageFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ShaderStageFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ShaderStageFlags):
         self._value |= other.value()
 
     def __and__(self, other: ShaderStageFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ShaderStageFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ShaderStageFlags):
         self._value &= other.value()
@@ -1975,27 +2229,35 @@ struct ShaderStageFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
     def is_superset(self, other: ShaderStageFlags) -> Bool:
         return self & other == other
 
-    comptime ALL_GRAPHICS = Self(value = ShaderStageFlagBits.ALL_GRAPHICS.value())
-    comptime ALL = Self(value = ShaderStageFlagBits.ALL.value())
-    comptime VERTEX = Self(value = ShaderStageFlagBits.VERTEX.value())
-    comptime TESSELLATION_CONTROL = Self(value = ShaderStageFlagBits.TESSELLATION_CONTROL.value())
-    comptime TESSELLATION_EVALUATION = Self(value = ShaderStageFlagBits.TESSELLATION_EVALUATION.value())
-    comptime GEOMETRY = Self(value = ShaderStageFlagBits.GEOMETRY.value())
-    comptime FRAGMENT = Self(value = ShaderStageFlagBits.FRAGMENT.value())
-    comptime COMPUTE = Self(value = ShaderStageFlagBits.COMPUTE.value())
-    comptime RAYGEN = Self(value = ShaderStageFlagBits.RAYGEN.value())
-    comptime ANY_HIT = Self(value = ShaderStageFlagBits.ANY_HIT.value())
-    comptime CLOSEST_HIT = Self(value = ShaderStageFlagBits.CLOSEST_HIT.value())
-    comptime MISS = Self(value = ShaderStageFlagBits.MISS.value())
-    comptime INTERSECTION = Self(value = ShaderStageFlagBits.INTERSECTION.value())
-    comptime CALLABLE = Self(value = ShaderStageFlagBits.CALLABLE.value())
-    comptime SUBPASS_SHADING = Self(value = ShaderStageFlagBits.SUBPASS_SHADING.value())
-    comptime RESERVED_15 = Self(value = ShaderStageFlagBits.RESERVED_15.value())
-    comptime RESERVED_16 = Self(value = ShaderStageFlagBits.RESERVED_16.value())
-    comptime CLUSTER_CULLING = Self(value = ShaderStageFlagBits.CLUSTER_CULLING.value())
+    comptime ALL_GRAPHICS = Self(value=ShaderStageFlagBits.ALL_GRAPHICS.value())
+    comptime ALL = Self(value=ShaderStageFlagBits.ALL.value())
+    comptime VERTEX = Self(value=ShaderStageFlagBits.VERTEX.value())
+    comptime TESSELLATION_CONTROL = Self(
+        value=ShaderStageFlagBits.TESSELLATION_CONTROL.value()
+    )
+    comptime TESSELLATION_EVALUATION = Self(
+        value=ShaderStageFlagBits.TESSELLATION_EVALUATION.value()
+    )
+    comptime GEOMETRY = Self(value=ShaderStageFlagBits.GEOMETRY.value())
+    comptime FRAGMENT = Self(value=ShaderStageFlagBits.FRAGMENT.value())
+    comptime COMPUTE = Self(value=ShaderStageFlagBits.COMPUTE.value())
+    comptime RAYGEN = Self(value=ShaderStageFlagBits.RAYGEN.value())
+    comptime ANY_HIT = Self(value=ShaderStageFlagBits.ANY_HIT.value())
+    comptime CLOSEST_HIT = Self(value=ShaderStageFlagBits.CLOSEST_HIT.value())
+    comptime MISS = Self(value=ShaderStageFlagBits.MISS.value())
+    comptime INTERSECTION = Self(value=ShaderStageFlagBits.INTERSECTION.value())
+    comptime CALLABLE = Self(value=ShaderStageFlagBits.CALLABLE.value())
+    comptime SUBPASS_SHADING = Self(
+        value=ShaderStageFlagBits.SUBPASS_SHADING.value()
+    )
+    comptime RESERVED_15 = Self(value=ShaderStageFlagBits.RESERVED_15.value())
+    comptime RESERVED_16 = Self(value=ShaderStageFlagBits.RESERVED_16.value())
+    comptime CLUSTER_CULLING = Self(
+        value=ShaderStageFlagBits.CLUSTER_CULLING.value()
+    )
 
 
-struct ShaderStageFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct ShaderStageFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -2005,29 +2267,29 @@ struct ShaderStageFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> ShaderStageFlags:
-        return ShaderStageFlags(value = self._value | other._value)
+        return ShaderStageFlags(value=self._value | other._value)
 
-    comptime ALL_GRAPHICS = Self(value = 31)
-    comptime ALL = Self(value = 2147483647)
-    comptime VERTEX = Self(value = 1 << 0)
-    comptime TESSELLATION_CONTROL = Self(value = 1 << 1)
-    comptime TESSELLATION_EVALUATION = Self(value = 1 << 2)
-    comptime GEOMETRY = Self(value = 1 << 3)
-    comptime FRAGMENT = Self(value = 1 << 4)
-    comptime COMPUTE = Self(value = 1 << 5)
-    comptime RAYGEN = Self(value = 1 << 8)
-    comptime ANY_HIT = Self(value = 1 << 9)
-    comptime CLOSEST_HIT = Self(value = 1 << 10)
-    comptime MISS = Self(value = 1 << 11)
-    comptime INTERSECTION = Self(value = 1 << 12)
-    comptime CALLABLE = Self(value = 1 << 13)
-    comptime SUBPASS_SHADING = Self(value = 1 << 14)
-    comptime RESERVED_15 = Self(value = 1 << 15)
-    comptime RESERVED_16 = Self(value = 1 << 16)
-    comptime CLUSTER_CULLING = Self(value = 1 << 19)
+    comptime ALL_GRAPHICS = Self(value=31)
+    comptime ALL = Self(value=2147483647)
+    comptime VERTEX = Self(value=1 << 0)
+    comptime TESSELLATION_CONTROL = Self(value=1 << 1)
+    comptime TESSELLATION_EVALUATION = Self(value=1 << 2)
+    comptime GEOMETRY = Self(value=1 << 3)
+    comptime FRAGMENT = Self(value=1 << 4)
+    comptime COMPUTE = Self(value=1 << 5)
+    comptime RAYGEN = Self(value=1 << 8)
+    comptime ANY_HIT = Self(value=1 << 9)
+    comptime CLOSEST_HIT = Self(value=1 << 10)
+    comptime MISS = Self(value=1 << 11)
+    comptime INTERSECTION = Self(value=1 << 12)
+    comptime CALLABLE = Self(value=1 << 13)
+    comptime SUBPASS_SHADING = Self(value=1 << 14)
+    comptime RESERVED_15 = Self(value=1 << 15)
+    comptime RESERVED_16 = Self(value=1 << 16)
+    comptime CLUSTER_CULLING = Self(value=1 << 19)
 
 
-struct ImageUsageFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ImageUsageFlags(Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self):
@@ -2047,19 +2309,19 @@ struct ImageUsageFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
         return Bool(self._value)
 
     def __or__(self, other: ImageUsageFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ImageUsageFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ImageUsageFlags):
         self._value |= other.value()
 
     def __and__(self, other: ImageUsageFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ImageUsageFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ImageUsageFlags):
         self._value &= other.value()
@@ -2073,40 +2335,82 @@ struct ImageUsageFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
     def is_superset(self, other: ImageUsageFlags) -> Bool:
         return self & other == other
 
-    comptime TRANSFER_SRC = Self(value = ImageUsageFlagBits.TRANSFER_SRC.value())
-    comptime TRANSFER_DST = Self(value = ImageUsageFlagBits.TRANSFER_DST.value())
-    comptime SAMPLED = Self(value = ImageUsageFlagBits.SAMPLED.value())
-    comptime STORAGE = Self(value = ImageUsageFlagBits.STORAGE.value())
-    comptime COLOR_ATTACHMENT = Self(value = ImageUsageFlagBits.COLOR_ATTACHMENT.value())
-    comptime DEPTH_STENCIL_ATTACHMENT = Self(value = ImageUsageFlagBits.DEPTH_STENCIL_ATTACHMENT.value())
-    comptime TRANSIENT_ATTACHMENT = Self(value = ImageUsageFlagBits.TRANSIENT_ATTACHMENT.value())
-    comptime INPUT_ATTACHMENT = Self(value = ImageUsageFlagBits.INPUT_ATTACHMENT.value())
-    comptime FRAGMENT_SHADING_RATE_ATTACHMENT = Self(value = ImageUsageFlagBits.FRAGMENT_SHADING_RATE_ATTACHMENT.value())
-    comptime FRAGMENT_DENSITY_MAP = Self(value = ImageUsageFlagBits.FRAGMENT_DENSITY_MAP.value())
-    comptime VIDEO_DECODE_DST = Self(value = ImageUsageFlagBits.VIDEO_DECODE_DST.value())
-    comptime VIDEO_DECODE_SRC = Self(value = ImageUsageFlagBits.VIDEO_DECODE_SRC.value())
-    comptime VIDEO_DECODE_DPB = Self(value = ImageUsageFlagBits.VIDEO_DECODE_DPB.value())
-    comptime VIDEO_ENCODE_DST = Self(value = ImageUsageFlagBits.VIDEO_ENCODE_DST.value())
-    comptime VIDEO_ENCODE_SRC = Self(value = ImageUsageFlagBits.VIDEO_ENCODE_SRC.value())
-    comptime VIDEO_ENCODE_DPB = Self(value = ImageUsageFlagBits.VIDEO_ENCODE_DPB.value())
-    comptime RESERVED_16 = Self(value = ImageUsageFlagBits.RESERVED_16.value())
-    comptime RESERVED_27 = Self(value = ImageUsageFlagBits.RESERVED_27.value())
-    comptime INVOCATION_MASK = Self(value = ImageUsageFlagBits.INVOCATION_MASK.value())
-    comptime ATTACHMENT_FEEDBACK_LOOP = Self(value = ImageUsageFlagBits.ATTACHMENT_FEEDBACK_LOOP.value())
-    comptime SAMPLE_WEIGHT = Self(value = ImageUsageFlagBits.SAMPLE_WEIGHT.value())
-    comptime SAMPLE_BLOCK_MATCH = Self(value = ImageUsageFlagBits.SAMPLE_BLOCK_MATCH.value())
-    comptime HOST_TRANSFER = Self(value = ImageUsageFlagBits.HOST_TRANSFER.value())
-    comptime TENSOR_ALIASING = Self(value = ImageUsageFlagBits.TENSOR_ALIASING.value())
-    comptime RESERVED_24_BIT_COREAVI = Self(value = ImageUsageFlagBits.RESERVED_24_BIT_COREAVI.value())
-    comptime VIDEO_ENCODE_QUANTIZATION_DELTA_MAP = Self(value = ImageUsageFlagBits.VIDEO_ENCODE_QUANTIZATION_DELTA_MAP.value())
-    comptime VIDEO_ENCODE_EMPHASIS_MAP = Self(value = ImageUsageFlagBits.VIDEO_ENCODE_EMPHASIS_MAP.value())
-    comptime TILE_MEMORY = Self(value = ImageUsageFlagBits.TILE_MEMORY.value())
-    comptime RESERVED_28 = Self(value = ImageUsageFlagBits.RESERVED_28.value())
-    comptime RESERVED_29 = Self(value = ImageUsageFlagBits.RESERVED_29.value())
-    comptime RESERVED_30 = Self(value = ImageUsageFlagBits.RESERVED_30.value())
+    comptime TRANSFER_SRC = Self(value=ImageUsageFlagBits.TRANSFER_SRC.value())
+    comptime TRANSFER_DST = Self(value=ImageUsageFlagBits.TRANSFER_DST.value())
+    comptime SAMPLED = Self(value=ImageUsageFlagBits.SAMPLED.value())
+    comptime STORAGE = Self(value=ImageUsageFlagBits.STORAGE.value())
+    comptime COLOR_ATTACHMENT = Self(
+        value=ImageUsageFlagBits.COLOR_ATTACHMENT.value()
+    )
+    comptime DEPTH_STENCIL_ATTACHMENT = Self(
+        value=ImageUsageFlagBits.DEPTH_STENCIL_ATTACHMENT.value()
+    )
+    comptime TRANSIENT_ATTACHMENT = Self(
+        value=ImageUsageFlagBits.TRANSIENT_ATTACHMENT.value()
+    )
+    comptime INPUT_ATTACHMENT = Self(
+        value=ImageUsageFlagBits.INPUT_ATTACHMENT.value()
+    )
+    comptime FRAGMENT_SHADING_RATE_ATTACHMENT = Self(
+        value=ImageUsageFlagBits.FRAGMENT_SHADING_RATE_ATTACHMENT.value()
+    )
+    comptime FRAGMENT_DENSITY_MAP = Self(
+        value=ImageUsageFlagBits.FRAGMENT_DENSITY_MAP.value()
+    )
+    comptime VIDEO_DECODE_DST = Self(
+        value=ImageUsageFlagBits.VIDEO_DECODE_DST.value()
+    )
+    comptime VIDEO_DECODE_SRC = Self(
+        value=ImageUsageFlagBits.VIDEO_DECODE_SRC.value()
+    )
+    comptime VIDEO_DECODE_DPB = Self(
+        value=ImageUsageFlagBits.VIDEO_DECODE_DPB.value()
+    )
+    comptime VIDEO_ENCODE_DST = Self(
+        value=ImageUsageFlagBits.VIDEO_ENCODE_DST.value()
+    )
+    comptime VIDEO_ENCODE_SRC = Self(
+        value=ImageUsageFlagBits.VIDEO_ENCODE_SRC.value()
+    )
+    comptime VIDEO_ENCODE_DPB = Self(
+        value=ImageUsageFlagBits.VIDEO_ENCODE_DPB.value()
+    )
+    comptime RESERVED_16 = Self(value=ImageUsageFlagBits.RESERVED_16.value())
+    comptime RESERVED_27 = Self(value=ImageUsageFlagBits.RESERVED_27.value())
+    comptime INVOCATION_MASK = Self(
+        value=ImageUsageFlagBits.INVOCATION_MASK.value()
+    )
+    comptime ATTACHMENT_FEEDBACK_LOOP = Self(
+        value=ImageUsageFlagBits.ATTACHMENT_FEEDBACK_LOOP.value()
+    )
+    comptime SAMPLE_WEIGHT = Self(
+        value=ImageUsageFlagBits.SAMPLE_WEIGHT.value()
+    )
+    comptime SAMPLE_BLOCK_MATCH = Self(
+        value=ImageUsageFlagBits.SAMPLE_BLOCK_MATCH.value()
+    )
+    comptime HOST_TRANSFER = Self(
+        value=ImageUsageFlagBits.HOST_TRANSFER.value()
+    )
+    comptime TENSOR_ALIASING = Self(
+        value=ImageUsageFlagBits.TENSOR_ALIASING.value()
+    )
+    comptime RESERVED_24_BIT_COREAVI = Self(
+        value=ImageUsageFlagBits.RESERVED_24_BIT_COREAVI.value()
+    )
+    comptime VIDEO_ENCODE_QUANTIZATION_DELTA_MAP = Self(
+        value=ImageUsageFlagBits.VIDEO_ENCODE_QUANTIZATION_DELTA_MAP.value()
+    )
+    comptime VIDEO_ENCODE_EMPHASIS_MAP = Self(
+        value=ImageUsageFlagBits.VIDEO_ENCODE_EMPHASIS_MAP.value()
+    )
+    comptime TILE_MEMORY = Self(value=ImageUsageFlagBits.TILE_MEMORY.value())
+    comptime RESERVED_28 = Self(value=ImageUsageFlagBits.RESERVED_28.value())
+    comptime RESERVED_29 = Self(value=ImageUsageFlagBits.RESERVED_29.value())
+    comptime RESERVED_30 = Self(value=ImageUsageFlagBits.RESERVED_30.value())
 
 
-struct ImageUsageFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct ImageUsageFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -2116,42 +2420,42 @@ struct ImageUsageFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> ImageUsageFlags:
-        return ImageUsageFlags(value = self._value | other._value)
+        return ImageUsageFlags(value=self._value | other._value)
 
-    comptime TRANSFER_SRC = Self(value = 1 << 0)
-    comptime TRANSFER_DST = Self(value = 1 << 1)
-    comptime SAMPLED = Self(value = 1 << 2)
-    comptime STORAGE = Self(value = 1 << 3)
-    comptime COLOR_ATTACHMENT = Self(value = 1 << 4)
-    comptime DEPTH_STENCIL_ATTACHMENT = Self(value = 1 << 5)
-    comptime TRANSIENT_ATTACHMENT = Self(value = 1 << 6)
-    comptime INPUT_ATTACHMENT = Self(value = 1 << 7)
-    comptime FRAGMENT_SHADING_RATE_ATTACHMENT = Self(value = 1 << 8)
-    comptime FRAGMENT_DENSITY_MAP = Self(value = 1 << 9)
-    comptime VIDEO_DECODE_DST = Self(value = 1 << 10)
-    comptime VIDEO_DECODE_SRC = Self(value = 1 << 11)
-    comptime VIDEO_DECODE_DPB = Self(value = 1 << 12)
-    comptime VIDEO_ENCODE_DST = Self(value = 1 << 13)
-    comptime VIDEO_ENCODE_SRC = Self(value = 1 << 14)
-    comptime VIDEO_ENCODE_DPB = Self(value = 1 << 15)
-    comptime RESERVED_16 = Self(value = 1 << 16)
-    comptime RESERVED_27 = Self(value = 1 << 17)
-    comptime INVOCATION_MASK = Self(value = 1 << 18)
-    comptime ATTACHMENT_FEEDBACK_LOOP = Self(value = 1 << 19)
-    comptime SAMPLE_WEIGHT = Self(value = 1 << 20)
-    comptime SAMPLE_BLOCK_MATCH = Self(value = 1 << 21)
-    comptime HOST_TRANSFER = Self(value = 1 << 22)
-    comptime TENSOR_ALIASING = Self(value = 1 << 23)
-    comptime RESERVED_24_BIT_COREAVI = Self(value = 1 << 24)
-    comptime VIDEO_ENCODE_QUANTIZATION_DELTA_MAP = Self(value = 1 << 25)
-    comptime VIDEO_ENCODE_EMPHASIS_MAP = Self(value = 1 << 26)
-    comptime TILE_MEMORY = Self(value = 1 << 27)
-    comptime RESERVED_28 = Self(value = 1 << 28)
-    comptime RESERVED_29 = Self(value = 1 << 29)
-    comptime RESERVED_30 = Self(value = 1 << 30)
+    comptime TRANSFER_SRC = Self(value=1 << 0)
+    comptime TRANSFER_DST = Self(value=1 << 1)
+    comptime SAMPLED = Self(value=1 << 2)
+    comptime STORAGE = Self(value=1 << 3)
+    comptime COLOR_ATTACHMENT = Self(value=1 << 4)
+    comptime DEPTH_STENCIL_ATTACHMENT = Self(value=1 << 5)
+    comptime TRANSIENT_ATTACHMENT = Self(value=1 << 6)
+    comptime INPUT_ATTACHMENT = Self(value=1 << 7)
+    comptime FRAGMENT_SHADING_RATE_ATTACHMENT = Self(value=1 << 8)
+    comptime FRAGMENT_DENSITY_MAP = Self(value=1 << 9)
+    comptime VIDEO_DECODE_DST = Self(value=1 << 10)
+    comptime VIDEO_DECODE_SRC = Self(value=1 << 11)
+    comptime VIDEO_DECODE_DPB = Self(value=1 << 12)
+    comptime VIDEO_ENCODE_DST = Self(value=1 << 13)
+    comptime VIDEO_ENCODE_SRC = Self(value=1 << 14)
+    comptime VIDEO_ENCODE_DPB = Self(value=1 << 15)
+    comptime RESERVED_16 = Self(value=1 << 16)
+    comptime RESERVED_27 = Self(value=1 << 17)
+    comptime INVOCATION_MASK = Self(value=1 << 18)
+    comptime ATTACHMENT_FEEDBACK_LOOP = Self(value=1 << 19)
+    comptime SAMPLE_WEIGHT = Self(value=1 << 20)
+    comptime SAMPLE_BLOCK_MATCH = Self(value=1 << 21)
+    comptime HOST_TRANSFER = Self(value=1 << 22)
+    comptime TENSOR_ALIASING = Self(value=1 << 23)
+    comptime RESERVED_24_BIT_COREAVI = Self(value=1 << 24)
+    comptime VIDEO_ENCODE_QUANTIZATION_DELTA_MAP = Self(value=1 << 25)
+    comptime VIDEO_ENCODE_EMPHASIS_MAP = Self(value=1 << 26)
+    comptime TILE_MEMORY = Self(value=1 << 27)
+    comptime RESERVED_28 = Self(value=1 << 28)
+    comptime RESERVED_29 = Self(value=1 << 29)
+    comptime RESERVED_30 = Self(value=1 << 30)
 
 
-struct ImageCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ImageCreateFlags(Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self):
@@ -2171,19 +2475,19 @@ struct ImageCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
         return Bool(self._value)
 
     def __or__(self, other: ImageCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ImageCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ImageCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: ImageCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ImageCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ImageCreateFlags):
         self._value &= other.value()
@@ -2197,30 +2501,60 @@ struct ImageCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
     def is_superset(self, other: ImageCreateFlags) -> Bool:
         return self & other == other
 
-    comptime SPARSE_BINDING = Self(value = ImageCreateFlagBits.SPARSE_BINDING.value())
-    comptime SPARSE_RESIDENCY = Self(value = ImageCreateFlagBits.SPARSE_RESIDENCY.value())
-    comptime SPARSE_ALIASED = Self(value = ImageCreateFlagBits.SPARSE_ALIASED.value())
-    comptime MUTABLE_FORMAT = Self(value = ImageCreateFlagBits.MUTABLE_FORMAT.value())
-    comptime CUBE_COMPATIBLE = Self(value = ImageCreateFlagBits.CUBE_COMPATIBLE.value())
-    comptime CREATE_2D_ARRAY_COMPATIBLE = Self(value = ImageCreateFlagBits.CREATE_2D_ARRAY_COMPATIBLE.value())
-    comptime SPLIT_INSTANCE_BIND_REGIONS = Self(value = ImageCreateFlagBits.SPLIT_INSTANCE_BIND_REGIONS.value())
-    comptime BLOCK_TEXEL_VIEW_COMPATIBLE = Self(value = ImageCreateFlagBits.BLOCK_TEXEL_VIEW_COMPATIBLE.value())
-    comptime EXTENDED_USAGE = Self(value = ImageCreateFlagBits.EXTENDED_USAGE.value())
-    comptime DISJOINT = Self(value = ImageCreateFlagBits.DISJOINT.value())
-    comptime ALIAS = Self(value = ImageCreateFlagBits.ALIAS.value())
-    comptime PROTECTED = Self(value = ImageCreateFlagBits.PROTECTED.value())
-    comptime SAMPLE_LOCATIONS_COMPATIBLE_DEPTH = Self(value = ImageCreateFlagBits.SAMPLE_LOCATIONS_COMPATIBLE_DEPTH.value())
-    comptime CORNER_SAMPLED = Self(value = ImageCreateFlagBits.CORNER_SAMPLED.value())
-    comptime SUBSAMPLED = Self(value = ImageCreateFlagBits.SUBSAMPLED.value())
-    comptime DESCRIPTOR_HEAP_CAPTURE_REPLAY = Self(value = ImageCreateFlagBits.DESCRIPTOR_HEAP_CAPTURE_REPLAY.value())
-    comptime CREATE_2D_VIEW_COMPATIBLE = Self(value = ImageCreateFlagBits.CREATE_2D_VIEW_COMPATIBLE.value())
-    comptime MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED = Self(value = ImageCreateFlagBits.MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED.value())
-    comptime VIDEO_PROFILE_INDEPENDENT = Self(value = ImageCreateFlagBits.VIDEO_PROFILE_INDEPENDENT.value())
-    comptime RESERVED_21 = Self(value = ImageCreateFlagBits.RESERVED_21.value())
-    comptime RESERVED_22 = Self(value = ImageCreateFlagBits.RESERVED_22.value())
+    comptime SPARSE_BINDING = Self(
+        value=ImageCreateFlagBits.SPARSE_BINDING.value()
+    )
+    comptime SPARSE_RESIDENCY = Self(
+        value=ImageCreateFlagBits.SPARSE_RESIDENCY.value()
+    )
+    comptime SPARSE_ALIASED = Self(
+        value=ImageCreateFlagBits.SPARSE_ALIASED.value()
+    )
+    comptime MUTABLE_FORMAT = Self(
+        value=ImageCreateFlagBits.MUTABLE_FORMAT.value()
+    )
+    comptime CUBE_COMPATIBLE = Self(
+        value=ImageCreateFlagBits.CUBE_COMPATIBLE.value()
+    )
+    comptime CREATE_2D_ARRAY_COMPATIBLE = Self(
+        value=ImageCreateFlagBits.CREATE_2D_ARRAY_COMPATIBLE.value()
+    )
+    comptime SPLIT_INSTANCE_BIND_REGIONS = Self(
+        value=ImageCreateFlagBits.SPLIT_INSTANCE_BIND_REGIONS.value()
+    )
+    comptime BLOCK_TEXEL_VIEW_COMPATIBLE = Self(
+        value=ImageCreateFlagBits.BLOCK_TEXEL_VIEW_COMPATIBLE.value()
+    )
+    comptime EXTENDED_USAGE = Self(
+        value=ImageCreateFlagBits.EXTENDED_USAGE.value()
+    )
+    comptime DISJOINT = Self(value=ImageCreateFlagBits.DISJOINT.value())
+    comptime ALIAS = Self(value=ImageCreateFlagBits.ALIAS.value())
+    comptime PROTECTED = Self(value=ImageCreateFlagBits.PROTECTED.value())
+    comptime SAMPLE_LOCATIONS_COMPATIBLE_DEPTH = Self(
+        value=ImageCreateFlagBits.SAMPLE_LOCATIONS_COMPATIBLE_DEPTH.value()
+    )
+    comptime CORNER_SAMPLED = Self(
+        value=ImageCreateFlagBits.CORNER_SAMPLED.value()
+    )
+    comptime SUBSAMPLED = Self(value=ImageCreateFlagBits.SUBSAMPLED.value())
+    comptime DESCRIPTOR_HEAP_CAPTURE_REPLAY = Self(
+        value=ImageCreateFlagBits.DESCRIPTOR_HEAP_CAPTURE_REPLAY.value()
+    )
+    comptime CREATE_2D_VIEW_COMPATIBLE = Self(
+        value=ImageCreateFlagBits.CREATE_2D_VIEW_COMPATIBLE.value()
+    )
+    comptime MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED = Self(
+        value=ImageCreateFlagBits.MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED.value()
+    )
+    comptime VIDEO_PROFILE_INDEPENDENT = Self(
+        value=ImageCreateFlagBits.VIDEO_PROFILE_INDEPENDENT.value()
+    )
+    comptime RESERVED_21 = Self(value=ImageCreateFlagBits.RESERVED_21.value())
+    comptime RESERVED_22 = Self(value=ImageCreateFlagBits.RESERVED_22.value())
 
 
-struct ImageCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct ImageCreateFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -2230,32 +2564,34 @@ struct ImageCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> ImageCreateFlags:
-        return ImageCreateFlags(value = self._value | other._value)
+        return ImageCreateFlags(value=self._value | other._value)
 
-    comptime SPARSE_BINDING = Self(value = 1 << 0)
-    comptime SPARSE_RESIDENCY = Self(value = 1 << 1)
-    comptime SPARSE_ALIASED = Self(value = 1 << 2)
-    comptime MUTABLE_FORMAT = Self(value = 1 << 3)
-    comptime CUBE_COMPATIBLE = Self(value = 1 << 4)
-    comptime CREATE_2D_ARRAY_COMPATIBLE = Self(value = 1 << 5)
-    comptime SPLIT_INSTANCE_BIND_REGIONS = Self(value = 1 << 6)
-    comptime BLOCK_TEXEL_VIEW_COMPATIBLE = Self(value = 1 << 7)
-    comptime EXTENDED_USAGE = Self(value = 1 << 8)
-    comptime DISJOINT = Self(value = 1 << 9)
-    comptime ALIAS = Self(value = 1 << 10)
-    comptime PROTECTED = Self(value = 1 << 11)
-    comptime SAMPLE_LOCATIONS_COMPATIBLE_DEPTH = Self(value = 1 << 12)
-    comptime CORNER_SAMPLED = Self(value = 1 << 13)
-    comptime SUBSAMPLED = Self(value = 1 << 14)
-    comptime DESCRIPTOR_HEAP_CAPTURE_REPLAY = Self(value = 1 << 16)
-    comptime CREATE_2D_VIEW_COMPATIBLE = Self(value = 1 << 17)
-    comptime MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED = Self(value = 1 << 18)
-    comptime VIDEO_PROFILE_INDEPENDENT = Self(value = 1 << 20)
-    comptime RESERVED_21 = Self(value = 1 << 21)
-    comptime RESERVED_22 = Self(value = 1 << 22)
+    comptime SPARSE_BINDING = Self(value=1 << 0)
+    comptime SPARSE_RESIDENCY = Self(value=1 << 1)
+    comptime SPARSE_ALIASED = Self(value=1 << 2)
+    comptime MUTABLE_FORMAT = Self(value=1 << 3)
+    comptime CUBE_COMPATIBLE = Self(value=1 << 4)
+    comptime CREATE_2D_ARRAY_COMPATIBLE = Self(value=1 << 5)
+    comptime SPLIT_INSTANCE_BIND_REGIONS = Self(value=1 << 6)
+    comptime BLOCK_TEXEL_VIEW_COMPATIBLE = Self(value=1 << 7)
+    comptime EXTENDED_USAGE = Self(value=1 << 8)
+    comptime DISJOINT = Self(value=1 << 9)
+    comptime ALIAS = Self(value=1 << 10)
+    comptime PROTECTED = Self(value=1 << 11)
+    comptime SAMPLE_LOCATIONS_COMPATIBLE_DEPTH = Self(value=1 << 12)
+    comptime CORNER_SAMPLED = Self(value=1 << 13)
+    comptime SUBSAMPLED = Self(value=1 << 14)
+    comptime DESCRIPTOR_HEAP_CAPTURE_REPLAY = Self(value=1 << 16)
+    comptime CREATE_2D_VIEW_COMPATIBLE = Self(value=1 << 17)
+    comptime MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED = Self(value=1 << 18)
+    comptime VIDEO_PROFILE_INDEPENDENT = Self(value=1 << 20)
+    comptime RESERVED_21 = Self(value=1 << 21)
+    comptime RESERVED_22 = Self(value=1 << 22)
 
 
-struct ImageViewCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ImageViewCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -2275,19 +2611,19 @@ struct ImageViewCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writab
         return Bool(self._value)
 
     def __or__(self, other: ImageViewCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ImageViewCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ImageViewCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: ImageViewCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ImageViewCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ImageViewCreateFlags):
         self._value &= other.value()
@@ -2301,12 +2637,18 @@ struct ImageViewCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writab
     def is_superset(self, other: ImageViewCreateFlags) -> Bool:
         return self & other == other
 
-    comptime FRAGMENT_DENSITY_MAP_DYNAMIC = Self(value = ImageViewCreateFlagBits.FRAGMENT_DENSITY_MAP_DYNAMIC.value())
-    comptime FRAGMENT_DENSITY_MAP_DEFERRED = Self(value = ImageViewCreateFlagBits.FRAGMENT_DENSITY_MAP_DEFERRED.value())
-    comptime DESCRIPTOR_BUFFER_CAPTURE_REPLAY = Self(value = ImageViewCreateFlagBits.DESCRIPTOR_BUFFER_CAPTURE_REPLAY.value())
+    comptime FRAGMENT_DENSITY_MAP_DYNAMIC = Self(
+        value=ImageViewCreateFlagBits.FRAGMENT_DENSITY_MAP_DYNAMIC.value()
+    )
+    comptime FRAGMENT_DENSITY_MAP_DEFERRED = Self(
+        value=ImageViewCreateFlagBits.FRAGMENT_DENSITY_MAP_DEFERRED.value()
+    )
+    comptime DESCRIPTOR_BUFFER_CAPTURE_REPLAY = Self(
+        value=ImageViewCreateFlagBits.DESCRIPTOR_BUFFER_CAPTURE_REPLAY.value()
+    )
 
 
-struct ImageViewCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct ImageViewCreateFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -2316,14 +2658,16 @@ struct ImageViewCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> ImageViewCreateFlags:
-        return ImageViewCreateFlags(value = self._value | other._value)
+        return ImageViewCreateFlags(value=self._value | other._value)
 
-    comptime FRAGMENT_DENSITY_MAP_DYNAMIC = Self(value = 1 << 0)
-    comptime FRAGMENT_DENSITY_MAP_DEFERRED = Self(value = 1 << 1)
-    comptime DESCRIPTOR_BUFFER_CAPTURE_REPLAY = Self(value = 1 << 2)
+    comptime FRAGMENT_DENSITY_MAP_DYNAMIC = Self(value=1 << 0)
+    comptime FRAGMENT_DENSITY_MAP_DEFERRED = Self(value=1 << 1)
+    comptime DESCRIPTOR_BUFFER_CAPTURE_REPLAY = Self(value=1 << 2)
 
 
-struct PipelineCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PipelineCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -2343,19 +2687,19 @@ struct PipelineCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writabl
         return Bool(self._value)
 
     def __or__(self, other: PipelineCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PipelineCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PipelineCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: PipelineCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PipelineCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PipelineCreateFlags):
         self._value &= other.value()
@@ -2369,40 +2713,98 @@ struct PipelineCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writabl
     def is_superset(self, other: PipelineCreateFlags) -> Bool:
         return self & other == other
 
-    comptime DISABLE_OPTIMIZATION = Self(value = PipelineCreateFlagBits.DISABLE_OPTIMIZATION.value())
-    comptime ALLOW_DERIVATIVES = Self(value = PipelineCreateFlagBits.ALLOW_DERIVATIVES.value())
-    comptime DERIVATIVE = Self(value = PipelineCreateFlagBits.DERIVATIVE.value())
-    comptime VIEW_INDEX_FROM_DEVICE_INDEX = Self(value = PipelineCreateFlagBits.VIEW_INDEX_FROM_DEVICE_INDEX.value())
-    comptime DISPATCH_BASE = Self(value = PipelineCreateFlagBits.DISPATCH_BASE.value())
-    comptime DEFER_COMPILE = Self(value = PipelineCreateFlagBits.DEFER_COMPILE.value())
-    comptime CAPTURE_STATISTICS = Self(value = PipelineCreateFlagBits.CAPTURE_STATISTICS.value())
-    comptime CAPTURE_INTERNAL_REPRESENTATIONS = Self(value = PipelineCreateFlagBits.CAPTURE_INTERNAL_REPRESENTATIONS.value())
-    comptime FAIL_ON_PIPELINE_COMPILE_REQUIRED = Self(value = PipelineCreateFlagBits.FAIL_ON_PIPELINE_COMPILE_REQUIRED.value())
-    comptime EARLY_RETURN_ON_FAILURE = Self(value = PipelineCreateFlagBits.EARLY_RETURN_ON_FAILURE.value())
-    comptime LINK_TIME_OPTIMIZATION = Self(value = PipelineCreateFlagBits.LINK_TIME_OPTIMIZATION.value())
-    comptime LIBRARY = Self(value = PipelineCreateFlagBits.LIBRARY.value())
-    comptime RAY_TRACING_SKIP_TRIANGLES = Self(value = PipelineCreateFlagBits.RAY_TRACING_SKIP_TRIANGLES.value())
-    comptime RAY_TRACING_SKIP_AABBS = Self(value = PipelineCreateFlagBits.RAY_TRACING_SKIP_AABBS.value())
-    comptime RAY_TRACING_NO_NULL_ANY_HIT_SHADERS = Self(value = PipelineCreateFlagBits.RAY_TRACING_NO_NULL_ANY_HIT_SHADERS.value())
-    comptime RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS = Self(value = PipelineCreateFlagBits.RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS.value())
-    comptime RAY_TRACING_NO_NULL_MISS_SHADERS = Self(value = PipelineCreateFlagBits.RAY_TRACING_NO_NULL_MISS_SHADERS.value())
-    comptime RAY_TRACING_NO_NULL_INTERSECTION_SHADERS = Self(value = PipelineCreateFlagBits.RAY_TRACING_NO_NULL_INTERSECTION_SHADERS.value())
-    comptime INDIRECT_BINDABLE = Self(value = PipelineCreateFlagBits.INDIRECT_BINDABLE.value())
-    comptime RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY = Self(value = PipelineCreateFlagBits.RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY.value())
-    comptime RAY_TRACING_ALLOW_MOTION = Self(value = PipelineCreateFlagBits.RAY_TRACING_ALLOW_MOTION.value())
-    comptime RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT = Self(value = PipelineCreateFlagBits.RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT.value())
-    comptime RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT = Self(value = PipelineCreateFlagBits.RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT.value())
-    comptime RETAIN_LINK_TIME_OPTIMIZATION_INFO = Self(value = PipelineCreateFlagBits.RETAIN_LINK_TIME_OPTIMIZATION_INFO.value())
-    comptime RAY_TRACING_OPACITY_MICROMAP = Self(value = PipelineCreateFlagBits.RAY_TRACING_OPACITY_MICROMAP.value())
-    comptime COLOR_ATTACHMENT_FEEDBACK_LOOP = Self(value = PipelineCreateFlagBits.COLOR_ATTACHMENT_FEEDBACK_LOOP.value())
-    comptime DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP = Self(value = PipelineCreateFlagBits.DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP.value())
-    comptime NO_PROTECTED_ACCESS = Self(value = PipelineCreateFlagBits.NO_PROTECTED_ACCESS.value())
-    comptime RAY_TRACING_DISPLACEMENT_MICROMAP = Self(value = PipelineCreateFlagBits.RAY_TRACING_DISPLACEMENT_MICROMAP.value())
-    comptime DESCRIPTOR_BUFFER = Self(value = PipelineCreateFlagBits.DESCRIPTOR_BUFFER.value())
-    comptime PROTECTED_ACCESS_ONLY = Self(value = PipelineCreateFlagBits.PROTECTED_ACCESS_ONLY.value())
+    comptime DISABLE_OPTIMIZATION = Self(
+        value=PipelineCreateFlagBits.DISABLE_OPTIMIZATION.value()
+    )
+    comptime ALLOW_DERIVATIVES = Self(
+        value=PipelineCreateFlagBits.ALLOW_DERIVATIVES.value()
+    )
+    comptime DERIVATIVE = Self(value=PipelineCreateFlagBits.DERIVATIVE.value())
+    comptime VIEW_INDEX_FROM_DEVICE_INDEX = Self(
+        value=PipelineCreateFlagBits.VIEW_INDEX_FROM_DEVICE_INDEX.value()
+    )
+    comptime DISPATCH_BASE = Self(
+        value=PipelineCreateFlagBits.DISPATCH_BASE.value()
+    )
+    comptime DEFER_COMPILE = Self(
+        value=PipelineCreateFlagBits.DEFER_COMPILE.value()
+    )
+    comptime CAPTURE_STATISTICS = Self(
+        value=PipelineCreateFlagBits.CAPTURE_STATISTICS.value()
+    )
+    comptime CAPTURE_INTERNAL_REPRESENTATIONS = Self(
+        value=PipelineCreateFlagBits.CAPTURE_INTERNAL_REPRESENTATIONS.value()
+    )
+    comptime FAIL_ON_PIPELINE_COMPILE_REQUIRED = Self(
+        value=PipelineCreateFlagBits.FAIL_ON_PIPELINE_COMPILE_REQUIRED.value()
+    )
+    comptime EARLY_RETURN_ON_FAILURE = Self(
+        value=PipelineCreateFlagBits.EARLY_RETURN_ON_FAILURE.value()
+    )
+    comptime LINK_TIME_OPTIMIZATION = Self(
+        value=PipelineCreateFlagBits.LINK_TIME_OPTIMIZATION.value()
+    )
+    comptime LIBRARY = Self(value=PipelineCreateFlagBits.LIBRARY.value())
+    comptime RAY_TRACING_SKIP_TRIANGLES = Self(
+        value=PipelineCreateFlagBits.RAY_TRACING_SKIP_TRIANGLES.value()
+    )
+    comptime RAY_TRACING_SKIP_AABBS = Self(
+        value=PipelineCreateFlagBits.RAY_TRACING_SKIP_AABBS.value()
+    )
+    comptime RAY_TRACING_NO_NULL_ANY_HIT_SHADERS = Self(
+        value=PipelineCreateFlagBits.RAY_TRACING_NO_NULL_ANY_HIT_SHADERS.value()
+    )
+    comptime RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS = Self(
+        value=PipelineCreateFlagBits.RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS.value()
+    )
+    comptime RAY_TRACING_NO_NULL_MISS_SHADERS = Self(
+        value=PipelineCreateFlagBits.RAY_TRACING_NO_NULL_MISS_SHADERS.value()
+    )
+    comptime RAY_TRACING_NO_NULL_INTERSECTION_SHADERS = Self(
+        value=PipelineCreateFlagBits.RAY_TRACING_NO_NULL_INTERSECTION_SHADERS.value()
+    )
+    comptime INDIRECT_BINDABLE = Self(
+        value=PipelineCreateFlagBits.INDIRECT_BINDABLE.value()
+    )
+    comptime RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY = Self(
+        value=PipelineCreateFlagBits.RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY.value()
+    )
+    comptime RAY_TRACING_ALLOW_MOTION = Self(
+        value=PipelineCreateFlagBits.RAY_TRACING_ALLOW_MOTION.value()
+    )
+    comptime RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT = Self(
+        value=PipelineCreateFlagBits.RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT.value()
+    )
+    comptime RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT = Self(
+        value=PipelineCreateFlagBits.RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT.value()
+    )
+    comptime RETAIN_LINK_TIME_OPTIMIZATION_INFO = Self(
+        value=PipelineCreateFlagBits.RETAIN_LINK_TIME_OPTIMIZATION_INFO.value()
+    )
+    comptime RAY_TRACING_OPACITY_MICROMAP = Self(
+        value=PipelineCreateFlagBits.RAY_TRACING_OPACITY_MICROMAP.value()
+    )
+    comptime COLOR_ATTACHMENT_FEEDBACK_LOOP = Self(
+        value=PipelineCreateFlagBits.COLOR_ATTACHMENT_FEEDBACK_LOOP.value()
+    )
+    comptime DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP = Self(
+        value=PipelineCreateFlagBits.DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP.value()
+    )
+    comptime NO_PROTECTED_ACCESS = Self(
+        value=PipelineCreateFlagBits.NO_PROTECTED_ACCESS.value()
+    )
+    comptime RAY_TRACING_DISPLACEMENT_MICROMAP = Self(
+        value=PipelineCreateFlagBits.RAY_TRACING_DISPLACEMENT_MICROMAP.value()
+    )
+    comptime DESCRIPTOR_BUFFER = Self(
+        value=PipelineCreateFlagBits.DESCRIPTOR_BUFFER.value()
+    )
+    comptime PROTECTED_ACCESS_ONLY = Self(
+        value=PipelineCreateFlagBits.PROTECTED_ACCESS_ONLY.value()
+    )
 
 
-struct PipelineCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct PipelineCreateFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -2412,42 +2814,46 @@ struct PipelineCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> PipelineCreateFlags:
-        return PipelineCreateFlags(value = self._value | other._value)
+        return PipelineCreateFlags(value=self._value | other._value)
 
-    comptime DISABLE_OPTIMIZATION = Self(value = 1 << 0)
-    comptime ALLOW_DERIVATIVES = Self(value = 1 << 1)
-    comptime DERIVATIVE = Self(value = 1 << 2)
-    comptime VIEW_INDEX_FROM_DEVICE_INDEX = Self(value = 1 << 3)
-    comptime DISPATCH_BASE = Self(value = 1 << 4)
-    comptime DEFER_COMPILE = Self(value = 1 << 5)
-    comptime CAPTURE_STATISTICS = Self(value = 1 << 6)
-    comptime CAPTURE_INTERNAL_REPRESENTATIONS = Self(value = 1 << 7)
-    comptime FAIL_ON_PIPELINE_COMPILE_REQUIRED = Self(value = 1 << 8)
-    comptime EARLY_RETURN_ON_FAILURE = Self(value = 1 << 9)
-    comptime LINK_TIME_OPTIMIZATION = Self(value = 1 << 10)
-    comptime LIBRARY = Self(value = 1 << 11)
-    comptime RAY_TRACING_SKIP_TRIANGLES = Self(value = 1 << 12)
-    comptime RAY_TRACING_SKIP_AABBS = Self(value = 1 << 13)
-    comptime RAY_TRACING_NO_NULL_ANY_HIT_SHADERS = Self(value = 1 << 14)
-    comptime RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS = Self(value = 1 << 15)
-    comptime RAY_TRACING_NO_NULL_MISS_SHADERS = Self(value = 1 << 16)
-    comptime RAY_TRACING_NO_NULL_INTERSECTION_SHADERS = Self(value = 1 << 17)
-    comptime INDIRECT_BINDABLE = Self(value = 1 << 18)
-    comptime RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY = Self(value = 1 << 19)
-    comptime RAY_TRACING_ALLOW_MOTION = Self(value = 1 << 20)
-    comptime RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT = Self(value = 1 << 21)
-    comptime RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT = Self(value = 1 << 22)
-    comptime RETAIN_LINK_TIME_OPTIMIZATION_INFO = Self(value = 1 << 23)
-    comptime RAY_TRACING_OPACITY_MICROMAP = Self(value = 1 << 24)
-    comptime COLOR_ATTACHMENT_FEEDBACK_LOOP = Self(value = 1 << 25)
-    comptime DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP = Self(value = 1 << 26)
-    comptime NO_PROTECTED_ACCESS = Self(value = 1 << 27)
-    comptime RAY_TRACING_DISPLACEMENT_MICROMAP = Self(value = 1 << 28)
-    comptime DESCRIPTOR_BUFFER = Self(value = 1 << 29)
-    comptime PROTECTED_ACCESS_ONLY = Self(value = 1 << 30)
+    comptime DISABLE_OPTIMIZATION = Self(value=1 << 0)
+    comptime ALLOW_DERIVATIVES = Self(value=1 << 1)
+    comptime DERIVATIVE = Self(value=1 << 2)
+    comptime VIEW_INDEX_FROM_DEVICE_INDEX = Self(value=1 << 3)
+    comptime DISPATCH_BASE = Self(value=1 << 4)
+    comptime DEFER_COMPILE = Self(value=1 << 5)
+    comptime CAPTURE_STATISTICS = Self(value=1 << 6)
+    comptime CAPTURE_INTERNAL_REPRESENTATIONS = Self(value=1 << 7)
+    comptime FAIL_ON_PIPELINE_COMPILE_REQUIRED = Self(value=1 << 8)
+    comptime EARLY_RETURN_ON_FAILURE = Self(value=1 << 9)
+    comptime LINK_TIME_OPTIMIZATION = Self(value=1 << 10)
+    comptime LIBRARY = Self(value=1 << 11)
+    comptime RAY_TRACING_SKIP_TRIANGLES = Self(value=1 << 12)
+    comptime RAY_TRACING_SKIP_AABBS = Self(value=1 << 13)
+    comptime RAY_TRACING_NO_NULL_ANY_HIT_SHADERS = Self(value=1 << 14)
+    comptime RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS = Self(value=1 << 15)
+    comptime RAY_TRACING_NO_NULL_MISS_SHADERS = Self(value=1 << 16)
+    comptime RAY_TRACING_NO_NULL_INTERSECTION_SHADERS = Self(value=1 << 17)
+    comptime INDIRECT_BINDABLE = Self(value=1 << 18)
+    comptime RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY = Self(
+        value=1 << 19
+    )
+    comptime RAY_TRACING_ALLOW_MOTION = Self(value=1 << 20)
+    comptime RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT = Self(value=1 << 21)
+    comptime RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT = Self(value=1 << 22)
+    comptime RETAIN_LINK_TIME_OPTIMIZATION_INFO = Self(value=1 << 23)
+    comptime RAY_TRACING_OPACITY_MICROMAP = Self(value=1 << 24)
+    comptime COLOR_ATTACHMENT_FEEDBACK_LOOP = Self(value=1 << 25)
+    comptime DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP = Self(value=1 << 26)
+    comptime NO_PROTECTED_ACCESS = Self(value=1 << 27)
+    comptime RAY_TRACING_DISPLACEMENT_MICROMAP = Self(value=1 << 28)
+    comptime DESCRIPTOR_BUFFER = Self(value=1 << 29)
+    comptime PROTECTED_ACCESS_ONLY = Self(value=1 << 30)
 
 
-struct ColorComponentFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ColorComponentFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -2467,19 +2873,19 @@ struct ColorComponentFlags(TrivialRegisterPassable, Equatable, Hashable, Writabl
         return Bool(self._value)
 
     def __or__(self, other: ColorComponentFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ColorComponentFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ColorComponentFlags):
         self._value |= other.value()
 
     def __and__(self, other: ColorComponentFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ColorComponentFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ColorComponentFlags):
         self._value &= other.value()
@@ -2493,13 +2899,13 @@ struct ColorComponentFlags(TrivialRegisterPassable, Equatable, Hashable, Writabl
     def is_superset(self, other: ColorComponentFlags) -> Bool:
         return self & other == other
 
-    comptime R = Self(value = ColorComponentFlagBits.R.value())
-    comptime G = Self(value = ColorComponentFlagBits.G.value())
-    comptime B = Self(value = ColorComponentFlagBits.B.value())
-    comptime A = Self(value = ColorComponentFlagBits.A.value())
+    comptime R = Self(value=ColorComponentFlagBits.R.value())
+    comptime G = Self(value=ColorComponentFlagBits.G.value())
+    comptime B = Self(value=ColorComponentFlagBits.B.value())
+    comptime A = Self(value=ColorComponentFlagBits.A.value())
 
 
-struct ColorComponentFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct ColorComponentFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -2509,15 +2915,15 @@ struct ColorComponentFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> ColorComponentFlags:
-        return ColorComponentFlags(value = self._value | other._value)
+        return ColorComponentFlags(value=self._value | other._value)
 
-    comptime R = Self(value = 1 << 0)
-    comptime G = Self(value = 1 << 1)
-    comptime B = Self(value = 1 << 2)
-    comptime A = Self(value = 1 << 3)
+    comptime R = Self(value=1 << 0)
+    comptime G = Self(value=1 << 1)
+    comptime B = Self(value=1 << 2)
+    comptime A = Self(value=1 << 3)
 
 
-struct FenceCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct FenceCreateFlags(Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self):
@@ -2537,19 +2943,19 @@ struct FenceCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
         return Bool(self._value)
 
     def __or__(self, other: FenceCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: FenceCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: FenceCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: FenceCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: FenceCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: FenceCreateFlags):
         self._value &= other.value()
@@ -2563,10 +2969,10 @@ struct FenceCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
     def is_superset(self, other: FenceCreateFlags) -> Bool:
         return self & other == other
 
-    comptime SIGNALED = Self(value = FenceCreateFlagBits.SIGNALED.value())
+    comptime SIGNALED = Self(value=FenceCreateFlagBits.SIGNALED.value())
 
 
-struct FenceCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct FenceCreateFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -2576,12 +2982,14 @@ struct FenceCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> FenceCreateFlags:
-        return FenceCreateFlags(value = self._value | other._value)
+        return FenceCreateFlags(value=self._value | other._value)
 
-    comptime SIGNALED = Self(value = 1 << 0)
+    comptime SIGNALED = Self(value=1 << 0)
 
 
-struct SemaphoreCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct SemaphoreCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -2601,19 +3009,19 @@ struct SemaphoreCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writab
         return Bool(self._value)
 
     def __or__(self, other: SemaphoreCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: SemaphoreCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: SemaphoreCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: SemaphoreCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: SemaphoreCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: SemaphoreCreateFlags):
         self._value &= other.value()
@@ -2628,7 +3036,7 @@ struct SemaphoreCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writab
         return self & other == other
 
 
-struct SemaphoreCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct SemaphoreCreateFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -2638,10 +3046,12 @@ struct SemaphoreCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> SemaphoreCreateFlags:
-        return SemaphoreCreateFlags(value = self._value | other._value)
+        return SemaphoreCreateFlags(value=self._value | other._value)
 
 
-struct FormatFeatureFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct FormatFeatureFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -2661,19 +3071,19 @@ struct FormatFeatureFlags(TrivialRegisterPassable, Equatable, Hashable, Writable
         return Bool(self._value)
 
     def __or__(self, other: FormatFeatureFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: FormatFeatureFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: FormatFeatureFlags):
         self._value |= other.value()
 
     def __and__(self, other: FormatFeatureFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: FormatFeatureFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: FormatFeatureFlags):
         self._value &= other.value()
@@ -2687,39 +3097,93 @@ struct FormatFeatureFlags(TrivialRegisterPassable, Equatable, Hashable, Writable
     def is_superset(self, other: FormatFeatureFlags) -> Bool:
         return self & other == other
 
-    comptime SAMPLED_IMAGE = Self(value = FormatFeatureFlagBits.SAMPLED_IMAGE.value())
-    comptime STORAGE_IMAGE = Self(value = FormatFeatureFlagBits.STORAGE_IMAGE.value())
-    comptime STORAGE_IMAGE_ATOMIC = Self(value = FormatFeatureFlagBits.STORAGE_IMAGE_ATOMIC.value())
-    comptime UNIFORM_TEXEL_BUFFER = Self(value = FormatFeatureFlagBits.UNIFORM_TEXEL_BUFFER.value())
-    comptime STORAGE_TEXEL_BUFFER = Self(value = FormatFeatureFlagBits.STORAGE_TEXEL_BUFFER.value())
-    comptime STORAGE_TEXEL_BUFFER_ATOMIC = Self(value = FormatFeatureFlagBits.STORAGE_TEXEL_BUFFER_ATOMIC.value())
-    comptime VERTEX_BUFFER = Self(value = FormatFeatureFlagBits.VERTEX_BUFFER.value())
-    comptime COLOR_ATTACHMENT = Self(value = FormatFeatureFlagBits.COLOR_ATTACHMENT.value())
-    comptime COLOR_ATTACHMENT_BLEND = Self(value = FormatFeatureFlagBits.COLOR_ATTACHMENT_BLEND.value())
-    comptime DEPTH_STENCIL_ATTACHMENT = Self(value = FormatFeatureFlagBits.DEPTH_STENCIL_ATTACHMENT.value())
-    comptime BLIT_SRC = Self(value = FormatFeatureFlagBits.BLIT_SRC.value())
-    comptime BLIT_DST = Self(value = FormatFeatureFlagBits.BLIT_DST.value())
-    comptime SAMPLED_IMAGE_FILTER_LINEAR = Self(value = FormatFeatureFlagBits.SAMPLED_IMAGE_FILTER_LINEAR.value())
-    comptime TRANSFER_SRC = Self(value = FormatFeatureFlagBits.TRANSFER_SRC.value())
-    comptime TRANSFER_DST = Self(value = FormatFeatureFlagBits.TRANSFER_DST.value())
-    comptime SAMPLED_IMAGE_FILTER_MINMAX = Self(value = FormatFeatureFlagBits.SAMPLED_IMAGE_FILTER_MINMAX.value())
-    comptime MIDPOINT_CHROMA_SAMPLES = Self(value = FormatFeatureFlagBits.MIDPOINT_CHROMA_SAMPLES.value())
-    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER = Self(value = FormatFeatureFlagBits.SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER.value())
-    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER = Self(value = FormatFeatureFlagBits.SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER.value())
-    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT = Self(value = FormatFeatureFlagBits.SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT.value())
-    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE = Self(value = FormatFeatureFlagBits.SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE.value())
-    comptime DISJOINT = Self(value = FormatFeatureFlagBits.DISJOINT.value())
-    comptime COSITED_CHROMA_SAMPLES = Self(value = FormatFeatureFlagBits.COSITED_CHROMA_SAMPLES.value())
-    comptime FRAGMENT_DENSITY_MAP = Self(value = FormatFeatureFlagBits.FRAGMENT_DENSITY_MAP.value())
-    comptime VIDEO_DECODE_OUTPUT = Self(value = FormatFeatureFlagBits.VIDEO_DECODE_OUTPUT.value())
-    comptime VIDEO_DECODE_DPB = Self(value = FormatFeatureFlagBits.VIDEO_DECODE_DPB.value())
-    comptime VIDEO_ENCODE_INPUT = Self(value = FormatFeatureFlagBits.VIDEO_ENCODE_INPUT.value())
-    comptime VIDEO_ENCODE_DPB = Self(value = FormatFeatureFlagBits.VIDEO_ENCODE_DPB.value())
-    comptime ACCELERATION_STRUCTURE_VERTEX_BUFFER = Self(value = FormatFeatureFlagBits.ACCELERATION_STRUCTURE_VERTEX_BUFFER.value())
-    comptime FRAGMENT_SHADING_RATE_ATTACHMENT = Self(value = FormatFeatureFlagBits.FRAGMENT_SHADING_RATE_ATTACHMENT.value())
+    comptime SAMPLED_IMAGE = Self(
+        value=FormatFeatureFlagBits.SAMPLED_IMAGE.value()
+    )
+    comptime STORAGE_IMAGE = Self(
+        value=FormatFeatureFlagBits.STORAGE_IMAGE.value()
+    )
+    comptime STORAGE_IMAGE_ATOMIC = Self(
+        value=FormatFeatureFlagBits.STORAGE_IMAGE_ATOMIC.value()
+    )
+    comptime UNIFORM_TEXEL_BUFFER = Self(
+        value=FormatFeatureFlagBits.UNIFORM_TEXEL_BUFFER.value()
+    )
+    comptime STORAGE_TEXEL_BUFFER = Self(
+        value=FormatFeatureFlagBits.STORAGE_TEXEL_BUFFER.value()
+    )
+    comptime STORAGE_TEXEL_BUFFER_ATOMIC = Self(
+        value=FormatFeatureFlagBits.STORAGE_TEXEL_BUFFER_ATOMIC.value()
+    )
+    comptime VERTEX_BUFFER = Self(
+        value=FormatFeatureFlagBits.VERTEX_BUFFER.value()
+    )
+    comptime COLOR_ATTACHMENT = Self(
+        value=FormatFeatureFlagBits.COLOR_ATTACHMENT.value()
+    )
+    comptime COLOR_ATTACHMENT_BLEND = Self(
+        value=FormatFeatureFlagBits.COLOR_ATTACHMENT_BLEND.value()
+    )
+    comptime DEPTH_STENCIL_ATTACHMENT = Self(
+        value=FormatFeatureFlagBits.DEPTH_STENCIL_ATTACHMENT.value()
+    )
+    comptime BLIT_SRC = Self(value=FormatFeatureFlagBits.BLIT_SRC.value())
+    comptime BLIT_DST = Self(value=FormatFeatureFlagBits.BLIT_DST.value())
+    comptime SAMPLED_IMAGE_FILTER_LINEAR = Self(
+        value=FormatFeatureFlagBits.SAMPLED_IMAGE_FILTER_LINEAR.value()
+    )
+    comptime TRANSFER_SRC = Self(
+        value=FormatFeatureFlagBits.TRANSFER_SRC.value()
+    )
+    comptime TRANSFER_DST = Self(
+        value=FormatFeatureFlagBits.TRANSFER_DST.value()
+    )
+    comptime SAMPLED_IMAGE_FILTER_MINMAX = Self(
+        value=FormatFeatureFlagBits.SAMPLED_IMAGE_FILTER_MINMAX.value()
+    )
+    comptime MIDPOINT_CHROMA_SAMPLES = Self(
+        value=FormatFeatureFlagBits.MIDPOINT_CHROMA_SAMPLES.value()
+    )
+    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER = Self(
+        value=FormatFeatureFlagBits.SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER.value()
+    )
+    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER = Self(
+        value=FormatFeatureFlagBits.SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER.value()
+    )
+    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT = Self(
+        value=FormatFeatureFlagBits.SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT.value()
+    )
+    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE = Self(
+        value=FormatFeatureFlagBits.SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE.value()
+    )
+    comptime DISJOINT = Self(value=FormatFeatureFlagBits.DISJOINT.value())
+    comptime COSITED_CHROMA_SAMPLES = Self(
+        value=FormatFeatureFlagBits.COSITED_CHROMA_SAMPLES.value()
+    )
+    comptime FRAGMENT_DENSITY_MAP = Self(
+        value=FormatFeatureFlagBits.FRAGMENT_DENSITY_MAP.value()
+    )
+    comptime VIDEO_DECODE_OUTPUT = Self(
+        value=FormatFeatureFlagBits.VIDEO_DECODE_OUTPUT.value()
+    )
+    comptime VIDEO_DECODE_DPB = Self(
+        value=FormatFeatureFlagBits.VIDEO_DECODE_DPB.value()
+    )
+    comptime VIDEO_ENCODE_INPUT = Self(
+        value=FormatFeatureFlagBits.VIDEO_ENCODE_INPUT.value()
+    )
+    comptime VIDEO_ENCODE_DPB = Self(
+        value=FormatFeatureFlagBits.VIDEO_ENCODE_DPB.value()
+    )
+    comptime ACCELERATION_STRUCTURE_VERTEX_BUFFER = Self(
+        value=FormatFeatureFlagBits.ACCELERATION_STRUCTURE_VERTEX_BUFFER.value()
+    )
+    comptime FRAGMENT_SHADING_RATE_ATTACHMENT = Self(
+        value=FormatFeatureFlagBits.FRAGMENT_SHADING_RATE_ATTACHMENT.value()
+    )
 
 
-struct FormatFeatureFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct FormatFeatureFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -2729,41 +3193,49 @@ struct FormatFeatureFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> FormatFeatureFlags:
-        return FormatFeatureFlags(value = self._value | other._value)
+        return FormatFeatureFlags(value=self._value | other._value)
 
-    comptime SAMPLED_IMAGE = Self(value = 1 << 0)
-    comptime STORAGE_IMAGE = Self(value = 1 << 1)
-    comptime STORAGE_IMAGE_ATOMIC = Self(value = 1 << 2)
-    comptime UNIFORM_TEXEL_BUFFER = Self(value = 1 << 3)
-    comptime STORAGE_TEXEL_BUFFER = Self(value = 1 << 4)
-    comptime STORAGE_TEXEL_BUFFER_ATOMIC = Self(value = 1 << 5)
-    comptime VERTEX_BUFFER = Self(value = 1 << 6)
-    comptime COLOR_ATTACHMENT = Self(value = 1 << 7)
-    comptime COLOR_ATTACHMENT_BLEND = Self(value = 1 << 8)
-    comptime DEPTH_STENCIL_ATTACHMENT = Self(value = 1 << 9)
-    comptime BLIT_SRC = Self(value = 1 << 10)
-    comptime BLIT_DST = Self(value = 1 << 11)
-    comptime SAMPLED_IMAGE_FILTER_LINEAR = Self(value = 1 << 12)
-    comptime TRANSFER_SRC = Self(value = 1 << 14)
-    comptime TRANSFER_DST = Self(value = 1 << 15)
-    comptime SAMPLED_IMAGE_FILTER_MINMAX = Self(value = 1 << 16)
-    comptime MIDPOINT_CHROMA_SAMPLES = Self(value = 1 << 17)
-    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER = Self(value = 1 << 18)
-    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER = Self(value = 1 << 19)
-    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT = Self(value = 1 << 20)
-    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE = Self(value = 1 << 21)
-    comptime DISJOINT = Self(value = 1 << 22)
-    comptime COSITED_CHROMA_SAMPLES = Self(value = 1 << 23)
-    comptime FRAGMENT_DENSITY_MAP = Self(value = 1 << 24)
-    comptime VIDEO_DECODE_OUTPUT = Self(value = 1 << 25)
-    comptime VIDEO_DECODE_DPB = Self(value = 1 << 26)
-    comptime VIDEO_ENCODE_INPUT = Self(value = 1 << 27)
-    comptime VIDEO_ENCODE_DPB = Self(value = 1 << 28)
-    comptime ACCELERATION_STRUCTURE_VERTEX_BUFFER = Self(value = 1 << 29)
-    comptime FRAGMENT_SHADING_RATE_ATTACHMENT = Self(value = 1 << 30)
+    comptime SAMPLED_IMAGE = Self(value=1 << 0)
+    comptime STORAGE_IMAGE = Self(value=1 << 1)
+    comptime STORAGE_IMAGE_ATOMIC = Self(value=1 << 2)
+    comptime UNIFORM_TEXEL_BUFFER = Self(value=1 << 3)
+    comptime STORAGE_TEXEL_BUFFER = Self(value=1 << 4)
+    comptime STORAGE_TEXEL_BUFFER_ATOMIC = Self(value=1 << 5)
+    comptime VERTEX_BUFFER = Self(value=1 << 6)
+    comptime COLOR_ATTACHMENT = Self(value=1 << 7)
+    comptime COLOR_ATTACHMENT_BLEND = Self(value=1 << 8)
+    comptime DEPTH_STENCIL_ATTACHMENT = Self(value=1 << 9)
+    comptime BLIT_SRC = Self(value=1 << 10)
+    comptime BLIT_DST = Self(value=1 << 11)
+    comptime SAMPLED_IMAGE_FILTER_LINEAR = Self(value=1 << 12)
+    comptime TRANSFER_SRC = Self(value=1 << 14)
+    comptime TRANSFER_DST = Self(value=1 << 15)
+    comptime SAMPLED_IMAGE_FILTER_MINMAX = Self(value=1 << 16)
+    comptime MIDPOINT_CHROMA_SAMPLES = Self(value=1 << 17)
+    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER = Self(value=1 << 18)
+    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER = Self(
+        value=1 << 19
+    )
+    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT = Self(
+        value=1 << 20
+    )
+    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE = Self(
+        value=1 << 21
+    )
+    comptime DISJOINT = Self(value=1 << 22)
+    comptime COSITED_CHROMA_SAMPLES = Self(value=1 << 23)
+    comptime FRAGMENT_DENSITY_MAP = Self(value=1 << 24)
+    comptime VIDEO_DECODE_OUTPUT = Self(value=1 << 25)
+    comptime VIDEO_DECODE_DPB = Self(value=1 << 26)
+    comptime VIDEO_ENCODE_INPUT = Self(value=1 << 27)
+    comptime VIDEO_ENCODE_DPB = Self(value=1 << 28)
+    comptime ACCELERATION_STRUCTURE_VERTEX_BUFFER = Self(value=1 << 29)
+    comptime FRAGMENT_SHADING_RATE_ATTACHMENT = Self(value=1 << 30)
 
 
-struct QueryControlFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct QueryControlFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -2783,19 +3255,19 @@ struct QueryControlFlags(TrivialRegisterPassable, Equatable, Hashable, Writable)
         return Bool(self._value)
 
     def __or__(self, other: QueryControlFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: QueryControlFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: QueryControlFlags):
         self._value |= other.value()
 
     def __and__(self, other: QueryControlFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: QueryControlFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: QueryControlFlags):
         self._value &= other.value()
@@ -2809,10 +3281,10 @@ struct QueryControlFlags(TrivialRegisterPassable, Equatable, Hashable, Writable)
     def is_superset(self, other: QueryControlFlags) -> Bool:
         return self & other == other
 
-    comptime PRECISE = Self(value = QueryControlFlagBits.PRECISE.value())
+    comptime PRECISE = Self(value=QueryControlFlagBits.PRECISE.value())
 
 
-struct QueryControlFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct QueryControlFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -2822,12 +3294,12 @@ struct QueryControlFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> QueryControlFlags:
-        return QueryControlFlags(value = self._value | other._value)
+        return QueryControlFlags(value=self._value | other._value)
 
-    comptime PRECISE = Self(value = 1 << 0)
+    comptime PRECISE = Self(value=1 << 0)
 
 
-struct QueryResultFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct QueryResultFlags(Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self):
@@ -2847,19 +3319,19 @@ struct QueryResultFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
         return Bool(self._value)
 
     def __or__(self, other: QueryResultFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: QueryResultFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: QueryResultFlags):
         self._value |= other.value()
 
     def __and__(self, other: QueryResultFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: QueryResultFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: QueryResultFlags):
         self._value &= other.value()
@@ -2873,14 +3345,16 @@ struct QueryResultFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
     def is_superset(self, other: QueryResultFlags) -> Bool:
         return self & other == other
 
-    comptime RESULT_64 = Self(value = QueryResultFlagBits.RESULT_64.value())
-    comptime WAIT = Self(value = QueryResultFlagBits.WAIT.value())
-    comptime WITH_AVAILABILITY = Self(value = QueryResultFlagBits.WITH_AVAILABILITY.value())
-    comptime PARTIAL = Self(value = QueryResultFlagBits.PARTIAL.value())
-    comptime WITH_STATUS = Self(value = QueryResultFlagBits.WITH_STATUS.value())
+    comptime RESULT_64 = Self(value=QueryResultFlagBits.RESULT_64.value())
+    comptime WAIT = Self(value=QueryResultFlagBits.WAIT.value())
+    comptime WITH_AVAILABILITY = Self(
+        value=QueryResultFlagBits.WITH_AVAILABILITY.value()
+    )
+    comptime PARTIAL = Self(value=QueryResultFlagBits.PARTIAL.value())
+    comptime WITH_STATUS = Self(value=QueryResultFlagBits.WITH_STATUS.value())
 
 
-struct QueryResultFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct QueryResultFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -2890,16 +3364,18 @@ struct QueryResultFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> QueryResultFlags:
-        return QueryResultFlags(value = self._value | other._value)
+        return QueryResultFlags(value=self._value | other._value)
 
-    comptime RESULT_64 = Self(value = 1 << 0)
-    comptime WAIT = Self(value = 1 << 1)
-    comptime WITH_AVAILABILITY = Self(value = 1 << 2)
-    comptime PARTIAL = Self(value = 1 << 3)
-    comptime WITH_STATUS = Self(value = 1 << 4)
+    comptime RESULT_64 = Self(value=1 << 0)
+    comptime WAIT = Self(value=1 << 1)
+    comptime WITH_AVAILABILITY = Self(value=1 << 2)
+    comptime PARTIAL = Self(value=1 << 3)
+    comptime WITH_STATUS = Self(value=1 << 4)
 
 
-struct ShaderModuleCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ShaderModuleCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -2919,19 +3395,19 @@ struct ShaderModuleCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Wri
         return Bool(self._value)
 
     def __or__(self, other: ShaderModuleCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ShaderModuleCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ShaderModuleCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: ShaderModuleCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ShaderModuleCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ShaderModuleCreateFlags):
         self._value &= other.value()
@@ -2946,7 +3422,7 @@ struct ShaderModuleCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Wri
         return self & other == other
 
 
-struct ShaderModuleCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct ShaderModuleCreateFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -2956,10 +3432,10 @@ struct ShaderModuleCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> ShaderModuleCreateFlags:
-        return ShaderModuleCreateFlags(value = self._value | other._value)
+        return ShaderModuleCreateFlags(value=self._value | other._value)
 
 
-struct EventCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct EventCreateFlags(Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self):
@@ -2979,19 +3455,19 @@ struct EventCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
         return Bool(self._value)
 
     def __or__(self, other: EventCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: EventCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: EventCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: EventCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: EventCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: EventCreateFlags):
         self._value &= other.value()
@@ -3005,10 +3481,10 @@ struct EventCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
     def is_superset(self, other: EventCreateFlags) -> Bool:
         return self & other == other
 
-    comptime DEVICE_ONLY = Self(value = EventCreateFlagBits.DEVICE_ONLY.value())
+    comptime DEVICE_ONLY = Self(value=EventCreateFlagBits.DEVICE_ONLY.value())
 
 
-struct EventCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct EventCreateFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -3018,12 +3494,14 @@ struct EventCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> EventCreateFlags:
-        return EventCreateFlags(value = self._value | other._value)
+        return EventCreateFlags(value=self._value | other._value)
 
-    comptime DEVICE_ONLY = Self(value = 1 << 0)
+    comptime DEVICE_ONLY = Self(value=1 << 0)
 
 
-struct CommandPoolCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct CommandPoolCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -3043,19 +3521,19 @@ struct CommandPoolCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writ
         return Bool(self._value)
 
     def __or__(self, other: CommandPoolCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: CommandPoolCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: CommandPoolCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: CommandPoolCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: CommandPoolCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: CommandPoolCreateFlags):
         self._value &= other.value()
@@ -3069,12 +3547,14 @@ struct CommandPoolCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writ
     def is_superset(self, other: CommandPoolCreateFlags) -> Bool:
         return self & other == other
 
-    comptime TRANSIENT = Self(value = CommandPoolCreateFlagBits.TRANSIENT.value())
-    comptime RESET_COMMAND_BUFFER = Self(value = CommandPoolCreateFlagBits.RESET_COMMAND_BUFFER.value())
-    comptime PROTECTED = Self(value = CommandPoolCreateFlagBits.PROTECTED.value())
+    comptime TRANSIENT = Self(value=CommandPoolCreateFlagBits.TRANSIENT.value())
+    comptime RESET_COMMAND_BUFFER = Self(
+        value=CommandPoolCreateFlagBits.RESET_COMMAND_BUFFER.value()
+    )
+    comptime PROTECTED = Self(value=CommandPoolCreateFlagBits.PROTECTED.value())
 
 
-struct CommandPoolCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct CommandPoolCreateFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -3084,14 +3564,16 @@ struct CommandPoolCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> CommandPoolCreateFlags:
-        return CommandPoolCreateFlags(value = self._value | other._value)
+        return CommandPoolCreateFlags(value=self._value | other._value)
 
-    comptime TRANSIENT = Self(value = 1 << 0)
-    comptime RESET_COMMAND_BUFFER = Self(value = 1 << 1)
-    comptime PROTECTED = Self(value = 1 << 2)
+    comptime TRANSIENT = Self(value=1 << 0)
+    comptime RESET_COMMAND_BUFFER = Self(value=1 << 1)
+    comptime PROTECTED = Self(value=1 << 2)
 
 
-struct CommandPoolResetFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct CommandPoolResetFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -3111,19 +3593,19 @@ struct CommandPoolResetFlags(TrivialRegisterPassable, Equatable, Hashable, Writa
         return Bool(self._value)
 
     def __or__(self, other: CommandPoolResetFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: CommandPoolResetFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: CommandPoolResetFlags):
         self._value |= other.value()
 
     def __and__(self, other: CommandPoolResetFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: CommandPoolResetFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: CommandPoolResetFlags):
         self._value &= other.value()
@@ -3137,11 +3619,15 @@ struct CommandPoolResetFlags(TrivialRegisterPassable, Equatable, Hashable, Writa
     def is_superset(self, other: CommandPoolResetFlags) -> Bool:
         return self & other == other
 
-    comptime RELEASE_RESOURCES = Self(value = CommandPoolResetFlagBits.RELEASE_RESOURCES.value())
-    comptime RESERVED_1_BIT_COREAVI = Self(value = CommandPoolResetFlagBits.RESERVED_1_BIT_COREAVI.value())
+    comptime RELEASE_RESOURCES = Self(
+        value=CommandPoolResetFlagBits.RELEASE_RESOURCES.value()
+    )
+    comptime RESERVED_1_BIT_COREAVI = Self(
+        value=CommandPoolResetFlagBits.RESERVED_1_BIT_COREAVI.value()
+    )
 
 
-struct CommandPoolResetFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct CommandPoolResetFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -3151,13 +3637,15 @@ struct CommandPoolResetFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> CommandPoolResetFlags:
-        return CommandPoolResetFlags(value = self._value | other._value)
+        return CommandPoolResetFlags(value=self._value | other._value)
 
-    comptime RELEASE_RESOURCES = Self(value = 1 << 0)
-    comptime RESERVED_1_BIT_COREAVI = Self(value = 1 << 1)
+    comptime RELEASE_RESOURCES = Self(value=1 << 0)
+    comptime RESERVED_1_BIT_COREAVI = Self(value=1 << 1)
 
 
-struct CommandBufferResetFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct CommandBufferResetFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -3177,19 +3665,19 @@ struct CommandBufferResetFlags(TrivialRegisterPassable, Equatable, Hashable, Wri
         return Bool(self._value)
 
     def __or__(self, other: CommandBufferResetFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: CommandBufferResetFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: CommandBufferResetFlags):
         self._value |= other.value()
 
     def __and__(self, other: CommandBufferResetFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: CommandBufferResetFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: CommandBufferResetFlags):
         self._value &= other.value()
@@ -3203,10 +3691,12 @@ struct CommandBufferResetFlags(TrivialRegisterPassable, Equatable, Hashable, Wri
     def is_superset(self, other: CommandBufferResetFlags) -> Bool:
         return self & other == other
 
-    comptime RELEASE_RESOURCES = Self(value = CommandBufferResetFlagBits.RELEASE_RESOURCES.value())
+    comptime RELEASE_RESOURCES = Self(
+        value=CommandBufferResetFlagBits.RELEASE_RESOURCES.value()
+    )
 
 
-struct CommandBufferResetFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct CommandBufferResetFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -3216,12 +3706,14 @@ struct CommandBufferResetFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> CommandBufferResetFlags:
-        return CommandBufferResetFlags(value = self._value | other._value)
+        return CommandBufferResetFlags(value=self._value | other._value)
 
-    comptime RELEASE_RESOURCES = Self(value = 1 << 0)
+    comptime RELEASE_RESOURCES = Self(value=1 << 0)
 
 
-struct CommandBufferUsageFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct CommandBufferUsageFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -3241,19 +3733,19 @@ struct CommandBufferUsageFlags(TrivialRegisterPassable, Equatable, Hashable, Wri
         return Bool(self._value)
 
     def __or__(self, other: CommandBufferUsageFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: CommandBufferUsageFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: CommandBufferUsageFlags):
         self._value |= other.value()
 
     def __and__(self, other: CommandBufferUsageFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: CommandBufferUsageFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: CommandBufferUsageFlags):
         self._value &= other.value()
@@ -3267,14 +3759,24 @@ struct CommandBufferUsageFlags(TrivialRegisterPassable, Equatable, Hashable, Wri
     def is_superset(self, other: CommandBufferUsageFlags) -> Bool:
         return self & other == other
 
-    comptime ONE_TIME_SUBMIT = Self(value = CommandBufferUsageFlagBits.ONE_TIME_SUBMIT.value())
-    comptime RENDER_PASS_CONTINUE = Self(value = CommandBufferUsageFlagBits.RENDER_PASS_CONTINUE.value())
-    comptime SIMULTANEOUS_USE = Self(value = CommandBufferUsageFlagBits.SIMULTANEOUS_USE.value())
-    comptime RESERVED_3 = Self(value = CommandBufferUsageFlagBits.RESERVED_3.value())
-    comptime RESERVED_4 = Self(value = CommandBufferUsageFlagBits.RESERVED_4.value())
+    comptime ONE_TIME_SUBMIT = Self(
+        value=CommandBufferUsageFlagBits.ONE_TIME_SUBMIT.value()
+    )
+    comptime RENDER_PASS_CONTINUE = Self(
+        value=CommandBufferUsageFlagBits.RENDER_PASS_CONTINUE.value()
+    )
+    comptime SIMULTANEOUS_USE = Self(
+        value=CommandBufferUsageFlagBits.SIMULTANEOUS_USE.value()
+    )
+    comptime RESERVED_3 = Self(
+        value=CommandBufferUsageFlagBits.RESERVED_3.value()
+    )
+    comptime RESERVED_4 = Self(
+        value=CommandBufferUsageFlagBits.RESERVED_4.value()
+    )
 
 
-struct CommandBufferUsageFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct CommandBufferUsageFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -3284,16 +3786,18 @@ struct CommandBufferUsageFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> CommandBufferUsageFlags:
-        return CommandBufferUsageFlags(value = self._value | other._value)
+        return CommandBufferUsageFlags(value=self._value | other._value)
 
-    comptime ONE_TIME_SUBMIT = Self(value = 1 << 0)
-    comptime RENDER_PASS_CONTINUE = Self(value = 1 << 1)
-    comptime SIMULTANEOUS_USE = Self(value = 1 << 2)
-    comptime RESERVED_3 = Self(value = 1 << 3)
-    comptime RESERVED_4 = Self(value = 1 << 4)
+    comptime ONE_TIME_SUBMIT = Self(value=1 << 0)
+    comptime RENDER_PASS_CONTINUE = Self(value=1 << 1)
+    comptime SIMULTANEOUS_USE = Self(value=1 << 2)
+    comptime RESERVED_3 = Self(value=1 << 3)
+    comptime RESERVED_4 = Self(value=1 << 4)
 
 
-struct QueryPipelineStatisticFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct QueryPipelineStatisticFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -3313,19 +3817,19 @@ struct QueryPipelineStatisticFlags(TrivialRegisterPassable, Equatable, Hashable,
         return Bool(self._value)
 
     def __or__(self, other: QueryPipelineStatisticFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: QueryPipelineStatisticFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: QueryPipelineStatisticFlags):
         self._value |= other.value()
 
     def __and__(self, other: QueryPipelineStatisticFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: QueryPipelineStatisticFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: QueryPipelineStatisticFlags):
         self._value &= other.value()
@@ -3339,23 +3843,53 @@ struct QueryPipelineStatisticFlags(TrivialRegisterPassable, Equatable, Hashable,
     def is_superset(self, other: QueryPipelineStatisticFlags) -> Bool:
         return self & other == other
 
-    comptime INPUT_ASSEMBLY_VERTICES = Self(value = QueryPipelineStatisticFlagBits.INPUT_ASSEMBLY_VERTICES.value())
-    comptime INPUT_ASSEMBLY_PRIMITIVES = Self(value = QueryPipelineStatisticFlagBits.INPUT_ASSEMBLY_PRIMITIVES.value())
-    comptime VERTEX_SHADER_INVOCATIONS = Self(value = QueryPipelineStatisticFlagBits.VERTEX_SHADER_INVOCATIONS.value())
-    comptime GEOMETRY_SHADER_INVOCATIONS = Self(value = QueryPipelineStatisticFlagBits.GEOMETRY_SHADER_INVOCATIONS.value())
-    comptime GEOMETRY_SHADER_PRIMITIVES = Self(value = QueryPipelineStatisticFlagBits.GEOMETRY_SHADER_PRIMITIVES.value())
-    comptime CLIPPING_INVOCATIONS = Self(value = QueryPipelineStatisticFlagBits.CLIPPING_INVOCATIONS.value())
-    comptime CLIPPING_PRIMITIVES = Self(value = QueryPipelineStatisticFlagBits.CLIPPING_PRIMITIVES.value())
-    comptime FRAGMENT_SHADER_INVOCATIONS = Self(value = QueryPipelineStatisticFlagBits.FRAGMENT_SHADER_INVOCATIONS.value())
-    comptime TESSELLATION_CONTROL_SHADER_PATCHES = Self(value = QueryPipelineStatisticFlagBits.TESSELLATION_CONTROL_SHADER_PATCHES.value())
-    comptime TESSELLATION_EVALUATION_SHADER_INVOCATIONS = Self(value = QueryPipelineStatisticFlagBits.TESSELLATION_EVALUATION_SHADER_INVOCATIONS.value())
-    comptime COMPUTE_SHADER_INVOCATIONS = Self(value = QueryPipelineStatisticFlagBits.COMPUTE_SHADER_INVOCATIONS.value())
-    comptime TASK_SHADER_INVOCATIONS = Self(value = QueryPipelineStatisticFlagBits.TASK_SHADER_INVOCATIONS.value())
-    comptime MESH_SHADER_INVOCATIONS = Self(value = QueryPipelineStatisticFlagBits.MESH_SHADER_INVOCATIONS.value())
-    comptime CLUSTER_CULLING_SHADER_INVOCATIONS = Self(value = QueryPipelineStatisticFlagBits.CLUSTER_CULLING_SHADER_INVOCATIONS.value())
+    comptime INPUT_ASSEMBLY_VERTICES = Self(
+        value=QueryPipelineStatisticFlagBits.INPUT_ASSEMBLY_VERTICES.value()
+    )
+    comptime INPUT_ASSEMBLY_PRIMITIVES = Self(
+        value=QueryPipelineStatisticFlagBits.INPUT_ASSEMBLY_PRIMITIVES.value()
+    )
+    comptime VERTEX_SHADER_INVOCATIONS = Self(
+        value=QueryPipelineStatisticFlagBits.VERTEX_SHADER_INVOCATIONS.value()
+    )
+    comptime GEOMETRY_SHADER_INVOCATIONS = Self(
+        value=QueryPipelineStatisticFlagBits.GEOMETRY_SHADER_INVOCATIONS.value()
+    )
+    comptime GEOMETRY_SHADER_PRIMITIVES = Self(
+        value=QueryPipelineStatisticFlagBits.GEOMETRY_SHADER_PRIMITIVES.value()
+    )
+    comptime CLIPPING_INVOCATIONS = Self(
+        value=QueryPipelineStatisticFlagBits.CLIPPING_INVOCATIONS.value()
+    )
+    comptime CLIPPING_PRIMITIVES = Self(
+        value=QueryPipelineStatisticFlagBits.CLIPPING_PRIMITIVES.value()
+    )
+    comptime FRAGMENT_SHADER_INVOCATIONS = Self(
+        value=QueryPipelineStatisticFlagBits.FRAGMENT_SHADER_INVOCATIONS.value()
+    )
+    comptime TESSELLATION_CONTROL_SHADER_PATCHES = Self(
+        value=QueryPipelineStatisticFlagBits.TESSELLATION_CONTROL_SHADER_PATCHES.value()
+    )
+    comptime TESSELLATION_EVALUATION_SHADER_INVOCATIONS = Self(
+        value=QueryPipelineStatisticFlagBits.TESSELLATION_EVALUATION_SHADER_INVOCATIONS.value()
+    )
+    comptime COMPUTE_SHADER_INVOCATIONS = Self(
+        value=QueryPipelineStatisticFlagBits.COMPUTE_SHADER_INVOCATIONS.value()
+    )
+    comptime TASK_SHADER_INVOCATIONS = Self(
+        value=QueryPipelineStatisticFlagBits.TASK_SHADER_INVOCATIONS.value()
+    )
+    comptime MESH_SHADER_INVOCATIONS = Self(
+        value=QueryPipelineStatisticFlagBits.MESH_SHADER_INVOCATIONS.value()
+    )
+    comptime CLUSTER_CULLING_SHADER_INVOCATIONS = Self(
+        value=QueryPipelineStatisticFlagBits.CLUSTER_CULLING_SHADER_INVOCATIONS.value()
+    )
 
 
-struct QueryPipelineStatisticFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct QueryPipelineStatisticFlagBits(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -3365,25 +3899,25 @@ struct QueryPipelineStatisticFlagBits(TrivialRegisterPassable, Hashable, Writabl
         return self._value
 
     def __or__(self, other: Self) -> QueryPipelineStatisticFlags:
-        return QueryPipelineStatisticFlags(value = self._value | other._value)
+        return QueryPipelineStatisticFlags(value=self._value | other._value)
 
-    comptime INPUT_ASSEMBLY_VERTICES = Self(value = 1 << 0)
-    comptime INPUT_ASSEMBLY_PRIMITIVES = Self(value = 1 << 1)
-    comptime VERTEX_SHADER_INVOCATIONS = Self(value = 1 << 2)
-    comptime GEOMETRY_SHADER_INVOCATIONS = Self(value = 1 << 3)
-    comptime GEOMETRY_SHADER_PRIMITIVES = Self(value = 1 << 4)
-    comptime CLIPPING_INVOCATIONS = Self(value = 1 << 5)
-    comptime CLIPPING_PRIMITIVES = Self(value = 1 << 6)
-    comptime FRAGMENT_SHADER_INVOCATIONS = Self(value = 1 << 7)
-    comptime TESSELLATION_CONTROL_SHADER_PATCHES = Self(value = 1 << 8)
-    comptime TESSELLATION_EVALUATION_SHADER_INVOCATIONS = Self(value = 1 << 9)
-    comptime COMPUTE_SHADER_INVOCATIONS = Self(value = 1 << 10)
-    comptime TASK_SHADER_INVOCATIONS = Self(value = 1 << 11)
-    comptime MESH_SHADER_INVOCATIONS = Self(value = 1 << 12)
-    comptime CLUSTER_CULLING_SHADER_INVOCATIONS = Self(value = 1 << 13)
+    comptime INPUT_ASSEMBLY_VERTICES = Self(value=1 << 0)
+    comptime INPUT_ASSEMBLY_PRIMITIVES = Self(value=1 << 1)
+    comptime VERTEX_SHADER_INVOCATIONS = Self(value=1 << 2)
+    comptime GEOMETRY_SHADER_INVOCATIONS = Self(value=1 << 3)
+    comptime GEOMETRY_SHADER_PRIMITIVES = Self(value=1 << 4)
+    comptime CLIPPING_INVOCATIONS = Self(value=1 << 5)
+    comptime CLIPPING_PRIMITIVES = Self(value=1 << 6)
+    comptime FRAGMENT_SHADER_INVOCATIONS = Self(value=1 << 7)
+    comptime TESSELLATION_CONTROL_SHADER_PATCHES = Self(value=1 << 8)
+    comptime TESSELLATION_EVALUATION_SHADER_INVOCATIONS = Self(value=1 << 9)
+    comptime COMPUTE_SHADER_INVOCATIONS = Self(value=1 << 10)
+    comptime TASK_SHADER_INVOCATIONS = Self(value=1 << 11)
+    comptime MESH_SHADER_INVOCATIONS = Self(value=1 << 12)
+    comptime CLUSTER_CULLING_SHADER_INVOCATIONS = Self(value=1 << 13)
 
 
-struct MemoryMapFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct MemoryMapFlags(Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self):
@@ -3403,19 +3937,19 @@ struct MemoryMapFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
         return Bool(self._value)
 
     def __or__(self, other: MemoryMapFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: MemoryMapFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: MemoryMapFlags):
         self._value |= other.value()
 
     def __and__(self, other: MemoryMapFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: MemoryMapFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: MemoryMapFlags):
         self._value &= other.value()
@@ -3429,10 +3963,10 @@ struct MemoryMapFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
     def is_superset(self, other: MemoryMapFlags) -> Bool:
         return self & other == other
 
-    comptime PLACED = Self(value = MemoryMapFlagBits.PLACED.value())
+    comptime PLACED = Self(value=MemoryMapFlagBits.PLACED.value())
 
 
-struct MemoryMapFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct MemoryMapFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -3442,12 +3976,12 @@ struct MemoryMapFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> MemoryMapFlags:
-        return MemoryMapFlags(value = self._value | other._value)
+        return MemoryMapFlags(value=self._value | other._value)
 
-    comptime PLACED = Self(value = 1 << 0)
+    comptime PLACED = Self(value=1 << 0)
 
 
-struct MemoryUnmapFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct MemoryUnmapFlags(Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self):
@@ -3467,19 +4001,19 @@ struct MemoryUnmapFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
         return Bool(self._value)
 
     def __or__(self, other: MemoryUnmapFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: MemoryUnmapFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: MemoryUnmapFlags):
         self._value |= other.value()
 
     def __and__(self, other: MemoryUnmapFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: MemoryUnmapFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: MemoryUnmapFlags):
         self._value &= other.value()
@@ -3493,10 +4027,10 @@ struct MemoryUnmapFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
     def is_superset(self, other: MemoryUnmapFlags) -> Bool:
         return self & other == other
 
-    comptime RESERVE = Self(value = MemoryUnmapFlagBits.RESERVE.value())
+    comptime RESERVE = Self(value=MemoryUnmapFlagBits.RESERVE.value())
 
 
-struct MemoryUnmapFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct MemoryUnmapFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -3506,12 +4040,12 @@ struct MemoryUnmapFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> MemoryUnmapFlags:
-        return MemoryUnmapFlags(value = self._value | other._value)
+        return MemoryUnmapFlags(value=self._value | other._value)
 
-    comptime RESERVE = Self(value = 1 << 0)
+    comptime RESERVE = Self(value=1 << 0)
 
 
-struct ImageAspectFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ImageAspectFlags(Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self):
@@ -3531,19 +4065,19 @@ struct ImageAspectFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
         return Bool(self._value)
 
     def __or__(self, other: ImageAspectFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ImageAspectFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ImageAspectFlags):
         self._value |= other.value()
 
     def __and__(self, other: ImageAspectFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ImageAspectFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ImageAspectFlags):
         self._value &= other.value()
@@ -3557,22 +4091,30 @@ struct ImageAspectFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
     def is_superset(self, other: ImageAspectFlags) -> Bool:
         return self & other == other
 
-    comptime NONE = Self(value = ImageAspectFlagBits.NONE.value())
-    comptime COLOR = Self(value = ImageAspectFlagBits.COLOR.value())
-    comptime DEPTH = Self(value = ImageAspectFlagBits.DEPTH.value())
-    comptime STENCIL = Self(value = ImageAspectFlagBits.STENCIL.value())
-    comptime METADATA = Self(value = ImageAspectFlagBits.METADATA.value())
-    comptime PLANE_0 = Self(value = ImageAspectFlagBits.PLANE_0.value())
-    comptime PLANE_1 = Self(value = ImageAspectFlagBits.PLANE_1.value())
-    comptime PLANE_2 = Self(value = ImageAspectFlagBits.PLANE_2.value())
-    comptime MEMORY_PLANE_0 = Self(value = ImageAspectFlagBits.MEMORY_PLANE_0.value())
-    comptime MEMORY_PLANE_1 = Self(value = ImageAspectFlagBits.MEMORY_PLANE_1.value())
-    comptime MEMORY_PLANE_2 = Self(value = ImageAspectFlagBits.MEMORY_PLANE_2.value())
-    comptime MEMORY_PLANE_3 = Self(value = ImageAspectFlagBits.MEMORY_PLANE_3.value())
-    comptime RESERVED_11 = Self(value = ImageAspectFlagBits.RESERVED_11.value())
+    comptime NONE = Self(value=ImageAspectFlagBits.NONE.value())
+    comptime COLOR = Self(value=ImageAspectFlagBits.COLOR.value())
+    comptime DEPTH = Self(value=ImageAspectFlagBits.DEPTH.value())
+    comptime STENCIL = Self(value=ImageAspectFlagBits.STENCIL.value())
+    comptime METADATA = Self(value=ImageAspectFlagBits.METADATA.value())
+    comptime PLANE_0 = Self(value=ImageAspectFlagBits.PLANE_0.value())
+    comptime PLANE_1 = Self(value=ImageAspectFlagBits.PLANE_1.value())
+    comptime PLANE_2 = Self(value=ImageAspectFlagBits.PLANE_2.value())
+    comptime MEMORY_PLANE_0 = Self(
+        value=ImageAspectFlagBits.MEMORY_PLANE_0.value()
+    )
+    comptime MEMORY_PLANE_1 = Self(
+        value=ImageAspectFlagBits.MEMORY_PLANE_1.value()
+    )
+    comptime MEMORY_PLANE_2 = Self(
+        value=ImageAspectFlagBits.MEMORY_PLANE_2.value()
+    )
+    comptime MEMORY_PLANE_3 = Self(
+        value=ImageAspectFlagBits.MEMORY_PLANE_3.value()
+    )
+    comptime RESERVED_11 = Self(value=ImageAspectFlagBits.RESERVED_11.value())
 
 
-struct ImageAspectFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct ImageAspectFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -3582,24 +4124,26 @@ struct ImageAspectFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> ImageAspectFlags:
-        return ImageAspectFlags(value = self._value | other._value)
+        return ImageAspectFlags(value=self._value | other._value)
 
-    comptime NONE = Self(value = 0)
-    comptime COLOR = Self(value = 1 << 0)
-    comptime DEPTH = Self(value = 1 << 1)
-    comptime STENCIL = Self(value = 1 << 2)
-    comptime METADATA = Self(value = 1 << 3)
-    comptime PLANE_0 = Self(value = 1 << 4)
-    comptime PLANE_1 = Self(value = 1 << 5)
-    comptime PLANE_2 = Self(value = 1 << 6)
-    comptime MEMORY_PLANE_0 = Self(value = 1 << 7)
-    comptime MEMORY_PLANE_1 = Self(value = 1 << 8)
-    comptime MEMORY_PLANE_2 = Self(value = 1 << 9)
-    comptime MEMORY_PLANE_3 = Self(value = 1 << 10)
-    comptime RESERVED_11 = Self(value = 1 << 11)
+    comptime NONE = Self(value=0)
+    comptime COLOR = Self(value=1 << 0)
+    comptime DEPTH = Self(value=1 << 1)
+    comptime STENCIL = Self(value=1 << 2)
+    comptime METADATA = Self(value=1 << 3)
+    comptime PLANE_0 = Self(value=1 << 4)
+    comptime PLANE_1 = Self(value=1 << 5)
+    comptime PLANE_2 = Self(value=1 << 6)
+    comptime MEMORY_PLANE_0 = Self(value=1 << 7)
+    comptime MEMORY_PLANE_1 = Self(value=1 << 8)
+    comptime MEMORY_PLANE_2 = Self(value=1 << 9)
+    comptime MEMORY_PLANE_3 = Self(value=1 << 10)
+    comptime RESERVED_11 = Self(value=1 << 11)
 
 
-struct SparseMemoryBindFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct SparseMemoryBindFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -3619,19 +4163,19 @@ struct SparseMemoryBindFlags(TrivialRegisterPassable, Equatable, Hashable, Writa
         return Bool(self._value)
 
     def __or__(self, other: SparseMemoryBindFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: SparseMemoryBindFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: SparseMemoryBindFlags):
         self._value |= other.value()
 
     def __and__(self, other: SparseMemoryBindFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: SparseMemoryBindFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: SparseMemoryBindFlags):
         self._value &= other.value()
@@ -3645,10 +4189,10 @@ struct SparseMemoryBindFlags(TrivialRegisterPassable, Equatable, Hashable, Writa
     def is_superset(self, other: SparseMemoryBindFlags) -> Bool:
         return self & other == other
 
-    comptime METADATA = Self(value = SparseMemoryBindFlagBits.METADATA.value())
+    comptime METADATA = Self(value=SparseMemoryBindFlagBits.METADATA.value())
 
 
-struct SparseMemoryBindFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct SparseMemoryBindFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -3658,12 +4202,14 @@ struct SparseMemoryBindFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> SparseMemoryBindFlags:
-        return SparseMemoryBindFlags(value = self._value | other._value)
+        return SparseMemoryBindFlags(value=self._value | other._value)
 
-    comptime METADATA = Self(value = 1 << 0)
+    comptime METADATA = Self(value=1 << 0)
 
 
-struct SparseImageFormatFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct SparseImageFormatFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -3683,19 +4229,19 @@ struct SparseImageFormatFlags(TrivialRegisterPassable, Equatable, Hashable, Writ
         return Bool(self._value)
 
     def __or__(self, other: SparseImageFormatFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: SparseImageFormatFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: SparseImageFormatFlags):
         self._value |= other.value()
 
     def __and__(self, other: SparseImageFormatFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: SparseImageFormatFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: SparseImageFormatFlags):
         self._value &= other.value()
@@ -3709,12 +4255,18 @@ struct SparseImageFormatFlags(TrivialRegisterPassable, Equatable, Hashable, Writ
     def is_superset(self, other: SparseImageFormatFlags) -> Bool:
         return self & other == other
 
-    comptime SINGLE_MIPTAIL = Self(value = SparseImageFormatFlagBits.SINGLE_MIPTAIL.value())
-    comptime ALIGNED_MIP_SIZE = Self(value = SparseImageFormatFlagBits.ALIGNED_MIP_SIZE.value())
-    comptime NONSTANDARD_BLOCK_SIZE = Self(value = SparseImageFormatFlagBits.NONSTANDARD_BLOCK_SIZE.value())
+    comptime SINGLE_MIPTAIL = Self(
+        value=SparseImageFormatFlagBits.SINGLE_MIPTAIL.value()
+    )
+    comptime ALIGNED_MIP_SIZE = Self(
+        value=SparseImageFormatFlagBits.ALIGNED_MIP_SIZE.value()
+    )
+    comptime NONSTANDARD_BLOCK_SIZE = Self(
+        value=SparseImageFormatFlagBits.NONSTANDARD_BLOCK_SIZE.value()
+    )
 
 
-struct SparseImageFormatFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct SparseImageFormatFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -3724,14 +4276,16 @@ struct SparseImageFormatFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> SparseImageFormatFlags:
-        return SparseImageFormatFlags(value = self._value | other._value)
+        return SparseImageFormatFlags(value=self._value | other._value)
 
-    comptime SINGLE_MIPTAIL = Self(value = 1 << 0)
-    comptime ALIGNED_MIP_SIZE = Self(value = 1 << 1)
-    comptime NONSTANDARD_BLOCK_SIZE = Self(value = 1 << 2)
+    comptime SINGLE_MIPTAIL = Self(value=1 << 0)
+    comptime ALIGNED_MIP_SIZE = Self(value=1 << 1)
+    comptime NONSTANDARD_BLOCK_SIZE = Self(value=1 << 2)
 
 
-struct SubpassDescriptionFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct SubpassDescriptionFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -3751,19 +4305,19 @@ struct SubpassDescriptionFlags(TrivialRegisterPassable, Equatable, Hashable, Wri
         return Bool(self._value)
 
     def __or__(self, other: SubpassDescriptionFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: SubpassDescriptionFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: SubpassDescriptionFlags):
         self._value |= other.value()
 
     def __and__(self, other: SubpassDescriptionFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: SubpassDescriptionFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: SubpassDescriptionFlags):
         self._value &= other.value()
@@ -3777,14 +4331,24 @@ struct SubpassDescriptionFlags(TrivialRegisterPassable, Equatable, Hashable, Wri
     def is_superset(self, other: SubpassDescriptionFlags) -> Bool:
         return self & other == other
 
-    comptime PER_VIEW_ATTRIBUTES = Self(value = SubpassDescriptionFlagBits.PER_VIEW_ATTRIBUTES.value())
-    comptime PER_VIEW_POSITION_X_ONLY = Self(value = SubpassDescriptionFlagBits.PER_VIEW_POSITION_X_ONLY.value())
-    comptime CUSTOM_RESOLVE = Self(value = SubpassDescriptionFlagBits.CUSTOM_RESOLVE.value())
-    comptime ENABLE_LEGACY_DITHERING = Self(value = SubpassDescriptionFlagBits.ENABLE_LEGACY_DITHERING.value())
-    comptime TILE_SHADING_APRON = Self(value = SubpassDescriptionFlagBits.TILE_SHADING_APRON.value())
+    comptime PER_VIEW_ATTRIBUTES = Self(
+        value=SubpassDescriptionFlagBits.PER_VIEW_ATTRIBUTES.value()
+    )
+    comptime PER_VIEW_POSITION_X_ONLY = Self(
+        value=SubpassDescriptionFlagBits.PER_VIEW_POSITION_X_ONLY.value()
+    )
+    comptime CUSTOM_RESOLVE = Self(
+        value=SubpassDescriptionFlagBits.CUSTOM_RESOLVE.value()
+    )
+    comptime ENABLE_LEGACY_DITHERING = Self(
+        value=SubpassDescriptionFlagBits.ENABLE_LEGACY_DITHERING.value()
+    )
+    comptime TILE_SHADING_APRON = Self(
+        value=SubpassDescriptionFlagBits.TILE_SHADING_APRON.value()
+    )
 
 
-struct SubpassDescriptionFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct SubpassDescriptionFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -3794,16 +4358,18 @@ struct SubpassDescriptionFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> SubpassDescriptionFlags:
-        return SubpassDescriptionFlags(value = self._value | other._value)
+        return SubpassDescriptionFlags(value=self._value | other._value)
 
-    comptime PER_VIEW_ATTRIBUTES = Self(value = 1 << 0)
-    comptime PER_VIEW_POSITION_X_ONLY = Self(value = 1 << 1)
-    comptime CUSTOM_RESOLVE = Self(value = 1 << 3)
-    comptime ENABLE_LEGACY_DITHERING = Self(value = 1 << 7)
-    comptime TILE_SHADING_APRON = Self(value = 1 << 8)
+    comptime PER_VIEW_ATTRIBUTES = Self(value=1 << 0)
+    comptime PER_VIEW_POSITION_X_ONLY = Self(value=1 << 1)
+    comptime CUSTOM_RESOLVE = Self(value=1 << 3)
+    comptime ENABLE_LEGACY_DITHERING = Self(value=1 << 7)
+    comptime TILE_SHADING_APRON = Self(value=1 << 8)
 
 
-struct PipelineStageFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PipelineStageFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -3823,19 +4389,19 @@ struct PipelineStageFlags(TrivialRegisterPassable, Equatable, Hashable, Writable
         return Bool(self._value)
 
     def __or__(self, other: PipelineStageFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PipelineStageFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PipelineStageFlags):
         self._value |= other.value()
 
     def __and__(self, other: PipelineStageFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PipelineStageFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PipelineStageFlags):
         self._value &= other.value()
@@ -3849,33 +4415,73 @@ struct PipelineStageFlags(TrivialRegisterPassable, Equatable, Hashable, Writable
     def is_superset(self, other: PipelineStageFlags) -> Bool:
         return self & other == other
 
-    comptime NONE = Self(value = PipelineStageFlagBits.NONE.value())
-    comptime TOP_OF_PIPE = Self(value = PipelineStageFlagBits.TOP_OF_PIPE.value())
-    comptime DRAW_INDIRECT = Self(value = PipelineStageFlagBits.DRAW_INDIRECT.value())
-    comptime VERTEX_INPUT = Self(value = PipelineStageFlagBits.VERTEX_INPUT.value())
-    comptime VERTEX_SHADER = Self(value = PipelineStageFlagBits.VERTEX_SHADER.value())
-    comptime TESSELLATION_CONTROL_SHADER = Self(value = PipelineStageFlagBits.TESSELLATION_CONTROL_SHADER.value())
-    comptime TESSELLATION_EVALUATION_SHADER = Self(value = PipelineStageFlagBits.TESSELLATION_EVALUATION_SHADER.value())
-    comptime GEOMETRY_SHADER = Self(value = PipelineStageFlagBits.GEOMETRY_SHADER.value())
-    comptime FRAGMENT_SHADER = Self(value = PipelineStageFlagBits.FRAGMENT_SHADER.value())
-    comptime EARLY_FRAGMENT_TESTS = Self(value = PipelineStageFlagBits.EARLY_FRAGMENT_TESTS.value())
-    comptime LATE_FRAGMENT_TESTS = Self(value = PipelineStageFlagBits.LATE_FRAGMENT_TESTS.value())
-    comptime COLOR_ATTACHMENT_OUTPUT = Self(value = PipelineStageFlagBits.COLOR_ATTACHMENT_OUTPUT.value())
-    comptime COMPUTE_SHADER = Self(value = PipelineStageFlagBits.COMPUTE_SHADER.value())
-    comptime TRANSFER = Self(value = PipelineStageFlagBits.TRANSFER.value())
-    comptime BOTTOM_OF_PIPE = Self(value = PipelineStageFlagBits.BOTTOM_OF_PIPE.value())
-    comptime HOST = Self(value = PipelineStageFlagBits.HOST.value())
-    comptime ALL_GRAPHICS = Self(value = PipelineStageFlagBits.ALL_GRAPHICS.value())
-    comptime ALL_COMMANDS = Self(value = PipelineStageFlagBits.ALL_COMMANDS.value())
-    comptime CONDITIONAL_RENDERING = Self(value = PipelineStageFlagBits.CONDITIONAL_RENDERING.value())
-    comptime RAY_TRACING_SHADER = Self(value = PipelineStageFlagBits.RAY_TRACING_SHADER.value())
-    comptime FRAGMENT_SHADING_RATE_ATTACHMENT = Self(value = PipelineStageFlagBits.FRAGMENT_SHADING_RATE_ATTACHMENT.value())
-    comptime FRAGMENT_DENSITY_PROCESS = Self(value = PipelineStageFlagBits.FRAGMENT_DENSITY_PROCESS.value())
-    comptime TRANSFORM_FEEDBACK = Self(value = PipelineStageFlagBits.TRANSFORM_FEEDBACK.value())
-    comptime ACCELERATION_STRUCTURE_BUILD = Self(value = PipelineStageFlagBits.ACCELERATION_STRUCTURE_BUILD.value())
+    comptime NONE = Self(value=PipelineStageFlagBits.NONE.value())
+    comptime TOP_OF_PIPE = Self(value=PipelineStageFlagBits.TOP_OF_PIPE.value())
+    comptime DRAW_INDIRECT = Self(
+        value=PipelineStageFlagBits.DRAW_INDIRECT.value()
+    )
+    comptime VERTEX_INPUT = Self(
+        value=PipelineStageFlagBits.VERTEX_INPUT.value()
+    )
+    comptime VERTEX_SHADER = Self(
+        value=PipelineStageFlagBits.VERTEX_SHADER.value()
+    )
+    comptime TESSELLATION_CONTROL_SHADER = Self(
+        value=PipelineStageFlagBits.TESSELLATION_CONTROL_SHADER.value()
+    )
+    comptime TESSELLATION_EVALUATION_SHADER = Self(
+        value=PipelineStageFlagBits.TESSELLATION_EVALUATION_SHADER.value()
+    )
+    comptime GEOMETRY_SHADER = Self(
+        value=PipelineStageFlagBits.GEOMETRY_SHADER.value()
+    )
+    comptime FRAGMENT_SHADER = Self(
+        value=PipelineStageFlagBits.FRAGMENT_SHADER.value()
+    )
+    comptime EARLY_FRAGMENT_TESTS = Self(
+        value=PipelineStageFlagBits.EARLY_FRAGMENT_TESTS.value()
+    )
+    comptime LATE_FRAGMENT_TESTS = Self(
+        value=PipelineStageFlagBits.LATE_FRAGMENT_TESTS.value()
+    )
+    comptime COLOR_ATTACHMENT_OUTPUT = Self(
+        value=PipelineStageFlagBits.COLOR_ATTACHMENT_OUTPUT.value()
+    )
+    comptime COMPUTE_SHADER = Self(
+        value=PipelineStageFlagBits.COMPUTE_SHADER.value()
+    )
+    comptime TRANSFER = Self(value=PipelineStageFlagBits.TRANSFER.value())
+    comptime BOTTOM_OF_PIPE = Self(
+        value=PipelineStageFlagBits.BOTTOM_OF_PIPE.value()
+    )
+    comptime HOST = Self(value=PipelineStageFlagBits.HOST.value())
+    comptime ALL_GRAPHICS = Self(
+        value=PipelineStageFlagBits.ALL_GRAPHICS.value()
+    )
+    comptime ALL_COMMANDS = Self(
+        value=PipelineStageFlagBits.ALL_COMMANDS.value()
+    )
+    comptime CONDITIONAL_RENDERING = Self(
+        value=PipelineStageFlagBits.CONDITIONAL_RENDERING.value()
+    )
+    comptime RAY_TRACING_SHADER = Self(
+        value=PipelineStageFlagBits.RAY_TRACING_SHADER.value()
+    )
+    comptime FRAGMENT_SHADING_RATE_ATTACHMENT = Self(
+        value=PipelineStageFlagBits.FRAGMENT_SHADING_RATE_ATTACHMENT.value()
+    )
+    comptime FRAGMENT_DENSITY_PROCESS = Self(
+        value=PipelineStageFlagBits.FRAGMENT_DENSITY_PROCESS.value()
+    )
+    comptime TRANSFORM_FEEDBACK = Self(
+        value=PipelineStageFlagBits.TRANSFORM_FEEDBACK.value()
+    )
+    comptime ACCELERATION_STRUCTURE_BUILD = Self(
+        value=PipelineStageFlagBits.ACCELERATION_STRUCTURE_BUILD.value()
+    )
 
 
-struct PipelineStageFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct PipelineStageFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -3885,35 +4491,35 @@ struct PipelineStageFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> PipelineStageFlags:
-        return PipelineStageFlags(value = self._value | other._value)
+        return PipelineStageFlags(value=self._value | other._value)
 
-    comptime NONE = Self(value = 0)
-    comptime TOP_OF_PIPE = Self(value = 1 << 0)
-    comptime DRAW_INDIRECT = Self(value = 1 << 1)
-    comptime VERTEX_INPUT = Self(value = 1 << 2)
-    comptime VERTEX_SHADER = Self(value = 1 << 3)
-    comptime TESSELLATION_CONTROL_SHADER = Self(value = 1 << 4)
-    comptime TESSELLATION_EVALUATION_SHADER = Self(value = 1 << 5)
-    comptime GEOMETRY_SHADER = Self(value = 1 << 6)
-    comptime FRAGMENT_SHADER = Self(value = 1 << 7)
-    comptime EARLY_FRAGMENT_TESTS = Self(value = 1 << 8)
-    comptime LATE_FRAGMENT_TESTS = Self(value = 1 << 9)
-    comptime COLOR_ATTACHMENT_OUTPUT = Self(value = 1 << 10)
-    comptime COMPUTE_SHADER = Self(value = 1 << 11)
-    comptime TRANSFER = Self(value = 1 << 12)
-    comptime BOTTOM_OF_PIPE = Self(value = 1 << 13)
-    comptime HOST = Self(value = 1 << 14)
-    comptime ALL_GRAPHICS = Self(value = 1 << 15)
-    comptime ALL_COMMANDS = Self(value = 1 << 16)
-    comptime CONDITIONAL_RENDERING = Self(value = 1 << 18)
-    comptime RAY_TRACING_SHADER = Self(value = 1 << 21)
-    comptime FRAGMENT_SHADING_RATE_ATTACHMENT = Self(value = 1 << 22)
-    comptime FRAGMENT_DENSITY_PROCESS = Self(value = 1 << 23)
-    comptime TRANSFORM_FEEDBACK = Self(value = 1 << 24)
-    comptime ACCELERATION_STRUCTURE_BUILD = Self(value = 1 << 25)
+    comptime NONE = Self(value=0)
+    comptime TOP_OF_PIPE = Self(value=1 << 0)
+    comptime DRAW_INDIRECT = Self(value=1 << 1)
+    comptime VERTEX_INPUT = Self(value=1 << 2)
+    comptime VERTEX_SHADER = Self(value=1 << 3)
+    comptime TESSELLATION_CONTROL_SHADER = Self(value=1 << 4)
+    comptime TESSELLATION_EVALUATION_SHADER = Self(value=1 << 5)
+    comptime GEOMETRY_SHADER = Self(value=1 << 6)
+    comptime FRAGMENT_SHADER = Self(value=1 << 7)
+    comptime EARLY_FRAGMENT_TESTS = Self(value=1 << 8)
+    comptime LATE_FRAGMENT_TESTS = Self(value=1 << 9)
+    comptime COLOR_ATTACHMENT_OUTPUT = Self(value=1 << 10)
+    comptime COMPUTE_SHADER = Self(value=1 << 11)
+    comptime TRANSFER = Self(value=1 << 12)
+    comptime BOTTOM_OF_PIPE = Self(value=1 << 13)
+    comptime HOST = Self(value=1 << 14)
+    comptime ALL_GRAPHICS = Self(value=1 << 15)
+    comptime ALL_COMMANDS = Self(value=1 << 16)
+    comptime CONDITIONAL_RENDERING = Self(value=1 << 18)
+    comptime RAY_TRACING_SHADER = Self(value=1 << 21)
+    comptime FRAGMENT_SHADING_RATE_ATTACHMENT = Self(value=1 << 22)
+    comptime FRAGMENT_DENSITY_PROCESS = Self(value=1 << 23)
+    comptime TRANSFORM_FEEDBACK = Self(value=1 << 24)
+    comptime ACCELERATION_STRUCTURE_BUILD = Self(value=1 << 25)
 
 
-struct SampleCountFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct SampleCountFlags(Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self):
@@ -3933,19 +4539,19 @@ struct SampleCountFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
         return Bool(self._value)
 
     def __or__(self, other: SampleCountFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: SampleCountFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: SampleCountFlags):
         self._value |= other.value()
 
     def __and__(self, other: SampleCountFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: SampleCountFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: SampleCountFlags):
         self._value &= other.value()
@@ -3959,16 +4565,16 @@ struct SampleCountFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
     def is_superset(self, other: SampleCountFlags) -> Bool:
         return self & other == other
 
-    comptime COUNT_1 = Self(value = SampleCountFlagBits.COUNT_1.value())
-    comptime COUNT_2 = Self(value = SampleCountFlagBits.COUNT_2.value())
-    comptime COUNT_4 = Self(value = SampleCountFlagBits.COUNT_4.value())
-    comptime COUNT_8 = Self(value = SampleCountFlagBits.COUNT_8.value())
-    comptime COUNT_16 = Self(value = SampleCountFlagBits.COUNT_16.value())
-    comptime COUNT_32 = Self(value = SampleCountFlagBits.COUNT_32.value())
-    comptime COUNT_64 = Self(value = SampleCountFlagBits.COUNT_64.value())
+    comptime COUNT_1 = Self(value=SampleCountFlagBits.COUNT_1.value())
+    comptime COUNT_2 = Self(value=SampleCountFlagBits.COUNT_2.value())
+    comptime COUNT_4 = Self(value=SampleCountFlagBits.COUNT_4.value())
+    comptime COUNT_8 = Self(value=SampleCountFlagBits.COUNT_8.value())
+    comptime COUNT_16 = Self(value=SampleCountFlagBits.COUNT_16.value())
+    comptime COUNT_32 = Self(value=SampleCountFlagBits.COUNT_32.value())
+    comptime COUNT_64 = Self(value=SampleCountFlagBits.COUNT_64.value())
 
 
-struct SampleCountFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct SampleCountFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -3978,18 +4584,20 @@ struct SampleCountFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> SampleCountFlags:
-        return SampleCountFlags(value = self._value | other._value)
+        return SampleCountFlags(value=self._value | other._value)
 
-    comptime COUNT_1 = Self(value = 1 << 0)
-    comptime COUNT_2 = Self(value = 1 << 1)
-    comptime COUNT_4 = Self(value = 1 << 2)
-    comptime COUNT_8 = Self(value = 1 << 3)
-    comptime COUNT_16 = Self(value = 1 << 4)
-    comptime COUNT_32 = Self(value = 1 << 5)
-    comptime COUNT_64 = Self(value = 1 << 6)
+    comptime COUNT_1 = Self(value=1 << 0)
+    comptime COUNT_2 = Self(value=1 << 1)
+    comptime COUNT_4 = Self(value=1 << 2)
+    comptime COUNT_8 = Self(value=1 << 3)
+    comptime COUNT_16 = Self(value=1 << 4)
+    comptime COUNT_32 = Self(value=1 << 5)
+    comptime COUNT_64 = Self(value=1 << 6)
 
 
-struct AttachmentDescriptionFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct AttachmentDescriptionFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -4009,19 +4617,19 @@ struct AttachmentDescriptionFlags(TrivialRegisterPassable, Equatable, Hashable, 
         return Bool(self._value)
 
     def __or__(self, other: AttachmentDescriptionFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: AttachmentDescriptionFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: AttachmentDescriptionFlags):
         self._value |= other.value()
 
     def __and__(self, other: AttachmentDescriptionFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: AttachmentDescriptionFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: AttachmentDescriptionFlags):
         self._value &= other.value()
@@ -4035,12 +4643,20 @@ struct AttachmentDescriptionFlags(TrivialRegisterPassable, Equatable, Hashable, 
     def is_superset(self, other: AttachmentDescriptionFlags) -> Bool:
         return self & other == other
 
-    comptime MAY_ALIAS = Self(value = AttachmentDescriptionFlagBits.MAY_ALIAS.value())
-    comptime RESOLVE_SKIP_TRANSFER_FUNCTION = Self(value = AttachmentDescriptionFlagBits.RESOLVE_SKIP_TRANSFER_FUNCTION.value())
-    comptime RESOLVE_ENABLE_TRANSFER_FUNCTION = Self(value = AttachmentDescriptionFlagBits.RESOLVE_ENABLE_TRANSFER_FUNCTION.value())
+    comptime MAY_ALIAS = Self(
+        value=AttachmentDescriptionFlagBits.MAY_ALIAS.value()
+    )
+    comptime RESOLVE_SKIP_TRANSFER_FUNCTION = Self(
+        value=AttachmentDescriptionFlagBits.RESOLVE_SKIP_TRANSFER_FUNCTION.value()
+    )
+    comptime RESOLVE_ENABLE_TRANSFER_FUNCTION = Self(
+        value=AttachmentDescriptionFlagBits.RESOLVE_ENABLE_TRANSFER_FUNCTION.value()
+    )
 
 
-struct AttachmentDescriptionFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct AttachmentDescriptionFlagBits(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -4050,14 +4666,14 @@ struct AttachmentDescriptionFlagBits(TrivialRegisterPassable, Hashable, Writable
         return self._value
 
     def __or__(self, other: Self) -> AttachmentDescriptionFlags:
-        return AttachmentDescriptionFlags(value = self._value | other._value)
+        return AttachmentDescriptionFlags(value=self._value | other._value)
 
-    comptime MAY_ALIAS = Self(value = 1 << 0)
-    comptime RESOLVE_SKIP_TRANSFER_FUNCTION = Self(value = 1 << 1)
-    comptime RESOLVE_ENABLE_TRANSFER_FUNCTION = Self(value = 1 << 2)
+    comptime MAY_ALIAS = Self(value=1 << 0)
+    comptime RESOLVE_SKIP_TRANSFER_FUNCTION = Self(value=1 << 1)
+    comptime RESOLVE_ENABLE_TRANSFER_FUNCTION = Self(value=1 << 2)
 
 
-struct StencilFaceFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct StencilFaceFlags(Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self):
@@ -4077,19 +4693,19 @@ struct StencilFaceFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
         return Bool(self._value)
 
     def __or__(self, other: StencilFaceFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: StencilFaceFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: StencilFaceFlags):
         self._value |= other.value()
 
     def __and__(self, other: StencilFaceFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: StencilFaceFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: StencilFaceFlags):
         self._value &= other.value()
@@ -4103,12 +4719,14 @@ struct StencilFaceFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
     def is_superset(self, other: StencilFaceFlags) -> Bool:
         return self & other == other
 
-    comptime FRONT_AND_BACK = Self(value = StencilFaceFlagBits.FRONT_AND_BACK.value())
-    comptime FRONT = Self(value = StencilFaceFlagBits.FRONT.value())
-    comptime BACK = Self(value = StencilFaceFlagBits.BACK.value())
+    comptime FRONT_AND_BACK = Self(
+        value=StencilFaceFlagBits.FRONT_AND_BACK.value()
+    )
+    comptime FRONT = Self(value=StencilFaceFlagBits.FRONT.value())
+    comptime BACK = Self(value=StencilFaceFlagBits.BACK.value())
 
 
-struct StencilFaceFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct StencilFaceFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -4118,14 +4736,14 @@ struct StencilFaceFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> StencilFaceFlags:
-        return StencilFaceFlags(value = self._value | other._value)
+        return StencilFaceFlags(value=self._value | other._value)
 
-    comptime FRONT_AND_BACK = Self(value = 3)
-    comptime FRONT = Self(value = 1 << 0)
-    comptime BACK = Self(value = 1 << 1)
+    comptime FRONT_AND_BACK = Self(value=3)
+    comptime FRONT = Self(value=1 << 0)
+    comptime BACK = Self(value=1 << 1)
 
 
-struct CullModeFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct CullModeFlags(Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self):
@@ -4145,19 +4763,19 @@ struct CullModeFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
         return Bool(self._value)
 
     def __or__(self, other: CullModeFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: CullModeFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: CullModeFlags):
         self._value |= other.value()
 
     def __and__(self, other: CullModeFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: CullModeFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: CullModeFlags):
         self._value &= other.value()
@@ -4171,13 +4789,15 @@ struct CullModeFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
     def is_superset(self, other: CullModeFlags) -> Bool:
         return self & other == other
 
-    comptime NONE = Self(value = CullModeFlagBits.NONE.value())
-    comptime FRONT_AND_BACK = Self(value = CullModeFlagBits.FRONT_AND_BACK.value())
-    comptime FRONT = Self(value = CullModeFlagBits.FRONT.value())
-    comptime BACK = Self(value = CullModeFlagBits.BACK.value())
+    comptime NONE = Self(value=CullModeFlagBits.NONE.value())
+    comptime FRONT_AND_BACK = Self(
+        value=CullModeFlagBits.FRONT_AND_BACK.value()
+    )
+    comptime FRONT = Self(value=CullModeFlagBits.FRONT.value())
+    comptime BACK = Self(value=CullModeFlagBits.BACK.value())
 
 
-struct CullModeFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct CullModeFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -4187,15 +4807,17 @@ struct CullModeFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> CullModeFlags:
-        return CullModeFlags(value = self._value | other._value)
+        return CullModeFlags(value=self._value | other._value)
 
-    comptime NONE = Self(value = 0)
-    comptime FRONT_AND_BACK = Self(value = 3)
-    comptime FRONT = Self(value = 1 << 0)
-    comptime BACK = Self(value = 1 << 1)
+    comptime NONE = Self(value=0)
+    comptime FRONT_AND_BACK = Self(value=3)
+    comptime FRONT = Self(value=1 << 0)
+    comptime BACK = Self(value=1 << 1)
 
 
-struct DescriptorPoolCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct DescriptorPoolCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -4215,19 +4837,19 @@ struct DescriptorPoolCreateFlags(TrivialRegisterPassable, Equatable, Hashable, W
         return Bool(self._value)
 
     def __or__(self, other: DescriptorPoolCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: DescriptorPoolCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: DescriptorPoolCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: DescriptorPoolCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: DescriptorPoolCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: DescriptorPoolCreateFlags):
         self._value &= other.value()
@@ -4241,13 +4863,23 @@ struct DescriptorPoolCreateFlags(TrivialRegisterPassable, Equatable, Hashable, W
     def is_superset(self, other: DescriptorPoolCreateFlags) -> Bool:
         return self & other == other
 
-    comptime FREE_DESCRIPTOR_SET = Self(value = DescriptorPoolCreateFlagBits.FREE_DESCRIPTOR_SET.value())
-    comptime UPDATE_AFTER_BIND = Self(value = DescriptorPoolCreateFlagBits.UPDATE_AFTER_BIND.value())
-    comptime ALLOW_OVERALLOCATION_SETS = Self(value = DescriptorPoolCreateFlagBits.ALLOW_OVERALLOCATION_SETS.value())
-    comptime ALLOW_OVERALLOCATION_POOLS = Self(value = DescriptorPoolCreateFlagBits.ALLOW_OVERALLOCATION_POOLS.value())
+    comptime FREE_DESCRIPTOR_SET = Self(
+        value=DescriptorPoolCreateFlagBits.FREE_DESCRIPTOR_SET.value()
+    )
+    comptime UPDATE_AFTER_BIND = Self(
+        value=DescriptorPoolCreateFlagBits.UPDATE_AFTER_BIND.value()
+    )
+    comptime ALLOW_OVERALLOCATION_SETS = Self(
+        value=DescriptorPoolCreateFlagBits.ALLOW_OVERALLOCATION_SETS.value()
+    )
+    comptime ALLOW_OVERALLOCATION_POOLS = Self(
+        value=DescriptorPoolCreateFlagBits.ALLOW_OVERALLOCATION_POOLS.value()
+    )
 
 
-struct DescriptorPoolCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct DescriptorPoolCreateFlagBits(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -4257,15 +4889,17 @@ struct DescriptorPoolCreateFlagBits(TrivialRegisterPassable, Hashable, Writable)
         return self._value
 
     def __or__(self, other: Self) -> DescriptorPoolCreateFlags:
-        return DescriptorPoolCreateFlags(value = self._value | other._value)
+        return DescriptorPoolCreateFlags(value=self._value | other._value)
 
-    comptime FREE_DESCRIPTOR_SET = Self(value = 1 << 0)
-    comptime UPDATE_AFTER_BIND = Self(value = 1 << 1)
-    comptime ALLOW_OVERALLOCATION_SETS = Self(value = 1 << 3)
-    comptime ALLOW_OVERALLOCATION_POOLS = Self(value = 1 << 4)
+    comptime FREE_DESCRIPTOR_SET = Self(value=1 << 0)
+    comptime UPDATE_AFTER_BIND = Self(value=1 << 1)
+    comptime ALLOW_OVERALLOCATION_SETS = Self(value=1 << 3)
+    comptime ALLOW_OVERALLOCATION_POOLS = Self(value=1 << 4)
 
 
-struct DescriptorPoolResetFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct DescriptorPoolResetFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -4285,19 +4919,19 @@ struct DescriptorPoolResetFlags(TrivialRegisterPassable, Equatable, Hashable, Wr
         return Bool(self._value)
 
     def __or__(self, other: DescriptorPoolResetFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: DescriptorPoolResetFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: DescriptorPoolResetFlags):
         self._value |= other.value()
 
     def __and__(self, other: DescriptorPoolResetFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: DescriptorPoolResetFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: DescriptorPoolResetFlags):
         self._value &= other.value()
@@ -4312,7 +4946,7 @@ struct DescriptorPoolResetFlags(TrivialRegisterPassable, Equatable, Hashable, Wr
         return self & other == other
 
 
-struct DescriptorPoolResetFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct DescriptorPoolResetFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -4322,10 +4956,10 @@ struct DescriptorPoolResetFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> DescriptorPoolResetFlags:
-        return DescriptorPoolResetFlags(value = self._value | other._value)
+        return DescriptorPoolResetFlags(value=self._value | other._value)
 
 
-struct DependencyFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct DependencyFlags(Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self):
@@ -4345,19 +4979,19 @@ struct DependencyFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
         return Bool(self._value)
 
     def __or__(self, other: DependencyFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: DependencyFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: DependencyFlags):
         self._value |= other.value()
 
     def __and__(self, other: DependencyFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: DependencyFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: DependencyFlags):
         self._value &= other.value()
@@ -4371,16 +5005,24 @@ struct DependencyFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
     def is_superset(self, other: DependencyFlags) -> Bool:
         return self & other == other
 
-    comptime BY_REGION = Self(value = DependencyFlagBits.BY_REGION.value())
-    comptime VIEW_LOCAL = Self(value = DependencyFlagBits.VIEW_LOCAL.value())
-    comptime DEVICE_GROUP = Self(value = DependencyFlagBits.DEVICE_GROUP.value())
-    comptime FEEDBACK_LOOP = Self(value = DependencyFlagBits.FEEDBACK_LOOP.value())
-    comptime EXTENSION_586 = Self(value = DependencyFlagBits.EXTENSION_586.value())
-    comptime QUEUE_FAMILY_OWNERSHIP_TRANSFER_USE_ALL_STAGES = Self(value = DependencyFlagBits.QUEUE_FAMILY_OWNERSHIP_TRANSFER_USE_ALL_STAGES.value())
-    comptime ASYMMETRIC_EVENT = Self(value = DependencyFlagBits.ASYMMETRIC_EVENT.value())
+    comptime BY_REGION = Self(value=DependencyFlagBits.BY_REGION.value())
+    comptime VIEW_LOCAL = Self(value=DependencyFlagBits.VIEW_LOCAL.value())
+    comptime DEVICE_GROUP = Self(value=DependencyFlagBits.DEVICE_GROUP.value())
+    comptime FEEDBACK_LOOP = Self(
+        value=DependencyFlagBits.FEEDBACK_LOOP.value()
+    )
+    comptime EXTENSION_586 = Self(
+        value=DependencyFlagBits.EXTENSION_586.value()
+    )
+    comptime QUEUE_FAMILY_OWNERSHIP_TRANSFER_USE_ALL_STAGES = Self(
+        value=DependencyFlagBits.QUEUE_FAMILY_OWNERSHIP_TRANSFER_USE_ALL_STAGES.value()
+    )
+    comptime ASYMMETRIC_EVENT = Self(
+        value=DependencyFlagBits.ASYMMETRIC_EVENT.value()
+    )
 
 
-struct DependencyFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct DependencyFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -4390,18 +5032,20 @@ struct DependencyFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> DependencyFlags:
-        return DependencyFlags(value = self._value | other._value)
+        return DependencyFlags(value=self._value | other._value)
 
-    comptime BY_REGION = Self(value = 1 << 0)
-    comptime VIEW_LOCAL = Self(value = 1 << 1)
-    comptime DEVICE_GROUP = Self(value = 1 << 2)
-    comptime FEEDBACK_LOOP = Self(value = 1 << 3)
-    comptime EXTENSION_586 = Self(value = 1 << 4)
-    comptime QUEUE_FAMILY_OWNERSHIP_TRANSFER_USE_ALL_STAGES = Self(value = 1 << 5)
-    comptime ASYMMETRIC_EVENT = Self(value = 1 << 6)
+    comptime BY_REGION = Self(value=1 << 0)
+    comptime VIEW_LOCAL = Self(value=1 << 1)
+    comptime DEVICE_GROUP = Self(value=1 << 2)
+    comptime FEEDBACK_LOOP = Self(value=1 << 3)
+    comptime EXTENSION_586 = Self(value=1 << 4)
+    comptime QUEUE_FAMILY_OWNERSHIP_TRANSFER_USE_ALL_STAGES = Self(value=1 << 5)
+    comptime ASYMMETRIC_EVENT = Self(value=1 << 6)
 
 
-struct SubgroupFeatureFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct SubgroupFeatureFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -4421,19 +5065,19 @@ struct SubgroupFeatureFlags(TrivialRegisterPassable, Equatable, Hashable, Writab
         return Bool(self._value)
 
     def __or__(self, other: SubgroupFeatureFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: SubgroupFeatureFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: SubgroupFeatureFlags):
         self._value |= other.value()
 
     def __and__(self, other: SubgroupFeatureFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: SubgroupFeatureFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: SubgroupFeatureFlags):
         self._value &= other.value()
@@ -4447,19 +5091,23 @@ struct SubgroupFeatureFlags(TrivialRegisterPassable, Equatable, Hashable, Writab
     def is_superset(self, other: SubgroupFeatureFlags) -> Bool:
         return self & other == other
 
-    comptime BASIC = Self(value = SubgroupFeatureFlagBits.BASIC.value())
-    comptime VOTE = Self(value = SubgroupFeatureFlagBits.VOTE.value())
-    comptime ARITHMETIC = Self(value = SubgroupFeatureFlagBits.ARITHMETIC.value())
-    comptime BALLOT = Self(value = SubgroupFeatureFlagBits.BALLOT.value())
-    comptime SHUFFLE = Self(value = SubgroupFeatureFlagBits.SHUFFLE.value())
-    comptime SHUFFLE_RELATIVE = Self(value = SubgroupFeatureFlagBits.SHUFFLE_RELATIVE.value())
-    comptime CLUSTERED = Self(value = SubgroupFeatureFlagBits.CLUSTERED.value())
-    comptime QUAD = Self(value = SubgroupFeatureFlagBits.QUAD.value())
-    comptime ROTATE = Self(value = SubgroupFeatureFlagBits.ROTATE.value())
-    comptime ROTATE_CLUSTERED = Self(value = SubgroupFeatureFlagBits.ROTATE_CLUSTERED.value())
+    comptime BASIC = Self(value=SubgroupFeatureFlagBits.BASIC.value())
+    comptime VOTE = Self(value=SubgroupFeatureFlagBits.VOTE.value())
+    comptime ARITHMETIC = Self(value=SubgroupFeatureFlagBits.ARITHMETIC.value())
+    comptime BALLOT = Self(value=SubgroupFeatureFlagBits.BALLOT.value())
+    comptime SHUFFLE = Self(value=SubgroupFeatureFlagBits.SHUFFLE.value())
+    comptime SHUFFLE_RELATIVE = Self(
+        value=SubgroupFeatureFlagBits.SHUFFLE_RELATIVE.value()
+    )
+    comptime CLUSTERED = Self(value=SubgroupFeatureFlagBits.CLUSTERED.value())
+    comptime QUAD = Self(value=SubgroupFeatureFlagBits.QUAD.value())
+    comptime ROTATE = Self(value=SubgroupFeatureFlagBits.ROTATE.value())
+    comptime ROTATE_CLUSTERED = Self(
+        value=SubgroupFeatureFlagBits.ROTATE_CLUSTERED.value()
+    )
 
 
-struct SubgroupFeatureFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct SubgroupFeatureFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -4469,21 +5117,23 @@ struct SubgroupFeatureFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> SubgroupFeatureFlags:
-        return SubgroupFeatureFlags(value = self._value | other._value)
+        return SubgroupFeatureFlags(value=self._value | other._value)
 
-    comptime BASIC = Self(value = 1 << 0)
-    comptime VOTE = Self(value = 1 << 1)
-    comptime ARITHMETIC = Self(value = 1 << 2)
-    comptime BALLOT = Self(value = 1 << 3)
-    comptime SHUFFLE = Self(value = 1 << 4)
-    comptime SHUFFLE_RELATIVE = Self(value = 1 << 5)
-    comptime CLUSTERED = Self(value = 1 << 6)
-    comptime QUAD = Self(value = 1 << 7)
-    comptime ROTATE = Self(value = 1 << 9)
-    comptime ROTATE_CLUSTERED = Self(value = 1 << 10)
+    comptime BASIC = Self(value=1 << 0)
+    comptime VOTE = Self(value=1 << 1)
+    comptime ARITHMETIC = Self(value=1 << 2)
+    comptime BALLOT = Self(value=1 << 3)
+    comptime SHUFFLE = Self(value=1 << 4)
+    comptime SHUFFLE_RELATIVE = Self(value=1 << 5)
+    comptime CLUSTERED = Self(value=1 << 6)
+    comptime QUAD = Self(value=1 << 7)
+    comptime ROTATE = Self(value=1 << 9)
+    comptime ROTATE_CLUSTERED = Self(value=1 << 10)
 
 
-struct IndirectCommandsLayoutUsageFlagsNV(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct IndirectCommandsLayoutUsageFlagsNV(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -4503,19 +5153,19 @@ struct IndirectCommandsLayoutUsageFlagsNV(TrivialRegisterPassable, Equatable, Ha
         return Bool(self._value)
 
     def __or__(self, other: IndirectCommandsLayoutUsageFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: IndirectCommandsLayoutUsageFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: IndirectCommandsLayoutUsageFlagsNV):
         self._value |= other.value()
 
     def __and__(self, other: IndirectCommandsLayoutUsageFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: IndirectCommandsLayoutUsageFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: IndirectCommandsLayoutUsageFlagsNV):
         self._value &= other.value()
@@ -4529,12 +5179,20 @@ struct IndirectCommandsLayoutUsageFlagsNV(TrivialRegisterPassable, Equatable, Ha
     def is_superset(self, other: IndirectCommandsLayoutUsageFlagsNV) -> Bool:
         return self & other == other
 
-    comptime EXPLICIT_PREPROCESS = Self(value = IndirectCommandsLayoutUsageFlagBitsNV.EXPLICIT_PREPROCESS.value())
-    comptime INDEXED_SEQUENCES = Self(value = IndirectCommandsLayoutUsageFlagBitsNV.INDEXED_SEQUENCES.value())
-    comptime UNORDERED_SEQUENCES = Self(value = IndirectCommandsLayoutUsageFlagBitsNV.UNORDERED_SEQUENCES.value())
+    comptime EXPLICIT_PREPROCESS = Self(
+        value=IndirectCommandsLayoutUsageFlagBitsNV.EXPLICIT_PREPROCESS.value()
+    )
+    comptime INDEXED_SEQUENCES = Self(
+        value=IndirectCommandsLayoutUsageFlagBitsNV.INDEXED_SEQUENCES.value()
+    )
+    comptime UNORDERED_SEQUENCES = Self(
+        value=IndirectCommandsLayoutUsageFlagBitsNV.UNORDERED_SEQUENCES.value()
+    )
 
 
-struct IndirectCommandsLayoutUsageFlagBitsNV(TrivialRegisterPassable, Hashable, Writable):
+struct IndirectCommandsLayoutUsageFlagBitsNV(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -4544,14 +5202,18 @@ struct IndirectCommandsLayoutUsageFlagBitsNV(TrivialRegisterPassable, Hashable, 
         return self._value
 
     def __or__(self, other: Self) -> IndirectCommandsLayoutUsageFlagsNV:
-        return IndirectCommandsLayoutUsageFlagsNV(value = self._value | other._value)
+        return IndirectCommandsLayoutUsageFlagsNV(
+            value=self._value | other._value
+        )
 
-    comptime EXPLICIT_PREPROCESS = Self(value = 1 << 0)
-    comptime INDEXED_SEQUENCES = Self(value = 1 << 1)
-    comptime UNORDERED_SEQUENCES = Self(value = 1 << 2)
+    comptime EXPLICIT_PREPROCESS = Self(value=1 << 0)
+    comptime INDEXED_SEQUENCES = Self(value=1 << 1)
+    comptime UNORDERED_SEQUENCES = Self(value=1 << 2)
 
 
-struct IndirectStateFlagsNV(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct IndirectStateFlagsNV(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -4571,19 +5233,19 @@ struct IndirectStateFlagsNV(TrivialRegisterPassable, Equatable, Hashable, Writab
         return Bool(self._value)
 
     def __or__(self, other: IndirectStateFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: IndirectStateFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: IndirectStateFlagsNV):
         self._value |= other.value()
 
     def __and__(self, other: IndirectStateFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: IndirectStateFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: IndirectStateFlagsNV):
         self._value &= other.value()
@@ -4597,10 +5259,12 @@ struct IndirectStateFlagsNV(TrivialRegisterPassable, Equatable, Hashable, Writab
     def is_superset(self, other: IndirectStateFlagsNV) -> Bool:
         return self & other == other
 
-    comptime FLAG_FRONTFACE = Self(value = IndirectStateFlagBitsNV.FLAG_FRONTFACE.value())
+    comptime FLAG_FRONTFACE = Self(
+        value=IndirectStateFlagBitsNV.FLAG_FRONTFACE.value()
+    )
 
 
-struct IndirectStateFlagBitsNV(TrivialRegisterPassable, Hashable, Writable):
+struct IndirectStateFlagBitsNV(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -4610,12 +5274,12 @@ struct IndirectStateFlagBitsNV(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> IndirectStateFlagsNV:
-        return IndirectStateFlagsNV(value = self._value | other._value)
+        return IndirectStateFlagsNV(value=self._value | other._value)
 
-    comptime FLAG_FRONTFACE = Self(value = 1 << 0)
+    comptime FLAG_FRONTFACE = Self(value=1 << 0)
 
 
-struct GeometryFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct GeometryFlagsKHR(Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self):
@@ -4635,19 +5299,19 @@ struct GeometryFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
         return Bool(self._value)
 
     def __or__(self, other: GeometryFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: GeometryFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: GeometryFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: GeometryFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: GeometryFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: GeometryFlagsKHR):
         self._value &= other.value()
@@ -4661,11 +5325,13 @@ struct GeometryFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
     def is_superset(self, other: GeometryFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime OPAQUE = Self(value = GeometryFlagBitsKHR.OPAQUE.value())
-    comptime NO_DUPLICATE_ANY_HIT_INVOCATION = Self(value = GeometryFlagBitsKHR.NO_DUPLICATE_ANY_HIT_INVOCATION.value())
+    comptime OPAQUE = Self(value=GeometryFlagBitsKHR.OPAQUE.value())
+    comptime NO_DUPLICATE_ANY_HIT_INVOCATION = Self(
+        value=GeometryFlagBitsKHR.NO_DUPLICATE_ANY_HIT_INVOCATION.value()
+    )
 
 
-struct GeometryFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct GeometryFlagBitsKHR(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -4675,13 +5341,15 @@ struct GeometryFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> GeometryFlagsKHR:
-        return GeometryFlagsKHR(value = self._value | other._value)
+        return GeometryFlagsKHR(value=self._value | other._value)
 
-    comptime OPAQUE = Self(value = 1 << 0)
-    comptime NO_DUPLICATE_ANY_HIT_INVOCATION = Self(value = 1 << 1)
+    comptime OPAQUE = Self(value=1 << 0)
+    comptime NO_DUPLICATE_ANY_HIT_INVOCATION = Self(value=1 << 1)
 
 
-struct GeometryInstanceFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct GeometryInstanceFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -4701,19 +5369,19 @@ struct GeometryInstanceFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Wr
         return Bool(self._value)
 
     def __or__(self, other: GeometryInstanceFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: GeometryInstanceFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: GeometryInstanceFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: GeometryInstanceFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: GeometryInstanceFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: GeometryInstanceFlagsKHR):
         self._value &= other.value()
@@ -4727,15 +5395,27 @@ struct GeometryInstanceFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Wr
     def is_superset(self, other: GeometryInstanceFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime TRIANGLE_FACING_CULL_DISABLE = Self(value = GeometryInstanceFlagBitsKHR.TRIANGLE_FACING_CULL_DISABLE.value())
-    comptime TRIANGLE_FLIP_FACING = Self(value = GeometryInstanceFlagBitsKHR.TRIANGLE_FLIP_FACING.value())
-    comptime FORCE_OPAQUE = Self(value = GeometryInstanceFlagBitsKHR.FORCE_OPAQUE.value())
-    comptime FORCE_NO_OPAQUE = Self(value = GeometryInstanceFlagBitsKHR.FORCE_NO_OPAQUE.value())
-    comptime FORCE_OPACITY_MICROMAP_2_STATE = Self(value = GeometryInstanceFlagBitsKHR.FORCE_OPACITY_MICROMAP_2_STATE.value())
-    comptime DISABLE_OPACITY_MICROMAPS = Self(value = GeometryInstanceFlagBitsKHR.DISABLE_OPACITY_MICROMAPS.value())
+    comptime TRIANGLE_FACING_CULL_DISABLE = Self(
+        value=GeometryInstanceFlagBitsKHR.TRIANGLE_FACING_CULL_DISABLE.value()
+    )
+    comptime TRIANGLE_FLIP_FACING = Self(
+        value=GeometryInstanceFlagBitsKHR.TRIANGLE_FLIP_FACING.value()
+    )
+    comptime FORCE_OPAQUE = Self(
+        value=GeometryInstanceFlagBitsKHR.FORCE_OPAQUE.value()
+    )
+    comptime FORCE_NO_OPAQUE = Self(
+        value=GeometryInstanceFlagBitsKHR.FORCE_NO_OPAQUE.value()
+    )
+    comptime FORCE_OPACITY_MICROMAP_2_STATE = Self(
+        value=GeometryInstanceFlagBitsKHR.FORCE_OPACITY_MICROMAP_2_STATE.value()
+    )
+    comptime DISABLE_OPACITY_MICROMAPS = Self(
+        value=GeometryInstanceFlagBitsKHR.DISABLE_OPACITY_MICROMAPS.value()
+    )
 
 
-struct GeometryInstanceFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct GeometryInstanceFlagBitsKHR(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -4745,17 +5425,19 @@ struct GeometryInstanceFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> GeometryInstanceFlagsKHR:
-        return GeometryInstanceFlagsKHR(value = self._value | other._value)
+        return GeometryInstanceFlagsKHR(value=self._value | other._value)
 
-    comptime TRIANGLE_FACING_CULL_DISABLE = Self(value = 1 << 0)
-    comptime TRIANGLE_FLIP_FACING = Self(value = 1 << 1)
-    comptime FORCE_OPAQUE = Self(value = 1 << 2)
-    comptime FORCE_NO_OPAQUE = Self(value = 1 << 3)
-    comptime FORCE_OPACITY_MICROMAP_2_STATE = Self(value = 1 << 4)
-    comptime DISABLE_OPACITY_MICROMAPS = Self(value = 1 << 5)
+    comptime TRIANGLE_FACING_CULL_DISABLE = Self(value=1 << 0)
+    comptime TRIANGLE_FLIP_FACING = Self(value=1 << 1)
+    comptime FORCE_OPAQUE = Self(value=1 << 2)
+    comptime FORCE_NO_OPAQUE = Self(value=1 << 3)
+    comptime FORCE_OPACITY_MICROMAP_2_STATE = Self(value=1 << 4)
+    comptime DISABLE_OPACITY_MICROMAPS = Self(value=1 << 5)
 
 
-struct ClusterAccelerationStructureGeometryFlagsNV(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ClusterAccelerationStructureGeometryFlagsNV(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -4774,39 +5456,61 @@ struct ClusterAccelerationStructureGeometryFlagsNV(TrivialRegisterPassable, Equa
     def __bool__(self) -> Bool:
         return Bool(self._value)
 
-    def __or__(self, other: ClusterAccelerationStructureGeometryFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+    def __or__(
+        self, other: ClusterAccelerationStructureGeometryFlagsNV
+    ) -> Self:
+        return Self(value=self.value() | other.value())
 
-    def __ror__(self, other: ClusterAccelerationStructureGeometryFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+    def __ror__(
+        self, other: ClusterAccelerationStructureGeometryFlagsNV
+    ) -> Self:
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ClusterAccelerationStructureGeometryFlagsNV):
         self._value |= other.value()
 
-    def __and__(self, other: ClusterAccelerationStructureGeometryFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+    def __and__(
+        self, other: ClusterAccelerationStructureGeometryFlagsNV
+    ) -> Self:
+        return Self(value=self.value() & other.value())
 
-    def __rand__(self, other: ClusterAccelerationStructureGeometryFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+    def __rand__(
+        self, other: ClusterAccelerationStructureGeometryFlagsNV
+    ) -> Self:
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ClusterAccelerationStructureGeometryFlagsNV):
         self._value &= other.value()
 
-    def __contains__(self, other: ClusterAccelerationStructureGeometryFlagsNV) -> Bool:
+    def __contains__(
+        self, other: ClusterAccelerationStructureGeometryFlagsNV
+    ) -> Bool:
         return self.is_superset(other)
 
-    def is_subset(self, other: ClusterAccelerationStructureGeometryFlagsNV) -> Bool:
+    def is_subset(
+        self, other: ClusterAccelerationStructureGeometryFlagsNV
+    ) -> Bool:
         return self & other == self
 
-    def is_superset(self, other: ClusterAccelerationStructureGeometryFlagsNV) -> Bool:
+    def is_superset(
+        self, other: ClusterAccelerationStructureGeometryFlagsNV
+    ) -> Bool:
         return self & other == other
 
-    comptime CULL_DISABLE = Self(value = ClusterAccelerationStructureGeometryFlagBitsNV.CULL_DISABLE.value())
-    comptime NO_DUPLICATE_ANYHIT_INVOCATION = Self(value = ClusterAccelerationStructureGeometryFlagBitsNV.NO_DUPLICATE_ANYHIT_INVOCATION.value())
-    comptime OPAQUE = Self(value = ClusterAccelerationStructureGeometryFlagBitsNV.OPAQUE.value())
+    comptime CULL_DISABLE = Self(
+        value=ClusterAccelerationStructureGeometryFlagBitsNV.CULL_DISABLE.value()
+    )
+    comptime NO_DUPLICATE_ANYHIT_INVOCATION = Self(
+        value=ClusterAccelerationStructureGeometryFlagBitsNV.NO_DUPLICATE_ANYHIT_INVOCATION.value()
+    )
+    comptime OPAQUE = Self(
+        value=ClusterAccelerationStructureGeometryFlagBitsNV.OPAQUE.value()
+    )
 
 
-struct ClusterAccelerationStructureGeometryFlagBitsNV(TrivialRegisterPassable, Hashable, Writable):
+struct ClusterAccelerationStructureGeometryFlagBitsNV(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -4815,15 +5519,21 @@ struct ClusterAccelerationStructureGeometryFlagBitsNV(TrivialRegisterPassable, H
     def value(self) -> UInt32:
         return self._value
 
-    def __or__(self, other: Self) -> ClusterAccelerationStructureGeometryFlagsNV:
-        return ClusterAccelerationStructureGeometryFlagsNV(value = self._value | other._value)
+    def __or__(
+        self, other: Self
+    ) -> ClusterAccelerationStructureGeometryFlagsNV:
+        return ClusterAccelerationStructureGeometryFlagsNV(
+            value=self._value | other._value
+        )
 
-    comptime CULL_DISABLE = Self(value = 1 << 0)
-    comptime NO_DUPLICATE_ANYHIT_INVOCATION = Self(value = 1 << 1)
-    comptime OPAQUE = Self(value = 1 << 2)
+    comptime CULL_DISABLE = Self(value=1 << 0)
+    comptime NO_DUPLICATE_ANYHIT_INVOCATION = Self(value=1 << 1)
+    comptime OPAQUE = Self(value=1 << 2)
 
 
-struct ClusterAccelerationStructureClusterFlagsNV(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ClusterAccelerationStructureClusterFlagsNV(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -4843,36 +5553,52 @@ struct ClusterAccelerationStructureClusterFlagsNV(TrivialRegisterPassable, Equat
         return Bool(self._value)
 
     def __or__(self, other: ClusterAccelerationStructureClusterFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
-    def __ror__(self, other: ClusterAccelerationStructureClusterFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+    def __ror__(
+        self, other: ClusterAccelerationStructureClusterFlagsNV
+    ) -> Self:
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ClusterAccelerationStructureClusterFlagsNV):
         self._value |= other.value()
 
-    def __and__(self, other: ClusterAccelerationStructureClusterFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+    def __and__(
+        self, other: ClusterAccelerationStructureClusterFlagsNV
+    ) -> Self:
+        return Self(value=self.value() & other.value())
 
-    def __rand__(self, other: ClusterAccelerationStructureClusterFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+    def __rand__(
+        self, other: ClusterAccelerationStructureClusterFlagsNV
+    ) -> Self:
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ClusterAccelerationStructureClusterFlagsNV):
         self._value &= other.value()
 
-    def __contains__(self, other: ClusterAccelerationStructureClusterFlagsNV) -> Bool:
+    def __contains__(
+        self, other: ClusterAccelerationStructureClusterFlagsNV
+    ) -> Bool:
         return self.is_superset(other)
 
-    def is_subset(self, other: ClusterAccelerationStructureClusterFlagsNV) -> Bool:
+    def is_subset(
+        self, other: ClusterAccelerationStructureClusterFlagsNV
+    ) -> Bool:
         return self & other == self
 
-    def is_superset(self, other: ClusterAccelerationStructureClusterFlagsNV) -> Bool:
+    def is_superset(
+        self, other: ClusterAccelerationStructureClusterFlagsNV
+    ) -> Bool:
         return self & other == other
 
-    comptime ALLOW_DISABLE_OPACITY_MICROMAPS = Self(value = ClusterAccelerationStructureClusterFlagBitsNV.ALLOW_DISABLE_OPACITY_MICROMAPS.value())
+    comptime ALLOW_DISABLE_OPACITY_MICROMAPS = Self(
+        value=ClusterAccelerationStructureClusterFlagBitsNV.ALLOW_DISABLE_OPACITY_MICROMAPS.value()
+    )
 
 
-struct ClusterAccelerationStructureClusterFlagBitsNV(TrivialRegisterPassable, Hashable, Writable):
+struct ClusterAccelerationStructureClusterFlagBitsNV(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -4882,19 +5608,25 @@ struct ClusterAccelerationStructureClusterFlagBitsNV(TrivialRegisterPassable, Ha
         return self._value
 
     def __or__(self, other: Self) -> ClusterAccelerationStructureClusterFlagsNV:
-        return ClusterAccelerationStructureClusterFlagsNV(value = self._value | other._value)
+        return ClusterAccelerationStructureClusterFlagsNV(
+            value=self._value | other._value
+        )
 
-    comptime ALLOW_DISABLE_OPACITY_MICROMAPS = Self(value = 1 << 0)
+    comptime ALLOW_DISABLE_OPACITY_MICROMAPS = Self(value=1 << 0)
 
 
-struct ClusterAccelerationStructureAddressResolutionFlagsNV(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ClusterAccelerationStructureAddressResolutionFlagsNV(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
         self._value = 0
 
     @implicit
-    def __init__(out self, bit: ClusterAccelerationStructureAddressResolutionFlagBitsNV):
+    def __init__(
+        out self, bit: ClusterAccelerationStructureAddressResolutionFlagBitsNV
+    ):
         self._value = bit._value
 
     def __init__(out self, *, value: UInt32):
@@ -4906,43 +5638,77 @@ struct ClusterAccelerationStructureAddressResolutionFlagsNV(TrivialRegisterPassa
     def __bool__(self) -> Bool:
         return Bool(self._value)
 
-    def __or__(self, other: ClusterAccelerationStructureAddressResolutionFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+    def __or__(
+        self, other: ClusterAccelerationStructureAddressResolutionFlagsNV
+    ) -> Self:
+        return Self(value=self.value() | other.value())
 
-    def __ror__(self, other: ClusterAccelerationStructureAddressResolutionFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+    def __ror__(
+        self, other: ClusterAccelerationStructureAddressResolutionFlagsNV
+    ) -> Self:
+        return Self(value=self.value() | other.value())
 
-    def __ior__(mut self, other: ClusterAccelerationStructureAddressResolutionFlagsNV):
+    def __ior__(
+        mut self, other: ClusterAccelerationStructureAddressResolutionFlagsNV
+    ):
         self._value |= other.value()
 
-    def __and__(self, other: ClusterAccelerationStructureAddressResolutionFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+    def __and__(
+        self, other: ClusterAccelerationStructureAddressResolutionFlagsNV
+    ) -> Self:
+        return Self(value=self.value() & other.value())
 
-    def __rand__(self, other: ClusterAccelerationStructureAddressResolutionFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+    def __rand__(
+        self, other: ClusterAccelerationStructureAddressResolutionFlagsNV
+    ) -> Self:
+        return Self(value=self.value() & other.value())
 
-    def __iand__(mut self, other: ClusterAccelerationStructureAddressResolutionFlagsNV):
+    def __iand__(
+        mut self, other: ClusterAccelerationStructureAddressResolutionFlagsNV
+    ):
         self._value &= other.value()
 
-    def __contains__(self, other: ClusterAccelerationStructureAddressResolutionFlagsNV) -> Bool:
+    def __contains__(
+        self, other: ClusterAccelerationStructureAddressResolutionFlagsNV
+    ) -> Bool:
         return self.is_superset(other)
 
-    def is_subset(self, other: ClusterAccelerationStructureAddressResolutionFlagsNV) -> Bool:
+    def is_subset(
+        self, other: ClusterAccelerationStructureAddressResolutionFlagsNV
+    ) -> Bool:
         return self & other == self
 
-    def is_superset(self, other: ClusterAccelerationStructureAddressResolutionFlagsNV) -> Bool:
+    def is_superset(
+        self, other: ClusterAccelerationStructureAddressResolutionFlagsNV
+    ) -> Bool:
         return self & other == other
 
-    comptime NONE = Self(value = ClusterAccelerationStructureAddressResolutionFlagBitsNV.NONE.value())
-    comptime INDIRECTED_DST_IMPLICIT_DATA = Self(value = ClusterAccelerationStructureAddressResolutionFlagBitsNV.INDIRECTED_DST_IMPLICIT_DATA.value())
-    comptime INDIRECTED_SCRATCH_DATA = Self(value = ClusterAccelerationStructureAddressResolutionFlagBitsNV.INDIRECTED_SCRATCH_DATA.value())
-    comptime INDIRECTED_DST_ADDRESS_ARRAY = Self(value = ClusterAccelerationStructureAddressResolutionFlagBitsNV.INDIRECTED_DST_ADDRESS_ARRAY.value())
-    comptime INDIRECTED_DST_SIZES_ARRAY = Self(value = ClusterAccelerationStructureAddressResolutionFlagBitsNV.INDIRECTED_DST_SIZES_ARRAY.value())
-    comptime INDIRECTED_SRC_INFOS_ARRAY = Self(value = ClusterAccelerationStructureAddressResolutionFlagBitsNV.INDIRECTED_SRC_INFOS_ARRAY.value())
-    comptime INDIRECTED_SRC_INFOS_COUNT = Self(value = ClusterAccelerationStructureAddressResolutionFlagBitsNV.INDIRECTED_SRC_INFOS_COUNT.value())
+    comptime NONE = Self(
+        value=ClusterAccelerationStructureAddressResolutionFlagBitsNV.NONE.value()
+    )
+    comptime INDIRECTED_DST_IMPLICIT_DATA = Self(
+        value=ClusterAccelerationStructureAddressResolutionFlagBitsNV.INDIRECTED_DST_IMPLICIT_DATA.value()
+    )
+    comptime INDIRECTED_SCRATCH_DATA = Self(
+        value=ClusterAccelerationStructureAddressResolutionFlagBitsNV.INDIRECTED_SCRATCH_DATA.value()
+    )
+    comptime INDIRECTED_DST_ADDRESS_ARRAY = Self(
+        value=ClusterAccelerationStructureAddressResolutionFlagBitsNV.INDIRECTED_DST_ADDRESS_ARRAY.value()
+    )
+    comptime INDIRECTED_DST_SIZES_ARRAY = Self(
+        value=ClusterAccelerationStructureAddressResolutionFlagBitsNV.INDIRECTED_DST_SIZES_ARRAY.value()
+    )
+    comptime INDIRECTED_SRC_INFOS_ARRAY = Self(
+        value=ClusterAccelerationStructureAddressResolutionFlagBitsNV.INDIRECTED_SRC_INFOS_ARRAY.value()
+    )
+    comptime INDIRECTED_SRC_INFOS_COUNT = Self(
+        value=ClusterAccelerationStructureAddressResolutionFlagBitsNV.INDIRECTED_SRC_INFOS_COUNT.value()
+    )
 
 
-struct ClusterAccelerationStructureAddressResolutionFlagBitsNV(TrivialRegisterPassable, Hashable, Writable):
+struct ClusterAccelerationStructureAddressResolutionFlagBitsNV(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -4951,19 +5717,25 @@ struct ClusterAccelerationStructureAddressResolutionFlagBitsNV(TrivialRegisterPa
     def value(self) -> UInt32:
         return self._value
 
-    def __or__(self, other: Self) -> ClusterAccelerationStructureAddressResolutionFlagsNV:
-        return ClusterAccelerationStructureAddressResolutionFlagsNV(value = self._value | other._value)
+    def __or__(
+        self, other: Self
+    ) -> ClusterAccelerationStructureAddressResolutionFlagsNV:
+        return ClusterAccelerationStructureAddressResolutionFlagsNV(
+            value=self._value | other._value
+        )
 
-    comptime NONE = Self(value = 0)
-    comptime INDIRECTED_DST_IMPLICIT_DATA = Self(value = 1 << 0)
-    comptime INDIRECTED_SCRATCH_DATA = Self(value = 1 << 1)
-    comptime INDIRECTED_DST_ADDRESS_ARRAY = Self(value = 1 << 2)
-    comptime INDIRECTED_DST_SIZES_ARRAY = Self(value = 1 << 3)
-    comptime INDIRECTED_SRC_INFOS_ARRAY = Self(value = 1 << 4)
-    comptime INDIRECTED_SRC_INFOS_COUNT = Self(value = 1 << 5)
+    comptime NONE = Self(value=0)
+    comptime INDIRECTED_DST_IMPLICIT_DATA = Self(value=1 << 0)
+    comptime INDIRECTED_SCRATCH_DATA = Self(value=1 << 1)
+    comptime INDIRECTED_DST_ADDRESS_ARRAY = Self(value=1 << 2)
+    comptime INDIRECTED_DST_SIZES_ARRAY = Self(value=1 << 3)
+    comptime INDIRECTED_SRC_INFOS_ARRAY = Self(value=1 << 4)
+    comptime INDIRECTED_SRC_INFOS_COUNT = Self(value=1 << 5)
 
 
-struct BuildAccelerationStructureFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct BuildAccelerationStructureFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -4983,19 +5755,19 @@ struct BuildAccelerationStructureFlagsKHR(TrivialRegisterPassable, Equatable, Ha
         return Bool(self._value)
 
     def __or__(self, other: BuildAccelerationStructureFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: BuildAccelerationStructureFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: BuildAccelerationStructureFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: BuildAccelerationStructureFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: BuildAccelerationStructureFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: BuildAccelerationStructureFlagsKHR):
         self._value &= other.value()
@@ -5009,22 +5781,50 @@ struct BuildAccelerationStructureFlagsKHR(TrivialRegisterPassable, Equatable, Ha
     def is_superset(self, other: BuildAccelerationStructureFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime ALLOW_UPDATE = Self(value = BuildAccelerationStructureFlagBitsKHR.ALLOW_UPDATE.value())
-    comptime ALLOW_COMPACTION = Self(value = BuildAccelerationStructureFlagBitsKHR.ALLOW_COMPACTION.value())
-    comptime PREFER_FAST_TRACE = Self(value = BuildAccelerationStructureFlagBitsKHR.PREFER_FAST_TRACE.value())
-    comptime PREFER_FAST_BUILD = Self(value = BuildAccelerationStructureFlagBitsKHR.PREFER_FAST_BUILD.value())
-    comptime LOW_MEMORY = Self(value = BuildAccelerationStructureFlagBitsKHR.LOW_MEMORY.value())
-    comptime MOTION = Self(value = BuildAccelerationStructureFlagBitsKHR.MOTION.value())
-    comptime ALLOW_OPACITY_MICROMAP_UPDATE = Self(value = BuildAccelerationStructureFlagBitsKHR.ALLOW_OPACITY_MICROMAP_UPDATE.value())
-    comptime ALLOW_DISABLE_OPACITY_MICROMAPS = Self(value = BuildAccelerationStructureFlagBitsKHR.ALLOW_DISABLE_OPACITY_MICROMAPS.value())
-    comptime ALLOW_OPACITY_MICROMAP_DATA_UPDATE = Self(value = BuildAccelerationStructureFlagBitsKHR.ALLOW_OPACITY_MICROMAP_DATA_UPDATE.value())
-    comptime ALLOW_DISPLACEMENT_MICROMAP_UPDATE = Self(value = BuildAccelerationStructureFlagBitsKHR.ALLOW_DISPLACEMENT_MICROMAP_UPDATE.value())
-    comptime RESERVED_10 = Self(value = BuildAccelerationStructureFlagBitsKHR.RESERVED_10.value())
-    comptime ALLOW_DATA_ACCESS = Self(value = BuildAccelerationStructureFlagBitsKHR.ALLOW_DATA_ACCESS.value())
-    comptime ALLOW_CLUSTER_OPACITY_MICROMAPS = Self(value = BuildAccelerationStructureFlagBitsKHR.ALLOW_CLUSTER_OPACITY_MICROMAPS.value())
+    comptime ALLOW_UPDATE = Self(
+        value=BuildAccelerationStructureFlagBitsKHR.ALLOW_UPDATE.value()
+    )
+    comptime ALLOW_COMPACTION = Self(
+        value=BuildAccelerationStructureFlagBitsKHR.ALLOW_COMPACTION.value()
+    )
+    comptime PREFER_FAST_TRACE = Self(
+        value=BuildAccelerationStructureFlagBitsKHR.PREFER_FAST_TRACE.value()
+    )
+    comptime PREFER_FAST_BUILD = Self(
+        value=BuildAccelerationStructureFlagBitsKHR.PREFER_FAST_BUILD.value()
+    )
+    comptime LOW_MEMORY = Self(
+        value=BuildAccelerationStructureFlagBitsKHR.LOW_MEMORY.value()
+    )
+    comptime MOTION = Self(
+        value=BuildAccelerationStructureFlagBitsKHR.MOTION.value()
+    )
+    comptime ALLOW_OPACITY_MICROMAP_UPDATE = Self(
+        value=BuildAccelerationStructureFlagBitsKHR.ALLOW_OPACITY_MICROMAP_UPDATE.value()
+    )
+    comptime ALLOW_DISABLE_OPACITY_MICROMAPS = Self(
+        value=BuildAccelerationStructureFlagBitsKHR.ALLOW_DISABLE_OPACITY_MICROMAPS.value()
+    )
+    comptime ALLOW_OPACITY_MICROMAP_DATA_UPDATE = Self(
+        value=BuildAccelerationStructureFlagBitsKHR.ALLOW_OPACITY_MICROMAP_DATA_UPDATE.value()
+    )
+    comptime ALLOW_DISPLACEMENT_MICROMAP_UPDATE = Self(
+        value=BuildAccelerationStructureFlagBitsKHR.ALLOW_DISPLACEMENT_MICROMAP_UPDATE.value()
+    )
+    comptime RESERVED_10 = Self(
+        value=BuildAccelerationStructureFlagBitsKHR.RESERVED_10.value()
+    )
+    comptime ALLOW_DATA_ACCESS = Self(
+        value=BuildAccelerationStructureFlagBitsKHR.ALLOW_DATA_ACCESS.value()
+    )
+    comptime ALLOW_CLUSTER_OPACITY_MICROMAPS = Self(
+        value=BuildAccelerationStructureFlagBitsKHR.ALLOW_CLUSTER_OPACITY_MICROMAPS.value()
+    )
 
 
-struct BuildAccelerationStructureFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct BuildAccelerationStructureFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -5034,24 +5834,28 @@ struct BuildAccelerationStructureFlagBitsKHR(TrivialRegisterPassable, Hashable, 
         return self._value
 
     def __or__(self, other: Self) -> BuildAccelerationStructureFlagsKHR:
-        return BuildAccelerationStructureFlagsKHR(value = self._value | other._value)
+        return BuildAccelerationStructureFlagsKHR(
+            value=self._value | other._value
+        )
 
-    comptime ALLOW_UPDATE = Self(value = 1 << 0)
-    comptime ALLOW_COMPACTION = Self(value = 1 << 1)
-    comptime PREFER_FAST_TRACE = Self(value = 1 << 2)
-    comptime PREFER_FAST_BUILD = Self(value = 1 << 3)
-    comptime LOW_MEMORY = Self(value = 1 << 4)
-    comptime MOTION = Self(value = 1 << 5)
-    comptime ALLOW_OPACITY_MICROMAP_UPDATE = Self(value = 1 << 6)
-    comptime ALLOW_DISABLE_OPACITY_MICROMAPS = Self(value = 1 << 7)
-    comptime ALLOW_OPACITY_MICROMAP_DATA_UPDATE = Self(value = 1 << 8)
-    comptime ALLOW_DISPLACEMENT_MICROMAP_UPDATE = Self(value = 1 << 9)
-    comptime RESERVED_10 = Self(value = 1 << 10)
-    comptime ALLOW_DATA_ACCESS = Self(value = 1 << 11)
-    comptime ALLOW_CLUSTER_OPACITY_MICROMAPS = Self(value = 1 << 12)
+    comptime ALLOW_UPDATE = Self(value=1 << 0)
+    comptime ALLOW_COMPACTION = Self(value=1 << 1)
+    comptime PREFER_FAST_TRACE = Self(value=1 << 2)
+    comptime PREFER_FAST_BUILD = Self(value=1 << 3)
+    comptime LOW_MEMORY = Self(value=1 << 4)
+    comptime MOTION = Self(value=1 << 5)
+    comptime ALLOW_OPACITY_MICROMAP_UPDATE = Self(value=1 << 6)
+    comptime ALLOW_DISABLE_OPACITY_MICROMAPS = Self(value=1 << 7)
+    comptime ALLOW_OPACITY_MICROMAP_DATA_UPDATE = Self(value=1 << 8)
+    comptime ALLOW_DISPLACEMENT_MICROMAP_UPDATE = Self(value=1 << 9)
+    comptime RESERVED_10 = Self(value=1 << 10)
+    comptime ALLOW_DATA_ACCESS = Self(value=1 << 11)
+    comptime ALLOW_CLUSTER_OPACITY_MICROMAPS = Self(value=1 << 12)
 
 
-struct PrivateDataSlotCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PrivateDataSlotCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -5071,19 +5875,19 @@ struct PrivateDataSlotCreateFlags(TrivialRegisterPassable, Equatable, Hashable, 
         return Bool(self._value)
 
     def __or__(self, other: PrivateDataSlotCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PrivateDataSlotCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PrivateDataSlotCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: PrivateDataSlotCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PrivateDataSlotCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PrivateDataSlotCreateFlags):
         self._value &= other.value()
@@ -5097,10 +5901,14 @@ struct PrivateDataSlotCreateFlags(TrivialRegisterPassable, Equatable, Hashable, 
     def is_superset(self, other: PrivateDataSlotCreateFlags) -> Bool:
         return self & other == other
 
-    comptime RESERVED_0 = Self(value = PrivateDataSlotCreateFlagBits.RESERVED_0.value())
+    comptime RESERVED_0 = Self(
+        value=PrivateDataSlotCreateFlagBits.RESERVED_0.value()
+    )
 
 
-struct PrivateDataSlotCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct PrivateDataSlotCreateFlagBits(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -5110,12 +5918,14 @@ struct PrivateDataSlotCreateFlagBits(TrivialRegisterPassable, Hashable, Writable
         return self._value
 
     def __or__(self, other: Self) -> PrivateDataSlotCreateFlags:
-        return PrivateDataSlotCreateFlags(value = self._value | other._value)
+        return PrivateDataSlotCreateFlags(value=self._value | other._value)
 
-    comptime RESERVED_0 = Self(value = 1 << 0)
+    comptime RESERVED_0 = Self(value=1 << 0)
 
 
-struct AccelerationStructureCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct AccelerationStructureCreateFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -5135,19 +5945,19 @@ struct AccelerationStructureCreateFlagsKHR(TrivialRegisterPassable, Equatable, H
         return Bool(self._value)
 
     def __or__(self, other: AccelerationStructureCreateFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: AccelerationStructureCreateFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: AccelerationStructureCreateFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: AccelerationStructureCreateFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: AccelerationStructureCreateFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: AccelerationStructureCreateFlagsKHR):
         self._value &= other.value()
@@ -5161,12 +5971,20 @@ struct AccelerationStructureCreateFlagsKHR(TrivialRegisterPassable, Equatable, H
     def is_superset(self, other: AccelerationStructureCreateFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime DEVICE_ADDRESS_CAPTURE_REPLAY = Self(value = AccelerationStructureCreateFlagBitsKHR.DEVICE_ADDRESS_CAPTURE_REPLAY.value())
-    comptime MOTION = Self(value = AccelerationStructureCreateFlagBitsKHR.MOTION.value())
-    comptime DESCRIPTOR_BUFFER_CAPTURE_REPLAY = Self(value = AccelerationStructureCreateFlagBitsKHR.DESCRIPTOR_BUFFER_CAPTURE_REPLAY.value())
+    comptime DEVICE_ADDRESS_CAPTURE_REPLAY = Self(
+        value=AccelerationStructureCreateFlagBitsKHR.DEVICE_ADDRESS_CAPTURE_REPLAY.value()
+    )
+    comptime MOTION = Self(
+        value=AccelerationStructureCreateFlagBitsKHR.MOTION.value()
+    )
+    comptime DESCRIPTOR_BUFFER_CAPTURE_REPLAY = Self(
+        value=AccelerationStructureCreateFlagBitsKHR.DESCRIPTOR_BUFFER_CAPTURE_REPLAY.value()
+    )
 
 
-struct AccelerationStructureCreateFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct AccelerationStructureCreateFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -5176,14 +5994,18 @@ struct AccelerationStructureCreateFlagBitsKHR(TrivialRegisterPassable, Hashable,
         return self._value
 
     def __or__(self, other: Self) -> AccelerationStructureCreateFlagsKHR:
-        return AccelerationStructureCreateFlagsKHR(value = self._value | other._value)
+        return AccelerationStructureCreateFlagsKHR(
+            value=self._value | other._value
+        )
 
-    comptime DEVICE_ADDRESS_CAPTURE_REPLAY = Self(value = 1 << 0)
-    comptime MOTION = Self(value = 1 << 2)
-    comptime DESCRIPTOR_BUFFER_CAPTURE_REPLAY = Self(value = 1 << 3)
+    comptime DEVICE_ADDRESS_CAPTURE_REPLAY = Self(value=1 << 0)
+    comptime MOTION = Self(value=1 << 2)
+    comptime DESCRIPTOR_BUFFER_CAPTURE_REPLAY = Self(value=1 << 3)
 
 
-struct DescriptorUpdateTemplateCreateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct DescriptorUpdateTemplateCreateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -5203,19 +6025,19 @@ struct DescriptorUpdateTemplateCreateFlags(TrivialRegisterPassable, Equatable, H
         return Bool(self._value)
 
     def __or__(self, other: DescriptorUpdateTemplateCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: DescriptorUpdateTemplateCreateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: DescriptorUpdateTemplateCreateFlags):
         self._value |= other.value()
 
     def __and__(self, other: DescriptorUpdateTemplateCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: DescriptorUpdateTemplateCreateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: DescriptorUpdateTemplateCreateFlags):
         self._value &= other.value()
@@ -5230,7 +6052,9 @@ struct DescriptorUpdateTemplateCreateFlags(TrivialRegisterPassable, Equatable, H
         return self & other == other
 
 
-struct DescriptorUpdateTemplateCreateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct DescriptorUpdateTemplateCreateFlagBits(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -5240,10 +6064,14 @@ struct DescriptorUpdateTemplateCreateFlagBits(TrivialRegisterPassable, Hashable,
         return self._value
 
     def __or__(self, other: Self) -> DescriptorUpdateTemplateCreateFlags:
-        return DescriptorUpdateTemplateCreateFlags(value = self._value | other._value)
+        return DescriptorUpdateTemplateCreateFlags(
+            value=self._value | other._value
+        )
 
 
-struct PipelineCreationFeedbackFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PipelineCreationFeedbackFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -5263,19 +6091,19 @@ struct PipelineCreationFeedbackFlags(TrivialRegisterPassable, Equatable, Hashabl
         return Bool(self._value)
 
     def __or__(self, other: PipelineCreationFeedbackFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PipelineCreationFeedbackFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PipelineCreationFeedbackFlags):
         self._value |= other.value()
 
     def __and__(self, other: PipelineCreationFeedbackFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PipelineCreationFeedbackFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PipelineCreationFeedbackFlags):
         self._value &= other.value()
@@ -5289,12 +6117,18 @@ struct PipelineCreationFeedbackFlags(TrivialRegisterPassable, Equatable, Hashabl
     def is_superset(self, other: PipelineCreationFeedbackFlags) -> Bool:
         return self & other == other
 
-    comptime VALID = Self(value = PipelineCreationFeedbackFlagBits.VALID.value())
-    comptime APPLICATION_PIPELINE_CACHE_HIT = Self(value = PipelineCreationFeedbackFlagBits.APPLICATION_PIPELINE_CACHE_HIT.value())
-    comptime BASE_PIPELINE_ACCELERATION = Self(value = PipelineCreationFeedbackFlagBits.BASE_PIPELINE_ACCELERATION.value())
+    comptime VALID = Self(value=PipelineCreationFeedbackFlagBits.VALID.value())
+    comptime APPLICATION_PIPELINE_CACHE_HIT = Self(
+        value=PipelineCreationFeedbackFlagBits.APPLICATION_PIPELINE_CACHE_HIT.value()
+    )
+    comptime BASE_PIPELINE_ACCELERATION = Self(
+        value=PipelineCreationFeedbackFlagBits.BASE_PIPELINE_ACCELERATION.value()
+    )
 
 
-struct PipelineCreationFeedbackFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct PipelineCreationFeedbackFlagBits(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -5304,14 +6138,16 @@ struct PipelineCreationFeedbackFlagBits(TrivialRegisterPassable, Hashable, Writa
         return self._value
 
     def __or__(self, other: Self) -> PipelineCreationFeedbackFlags:
-        return PipelineCreationFeedbackFlags(value = self._value | other._value)
+        return PipelineCreationFeedbackFlags(value=self._value | other._value)
 
-    comptime VALID = Self(value = 1 << 0)
-    comptime APPLICATION_PIPELINE_CACHE_HIT = Self(value = 1 << 1)
-    comptime BASE_PIPELINE_ACCELERATION = Self(value = 1 << 2)
+    comptime VALID = Self(value=1 << 0)
+    comptime APPLICATION_PIPELINE_CACHE_HIT = Self(value=1 << 1)
+    comptime BASE_PIPELINE_ACCELERATION = Self(value=1 << 2)
 
 
-struct PerformanceCounterDescriptionFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PerformanceCounterDescriptionFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -5331,24 +6167,26 @@ struct PerformanceCounterDescriptionFlagsKHR(TrivialRegisterPassable, Equatable,
         return Bool(self._value)
 
     def __or__(self, other: PerformanceCounterDescriptionFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PerformanceCounterDescriptionFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PerformanceCounterDescriptionFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: PerformanceCounterDescriptionFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PerformanceCounterDescriptionFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PerformanceCounterDescriptionFlagsKHR):
         self._value &= other.value()
 
-    def __contains__(self, other: PerformanceCounterDescriptionFlagsKHR) -> Bool:
+    def __contains__(
+        self, other: PerformanceCounterDescriptionFlagsKHR
+    ) -> Bool:
         return self.is_superset(other)
 
     def is_subset(self, other: PerformanceCounterDescriptionFlagsKHR) -> Bool:
@@ -5357,11 +6195,17 @@ struct PerformanceCounterDescriptionFlagsKHR(TrivialRegisterPassable, Equatable,
     def is_superset(self, other: PerformanceCounterDescriptionFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime PERFORMANCE_IMPACTING = Self(value = PerformanceCounterDescriptionFlagBitsKHR.PERFORMANCE_IMPACTING.value())
-    comptime CONCURRENTLY_IMPACTED = Self(value = PerformanceCounterDescriptionFlagBitsKHR.CONCURRENTLY_IMPACTED.value())
+    comptime PERFORMANCE_IMPACTING = Self(
+        value=PerformanceCounterDescriptionFlagBitsKHR.PERFORMANCE_IMPACTING.value()
+    )
+    comptime CONCURRENTLY_IMPACTED = Self(
+        value=PerformanceCounterDescriptionFlagBitsKHR.CONCURRENTLY_IMPACTED.value()
+    )
 
 
-struct PerformanceCounterDescriptionFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct PerformanceCounterDescriptionFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -5371,13 +6215,17 @@ struct PerformanceCounterDescriptionFlagBitsKHR(TrivialRegisterPassable, Hashabl
         return self._value
 
     def __or__(self, other: Self) -> PerformanceCounterDescriptionFlagsKHR:
-        return PerformanceCounterDescriptionFlagsKHR(value = self._value | other._value)
+        return PerformanceCounterDescriptionFlagsKHR(
+            value=self._value | other._value
+        )
 
-    comptime PERFORMANCE_IMPACTING = Self(value = 1 << 0)
-    comptime CONCURRENTLY_IMPACTED = Self(value = 1 << 1)
+    comptime PERFORMANCE_IMPACTING = Self(value=1 << 0)
+    comptime CONCURRENTLY_IMPACTED = Self(value=1 << 1)
 
 
-struct AcquireProfilingLockFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct AcquireProfilingLockFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -5397,19 +6245,19 @@ struct AcquireProfilingLockFlagsKHR(TrivialRegisterPassable, Equatable, Hashable
         return Bool(self._value)
 
     def __or__(self, other: AcquireProfilingLockFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: AcquireProfilingLockFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: AcquireProfilingLockFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: AcquireProfilingLockFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: AcquireProfilingLockFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: AcquireProfilingLockFlagsKHR):
         self._value &= other.value()
@@ -5424,7 +6272,9 @@ struct AcquireProfilingLockFlagsKHR(TrivialRegisterPassable, Equatable, Hashable
         return self & other == other
 
 
-struct AcquireProfilingLockFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct AcquireProfilingLockFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -5434,10 +6284,12 @@ struct AcquireProfilingLockFlagBitsKHR(TrivialRegisterPassable, Hashable, Writab
         return self._value
 
     def __or__(self, other: Self) -> AcquireProfilingLockFlagsKHR:
-        return AcquireProfilingLockFlagsKHR(value = self._value | other._value)
+        return AcquireProfilingLockFlagsKHR(value=self._value | other._value)
 
 
-struct SemaphoreWaitFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct SemaphoreWaitFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -5457,19 +6309,19 @@ struct SemaphoreWaitFlags(TrivialRegisterPassable, Equatable, Hashable, Writable
         return Bool(self._value)
 
     def __or__(self, other: SemaphoreWaitFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: SemaphoreWaitFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: SemaphoreWaitFlags):
         self._value |= other.value()
 
     def __and__(self, other: SemaphoreWaitFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: SemaphoreWaitFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: SemaphoreWaitFlags):
         self._value &= other.value()
@@ -5483,10 +6335,10 @@ struct SemaphoreWaitFlags(TrivialRegisterPassable, Equatable, Hashable, Writable
     def is_superset(self, other: SemaphoreWaitFlags) -> Bool:
         return self & other == other
 
-    comptime ANY = Self(value = SemaphoreWaitFlagBits.ANY.value())
+    comptime ANY = Self(value=SemaphoreWaitFlagBits.ANY.value())
 
 
-struct SemaphoreWaitFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct SemaphoreWaitFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -5496,12 +6348,14 @@ struct SemaphoreWaitFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> SemaphoreWaitFlags:
-        return SemaphoreWaitFlags(value = self._value | other._value)
+        return SemaphoreWaitFlags(value=self._value | other._value)
 
-    comptime ANY = Self(value = 1 << 0)
+    comptime ANY = Self(value=1 << 0)
 
 
-struct PipelineCompilerControlFlagsAMD(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PipelineCompilerControlFlagsAMD(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -5521,19 +6375,19 @@ struct PipelineCompilerControlFlagsAMD(TrivialRegisterPassable, Equatable, Hasha
         return Bool(self._value)
 
     def __or__(self, other: PipelineCompilerControlFlagsAMD) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PipelineCompilerControlFlagsAMD) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PipelineCompilerControlFlagsAMD):
         self._value |= other.value()
 
     def __and__(self, other: PipelineCompilerControlFlagsAMD) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PipelineCompilerControlFlagsAMD) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PipelineCompilerControlFlagsAMD):
         self._value &= other.value()
@@ -5548,7 +6402,9 @@ struct PipelineCompilerControlFlagsAMD(TrivialRegisterPassable, Equatable, Hasha
         return self & other == other
 
 
-struct PipelineCompilerControlFlagBitsAMD(TrivialRegisterPassable, Hashable, Writable):
+struct PipelineCompilerControlFlagBitsAMD(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -5558,10 +6414,12 @@ struct PipelineCompilerControlFlagBitsAMD(TrivialRegisterPassable, Hashable, Wri
         return self._value
 
     def __or__(self, other: Self) -> PipelineCompilerControlFlagsAMD:
-        return PipelineCompilerControlFlagsAMD(value = self._value | other._value)
+        return PipelineCompilerControlFlagsAMD(value=self._value | other._value)
 
 
-struct ShaderCorePropertiesFlagsAMD(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ShaderCorePropertiesFlagsAMD(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -5581,19 +6439,19 @@ struct ShaderCorePropertiesFlagsAMD(TrivialRegisterPassable, Equatable, Hashable
         return Bool(self._value)
 
     def __or__(self, other: ShaderCorePropertiesFlagsAMD) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ShaderCorePropertiesFlagsAMD) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ShaderCorePropertiesFlagsAMD):
         self._value |= other.value()
 
     def __and__(self, other: ShaderCorePropertiesFlagsAMD) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ShaderCorePropertiesFlagsAMD) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ShaderCorePropertiesFlagsAMD):
         self._value &= other.value()
@@ -5608,7 +6466,9 @@ struct ShaderCorePropertiesFlagsAMD(TrivialRegisterPassable, Equatable, Hashable
         return self & other == other
 
 
-struct ShaderCorePropertiesFlagBitsAMD(TrivialRegisterPassable, Hashable, Writable):
+struct ShaderCorePropertiesFlagBitsAMD(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -5618,10 +6478,12 @@ struct ShaderCorePropertiesFlagBitsAMD(TrivialRegisterPassable, Hashable, Writab
         return self._value
 
     def __or__(self, other: Self) -> ShaderCorePropertiesFlagsAMD:
-        return ShaderCorePropertiesFlagsAMD(value = self._value | other._value)
+        return ShaderCorePropertiesFlagsAMD(value=self._value | other._value)
 
 
-struct DeviceDiagnosticsConfigFlagsNV(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct DeviceDiagnosticsConfigFlagsNV(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -5641,19 +6503,19 @@ struct DeviceDiagnosticsConfigFlagsNV(TrivialRegisterPassable, Equatable, Hashab
         return Bool(self._value)
 
     def __or__(self, other: DeviceDiagnosticsConfigFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: DeviceDiagnosticsConfigFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: DeviceDiagnosticsConfigFlagsNV):
         self._value |= other.value()
 
     def __and__(self, other: DeviceDiagnosticsConfigFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: DeviceDiagnosticsConfigFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: DeviceDiagnosticsConfigFlagsNV):
         self._value &= other.value()
@@ -5667,13 +6529,23 @@ struct DeviceDiagnosticsConfigFlagsNV(TrivialRegisterPassable, Equatable, Hashab
     def is_superset(self, other: DeviceDiagnosticsConfigFlagsNV) -> Bool:
         return self & other == other
 
-    comptime ENABLE_SHADER_DEBUG_INFO = Self(value = DeviceDiagnosticsConfigFlagBitsNV.ENABLE_SHADER_DEBUG_INFO.value())
-    comptime ENABLE_RESOURCE_TRACKING = Self(value = DeviceDiagnosticsConfigFlagBitsNV.ENABLE_RESOURCE_TRACKING.value())
-    comptime ENABLE_AUTOMATIC_CHECKPOINTS = Self(value = DeviceDiagnosticsConfigFlagBitsNV.ENABLE_AUTOMATIC_CHECKPOINTS.value())
-    comptime ENABLE_SHADER_ERROR_REPORTING = Self(value = DeviceDiagnosticsConfigFlagBitsNV.ENABLE_SHADER_ERROR_REPORTING.value())
+    comptime ENABLE_SHADER_DEBUG_INFO = Self(
+        value=DeviceDiagnosticsConfigFlagBitsNV.ENABLE_SHADER_DEBUG_INFO.value()
+    )
+    comptime ENABLE_RESOURCE_TRACKING = Self(
+        value=DeviceDiagnosticsConfigFlagBitsNV.ENABLE_RESOURCE_TRACKING.value()
+    )
+    comptime ENABLE_AUTOMATIC_CHECKPOINTS = Self(
+        value=DeviceDiagnosticsConfigFlagBitsNV.ENABLE_AUTOMATIC_CHECKPOINTS.value()
+    )
+    comptime ENABLE_SHADER_ERROR_REPORTING = Self(
+        value=DeviceDiagnosticsConfigFlagBitsNV.ENABLE_SHADER_ERROR_REPORTING.value()
+    )
 
 
-struct DeviceDiagnosticsConfigFlagBitsNV(TrivialRegisterPassable, Hashable, Writable):
+struct DeviceDiagnosticsConfigFlagBitsNV(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -5683,15 +6555,17 @@ struct DeviceDiagnosticsConfigFlagBitsNV(TrivialRegisterPassable, Hashable, Writ
         return self._value
 
     def __or__(self, other: Self) -> DeviceDiagnosticsConfigFlagsNV:
-        return DeviceDiagnosticsConfigFlagsNV(value = self._value | other._value)
+        return DeviceDiagnosticsConfigFlagsNV(value=self._value | other._value)
 
-    comptime ENABLE_SHADER_DEBUG_INFO = Self(value = 1 << 0)
-    comptime ENABLE_RESOURCE_TRACKING = Self(value = 1 << 1)
-    comptime ENABLE_AUTOMATIC_CHECKPOINTS = Self(value = 1 << 2)
-    comptime ENABLE_SHADER_ERROR_REPORTING = Self(value = 1 << 3)
+    comptime ENABLE_SHADER_DEBUG_INFO = Self(value=1 << 0)
+    comptime ENABLE_RESOURCE_TRACKING = Self(value=1 << 1)
+    comptime ENABLE_AUTOMATIC_CHECKPOINTS = Self(value=1 << 2)
+    comptime ENABLE_SHADER_ERROR_REPORTING = Self(value=1 << 3)
 
 
-struct RefreshObjectFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct RefreshObjectFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -5711,19 +6585,19 @@ struct RefreshObjectFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writa
         return Bool(self._value)
 
     def __or__(self, other: RefreshObjectFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: RefreshObjectFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: RefreshObjectFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: RefreshObjectFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: RefreshObjectFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: RefreshObjectFlagsKHR):
         self._value &= other.value()
@@ -5738,7 +6612,7 @@ struct RefreshObjectFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writa
         return self & other == other
 
 
-struct RefreshObjectFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct RefreshObjectFlagBitsKHR(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -5748,10 +6622,10 @@ struct RefreshObjectFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> RefreshObjectFlagsKHR:
-        return RefreshObjectFlagsKHR(value = self._value | other._value)
+        return RefreshObjectFlagsKHR(value=self._value | other._value)
 
 
-struct AccessFlags2(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct AccessFlags2(Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt64
 
     def __init__(out self):
@@ -5771,19 +6645,19 @@ struct AccessFlags2(TrivialRegisterPassable, Equatable, Hashable, Writable):
         return Bool(self._value)
 
     def __or__(self, other: AccessFlags2) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: AccessFlags2) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: AccessFlags2):
         self._value |= other.value()
 
     def __and__(self, other: AccessFlags2) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: AccessFlags2) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: AccessFlags2):
         self._value &= other.value()
@@ -5797,65 +6671,137 @@ struct AccessFlags2(TrivialRegisterPassable, Equatable, Hashable, Writable):
     def is_superset(self, other: AccessFlags2) -> Bool:
         return self & other == other
 
-    comptime NONE = Self(value = AccessFlagBits2.NONE.value())
-    comptime INDIRECT_COMMAND_READ = Self(value = AccessFlagBits2.INDIRECT_COMMAND_READ.value())
-    comptime INDEX_READ = Self(value = AccessFlagBits2.INDEX_READ.value())
-    comptime VERTEX_ATTRIBUTE_READ = Self(value = AccessFlagBits2.VERTEX_ATTRIBUTE_READ.value())
-    comptime UNIFORM_READ = Self(value = AccessFlagBits2.UNIFORM_READ.value())
-    comptime INPUT_ATTACHMENT_READ = Self(value = AccessFlagBits2.INPUT_ATTACHMENT_READ.value())
-    comptime SHADER_READ = Self(value = AccessFlagBits2.SHADER_READ.value())
-    comptime SHADER_WRITE = Self(value = AccessFlagBits2.SHADER_WRITE.value())
-    comptime COLOR_ATTACHMENT_READ = Self(value = AccessFlagBits2.COLOR_ATTACHMENT_READ.value())
-    comptime COLOR_ATTACHMENT_WRITE = Self(value = AccessFlagBits2.COLOR_ATTACHMENT_WRITE.value())
-    comptime DEPTH_STENCIL_ATTACHMENT_READ = Self(value = AccessFlagBits2.DEPTH_STENCIL_ATTACHMENT_READ.value())
-    comptime DEPTH_STENCIL_ATTACHMENT_WRITE = Self(value = AccessFlagBits2.DEPTH_STENCIL_ATTACHMENT_WRITE.value())
-    comptime TRANSFER_READ = Self(value = AccessFlagBits2.TRANSFER_READ.value())
-    comptime TRANSFER_WRITE = Self(value = AccessFlagBits2.TRANSFER_WRITE.value())
-    comptime HOST_READ = Self(value = AccessFlagBits2.HOST_READ.value())
-    comptime HOST_WRITE = Self(value = AccessFlagBits2.HOST_WRITE.value())
-    comptime MEMORY_READ = Self(value = AccessFlagBits2.MEMORY_READ.value())
-    comptime MEMORY_WRITE = Self(value = AccessFlagBits2.MEMORY_WRITE.value())
-    comptime COLOR_ATTACHMENT_READ_NONCOHERENT = Self(value = AccessFlagBits2.COLOR_ATTACHMENT_READ_NONCOHERENT.value())
-    comptime CONDITIONAL_RENDERING_READ = Self(value = AccessFlagBits2.CONDITIONAL_RENDERING_READ.value())
-    comptime ACCELERATION_STRUCTURE_READ = Self(value = AccessFlagBits2.ACCELERATION_STRUCTURE_READ.value())
-    comptime ACCELERATION_STRUCTURE_WRITE = Self(value = AccessFlagBits2.ACCELERATION_STRUCTURE_WRITE.value())
-    comptime FRAGMENT_SHADING_RATE_ATTACHMENT_READ = Self(value = AccessFlagBits2.FRAGMENT_SHADING_RATE_ATTACHMENT_READ.value())
-    comptime FRAGMENT_DENSITY_MAP_READ = Self(value = AccessFlagBits2.FRAGMENT_DENSITY_MAP_READ.value())
-    comptime TRANSFORM_FEEDBACK_WRITE = Self(value = AccessFlagBits2.TRANSFORM_FEEDBACK_WRITE.value())
-    comptime TRANSFORM_FEEDBACK_COUNTER_READ = Self(value = AccessFlagBits2.TRANSFORM_FEEDBACK_COUNTER_READ.value())
-    comptime TRANSFORM_FEEDBACK_COUNTER_WRITE = Self(value = AccessFlagBits2.TRANSFORM_FEEDBACK_COUNTER_WRITE.value())
-    comptime SHADER_SAMPLED_READ = Self(value = AccessFlagBits2.SHADER_SAMPLED_READ.value())
-    comptime SHADER_STORAGE_READ = Self(value = AccessFlagBits2.SHADER_STORAGE_READ.value())
-    comptime SHADER_STORAGE_WRITE = Self(value = AccessFlagBits2.SHADER_STORAGE_WRITE.value())
-    comptime VIDEO_DECODE_READ = Self(value = AccessFlagBits2.VIDEO_DECODE_READ.value())
-    comptime VIDEO_DECODE_WRITE = Self(value = AccessFlagBits2.VIDEO_DECODE_WRITE.value())
-    comptime VIDEO_ENCODE_READ = Self(value = AccessFlagBits2.VIDEO_ENCODE_READ.value())
-    comptime VIDEO_ENCODE_WRITE = Self(value = AccessFlagBits2.VIDEO_ENCODE_WRITE.value())
-    comptime INVOCATION_MASK_READ = Self(value = AccessFlagBits2.INVOCATION_MASK_READ.value())
-    comptime SHADER_BINDING_TABLE_READ = Self(value = AccessFlagBits2.SHADER_BINDING_TABLE_READ.value())
-    comptime DESCRIPTOR_BUFFER_READ = Self(value = AccessFlagBits2.DESCRIPTOR_BUFFER_READ.value())
-    comptime OPTICAL_FLOW_READ = Self(value = AccessFlagBits2.OPTICAL_FLOW_READ.value())
-    comptime OPTICAL_FLOW_WRITE = Self(value = AccessFlagBits2.OPTICAL_FLOW_WRITE.value())
-    comptime MICROMAP_READ = Self(value = AccessFlagBits2.MICROMAP_READ.value())
-    comptime MICROMAP_WRITE = Self(value = AccessFlagBits2.MICROMAP_WRITE.value())
-    comptime RESERVED_46 = Self(value = AccessFlagBits2.RESERVED_46.value())
-    comptime DATA_GRAPH_READ = Self(value = AccessFlagBits2.DATA_GRAPH_READ.value())
-    comptime DATA_GRAPH_WRITE = Self(value = AccessFlagBits2.DATA_GRAPH_WRITE.value())
-    comptime RESERVED_49 = Self(value = AccessFlagBits2.RESERVED_49.value())
-    comptime RESERVED_50 = Self(value = AccessFlagBits2.RESERVED_50.value())
-    comptime SHADER_TILE_ATTACHMENT_READ = Self(value = AccessFlagBits2.SHADER_TILE_ATTACHMENT_READ.value())
-    comptime SHADER_TILE_ATTACHMENT_WRITE = Self(value = AccessFlagBits2.SHADER_TILE_ATTACHMENT_WRITE.value())
-    comptime MEMORY_DECOMPRESSION_READ = Self(value = AccessFlagBits2.MEMORY_DECOMPRESSION_READ.value())
-    comptime MEMORY_DECOMPRESSION_WRITE = Self(value = AccessFlagBits2.MEMORY_DECOMPRESSION_WRITE.value())
-    comptime SAMPLER_HEAP_READ = Self(value = AccessFlagBits2.SAMPLER_HEAP_READ.value())
-    comptime RESOURCE_HEAP_READ = Self(value = AccessFlagBits2.RESOURCE_HEAP_READ.value())
-    comptime RESERVED_60 = Self(value = AccessFlagBits2.RESERVED_60.value())
-    comptime RESERVED_61 = Self(value = AccessFlagBits2.RESERVED_61.value())
-    comptime RESERVED_62 = Self(value = AccessFlagBits2.RESERVED_62.value())
-    comptime RESERVED_63 = Self(value = AccessFlagBits2.RESERVED_63.value())
+    comptime NONE = Self(value=AccessFlagBits2.NONE.value())
+    comptime INDIRECT_COMMAND_READ = Self(
+        value=AccessFlagBits2.INDIRECT_COMMAND_READ.value()
+    )
+    comptime INDEX_READ = Self(value=AccessFlagBits2.INDEX_READ.value())
+    comptime VERTEX_ATTRIBUTE_READ = Self(
+        value=AccessFlagBits2.VERTEX_ATTRIBUTE_READ.value()
+    )
+    comptime UNIFORM_READ = Self(value=AccessFlagBits2.UNIFORM_READ.value())
+    comptime INPUT_ATTACHMENT_READ = Self(
+        value=AccessFlagBits2.INPUT_ATTACHMENT_READ.value()
+    )
+    comptime SHADER_READ = Self(value=AccessFlagBits2.SHADER_READ.value())
+    comptime SHADER_WRITE = Self(value=AccessFlagBits2.SHADER_WRITE.value())
+    comptime COLOR_ATTACHMENT_READ = Self(
+        value=AccessFlagBits2.COLOR_ATTACHMENT_READ.value()
+    )
+    comptime COLOR_ATTACHMENT_WRITE = Self(
+        value=AccessFlagBits2.COLOR_ATTACHMENT_WRITE.value()
+    )
+    comptime DEPTH_STENCIL_ATTACHMENT_READ = Self(
+        value=AccessFlagBits2.DEPTH_STENCIL_ATTACHMENT_READ.value()
+    )
+    comptime DEPTH_STENCIL_ATTACHMENT_WRITE = Self(
+        value=AccessFlagBits2.DEPTH_STENCIL_ATTACHMENT_WRITE.value()
+    )
+    comptime TRANSFER_READ = Self(value=AccessFlagBits2.TRANSFER_READ.value())
+    comptime TRANSFER_WRITE = Self(value=AccessFlagBits2.TRANSFER_WRITE.value())
+    comptime HOST_READ = Self(value=AccessFlagBits2.HOST_READ.value())
+    comptime HOST_WRITE = Self(value=AccessFlagBits2.HOST_WRITE.value())
+    comptime MEMORY_READ = Self(value=AccessFlagBits2.MEMORY_READ.value())
+    comptime MEMORY_WRITE = Self(value=AccessFlagBits2.MEMORY_WRITE.value())
+    comptime COLOR_ATTACHMENT_READ_NONCOHERENT = Self(
+        value=AccessFlagBits2.COLOR_ATTACHMENT_READ_NONCOHERENT.value()
+    )
+    comptime CONDITIONAL_RENDERING_READ = Self(
+        value=AccessFlagBits2.CONDITIONAL_RENDERING_READ.value()
+    )
+    comptime ACCELERATION_STRUCTURE_READ = Self(
+        value=AccessFlagBits2.ACCELERATION_STRUCTURE_READ.value()
+    )
+    comptime ACCELERATION_STRUCTURE_WRITE = Self(
+        value=AccessFlagBits2.ACCELERATION_STRUCTURE_WRITE.value()
+    )
+    comptime FRAGMENT_SHADING_RATE_ATTACHMENT_READ = Self(
+        value=AccessFlagBits2.FRAGMENT_SHADING_RATE_ATTACHMENT_READ.value()
+    )
+    comptime FRAGMENT_DENSITY_MAP_READ = Self(
+        value=AccessFlagBits2.FRAGMENT_DENSITY_MAP_READ.value()
+    )
+    comptime TRANSFORM_FEEDBACK_WRITE = Self(
+        value=AccessFlagBits2.TRANSFORM_FEEDBACK_WRITE.value()
+    )
+    comptime TRANSFORM_FEEDBACK_COUNTER_READ = Self(
+        value=AccessFlagBits2.TRANSFORM_FEEDBACK_COUNTER_READ.value()
+    )
+    comptime TRANSFORM_FEEDBACK_COUNTER_WRITE = Self(
+        value=AccessFlagBits2.TRANSFORM_FEEDBACK_COUNTER_WRITE.value()
+    )
+    comptime SHADER_SAMPLED_READ = Self(
+        value=AccessFlagBits2.SHADER_SAMPLED_READ.value()
+    )
+    comptime SHADER_STORAGE_READ = Self(
+        value=AccessFlagBits2.SHADER_STORAGE_READ.value()
+    )
+    comptime SHADER_STORAGE_WRITE = Self(
+        value=AccessFlagBits2.SHADER_STORAGE_WRITE.value()
+    )
+    comptime VIDEO_DECODE_READ = Self(
+        value=AccessFlagBits2.VIDEO_DECODE_READ.value()
+    )
+    comptime VIDEO_DECODE_WRITE = Self(
+        value=AccessFlagBits2.VIDEO_DECODE_WRITE.value()
+    )
+    comptime VIDEO_ENCODE_READ = Self(
+        value=AccessFlagBits2.VIDEO_ENCODE_READ.value()
+    )
+    comptime VIDEO_ENCODE_WRITE = Self(
+        value=AccessFlagBits2.VIDEO_ENCODE_WRITE.value()
+    )
+    comptime INVOCATION_MASK_READ = Self(
+        value=AccessFlagBits2.INVOCATION_MASK_READ.value()
+    )
+    comptime SHADER_BINDING_TABLE_READ = Self(
+        value=AccessFlagBits2.SHADER_BINDING_TABLE_READ.value()
+    )
+    comptime DESCRIPTOR_BUFFER_READ = Self(
+        value=AccessFlagBits2.DESCRIPTOR_BUFFER_READ.value()
+    )
+    comptime OPTICAL_FLOW_READ = Self(
+        value=AccessFlagBits2.OPTICAL_FLOW_READ.value()
+    )
+    comptime OPTICAL_FLOW_WRITE = Self(
+        value=AccessFlagBits2.OPTICAL_FLOW_WRITE.value()
+    )
+    comptime MICROMAP_READ = Self(value=AccessFlagBits2.MICROMAP_READ.value())
+    comptime MICROMAP_WRITE = Self(value=AccessFlagBits2.MICROMAP_WRITE.value())
+    comptime RESERVED_46 = Self(value=AccessFlagBits2.RESERVED_46.value())
+    comptime DATA_GRAPH_READ = Self(
+        value=AccessFlagBits2.DATA_GRAPH_READ.value()
+    )
+    comptime DATA_GRAPH_WRITE = Self(
+        value=AccessFlagBits2.DATA_GRAPH_WRITE.value()
+    )
+    comptime RESERVED_49 = Self(value=AccessFlagBits2.RESERVED_49.value())
+    comptime RESERVED_50 = Self(value=AccessFlagBits2.RESERVED_50.value())
+    comptime SHADER_TILE_ATTACHMENT_READ = Self(
+        value=AccessFlagBits2.SHADER_TILE_ATTACHMENT_READ.value()
+    )
+    comptime SHADER_TILE_ATTACHMENT_WRITE = Self(
+        value=AccessFlagBits2.SHADER_TILE_ATTACHMENT_WRITE.value()
+    )
+    comptime MEMORY_DECOMPRESSION_READ = Self(
+        value=AccessFlagBits2.MEMORY_DECOMPRESSION_READ.value()
+    )
+    comptime MEMORY_DECOMPRESSION_WRITE = Self(
+        value=AccessFlagBits2.MEMORY_DECOMPRESSION_WRITE.value()
+    )
+    comptime SAMPLER_HEAP_READ = Self(
+        value=AccessFlagBits2.SAMPLER_HEAP_READ.value()
+    )
+    comptime RESOURCE_HEAP_READ = Self(
+        value=AccessFlagBits2.RESOURCE_HEAP_READ.value()
+    )
+    comptime RESERVED_60 = Self(value=AccessFlagBits2.RESERVED_60.value())
+    comptime RESERVED_61 = Self(value=AccessFlagBits2.RESERVED_61.value())
+    comptime RESERVED_62 = Self(value=AccessFlagBits2.RESERVED_62.value())
+    comptime RESERVED_63 = Self(value=AccessFlagBits2.RESERVED_63.value())
 
 
-struct AccessFlagBits2(TrivialRegisterPassable, Hashable, Writable):
+struct AccessFlagBits2(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt64
 
     def __init__(out self, *, value: UInt64):
@@ -5865,67 +6811,69 @@ struct AccessFlagBits2(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> AccessFlags2:
-        return AccessFlags2(value = self._value | other._value)
+        return AccessFlags2(value=self._value | other._value)
 
-    comptime NONE = Self(value = 0)
-    comptime INDIRECT_COMMAND_READ = Self(value = 1 << 0)
-    comptime INDEX_READ = Self(value = 1 << 1)
-    comptime VERTEX_ATTRIBUTE_READ = Self(value = 1 << 2)
-    comptime UNIFORM_READ = Self(value = 1 << 3)
-    comptime INPUT_ATTACHMENT_READ = Self(value = 1 << 4)
-    comptime SHADER_READ = Self(value = 1 << 5)
-    comptime SHADER_WRITE = Self(value = 1 << 6)
-    comptime COLOR_ATTACHMENT_READ = Self(value = 1 << 7)
-    comptime COLOR_ATTACHMENT_WRITE = Self(value = 1 << 8)
-    comptime DEPTH_STENCIL_ATTACHMENT_READ = Self(value = 1 << 9)
-    comptime DEPTH_STENCIL_ATTACHMENT_WRITE = Self(value = 1 << 10)
-    comptime TRANSFER_READ = Self(value = 1 << 11)
-    comptime TRANSFER_WRITE = Self(value = 1 << 12)
-    comptime HOST_READ = Self(value = 1 << 13)
-    comptime HOST_WRITE = Self(value = 1 << 14)
-    comptime MEMORY_READ = Self(value = 1 << 15)
-    comptime MEMORY_WRITE = Self(value = 1 << 16)
-    comptime COLOR_ATTACHMENT_READ_NONCOHERENT = Self(value = 1 << 19)
-    comptime CONDITIONAL_RENDERING_READ = Self(value = 1 << 20)
-    comptime ACCELERATION_STRUCTURE_READ = Self(value = 1 << 21)
-    comptime ACCELERATION_STRUCTURE_WRITE = Self(value = 1 << 22)
-    comptime FRAGMENT_SHADING_RATE_ATTACHMENT_READ = Self(value = 1 << 23)
-    comptime FRAGMENT_DENSITY_MAP_READ = Self(value = 1 << 24)
-    comptime TRANSFORM_FEEDBACK_WRITE = Self(value = 1 << 25)
-    comptime TRANSFORM_FEEDBACK_COUNTER_READ = Self(value = 1 << 26)
-    comptime TRANSFORM_FEEDBACK_COUNTER_WRITE = Self(value = 1 << 27)
-    comptime SHADER_SAMPLED_READ = Self(value = 1 << 32)
-    comptime SHADER_STORAGE_READ = Self(value = 1 << 33)
-    comptime SHADER_STORAGE_WRITE = Self(value = 1 << 34)
-    comptime VIDEO_DECODE_READ = Self(value = 1 << 35)
-    comptime VIDEO_DECODE_WRITE = Self(value = 1 << 36)
-    comptime VIDEO_ENCODE_READ = Self(value = 1 << 37)
-    comptime VIDEO_ENCODE_WRITE = Self(value = 1 << 38)
-    comptime INVOCATION_MASK_READ = Self(value = 1 << 39)
-    comptime SHADER_BINDING_TABLE_READ = Self(value = 1 << 40)
-    comptime DESCRIPTOR_BUFFER_READ = Self(value = 1 << 41)
-    comptime OPTICAL_FLOW_READ = Self(value = 1 << 42)
-    comptime OPTICAL_FLOW_WRITE = Self(value = 1 << 43)
-    comptime MICROMAP_READ = Self(value = 1 << 44)
-    comptime MICROMAP_WRITE = Self(value = 1 << 45)
-    comptime RESERVED_46 = Self(value = 1 << 46)
-    comptime DATA_GRAPH_READ = Self(value = 1 << 47)
-    comptime DATA_GRAPH_WRITE = Self(value = 1 << 48)
-    comptime RESERVED_49 = Self(value = 1 << 49)
-    comptime RESERVED_50 = Self(value = 1 << 50)
-    comptime SHADER_TILE_ATTACHMENT_READ = Self(value = 1 << 51)
-    comptime SHADER_TILE_ATTACHMENT_WRITE = Self(value = 1 << 52)
-    comptime MEMORY_DECOMPRESSION_READ = Self(value = 1 << 55)
-    comptime MEMORY_DECOMPRESSION_WRITE = Self(value = 1 << 56)
-    comptime SAMPLER_HEAP_READ = Self(value = 1 << 57)
-    comptime RESOURCE_HEAP_READ = Self(value = 1 << 58)
-    comptime RESERVED_60 = Self(value = 1 << 60)
-    comptime RESERVED_61 = Self(value = 1 << 61)
-    comptime RESERVED_62 = Self(value = 1 << 62)
-    comptime RESERVED_63 = Self(value = 1 << 63)
+    comptime NONE = Self(value=0)
+    comptime INDIRECT_COMMAND_READ = Self(value=1 << 0)
+    comptime INDEX_READ = Self(value=1 << 1)
+    comptime VERTEX_ATTRIBUTE_READ = Self(value=1 << 2)
+    comptime UNIFORM_READ = Self(value=1 << 3)
+    comptime INPUT_ATTACHMENT_READ = Self(value=1 << 4)
+    comptime SHADER_READ = Self(value=1 << 5)
+    comptime SHADER_WRITE = Self(value=1 << 6)
+    comptime COLOR_ATTACHMENT_READ = Self(value=1 << 7)
+    comptime COLOR_ATTACHMENT_WRITE = Self(value=1 << 8)
+    comptime DEPTH_STENCIL_ATTACHMENT_READ = Self(value=1 << 9)
+    comptime DEPTH_STENCIL_ATTACHMENT_WRITE = Self(value=1 << 10)
+    comptime TRANSFER_READ = Self(value=1 << 11)
+    comptime TRANSFER_WRITE = Self(value=1 << 12)
+    comptime HOST_READ = Self(value=1 << 13)
+    comptime HOST_WRITE = Self(value=1 << 14)
+    comptime MEMORY_READ = Self(value=1 << 15)
+    comptime MEMORY_WRITE = Self(value=1 << 16)
+    comptime COLOR_ATTACHMENT_READ_NONCOHERENT = Self(value=1 << 19)
+    comptime CONDITIONAL_RENDERING_READ = Self(value=1 << 20)
+    comptime ACCELERATION_STRUCTURE_READ = Self(value=1 << 21)
+    comptime ACCELERATION_STRUCTURE_WRITE = Self(value=1 << 22)
+    comptime FRAGMENT_SHADING_RATE_ATTACHMENT_READ = Self(value=1 << 23)
+    comptime FRAGMENT_DENSITY_MAP_READ = Self(value=1 << 24)
+    comptime TRANSFORM_FEEDBACK_WRITE = Self(value=1 << 25)
+    comptime TRANSFORM_FEEDBACK_COUNTER_READ = Self(value=1 << 26)
+    comptime TRANSFORM_FEEDBACK_COUNTER_WRITE = Self(value=1 << 27)
+    comptime SHADER_SAMPLED_READ = Self(value=1 << 32)
+    comptime SHADER_STORAGE_READ = Self(value=1 << 33)
+    comptime SHADER_STORAGE_WRITE = Self(value=1 << 34)
+    comptime VIDEO_DECODE_READ = Self(value=1 << 35)
+    comptime VIDEO_DECODE_WRITE = Self(value=1 << 36)
+    comptime VIDEO_ENCODE_READ = Self(value=1 << 37)
+    comptime VIDEO_ENCODE_WRITE = Self(value=1 << 38)
+    comptime INVOCATION_MASK_READ = Self(value=1 << 39)
+    comptime SHADER_BINDING_TABLE_READ = Self(value=1 << 40)
+    comptime DESCRIPTOR_BUFFER_READ = Self(value=1 << 41)
+    comptime OPTICAL_FLOW_READ = Self(value=1 << 42)
+    comptime OPTICAL_FLOW_WRITE = Self(value=1 << 43)
+    comptime MICROMAP_READ = Self(value=1 << 44)
+    comptime MICROMAP_WRITE = Self(value=1 << 45)
+    comptime RESERVED_46 = Self(value=1 << 46)
+    comptime DATA_GRAPH_READ = Self(value=1 << 47)
+    comptime DATA_GRAPH_WRITE = Self(value=1 << 48)
+    comptime RESERVED_49 = Self(value=1 << 49)
+    comptime RESERVED_50 = Self(value=1 << 50)
+    comptime SHADER_TILE_ATTACHMENT_READ = Self(value=1 << 51)
+    comptime SHADER_TILE_ATTACHMENT_WRITE = Self(value=1 << 52)
+    comptime MEMORY_DECOMPRESSION_READ = Self(value=1 << 55)
+    comptime MEMORY_DECOMPRESSION_WRITE = Self(value=1 << 56)
+    comptime SAMPLER_HEAP_READ = Self(value=1 << 57)
+    comptime RESOURCE_HEAP_READ = Self(value=1 << 58)
+    comptime RESERVED_60 = Self(value=1 << 60)
+    comptime RESERVED_61 = Self(value=1 << 61)
+    comptime RESERVED_62 = Self(value=1 << 62)
+    comptime RESERVED_63 = Self(value=1 << 63)
 
 
-struct PipelineStageFlags2(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PipelineStageFlags2(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
 
     def __init__(out self):
@@ -5945,19 +6893,19 @@ struct PipelineStageFlags2(TrivialRegisterPassable, Equatable, Hashable, Writabl
         return Bool(self._value)
 
     def __or__(self, other: PipelineStageFlags2) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PipelineStageFlags2) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PipelineStageFlags2):
         self._value |= other.value()
 
     def __and__(self, other: PipelineStageFlags2) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PipelineStageFlags2) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PipelineStageFlags2):
         self._value &= other.value()
@@ -5971,56 +6919,136 @@ struct PipelineStageFlags2(TrivialRegisterPassable, Equatable, Hashable, Writabl
     def is_superset(self, other: PipelineStageFlags2) -> Bool:
         return self & other == other
 
-    comptime NONE = Self(value = PipelineStageFlagBits2.NONE.value())
-    comptime TOP_OF_PIPE = Self(value = PipelineStageFlagBits2.TOP_OF_PIPE.value())
-    comptime DRAW_INDIRECT = Self(value = PipelineStageFlagBits2.DRAW_INDIRECT.value())
-    comptime VERTEX_INPUT = Self(value = PipelineStageFlagBits2.VERTEX_INPUT.value())
-    comptime VERTEX_SHADER = Self(value = PipelineStageFlagBits2.VERTEX_SHADER.value())
-    comptime TESSELLATION_CONTROL_SHADER = Self(value = PipelineStageFlagBits2.TESSELLATION_CONTROL_SHADER.value())
-    comptime TESSELLATION_EVALUATION_SHADER = Self(value = PipelineStageFlagBits2.TESSELLATION_EVALUATION_SHADER.value())
-    comptime GEOMETRY_SHADER = Self(value = PipelineStageFlagBits2.GEOMETRY_SHADER.value())
-    comptime FRAGMENT_SHADER = Self(value = PipelineStageFlagBits2.FRAGMENT_SHADER.value())
-    comptime EARLY_FRAGMENT_TESTS = Self(value = PipelineStageFlagBits2.EARLY_FRAGMENT_TESTS.value())
-    comptime LATE_FRAGMENT_TESTS = Self(value = PipelineStageFlagBits2.LATE_FRAGMENT_TESTS.value())
-    comptime COLOR_ATTACHMENT_OUTPUT = Self(value = PipelineStageFlagBits2.COLOR_ATTACHMENT_OUTPUT.value())
-    comptime COMPUTE_SHADER = Self(value = PipelineStageFlagBits2.COMPUTE_SHADER.value())
-    comptime ALL_TRANSFER = Self(value = PipelineStageFlagBits2.ALL_TRANSFER.value())
-    comptime BOTTOM_OF_PIPE = Self(value = PipelineStageFlagBits2.BOTTOM_OF_PIPE.value())
-    comptime HOST = Self(value = PipelineStageFlagBits2.HOST.value())
-    comptime ALL_GRAPHICS = Self(value = PipelineStageFlagBits2.ALL_GRAPHICS.value())
-    comptime ALL_COMMANDS = Self(value = PipelineStageFlagBits2.ALL_COMMANDS.value())
-    comptime CONDITIONAL_RENDERING = Self(value = PipelineStageFlagBits2.CONDITIONAL_RENDERING.value())
-    comptime RAY_TRACING_SHADER = Self(value = PipelineStageFlagBits2.RAY_TRACING_SHADER.value())
-    comptime FRAGMENT_SHADING_RATE_ATTACHMENT = Self(value = PipelineStageFlagBits2.FRAGMENT_SHADING_RATE_ATTACHMENT.value())
-    comptime FRAGMENT_DENSITY_PROCESS = Self(value = PipelineStageFlagBits2.FRAGMENT_DENSITY_PROCESS.value())
-    comptime TRANSFORM_FEEDBACK = Self(value = PipelineStageFlagBits2.TRANSFORM_FEEDBACK.value())
-    comptime ACCELERATION_STRUCTURE_BUILD = Self(value = PipelineStageFlagBits2.ACCELERATION_STRUCTURE_BUILD.value())
-    comptime VIDEO_DECODE = Self(value = PipelineStageFlagBits2.VIDEO_DECODE.value())
-    comptime VIDEO_ENCODE = Self(value = PipelineStageFlagBits2.VIDEO_ENCODE.value())
-    comptime ACCELERATION_STRUCTURE_COPY = Self(value = PipelineStageFlagBits2.ACCELERATION_STRUCTURE_COPY.value())
-    comptime OPTICAL_FLOW = Self(value = PipelineStageFlagBits2.OPTICAL_FLOW.value())
-    comptime MICROMAP_BUILD = Self(value = PipelineStageFlagBits2.MICROMAP_BUILD.value())
-    comptime COPY = Self(value = PipelineStageFlagBits2.COPY.value())
-    comptime RESOLVE = Self(value = PipelineStageFlagBits2.RESOLVE.value())
-    comptime BLIT = Self(value = PipelineStageFlagBits2.BLIT.value())
-    comptime CLEAR = Self(value = PipelineStageFlagBits2.CLEAR.value())
-    comptime INDEX_INPUT = Self(value = PipelineStageFlagBits2.INDEX_INPUT.value())
-    comptime VERTEX_ATTRIBUTE_INPUT = Self(value = PipelineStageFlagBits2.VERTEX_ATTRIBUTE_INPUT.value())
-    comptime PRE_RASTERIZATION_SHADERS = Self(value = PipelineStageFlagBits2.PRE_RASTERIZATION_SHADERS.value())
-    comptime SUBPASS_SHADER = Self(value = PipelineStageFlagBits2.SUBPASS_SHADER.value())
-    comptime INVOCATION_MASK = Self(value = PipelineStageFlagBits2.INVOCATION_MASK.value())
-    comptime CLUSTER_CULLING_SHADER = Self(value = PipelineStageFlagBits2.CLUSTER_CULLING_SHADER.value())
-    comptime DATA_GRAPH = Self(value = PipelineStageFlagBits2.DATA_GRAPH.value())
-    comptime RESERVED_43 = Self(value = PipelineStageFlagBits2.RESERVED_43.value())
-    comptime CONVERT_COOPERATIVE_VECTOR_MATRIX = Self(value = PipelineStageFlagBits2.CONVERT_COOPERATIVE_VECTOR_MATRIX.value())
-    comptime MEMORY_DECOMPRESSION = Self(value = PipelineStageFlagBits2.MEMORY_DECOMPRESSION.value())
-    comptime COPY_INDIRECT = Self(value = PipelineStageFlagBits2.COPY_INDIRECT.value())
-    comptime RESERVED_47 = Self(value = PipelineStageFlagBits2.RESERVED_47.value())
-    comptime RESERVED_48 = Self(value = PipelineStageFlagBits2.RESERVED_48.value())
-    comptime RESERVED_49 = Self(value = PipelineStageFlagBits2.RESERVED_49.value())
+    comptime NONE = Self(value=PipelineStageFlagBits2.NONE.value())
+    comptime TOP_OF_PIPE = Self(
+        value=PipelineStageFlagBits2.TOP_OF_PIPE.value()
+    )
+    comptime DRAW_INDIRECT = Self(
+        value=PipelineStageFlagBits2.DRAW_INDIRECT.value()
+    )
+    comptime VERTEX_INPUT = Self(
+        value=PipelineStageFlagBits2.VERTEX_INPUT.value()
+    )
+    comptime VERTEX_SHADER = Self(
+        value=PipelineStageFlagBits2.VERTEX_SHADER.value()
+    )
+    comptime TESSELLATION_CONTROL_SHADER = Self(
+        value=PipelineStageFlagBits2.TESSELLATION_CONTROL_SHADER.value()
+    )
+    comptime TESSELLATION_EVALUATION_SHADER = Self(
+        value=PipelineStageFlagBits2.TESSELLATION_EVALUATION_SHADER.value()
+    )
+    comptime GEOMETRY_SHADER = Self(
+        value=PipelineStageFlagBits2.GEOMETRY_SHADER.value()
+    )
+    comptime FRAGMENT_SHADER = Self(
+        value=PipelineStageFlagBits2.FRAGMENT_SHADER.value()
+    )
+    comptime EARLY_FRAGMENT_TESTS = Self(
+        value=PipelineStageFlagBits2.EARLY_FRAGMENT_TESTS.value()
+    )
+    comptime LATE_FRAGMENT_TESTS = Self(
+        value=PipelineStageFlagBits2.LATE_FRAGMENT_TESTS.value()
+    )
+    comptime COLOR_ATTACHMENT_OUTPUT = Self(
+        value=PipelineStageFlagBits2.COLOR_ATTACHMENT_OUTPUT.value()
+    )
+    comptime COMPUTE_SHADER = Self(
+        value=PipelineStageFlagBits2.COMPUTE_SHADER.value()
+    )
+    comptime ALL_TRANSFER = Self(
+        value=PipelineStageFlagBits2.ALL_TRANSFER.value()
+    )
+    comptime BOTTOM_OF_PIPE = Self(
+        value=PipelineStageFlagBits2.BOTTOM_OF_PIPE.value()
+    )
+    comptime HOST = Self(value=PipelineStageFlagBits2.HOST.value())
+    comptime ALL_GRAPHICS = Self(
+        value=PipelineStageFlagBits2.ALL_GRAPHICS.value()
+    )
+    comptime ALL_COMMANDS = Self(
+        value=PipelineStageFlagBits2.ALL_COMMANDS.value()
+    )
+    comptime CONDITIONAL_RENDERING = Self(
+        value=PipelineStageFlagBits2.CONDITIONAL_RENDERING.value()
+    )
+    comptime RAY_TRACING_SHADER = Self(
+        value=PipelineStageFlagBits2.RAY_TRACING_SHADER.value()
+    )
+    comptime FRAGMENT_SHADING_RATE_ATTACHMENT = Self(
+        value=PipelineStageFlagBits2.FRAGMENT_SHADING_RATE_ATTACHMENT.value()
+    )
+    comptime FRAGMENT_DENSITY_PROCESS = Self(
+        value=PipelineStageFlagBits2.FRAGMENT_DENSITY_PROCESS.value()
+    )
+    comptime TRANSFORM_FEEDBACK = Self(
+        value=PipelineStageFlagBits2.TRANSFORM_FEEDBACK.value()
+    )
+    comptime ACCELERATION_STRUCTURE_BUILD = Self(
+        value=PipelineStageFlagBits2.ACCELERATION_STRUCTURE_BUILD.value()
+    )
+    comptime VIDEO_DECODE = Self(
+        value=PipelineStageFlagBits2.VIDEO_DECODE.value()
+    )
+    comptime VIDEO_ENCODE = Self(
+        value=PipelineStageFlagBits2.VIDEO_ENCODE.value()
+    )
+    comptime ACCELERATION_STRUCTURE_COPY = Self(
+        value=PipelineStageFlagBits2.ACCELERATION_STRUCTURE_COPY.value()
+    )
+    comptime OPTICAL_FLOW = Self(
+        value=PipelineStageFlagBits2.OPTICAL_FLOW.value()
+    )
+    comptime MICROMAP_BUILD = Self(
+        value=PipelineStageFlagBits2.MICROMAP_BUILD.value()
+    )
+    comptime COPY = Self(value=PipelineStageFlagBits2.COPY.value())
+    comptime RESOLVE = Self(value=PipelineStageFlagBits2.RESOLVE.value())
+    comptime BLIT = Self(value=PipelineStageFlagBits2.BLIT.value())
+    comptime CLEAR = Self(value=PipelineStageFlagBits2.CLEAR.value())
+    comptime INDEX_INPUT = Self(
+        value=PipelineStageFlagBits2.INDEX_INPUT.value()
+    )
+    comptime VERTEX_ATTRIBUTE_INPUT = Self(
+        value=PipelineStageFlagBits2.VERTEX_ATTRIBUTE_INPUT.value()
+    )
+    comptime PRE_RASTERIZATION_SHADERS = Self(
+        value=PipelineStageFlagBits2.PRE_RASTERIZATION_SHADERS.value()
+    )
+    comptime SUBPASS_SHADER = Self(
+        value=PipelineStageFlagBits2.SUBPASS_SHADER.value()
+    )
+    comptime INVOCATION_MASK = Self(
+        value=PipelineStageFlagBits2.INVOCATION_MASK.value()
+    )
+    comptime CLUSTER_CULLING_SHADER = Self(
+        value=PipelineStageFlagBits2.CLUSTER_CULLING_SHADER.value()
+    )
+    comptime DATA_GRAPH = Self(value=PipelineStageFlagBits2.DATA_GRAPH.value())
+    comptime RESERVED_43 = Self(
+        value=PipelineStageFlagBits2.RESERVED_43.value()
+    )
+    comptime CONVERT_COOPERATIVE_VECTOR_MATRIX = Self(
+        value=PipelineStageFlagBits2.CONVERT_COOPERATIVE_VECTOR_MATRIX.value()
+    )
+    comptime MEMORY_DECOMPRESSION = Self(
+        value=PipelineStageFlagBits2.MEMORY_DECOMPRESSION.value()
+    )
+    comptime COPY_INDIRECT = Self(
+        value=PipelineStageFlagBits2.COPY_INDIRECT.value()
+    )
+    comptime RESERVED_47 = Self(
+        value=PipelineStageFlagBits2.RESERVED_47.value()
+    )
+    comptime RESERVED_48 = Self(
+        value=PipelineStageFlagBits2.RESERVED_48.value()
+    )
+    comptime RESERVED_49 = Self(
+        value=PipelineStageFlagBits2.RESERVED_49.value()
+    )
 
 
-struct PipelineStageFlagBits2(TrivialRegisterPassable, Hashable, Writable):
+struct PipelineStageFlagBits2(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt64
 
     def __init__(out self, *, value: UInt64):
@@ -6030,58 +7058,60 @@ struct PipelineStageFlagBits2(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> PipelineStageFlags2:
-        return PipelineStageFlags2(value = self._value | other._value)
+        return PipelineStageFlags2(value=self._value | other._value)
 
-    comptime NONE = Self(value = 0)
-    comptime TOP_OF_PIPE = Self(value = 1 << 0)
-    comptime DRAW_INDIRECT = Self(value = 1 << 1)
-    comptime VERTEX_INPUT = Self(value = 1 << 2)
-    comptime VERTEX_SHADER = Self(value = 1 << 3)
-    comptime TESSELLATION_CONTROL_SHADER = Self(value = 1 << 4)
-    comptime TESSELLATION_EVALUATION_SHADER = Self(value = 1 << 5)
-    comptime GEOMETRY_SHADER = Self(value = 1 << 6)
-    comptime FRAGMENT_SHADER = Self(value = 1 << 7)
-    comptime EARLY_FRAGMENT_TESTS = Self(value = 1 << 8)
-    comptime LATE_FRAGMENT_TESTS = Self(value = 1 << 9)
-    comptime COLOR_ATTACHMENT_OUTPUT = Self(value = 1 << 10)
-    comptime COMPUTE_SHADER = Self(value = 1 << 11)
-    comptime ALL_TRANSFER = Self(value = 1 << 12)
-    comptime BOTTOM_OF_PIPE = Self(value = 1 << 13)
-    comptime HOST = Self(value = 1 << 14)
-    comptime ALL_GRAPHICS = Self(value = 1 << 15)
-    comptime ALL_COMMANDS = Self(value = 1 << 16)
-    comptime CONDITIONAL_RENDERING = Self(value = 1 << 18)
-    comptime RAY_TRACING_SHADER = Self(value = 1 << 21)
-    comptime FRAGMENT_SHADING_RATE_ATTACHMENT = Self(value = 1 << 22)
-    comptime FRAGMENT_DENSITY_PROCESS = Self(value = 1 << 23)
-    comptime TRANSFORM_FEEDBACK = Self(value = 1 << 24)
-    comptime ACCELERATION_STRUCTURE_BUILD = Self(value = 1 << 25)
-    comptime VIDEO_DECODE = Self(value = 1 << 26)
-    comptime VIDEO_ENCODE = Self(value = 1 << 27)
-    comptime ACCELERATION_STRUCTURE_COPY = Self(value = 1 << 28)
-    comptime OPTICAL_FLOW = Self(value = 1 << 29)
-    comptime MICROMAP_BUILD = Self(value = 1 << 30)
-    comptime COPY = Self(value = 1 << 32)
-    comptime RESOLVE = Self(value = 1 << 33)
-    comptime BLIT = Self(value = 1 << 34)
-    comptime CLEAR = Self(value = 1 << 35)
-    comptime INDEX_INPUT = Self(value = 1 << 36)
-    comptime VERTEX_ATTRIBUTE_INPUT = Self(value = 1 << 37)
-    comptime PRE_RASTERIZATION_SHADERS = Self(value = 1 << 38)
-    comptime SUBPASS_SHADER = Self(value = 1 << 39)
-    comptime INVOCATION_MASK = Self(value = 1 << 40)
-    comptime CLUSTER_CULLING_SHADER = Self(value = 1 << 41)
-    comptime DATA_GRAPH = Self(value = 1 << 42)
-    comptime RESERVED_43 = Self(value = 1 << 43)
-    comptime CONVERT_COOPERATIVE_VECTOR_MATRIX = Self(value = 1 << 44)
-    comptime MEMORY_DECOMPRESSION = Self(value = 1 << 45)
-    comptime COPY_INDIRECT = Self(value = 1 << 46)
-    comptime RESERVED_47 = Self(value = 1 << 47)
-    comptime RESERVED_48 = Self(value = 1 << 48)
-    comptime RESERVED_49 = Self(value = 1 << 49)
+    comptime NONE = Self(value=0)
+    comptime TOP_OF_PIPE = Self(value=1 << 0)
+    comptime DRAW_INDIRECT = Self(value=1 << 1)
+    comptime VERTEX_INPUT = Self(value=1 << 2)
+    comptime VERTEX_SHADER = Self(value=1 << 3)
+    comptime TESSELLATION_CONTROL_SHADER = Self(value=1 << 4)
+    comptime TESSELLATION_EVALUATION_SHADER = Self(value=1 << 5)
+    comptime GEOMETRY_SHADER = Self(value=1 << 6)
+    comptime FRAGMENT_SHADER = Self(value=1 << 7)
+    comptime EARLY_FRAGMENT_TESTS = Self(value=1 << 8)
+    comptime LATE_FRAGMENT_TESTS = Self(value=1 << 9)
+    comptime COLOR_ATTACHMENT_OUTPUT = Self(value=1 << 10)
+    comptime COMPUTE_SHADER = Self(value=1 << 11)
+    comptime ALL_TRANSFER = Self(value=1 << 12)
+    comptime BOTTOM_OF_PIPE = Self(value=1 << 13)
+    comptime HOST = Self(value=1 << 14)
+    comptime ALL_GRAPHICS = Self(value=1 << 15)
+    comptime ALL_COMMANDS = Self(value=1 << 16)
+    comptime CONDITIONAL_RENDERING = Self(value=1 << 18)
+    comptime RAY_TRACING_SHADER = Self(value=1 << 21)
+    comptime FRAGMENT_SHADING_RATE_ATTACHMENT = Self(value=1 << 22)
+    comptime FRAGMENT_DENSITY_PROCESS = Self(value=1 << 23)
+    comptime TRANSFORM_FEEDBACK = Self(value=1 << 24)
+    comptime ACCELERATION_STRUCTURE_BUILD = Self(value=1 << 25)
+    comptime VIDEO_DECODE = Self(value=1 << 26)
+    comptime VIDEO_ENCODE = Self(value=1 << 27)
+    comptime ACCELERATION_STRUCTURE_COPY = Self(value=1 << 28)
+    comptime OPTICAL_FLOW = Self(value=1 << 29)
+    comptime MICROMAP_BUILD = Self(value=1 << 30)
+    comptime COPY = Self(value=1 << 32)
+    comptime RESOLVE = Self(value=1 << 33)
+    comptime BLIT = Self(value=1 << 34)
+    comptime CLEAR = Self(value=1 << 35)
+    comptime INDEX_INPUT = Self(value=1 << 36)
+    comptime VERTEX_ATTRIBUTE_INPUT = Self(value=1 << 37)
+    comptime PRE_RASTERIZATION_SHADERS = Self(value=1 << 38)
+    comptime SUBPASS_SHADER = Self(value=1 << 39)
+    comptime INVOCATION_MASK = Self(value=1 << 40)
+    comptime CLUSTER_CULLING_SHADER = Self(value=1 << 41)
+    comptime DATA_GRAPH = Self(value=1 << 42)
+    comptime RESERVED_43 = Self(value=1 << 43)
+    comptime CONVERT_COOPERATIVE_VECTOR_MATRIX = Self(value=1 << 44)
+    comptime MEMORY_DECOMPRESSION = Self(value=1 << 45)
+    comptime COPY_INDIRECT = Self(value=1 << 46)
+    comptime RESERVED_47 = Self(value=1 << 47)
+    comptime RESERVED_48 = Self(value=1 << 48)
+    comptime RESERVED_49 = Self(value=1 << 49)
 
 
-struct AccelerationStructureMotionInfoFlagsNV(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct AccelerationStructureMotionInfoFlagsNV(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -6101,34 +7131,40 @@ struct AccelerationStructureMotionInfoFlagsNV(TrivialRegisterPassable, Equatable
         return Bool(self._value)
 
     def __or__(self, other: AccelerationStructureMotionInfoFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: AccelerationStructureMotionInfoFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: AccelerationStructureMotionInfoFlagsNV):
         self._value |= other.value()
 
     def __and__(self, other: AccelerationStructureMotionInfoFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: AccelerationStructureMotionInfoFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: AccelerationStructureMotionInfoFlagsNV):
         self._value &= other.value()
 
-    def __contains__(self, other: AccelerationStructureMotionInfoFlagsNV) -> Bool:
+    def __contains__(
+        self, other: AccelerationStructureMotionInfoFlagsNV
+    ) -> Bool:
         return self.is_superset(other)
 
     def is_subset(self, other: AccelerationStructureMotionInfoFlagsNV) -> Bool:
         return self & other == self
 
-    def is_superset(self, other: AccelerationStructureMotionInfoFlagsNV) -> Bool:
+    def is_superset(
+        self, other: AccelerationStructureMotionInfoFlagsNV
+    ) -> Bool:
         return self & other == other
 
 
-struct AccelerationStructureMotionInfoFlagBitsNV(TrivialRegisterPassable, Hashable, Writable):
+struct AccelerationStructureMotionInfoFlagBitsNV(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -6138,10 +7174,14 @@ struct AccelerationStructureMotionInfoFlagBitsNV(TrivialRegisterPassable, Hashab
         return self._value
 
     def __or__(self, other: Self) -> AccelerationStructureMotionInfoFlagsNV:
-        return AccelerationStructureMotionInfoFlagsNV(value = self._value | other._value)
+        return AccelerationStructureMotionInfoFlagsNV(
+            value=self._value | other._value
+        )
 
 
-struct AccelerationStructureMotionInstanceFlagsNV(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct AccelerationStructureMotionInstanceFlagsNV(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -6161,34 +7201,48 @@ struct AccelerationStructureMotionInstanceFlagsNV(TrivialRegisterPassable, Equat
         return Bool(self._value)
 
     def __or__(self, other: AccelerationStructureMotionInstanceFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
-    def __ror__(self, other: AccelerationStructureMotionInstanceFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+    def __ror__(
+        self, other: AccelerationStructureMotionInstanceFlagsNV
+    ) -> Self:
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: AccelerationStructureMotionInstanceFlagsNV):
         self._value |= other.value()
 
-    def __and__(self, other: AccelerationStructureMotionInstanceFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+    def __and__(
+        self, other: AccelerationStructureMotionInstanceFlagsNV
+    ) -> Self:
+        return Self(value=self.value() & other.value())
 
-    def __rand__(self, other: AccelerationStructureMotionInstanceFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+    def __rand__(
+        self, other: AccelerationStructureMotionInstanceFlagsNV
+    ) -> Self:
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: AccelerationStructureMotionInstanceFlagsNV):
         self._value &= other.value()
 
-    def __contains__(self, other: AccelerationStructureMotionInstanceFlagsNV) -> Bool:
+    def __contains__(
+        self, other: AccelerationStructureMotionInstanceFlagsNV
+    ) -> Bool:
         return self.is_superset(other)
 
-    def is_subset(self, other: AccelerationStructureMotionInstanceFlagsNV) -> Bool:
+    def is_subset(
+        self, other: AccelerationStructureMotionInstanceFlagsNV
+    ) -> Bool:
         return self & other == self
 
-    def is_superset(self, other: AccelerationStructureMotionInstanceFlagsNV) -> Bool:
+    def is_superset(
+        self, other: AccelerationStructureMotionInstanceFlagsNV
+    ) -> Bool:
         return self & other == other
 
 
-struct AccelerationStructureMotionInstanceFlagBitsNV(TrivialRegisterPassable, Hashable, Writable):
+struct AccelerationStructureMotionInstanceFlagBitsNV(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -6198,10 +7252,14 @@ struct AccelerationStructureMotionInstanceFlagBitsNV(TrivialRegisterPassable, Ha
         return self._value
 
     def __or__(self, other: Self) -> AccelerationStructureMotionInstanceFlagsNV:
-        return AccelerationStructureMotionInstanceFlagsNV(value = self._value | other._value)
+        return AccelerationStructureMotionInstanceFlagsNV(
+            value=self._value | other._value
+        )
 
 
-struct FormatFeatureFlags2(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct FormatFeatureFlags2(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
 
     def __init__(out self):
@@ -6221,19 +7279,19 @@ struct FormatFeatureFlags2(TrivialRegisterPassable, Equatable, Hashable, Writabl
         return Bool(self._value)
 
     def __or__(self, other: FormatFeatureFlags2) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: FormatFeatureFlags2) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: FormatFeatureFlags2):
         self._value |= other.value()
 
     def __and__(self, other: FormatFeatureFlags2) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: FormatFeatureFlags2) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: FormatFeatureFlags2):
         self._value &= other.value()
@@ -6247,70 +7305,186 @@ struct FormatFeatureFlags2(TrivialRegisterPassable, Equatable, Hashable, Writabl
     def is_superset(self, other: FormatFeatureFlags2) -> Bool:
         return self & other == other
 
-    comptime SAMPLED_IMAGE = Self(value = FormatFeatureFlagBits2.SAMPLED_IMAGE.value())
-    comptime STORAGE_IMAGE = Self(value = FormatFeatureFlagBits2.STORAGE_IMAGE.value())
-    comptime STORAGE_IMAGE_ATOMIC = Self(value = FormatFeatureFlagBits2.STORAGE_IMAGE_ATOMIC.value())
-    comptime UNIFORM_TEXEL_BUFFER = Self(value = FormatFeatureFlagBits2.UNIFORM_TEXEL_BUFFER.value())
-    comptime STORAGE_TEXEL_BUFFER = Self(value = FormatFeatureFlagBits2.STORAGE_TEXEL_BUFFER.value())
-    comptime STORAGE_TEXEL_BUFFER_ATOMIC = Self(value = FormatFeatureFlagBits2.STORAGE_TEXEL_BUFFER_ATOMIC.value())
-    comptime VERTEX_BUFFER = Self(value = FormatFeatureFlagBits2.VERTEX_BUFFER.value())
-    comptime COLOR_ATTACHMENT = Self(value = FormatFeatureFlagBits2.COLOR_ATTACHMENT.value())
-    comptime COLOR_ATTACHMENT_BLEND = Self(value = FormatFeatureFlagBits2.COLOR_ATTACHMENT_BLEND.value())
-    comptime DEPTH_STENCIL_ATTACHMENT = Self(value = FormatFeatureFlagBits2.DEPTH_STENCIL_ATTACHMENT.value())
-    comptime BLIT_SRC = Self(value = FormatFeatureFlagBits2.BLIT_SRC.value())
-    comptime BLIT_DST = Self(value = FormatFeatureFlagBits2.BLIT_DST.value())
-    comptime SAMPLED_IMAGE_FILTER_LINEAR = Self(value = FormatFeatureFlagBits2.SAMPLED_IMAGE_FILTER_LINEAR.value())
-    comptime SAMPLED_IMAGE_FILTER_CUBIC = Self(value = FormatFeatureFlagBits2.SAMPLED_IMAGE_FILTER_CUBIC.value())
-    comptime TRANSFER_SRC = Self(value = FormatFeatureFlagBits2.TRANSFER_SRC.value())
-    comptime TRANSFER_DST = Self(value = FormatFeatureFlagBits2.TRANSFER_DST.value())
-    comptime SAMPLED_IMAGE_FILTER_MINMAX = Self(value = FormatFeatureFlagBits2.SAMPLED_IMAGE_FILTER_MINMAX.value())
-    comptime MIDPOINT_CHROMA_SAMPLES = Self(value = FormatFeatureFlagBits2.MIDPOINT_CHROMA_SAMPLES.value())
-    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER = Self(value = FormatFeatureFlagBits2.SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER.value())
-    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER = Self(value = FormatFeatureFlagBits2.SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER.value())
-    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT = Self(value = FormatFeatureFlagBits2.SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT.value())
-    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE = Self(value = FormatFeatureFlagBits2.SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE.value())
-    comptime DISJOINT = Self(value = FormatFeatureFlagBits2.DISJOINT.value())
-    comptime COSITED_CHROMA_SAMPLES = Self(value = FormatFeatureFlagBits2.COSITED_CHROMA_SAMPLES.value())
-    comptime FRAGMENT_DENSITY_MAP = Self(value = FormatFeatureFlagBits2.FRAGMENT_DENSITY_MAP.value())
-    comptime VIDEO_DECODE_OUTPUT = Self(value = FormatFeatureFlagBits2.VIDEO_DECODE_OUTPUT.value())
-    comptime VIDEO_DECODE_DPB = Self(value = FormatFeatureFlagBits2.VIDEO_DECODE_DPB.value())
-    comptime VIDEO_ENCODE_INPUT = Self(value = FormatFeatureFlagBits2.VIDEO_ENCODE_INPUT.value())
-    comptime VIDEO_ENCODE_DPB = Self(value = FormatFeatureFlagBits2.VIDEO_ENCODE_DPB.value())
-    comptime ACCELERATION_STRUCTURE_VERTEX_BUFFER = Self(value = FormatFeatureFlagBits2.ACCELERATION_STRUCTURE_VERTEX_BUFFER.value())
-    comptime FRAGMENT_SHADING_RATE_ATTACHMENT = Self(value = FormatFeatureFlagBits2.FRAGMENT_SHADING_RATE_ATTACHMENT.value())
-    comptime STORAGE_READ_WITHOUT_FORMAT = Self(value = FormatFeatureFlagBits2.STORAGE_READ_WITHOUT_FORMAT.value())
-    comptime STORAGE_WRITE_WITHOUT_FORMAT = Self(value = FormatFeatureFlagBits2.STORAGE_WRITE_WITHOUT_FORMAT.value())
-    comptime SAMPLED_IMAGE_DEPTH_COMPARISON = Self(value = FormatFeatureFlagBits2.SAMPLED_IMAGE_DEPTH_COMPARISON.value())
-    comptime WEIGHT_IMAGE = Self(value = FormatFeatureFlagBits2.WEIGHT_IMAGE.value())
-    comptime WEIGHT_SAMPLED_IMAGE = Self(value = FormatFeatureFlagBits2.WEIGHT_SAMPLED_IMAGE.value())
-    comptime BLOCK_MATCHING = Self(value = FormatFeatureFlagBits2.BLOCK_MATCHING.value())
-    comptime BOX_FILTER_SAMPLED = Self(value = FormatFeatureFlagBits2.BOX_FILTER_SAMPLED.value())
-    comptime LINEAR_COLOR_ATTACHMENT = Self(value = FormatFeatureFlagBits2.LINEAR_COLOR_ATTACHMENT.value())
-    comptime TENSOR_SHADER = Self(value = FormatFeatureFlagBits2.TENSOR_SHADER.value())
-    comptime OPTICAL_FLOW_IMAGE = Self(value = FormatFeatureFlagBits2.OPTICAL_FLOW_IMAGE.value())
-    comptime OPTICAL_FLOW_VECTOR = Self(value = FormatFeatureFlagBits2.OPTICAL_FLOW_VECTOR.value())
-    comptime OPTICAL_FLOW_COST = Self(value = FormatFeatureFlagBits2.OPTICAL_FLOW_COST.value())
-    comptime TENSOR_IMAGE_ALIASING = Self(value = FormatFeatureFlagBits2.TENSOR_IMAGE_ALIASING.value())
-    comptime RESERVED_44 = Self(value = FormatFeatureFlagBits2.RESERVED_44.value())
-    comptime HOST_IMAGE_TRANSFER = Self(value = FormatFeatureFlagBits2.HOST_IMAGE_TRANSFER.value())
-    comptime RESERVED_47 = Self(value = FormatFeatureFlagBits2.RESERVED_47.value())
-    comptime TENSOR_DATA_GRAPH = Self(value = FormatFeatureFlagBits2.TENSOR_DATA_GRAPH.value())
-    comptime VIDEO_ENCODE_QUANTIZATION_DELTA_MAP = Self(value = FormatFeatureFlagBits2.VIDEO_ENCODE_QUANTIZATION_DELTA_MAP.value())
-    comptime VIDEO_ENCODE_EMPHASIS_MAP = Self(value = FormatFeatureFlagBits2.VIDEO_ENCODE_EMPHASIS_MAP.value())
-    comptime ACCELERATION_STRUCTURE_RADIUS_BUFFER = Self(value = FormatFeatureFlagBits2.ACCELERATION_STRUCTURE_RADIUS_BUFFER.value())
-    comptime DEPTH_COPY_ON_COMPUTE_QUEUE = Self(value = FormatFeatureFlagBits2.DEPTH_COPY_ON_COMPUTE_QUEUE.value())
-    comptime DEPTH_COPY_ON_TRANSFER_QUEUE = Self(value = FormatFeatureFlagBits2.DEPTH_COPY_ON_TRANSFER_QUEUE.value())
-    comptime STENCIL_COPY_ON_COMPUTE_QUEUE = Self(value = FormatFeatureFlagBits2.STENCIL_COPY_ON_COMPUTE_QUEUE.value())
-    comptime STENCIL_COPY_ON_TRANSFER_QUEUE = Self(value = FormatFeatureFlagBits2.STENCIL_COPY_ON_TRANSFER_QUEUE.value())
-    comptime RESERVED_56 = Self(value = FormatFeatureFlagBits2.RESERVED_56.value())
-    comptime RESERVED_57 = Self(value = FormatFeatureFlagBits2.RESERVED_57.value())
-    comptime RESERVED_58 = Self(value = FormatFeatureFlagBits2.RESERVED_58.value())
-    comptime COPY_IMAGE_INDIRECT_DST = Self(value = FormatFeatureFlagBits2.COPY_IMAGE_INDIRECT_DST.value())
-    comptime RESERVED_60 = Self(value = FormatFeatureFlagBits2.RESERVED_60.value())
-    comptime RESERVED_61 = Self(value = FormatFeatureFlagBits2.RESERVED_61.value())
+    comptime SAMPLED_IMAGE = Self(
+        value=FormatFeatureFlagBits2.SAMPLED_IMAGE.value()
+    )
+    comptime STORAGE_IMAGE = Self(
+        value=FormatFeatureFlagBits2.STORAGE_IMAGE.value()
+    )
+    comptime STORAGE_IMAGE_ATOMIC = Self(
+        value=FormatFeatureFlagBits2.STORAGE_IMAGE_ATOMIC.value()
+    )
+    comptime UNIFORM_TEXEL_BUFFER = Self(
+        value=FormatFeatureFlagBits2.UNIFORM_TEXEL_BUFFER.value()
+    )
+    comptime STORAGE_TEXEL_BUFFER = Self(
+        value=FormatFeatureFlagBits2.STORAGE_TEXEL_BUFFER.value()
+    )
+    comptime STORAGE_TEXEL_BUFFER_ATOMIC = Self(
+        value=FormatFeatureFlagBits2.STORAGE_TEXEL_BUFFER_ATOMIC.value()
+    )
+    comptime VERTEX_BUFFER = Self(
+        value=FormatFeatureFlagBits2.VERTEX_BUFFER.value()
+    )
+    comptime COLOR_ATTACHMENT = Self(
+        value=FormatFeatureFlagBits2.COLOR_ATTACHMENT.value()
+    )
+    comptime COLOR_ATTACHMENT_BLEND = Self(
+        value=FormatFeatureFlagBits2.COLOR_ATTACHMENT_BLEND.value()
+    )
+    comptime DEPTH_STENCIL_ATTACHMENT = Self(
+        value=FormatFeatureFlagBits2.DEPTH_STENCIL_ATTACHMENT.value()
+    )
+    comptime BLIT_SRC = Self(value=FormatFeatureFlagBits2.BLIT_SRC.value())
+    comptime BLIT_DST = Self(value=FormatFeatureFlagBits2.BLIT_DST.value())
+    comptime SAMPLED_IMAGE_FILTER_LINEAR = Self(
+        value=FormatFeatureFlagBits2.SAMPLED_IMAGE_FILTER_LINEAR.value()
+    )
+    comptime SAMPLED_IMAGE_FILTER_CUBIC = Self(
+        value=FormatFeatureFlagBits2.SAMPLED_IMAGE_FILTER_CUBIC.value()
+    )
+    comptime TRANSFER_SRC = Self(
+        value=FormatFeatureFlagBits2.TRANSFER_SRC.value()
+    )
+    comptime TRANSFER_DST = Self(
+        value=FormatFeatureFlagBits2.TRANSFER_DST.value()
+    )
+    comptime SAMPLED_IMAGE_FILTER_MINMAX = Self(
+        value=FormatFeatureFlagBits2.SAMPLED_IMAGE_FILTER_MINMAX.value()
+    )
+    comptime MIDPOINT_CHROMA_SAMPLES = Self(
+        value=FormatFeatureFlagBits2.MIDPOINT_CHROMA_SAMPLES.value()
+    )
+    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER = Self(
+        value=FormatFeatureFlagBits2.SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER.value()
+    )
+    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER = Self(
+        value=FormatFeatureFlagBits2.SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER.value()
+    )
+    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT = Self(
+        value=FormatFeatureFlagBits2.SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT.value()
+    )
+    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE = Self(
+        value=FormatFeatureFlagBits2.SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE.value()
+    )
+    comptime DISJOINT = Self(value=FormatFeatureFlagBits2.DISJOINT.value())
+    comptime COSITED_CHROMA_SAMPLES = Self(
+        value=FormatFeatureFlagBits2.COSITED_CHROMA_SAMPLES.value()
+    )
+    comptime FRAGMENT_DENSITY_MAP = Self(
+        value=FormatFeatureFlagBits2.FRAGMENT_DENSITY_MAP.value()
+    )
+    comptime VIDEO_DECODE_OUTPUT = Self(
+        value=FormatFeatureFlagBits2.VIDEO_DECODE_OUTPUT.value()
+    )
+    comptime VIDEO_DECODE_DPB = Self(
+        value=FormatFeatureFlagBits2.VIDEO_DECODE_DPB.value()
+    )
+    comptime VIDEO_ENCODE_INPUT = Self(
+        value=FormatFeatureFlagBits2.VIDEO_ENCODE_INPUT.value()
+    )
+    comptime VIDEO_ENCODE_DPB = Self(
+        value=FormatFeatureFlagBits2.VIDEO_ENCODE_DPB.value()
+    )
+    comptime ACCELERATION_STRUCTURE_VERTEX_BUFFER = Self(
+        value=FormatFeatureFlagBits2.ACCELERATION_STRUCTURE_VERTEX_BUFFER.value()
+    )
+    comptime FRAGMENT_SHADING_RATE_ATTACHMENT = Self(
+        value=FormatFeatureFlagBits2.FRAGMENT_SHADING_RATE_ATTACHMENT.value()
+    )
+    comptime STORAGE_READ_WITHOUT_FORMAT = Self(
+        value=FormatFeatureFlagBits2.STORAGE_READ_WITHOUT_FORMAT.value()
+    )
+    comptime STORAGE_WRITE_WITHOUT_FORMAT = Self(
+        value=FormatFeatureFlagBits2.STORAGE_WRITE_WITHOUT_FORMAT.value()
+    )
+    comptime SAMPLED_IMAGE_DEPTH_COMPARISON = Self(
+        value=FormatFeatureFlagBits2.SAMPLED_IMAGE_DEPTH_COMPARISON.value()
+    )
+    comptime WEIGHT_IMAGE = Self(
+        value=FormatFeatureFlagBits2.WEIGHT_IMAGE.value()
+    )
+    comptime WEIGHT_SAMPLED_IMAGE = Self(
+        value=FormatFeatureFlagBits2.WEIGHT_SAMPLED_IMAGE.value()
+    )
+    comptime BLOCK_MATCHING = Self(
+        value=FormatFeatureFlagBits2.BLOCK_MATCHING.value()
+    )
+    comptime BOX_FILTER_SAMPLED = Self(
+        value=FormatFeatureFlagBits2.BOX_FILTER_SAMPLED.value()
+    )
+    comptime LINEAR_COLOR_ATTACHMENT = Self(
+        value=FormatFeatureFlagBits2.LINEAR_COLOR_ATTACHMENT.value()
+    )
+    comptime TENSOR_SHADER = Self(
+        value=FormatFeatureFlagBits2.TENSOR_SHADER.value()
+    )
+    comptime OPTICAL_FLOW_IMAGE = Self(
+        value=FormatFeatureFlagBits2.OPTICAL_FLOW_IMAGE.value()
+    )
+    comptime OPTICAL_FLOW_VECTOR = Self(
+        value=FormatFeatureFlagBits2.OPTICAL_FLOW_VECTOR.value()
+    )
+    comptime OPTICAL_FLOW_COST = Self(
+        value=FormatFeatureFlagBits2.OPTICAL_FLOW_COST.value()
+    )
+    comptime TENSOR_IMAGE_ALIASING = Self(
+        value=FormatFeatureFlagBits2.TENSOR_IMAGE_ALIASING.value()
+    )
+    comptime RESERVED_44 = Self(
+        value=FormatFeatureFlagBits2.RESERVED_44.value()
+    )
+    comptime HOST_IMAGE_TRANSFER = Self(
+        value=FormatFeatureFlagBits2.HOST_IMAGE_TRANSFER.value()
+    )
+    comptime RESERVED_47 = Self(
+        value=FormatFeatureFlagBits2.RESERVED_47.value()
+    )
+    comptime TENSOR_DATA_GRAPH = Self(
+        value=FormatFeatureFlagBits2.TENSOR_DATA_GRAPH.value()
+    )
+    comptime VIDEO_ENCODE_QUANTIZATION_DELTA_MAP = Self(
+        value=FormatFeatureFlagBits2.VIDEO_ENCODE_QUANTIZATION_DELTA_MAP.value()
+    )
+    comptime VIDEO_ENCODE_EMPHASIS_MAP = Self(
+        value=FormatFeatureFlagBits2.VIDEO_ENCODE_EMPHASIS_MAP.value()
+    )
+    comptime ACCELERATION_STRUCTURE_RADIUS_BUFFER = Self(
+        value=FormatFeatureFlagBits2.ACCELERATION_STRUCTURE_RADIUS_BUFFER.value()
+    )
+    comptime DEPTH_COPY_ON_COMPUTE_QUEUE = Self(
+        value=FormatFeatureFlagBits2.DEPTH_COPY_ON_COMPUTE_QUEUE.value()
+    )
+    comptime DEPTH_COPY_ON_TRANSFER_QUEUE = Self(
+        value=FormatFeatureFlagBits2.DEPTH_COPY_ON_TRANSFER_QUEUE.value()
+    )
+    comptime STENCIL_COPY_ON_COMPUTE_QUEUE = Self(
+        value=FormatFeatureFlagBits2.STENCIL_COPY_ON_COMPUTE_QUEUE.value()
+    )
+    comptime STENCIL_COPY_ON_TRANSFER_QUEUE = Self(
+        value=FormatFeatureFlagBits2.STENCIL_COPY_ON_TRANSFER_QUEUE.value()
+    )
+    comptime RESERVED_56 = Self(
+        value=FormatFeatureFlagBits2.RESERVED_56.value()
+    )
+    comptime RESERVED_57 = Self(
+        value=FormatFeatureFlagBits2.RESERVED_57.value()
+    )
+    comptime RESERVED_58 = Self(
+        value=FormatFeatureFlagBits2.RESERVED_58.value()
+    )
+    comptime COPY_IMAGE_INDIRECT_DST = Self(
+        value=FormatFeatureFlagBits2.COPY_IMAGE_INDIRECT_DST.value()
+    )
+    comptime RESERVED_60 = Self(
+        value=FormatFeatureFlagBits2.RESERVED_60.value()
+    )
+    comptime RESERVED_61 = Self(
+        value=FormatFeatureFlagBits2.RESERVED_61.value()
+    )
 
 
-struct FormatFeatureFlagBits2(TrivialRegisterPassable, Hashable, Writable):
+struct FormatFeatureFlagBits2(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt64
 
     def __init__(out self, *, value: UInt64):
@@ -6320,72 +7494,78 @@ struct FormatFeatureFlagBits2(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> FormatFeatureFlags2:
-        return FormatFeatureFlags2(value = self._value | other._value)
+        return FormatFeatureFlags2(value=self._value | other._value)
 
-    comptime SAMPLED_IMAGE = Self(value = 1 << 0)
-    comptime STORAGE_IMAGE = Self(value = 1 << 1)
-    comptime STORAGE_IMAGE_ATOMIC = Self(value = 1 << 2)
-    comptime UNIFORM_TEXEL_BUFFER = Self(value = 1 << 3)
-    comptime STORAGE_TEXEL_BUFFER = Self(value = 1 << 4)
-    comptime STORAGE_TEXEL_BUFFER_ATOMIC = Self(value = 1 << 5)
-    comptime VERTEX_BUFFER = Self(value = 1 << 6)
-    comptime COLOR_ATTACHMENT = Self(value = 1 << 7)
-    comptime COLOR_ATTACHMENT_BLEND = Self(value = 1 << 8)
-    comptime DEPTH_STENCIL_ATTACHMENT = Self(value = 1 << 9)
-    comptime BLIT_SRC = Self(value = 1 << 10)
-    comptime BLIT_DST = Self(value = 1 << 11)
-    comptime SAMPLED_IMAGE_FILTER_LINEAR = Self(value = 1 << 12)
-    comptime SAMPLED_IMAGE_FILTER_CUBIC = Self(value = 1 << 13)
-    comptime TRANSFER_SRC = Self(value = 1 << 14)
-    comptime TRANSFER_DST = Self(value = 1 << 15)
-    comptime SAMPLED_IMAGE_FILTER_MINMAX = Self(value = 1 << 16)
-    comptime MIDPOINT_CHROMA_SAMPLES = Self(value = 1 << 17)
-    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER = Self(value = 1 << 18)
-    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER = Self(value = 1 << 19)
-    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT = Self(value = 1 << 20)
-    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE = Self(value = 1 << 21)
-    comptime DISJOINT = Self(value = 1 << 22)
-    comptime COSITED_CHROMA_SAMPLES = Self(value = 1 << 23)
-    comptime FRAGMENT_DENSITY_MAP = Self(value = 1 << 24)
-    comptime VIDEO_DECODE_OUTPUT = Self(value = 1 << 25)
-    comptime VIDEO_DECODE_DPB = Self(value = 1 << 26)
-    comptime VIDEO_ENCODE_INPUT = Self(value = 1 << 27)
-    comptime VIDEO_ENCODE_DPB = Self(value = 1 << 28)
-    comptime ACCELERATION_STRUCTURE_VERTEX_BUFFER = Self(value = 1 << 29)
-    comptime FRAGMENT_SHADING_RATE_ATTACHMENT = Self(value = 1 << 30)
-    comptime STORAGE_READ_WITHOUT_FORMAT = Self(value = 1 << 31)
-    comptime STORAGE_WRITE_WITHOUT_FORMAT = Self(value = 1 << 32)
-    comptime SAMPLED_IMAGE_DEPTH_COMPARISON = Self(value = 1 << 33)
-    comptime WEIGHT_IMAGE = Self(value = 1 << 34)
-    comptime WEIGHT_SAMPLED_IMAGE = Self(value = 1 << 35)
-    comptime BLOCK_MATCHING = Self(value = 1 << 36)
-    comptime BOX_FILTER_SAMPLED = Self(value = 1 << 37)
-    comptime LINEAR_COLOR_ATTACHMENT = Self(value = 1 << 38)
-    comptime TENSOR_SHADER = Self(value = 1 << 39)
-    comptime OPTICAL_FLOW_IMAGE = Self(value = 1 << 40)
-    comptime OPTICAL_FLOW_VECTOR = Self(value = 1 << 41)
-    comptime OPTICAL_FLOW_COST = Self(value = 1 << 42)
-    comptime TENSOR_IMAGE_ALIASING = Self(value = 1 << 43)
-    comptime RESERVED_44 = Self(value = 1 << 44)
-    comptime HOST_IMAGE_TRANSFER = Self(value = 1 << 46)
-    comptime RESERVED_47 = Self(value = 1 << 47)
-    comptime TENSOR_DATA_GRAPH = Self(value = 1 << 48)
-    comptime VIDEO_ENCODE_QUANTIZATION_DELTA_MAP = Self(value = 1 << 49)
-    comptime VIDEO_ENCODE_EMPHASIS_MAP = Self(value = 1 << 50)
-    comptime ACCELERATION_STRUCTURE_RADIUS_BUFFER = Self(value = 1 << 51)
-    comptime DEPTH_COPY_ON_COMPUTE_QUEUE = Self(value = 1 << 52)
-    comptime DEPTH_COPY_ON_TRANSFER_QUEUE = Self(value = 1 << 53)
-    comptime STENCIL_COPY_ON_COMPUTE_QUEUE = Self(value = 1 << 54)
-    comptime STENCIL_COPY_ON_TRANSFER_QUEUE = Self(value = 1 << 55)
-    comptime RESERVED_56 = Self(value = 1 << 56)
-    comptime RESERVED_57 = Self(value = 1 << 57)
-    comptime RESERVED_58 = Self(value = 1 << 58)
-    comptime COPY_IMAGE_INDIRECT_DST = Self(value = 1 << 59)
-    comptime RESERVED_60 = Self(value = 1 << 60)
-    comptime RESERVED_61 = Self(value = 1 << 61)
+    comptime SAMPLED_IMAGE = Self(value=1 << 0)
+    comptime STORAGE_IMAGE = Self(value=1 << 1)
+    comptime STORAGE_IMAGE_ATOMIC = Self(value=1 << 2)
+    comptime UNIFORM_TEXEL_BUFFER = Self(value=1 << 3)
+    comptime STORAGE_TEXEL_BUFFER = Self(value=1 << 4)
+    comptime STORAGE_TEXEL_BUFFER_ATOMIC = Self(value=1 << 5)
+    comptime VERTEX_BUFFER = Self(value=1 << 6)
+    comptime COLOR_ATTACHMENT = Self(value=1 << 7)
+    comptime COLOR_ATTACHMENT_BLEND = Self(value=1 << 8)
+    comptime DEPTH_STENCIL_ATTACHMENT = Self(value=1 << 9)
+    comptime BLIT_SRC = Self(value=1 << 10)
+    comptime BLIT_DST = Self(value=1 << 11)
+    comptime SAMPLED_IMAGE_FILTER_LINEAR = Self(value=1 << 12)
+    comptime SAMPLED_IMAGE_FILTER_CUBIC = Self(value=1 << 13)
+    comptime TRANSFER_SRC = Self(value=1 << 14)
+    comptime TRANSFER_DST = Self(value=1 << 15)
+    comptime SAMPLED_IMAGE_FILTER_MINMAX = Self(value=1 << 16)
+    comptime MIDPOINT_CHROMA_SAMPLES = Self(value=1 << 17)
+    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER = Self(value=1 << 18)
+    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER = Self(
+        value=1 << 19
+    )
+    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT = Self(
+        value=1 << 20
+    )
+    comptime SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE = Self(
+        value=1 << 21
+    )
+    comptime DISJOINT = Self(value=1 << 22)
+    comptime COSITED_CHROMA_SAMPLES = Self(value=1 << 23)
+    comptime FRAGMENT_DENSITY_MAP = Self(value=1 << 24)
+    comptime VIDEO_DECODE_OUTPUT = Self(value=1 << 25)
+    comptime VIDEO_DECODE_DPB = Self(value=1 << 26)
+    comptime VIDEO_ENCODE_INPUT = Self(value=1 << 27)
+    comptime VIDEO_ENCODE_DPB = Self(value=1 << 28)
+    comptime ACCELERATION_STRUCTURE_VERTEX_BUFFER = Self(value=1 << 29)
+    comptime FRAGMENT_SHADING_RATE_ATTACHMENT = Self(value=1 << 30)
+    comptime STORAGE_READ_WITHOUT_FORMAT = Self(value=1 << 31)
+    comptime STORAGE_WRITE_WITHOUT_FORMAT = Self(value=1 << 32)
+    comptime SAMPLED_IMAGE_DEPTH_COMPARISON = Self(value=1 << 33)
+    comptime WEIGHT_IMAGE = Self(value=1 << 34)
+    comptime WEIGHT_SAMPLED_IMAGE = Self(value=1 << 35)
+    comptime BLOCK_MATCHING = Self(value=1 << 36)
+    comptime BOX_FILTER_SAMPLED = Self(value=1 << 37)
+    comptime LINEAR_COLOR_ATTACHMENT = Self(value=1 << 38)
+    comptime TENSOR_SHADER = Self(value=1 << 39)
+    comptime OPTICAL_FLOW_IMAGE = Self(value=1 << 40)
+    comptime OPTICAL_FLOW_VECTOR = Self(value=1 << 41)
+    comptime OPTICAL_FLOW_COST = Self(value=1 << 42)
+    comptime TENSOR_IMAGE_ALIASING = Self(value=1 << 43)
+    comptime RESERVED_44 = Self(value=1 << 44)
+    comptime HOST_IMAGE_TRANSFER = Self(value=1 << 46)
+    comptime RESERVED_47 = Self(value=1 << 47)
+    comptime TENSOR_DATA_GRAPH = Self(value=1 << 48)
+    comptime VIDEO_ENCODE_QUANTIZATION_DELTA_MAP = Self(value=1 << 49)
+    comptime VIDEO_ENCODE_EMPHASIS_MAP = Self(value=1 << 50)
+    comptime ACCELERATION_STRUCTURE_RADIUS_BUFFER = Self(value=1 << 51)
+    comptime DEPTH_COPY_ON_COMPUTE_QUEUE = Self(value=1 << 52)
+    comptime DEPTH_COPY_ON_TRANSFER_QUEUE = Self(value=1 << 53)
+    comptime STENCIL_COPY_ON_COMPUTE_QUEUE = Self(value=1 << 54)
+    comptime STENCIL_COPY_ON_TRANSFER_QUEUE = Self(value=1 << 55)
+    comptime RESERVED_56 = Self(value=1 << 56)
+    comptime RESERVED_57 = Self(value=1 << 57)
+    comptime RESERVED_58 = Self(value=1 << 58)
+    comptime COPY_IMAGE_INDIRECT_DST = Self(value=1 << 59)
+    comptime RESERVED_60 = Self(value=1 << 60)
+    comptime RESERVED_61 = Self(value=1 << 61)
 
 
-struct RenderingFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct RenderingFlags(Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self):
@@ -6405,19 +7585,19 @@ struct RenderingFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
         return Bool(self._value)
 
     def __or__(self, other: RenderingFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: RenderingFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: RenderingFlags):
         self._value |= other.value()
 
     def __and__(self, other: RenderingFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: RenderingFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: RenderingFlags):
         self._value &= other.value()
@@ -6431,18 +7611,30 @@ struct RenderingFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
     def is_superset(self, other: RenderingFlags) -> Bool:
         return self & other == other
 
-    comptime CONTENTS_SECONDARY_COMMAND_BUFFERS = Self(value = RenderingFlagBits.CONTENTS_SECONDARY_COMMAND_BUFFERS.value())
-    comptime SUSPENDING = Self(value = RenderingFlagBits.SUSPENDING.value())
-    comptime RESUMING = Self(value = RenderingFlagBits.RESUMING.value())
-    comptime ENABLE_LEGACY_DITHERING = Self(value = RenderingFlagBits.ENABLE_LEGACY_DITHERING.value())
-    comptime PER_LAYER_FRAGMENT_DENSITY = Self(value = RenderingFlagBits.PER_LAYER_FRAGMENT_DENSITY.value())
-    comptime FRAGMENT_REGION = Self(value = RenderingFlagBits.FRAGMENT_REGION.value())
-    comptime CUSTOM_RESOLVE = Self(value = RenderingFlagBits.CUSTOM_RESOLVE.value())
-    comptime LOCAL_READ_CONCURRENT_ACCESS_CONTROL = Self(value = RenderingFlagBits.LOCAL_READ_CONCURRENT_ACCESS_CONTROL.value())
-    comptime RESERVED_9 = Self(value = RenderingFlagBits.RESERVED_9.value())
+    comptime CONTENTS_SECONDARY_COMMAND_BUFFERS = Self(
+        value=RenderingFlagBits.CONTENTS_SECONDARY_COMMAND_BUFFERS.value()
+    )
+    comptime SUSPENDING = Self(value=RenderingFlagBits.SUSPENDING.value())
+    comptime RESUMING = Self(value=RenderingFlagBits.RESUMING.value())
+    comptime ENABLE_LEGACY_DITHERING = Self(
+        value=RenderingFlagBits.ENABLE_LEGACY_DITHERING.value()
+    )
+    comptime PER_LAYER_FRAGMENT_DENSITY = Self(
+        value=RenderingFlagBits.PER_LAYER_FRAGMENT_DENSITY.value()
+    )
+    comptime FRAGMENT_REGION = Self(
+        value=RenderingFlagBits.FRAGMENT_REGION.value()
+    )
+    comptime CUSTOM_RESOLVE = Self(
+        value=RenderingFlagBits.CUSTOM_RESOLVE.value()
+    )
+    comptime LOCAL_READ_CONCURRENT_ACCESS_CONTROL = Self(
+        value=RenderingFlagBits.LOCAL_READ_CONCURRENT_ACCESS_CONTROL.value()
+    )
+    comptime RESERVED_9 = Self(value=RenderingFlagBits.RESERVED_9.value())
 
 
-struct RenderingFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct RenderingFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -6452,20 +7644,22 @@ struct RenderingFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> RenderingFlags:
-        return RenderingFlags(value = self._value | other._value)
+        return RenderingFlags(value=self._value | other._value)
 
-    comptime CONTENTS_SECONDARY_COMMAND_BUFFERS = Self(value = 1 << 0)
-    comptime SUSPENDING = Self(value = 1 << 1)
-    comptime RESUMING = Self(value = 1 << 2)
-    comptime ENABLE_LEGACY_DITHERING = Self(value = 1 << 3)
-    comptime PER_LAYER_FRAGMENT_DENSITY = Self(value = 1 << 5)
-    comptime FRAGMENT_REGION = Self(value = 1 << 6)
-    comptime CUSTOM_RESOLVE = Self(value = 1 << 7)
-    comptime LOCAL_READ_CONCURRENT_ACCESS_CONTROL = Self(value = 1 << 8)
-    comptime RESERVED_9 = Self(value = 1 << 9)
+    comptime CONTENTS_SECONDARY_COMMAND_BUFFERS = Self(value=1 << 0)
+    comptime SUSPENDING = Self(value=1 << 1)
+    comptime RESUMING = Self(value=1 << 2)
+    comptime ENABLE_LEGACY_DITHERING = Self(value=1 << 3)
+    comptime PER_LAYER_FRAGMENT_DENSITY = Self(value=1 << 5)
+    comptime FRAGMENT_REGION = Self(value=1 << 6)
+    comptime CUSTOM_RESOLVE = Self(value=1 << 7)
+    comptime LOCAL_READ_CONCURRENT_ACCESS_CONTROL = Self(value=1 << 8)
+    comptime RESERVED_9 = Self(value=1 << 9)
 
 
-struct MemoryDecompressionMethodFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct MemoryDecompressionMethodFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
 
     def __init__(out self):
@@ -6485,19 +7679,19 @@ struct MemoryDecompressionMethodFlagsEXT(TrivialRegisterPassable, Equatable, Has
         return Bool(self._value)
 
     def __or__(self, other: MemoryDecompressionMethodFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: MemoryDecompressionMethodFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: MemoryDecompressionMethodFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: MemoryDecompressionMethodFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: MemoryDecompressionMethodFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: MemoryDecompressionMethodFlagsEXT):
         self._value &= other.value()
@@ -6511,10 +7705,14 @@ struct MemoryDecompressionMethodFlagsEXT(TrivialRegisterPassable, Equatable, Has
     def is_superset(self, other: MemoryDecompressionMethodFlagsEXT) -> Bool:
         return self & other == other
 
-    comptime GDEFLATE_1_0 = Self(value = MemoryDecompressionMethodFlagBitsEXT.GDEFLATE_1_0.value())
+    comptime GDEFLATE_1_0 = Self(
+        value=MemoryDecompressionMethodFlagBitsEXT.GDEFLATE_1_0.value()
+    )
 
 
-struct MemoryDecompressionMethodFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct MemoryDecompressionMethodFlagBitsEXT(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
 
     def __init__(out self, *, value: UInt64):
@@ -6524,12 +7722,16 @@ struct MemoryDecompressionMethodFlagBitsEXT(TrivialRegisterPassable, Hashable, W
         return self._value
 
     def __or__(self, other: Self) -> MemoryDecompressionMethodFlagsEXT:
-        return MemoryDecompressionMethodFlagsEXT(value = self._value | other._value)
+        return MemoryDecompressionMethodFlagsEXT(
+            value=self._value | other._value
+        )
 
-    comptime GDEFLATE_1_0 = Self(value = 1 << 0)
+    comptime GDEFLATE_1_0 = Self(value=1 << 0)
 
 
-struct BuildMicromapFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct BuildMicromapFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -6549,19 +7751,19 @@ struct BuildMicromapFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writa
         return Bool(self._value)
 
     def __or__(self, other: BuildMicromapFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: BuildMicromapFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: BuildMicromapFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: BuildMicromapFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: BuildMicromapFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: BuildMicromapFlagsEXT):
         self._value &= other.value()
@@ -6575,12 +7777,18 @@ struct BuildMicromapFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writa
     def is_superset(self, other: BuildMicromapFlagsEXT) -> Bool:
         return self & other == other
 
-    comptime PREFER_FAST_TRACE = Self(value = BuildMicromapFlagBitsEXT.PREFER_FAST_TRACE.value())
-    comptime PREFER_FAST_BUILD = Self(value = BuildMicromapFlagBitsEXT.PREFER_FAST_BUILD.value())
-    comptime ALLOW_COMPACTION = Self(value = BuildMicromapFlagBitsEXT.ALLOW_COMPACTION.value())
+    comptime PREFER_FAST_TRACE = Self(
+        value=BuildMicromapFlagBitsEXT.PREFER_FAST_TRACE.value()
+    )
+    comptime PREFER_FAST_BUILD = Self(
+        value=BuildMicromapFlagBitsEXT.PREFER_FAST_BUILD.value()
+    )
+    comptime ALLOW_COMPACTION = Self(
+        value=BuildMicromapFlagBitsEXT.ALLOW_COMPACTION.value()
+    )
 
 
-struct BuildMicromapFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct BuildMicromapFlagBitsEXT(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -6590,14 +7798,16 @@ struct BuildMicromapFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> BuildMicromapFlagsEXT:
-        return BuildMicromapFlagsEXT(value = self._value | other._value)
+        return BuildMicromapFlagsEXT(value=self._value | other._value)
 
-    comptime PREFER_FAST_TRACE = Self(value = 1 << 0)
-    comptime PREFER_FAST_BUILD = Self(value = 1 << 1)
-    comptime ALLOW_COMPACTION = Self(value = 1 << 2)
+    comptime PREFER_FAST_TRACE = Self(value=1 << 0)
+    comptime PREFER_FAST_BUILD = Self(value=1 << 1)
+    comptime ALLOW_COMPACTION = Self(value=1 << 2)
 
 
-struct MicromapCreateFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct MicromapCreateFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -6617,19 +7827,19 @@ struct MicromapCreateFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writ
         return Bool(self._value)
 
     def __or__(self, other: MicromapCreateFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: MicromapCreateFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: MicromapCreateFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: MicromapCreateFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: MicromapCreateFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: MicromapCreateFlagsEXT):
         self._value &= other.value()
@@ -6643,10 +7853,12 @@ struct MicromapCreateFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writ
     def is_superset(self, other: MicromapCreateFlagsEXT) -> Bool:
         return self & other == other
 
-    comptime DEVICE_ADDRESS_CAPTURE_REPLAY = Self(value = MicromapCreateFlagBitsEXT.DEVICE_ADDRESS_CAPTURE_REPLAY.value())
+    comptime DEVICE_ADDRESS_CAPTURE_REPLAY = Self(
+        value=MicromapCreateFlagBitsEXT.DEVICE_ADDRESS_CAPTURE_REPLAY.value()
+    )
 
 
-struct MicromapCreateFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct MicromapCreateFlagBitsEXT(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -6656,12 +7868,14 @@ struct MicromapCreateFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> MicromapCreateFlagsEXT:
-        return MicromapCreateFlagsEXT(value = self._value | other._value)
+        return MicromapCreateFlagsEXT(value=self._value | other._value)
 
-    comptime DEVICE_ADDRESS_CAPTURE_REPLAY = Self(value = 1 << 0)
+    comptime DEVICE_ADDRESS_CAPTURE_REPLAY = Self(value=1 << 0)
 
 
-struct IndirectCommandsLayoutUsageFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct IndirectCommandsLayoutUsageFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -6681,19 +7895,19 @@ struct IndirectCommandsLayoutUsageFlagsEXT(TrivialRegisterPassable, Equatable, H
         return Bool(self._value)
 
     def __or__(self, other: IndirectCommandsLayoutUsageFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: IndirectCommandsLayoutUsageFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: IndirectCommandsLayoutUsageFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: IndirectCommandsLayoutUsageFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: IndirectCommandsLayoutUsageFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: IndirectCommandsLayoutUsageFlagsEXT):
         self._value &= other.value()
@@ -6707,11 +7921,17 @@ struct IndirectCommandsLayoutUsageFlagsEXT(TrivialRegisterPassable, Equatable, H
     def is_superset(self, other: IndirectCommandsLayoutUsageFlagsEXT) -> Bool:
         return self & other == other
 
-    comptime EXPLICIT_PREPROCESS = Self(value = IndirectCommandsLayoutUsageFlagBitsEXT.EXPLICIT_PREPROCESS.value())
-    comptime UNORDERED_SEQUENCES = Self(value = IndirectCommandsLayoutUsageFlagBitsEXT.UNORDERED_SEQUENCES.value())
+    comptime EXPLICIT_PREPROCESS = Self(
+        value=IndirectCommandsLayoutUsageFlagBitsEXT.EXPLICIT_PREPROCESS.value()
+    )
+    comptime UNORDERED_SEQUENCES = Self(
+        value=IndirectCommandsLayoutUsageFlagBitsEXT.UNORDERED_SEQUENCES.value()
+    )
 
 
-struct IndirectCommandsLayoutUsageFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct IndirectCommandsLayoutUsageFlagBitsEXT(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -6721,13 +7941,17 @@ struct IndirectCommandsLayoutUsageFlagBitsEXT(TrivialRegisterPassable, Hashable,
         return self._value
 
     def __or__(self, other: Self) -> IndirectCommandsLayoutUsageFlagsEXT:
-        return IndirectCommandsLayoutUsageFlagsEXT(value = self._value | other._value)
+        return IndirectCommandsLayoutUsageFlagsEXT(
+            value=self._value | other._value
+        )
 
-    comptime EXPLICIT_PREPROCESS = Self(value = 1 << 0)
-    comptime UNORDERED_SEQUENCES = Self(value = 1 << 1)
+    comptime EXPLICIT_PREPROCESS = Self(value=1 << 0)
+    comptime UNORDERED_SEQUENCES = Self(value=1 << 1)
 
 
-struct IndirectCommandsInputModeFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct IndirectCommandsInputModeFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -6747,19 +7971,19 @@ struct IndirectCommandsInputModeFlagsEXT(TrivialRegisterPassable, Equatable, Has
         return Bool(self._value)
 
     def __or__(self, other: IndirectCommandsInputModeFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: IndirectCommandsInputModeFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: IndirectCommandsInputModeFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: IndirectCommandsInputModeFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: IndirectCommandsInputModeFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: IndirectCommandsInputModeFlagsEXT):
         self._value &= other.value()
@@ -6773,11 +7997,17 @@ struct IndirectCommandsInputModeFlagsEXT(TrivialRegisterPassable, Equatable, Has
     def is_superset(self, other: IndirectCommandsInputModeFlagsEXT) -> Bool:
         return self & other == other
 
-    comptime VULKAN_INDEX_BUFFER = Self(value = IndirectCommandsInputModeFlagBitsEXT.VULKAN_INDEX_BUFFER.value())
-    comptime DXGI_INDEX_BUFFER = Self(value = IndirectCommandsInputModeFlagBitsEXT.DXGI_INDEX_BUFFER.value())
+    comptime VULKAN_INDEX_BUFFER = Self(
+        value=IndirectCommandsInputModeFlagBitsEXT.VULKAN_INDEX_BUFFER.value()
+    )
+    comptime DXGI_INDEX_BUFFER = Self(
+        value=IndirectCommandsInputModeFlagBitsEXT.DXGI_INDEX_BUFFER.value()
+    )
 
 
-struct IndirectCommandsInputModeFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct IndirectCommandsInputModeFlagBitsEXT(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -6787,13 +8017,17 @@ struct IndirectCommandsInputModeFlagBitsEXT(TrivialRegisterPassable, Hashable, W
         return self._value
 
     def __or__(self, other: Self) -> IndirectCommandsInputModeFlagsEXT:
-        return IndirectCommandsInputModeFlagsEXT(value = self._value | other._value)
+        return IndirectCommandsInputModeFlagsEXT(
+            value=self._value | other._value
+        )
 
-    comptime VULKAN_INDEX_BUFFER = Self(value = 1 << 0)
-    comptime DXGI_INDEX_BUFFER = Self(value = 1 << 1)
+    comptime VULKAN_INDEX_BUFFER = Self(value=1 << 0)
+    comptime DXGI_INDEX_BUFFER = Self(value=1 << 1)
 
 
-struct DirectDriverLoadingFlagsLUNARG(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct DirectDriverLoadingFlagsLUNARG(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -6813,19 +8047,19 @@ struct DirectDriverLoadingFlagsLUNARG(TrivialRegisterPassable, Equatable, Hashab
         return Bool(self._value)
 
     def __or__(self, other: DirectDriverLoadingFlagsLUNARG) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: DirectDriverLoadingFlagsLUNARG) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: DirectDriverLoadingFlagsLUNARG):
         self._value |= other.value()
 
     def __and__(self, other: DirectDriverLoadingFlagsLUNARG) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: DirectDriverLoadingFlagsLUNARG) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: DirectDriverLoadingFlagsLUNARG):
         self._value &= other.value()
@@ -6840,7 +8074,9 @@ struct DirectDriverLoadingFlagsLUNARG(TrivialRegisterPassable, Equatable, Hashab
         return self & other == other
 
 
-struct DirectDriverLoadingFlagBitsLUNARG(TrivialRegisterPassable, Hashable, Writable):
+struct DirectDriverLoadingFlagBitsLUNARG(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -6850,10 +8086,12 @@ struct DirectDriverLoadingFlagBitsLUNARG(TrivialRegisterPassable, Hashable, Writ
         return self._value
 
     def __or__(self, other: Self) -> DirectDriverLoadingFlagsLUNARG:
-        return DirectDriverLoadingFlagsLUNARG(value = self._value | other._value)
+        return DirectDriverLoadingFlagsLUNARG(value=self._value | other._value)
 
 
-struct PipelineCreateFlags2(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PipelineCreateFlags2(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
 
     def __init__(out self):
@@ -6873,19 +8111,19 @@ struct PipelineCreateFlags2(TrivialRegisterPassable, Equatable, Hashable, Writab
         return Bool(self._value)
 
     def __or__(self, other: PipelineCreateFlags2) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PipelineCreateFlags2) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PipelineCreateFlags2):
         self._value |= other.value()
 
     def __and__(self, other: PipelineCreateFlags2) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PipelineCreateFlags2) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PipelineCreateFlags2):
         self._value &= other.value()
@@ -6899,55 +8137,143 @@ struct PipelineCreateFlags2(TrivialRegisterPassable, Equatable, Hashable, Writab
     def is_superset(self, other: PipelineCreateFlags2) -> Bool:
         return self & other == other
 
-    comptime DISABLE_OPTIMIZATION = Self(value = PipelineCreateFlagBits2.DISABLE_OPTIMIZATION.value())
-    comptime ALLOW_DERIVATIVES = Self(value = PipelineCreateFlagBits2.ALLOW_DERIVATIVES.value())
-    comptime DERIVATIVE = Self(value = PipelineCreateFlagBits2.DERIVATIVE.value())
-    comptime VIEW_INDEX_FROM_DEVICE_INDEX = Self(value = PipelineCreateFlagBits2.VIEW_INDEX_FROM_DEVICE_INDEX.value())
-    comptime DISPATCH_BASE = Self(value = PipelineCreateFlagBits2.DISPATCH_BASE.value())
-    comptime DEFER_COMPILE = Self(value = PipelineCreateFlagBits2.DEFER_COMPILE.value())
-    comptime CAPTURE_STATISTICS = Self(value = PipelineCreateFlagBits2.CAPTURE_STATISTICS.value())
-    comptime CAPTURE_INTERNAL_REPRESENTATIONS = Self(value = PipelineCreateFlagBits2.CAPTURE_INTERNAL_REPRESENTATIONS.value())
-    comptime FAIL_ON_PIPELINE_COMPILE_REQUIRED = Self(value = PipelineCreateFlagBits2.FAIL_ON_PIPELINE_COMPILE_REQUIRED.value())
-    comptime EARLY_RETURN_ON_FAILURE = Self(value = PipelineCreateFlagBits2.EARLY_RETURN_ON_FAILURE.value())
-    comptime LINK_TIME_OPTIMIZATION = Self(value = PipelineCreateFlagBits2.LINK_TIME_OPTIMIZATION.value())
-    comptime LIBRARY = Self(value = PipelineCreateFlagBits2.LIBRARY.value())
-    comptime RAY_TRACING_SKIP_TRIANGLES = Self(value = PipelineCreateFlagBits2.RAY_TRACING_SKIP_TRIANGLES.value())
-    comptime RAY_TRACING_SKIP_AABBS = Self(value = PipelineCreateFlagBits2.RAY_TRACING_SKIP_AABBS.value())
-    comptime RAY_TRACING_NO_NULL_ANY_HIT_SHADERS = Self(value = PipelineCreateFlagBits2.RAY_TRACING_NO_NULL_ANY_HIT_SHADERS.value())
-    comptime RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS = Self(value = PipelineCreateFlagBits2.RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS.value())
-    comptime RAY_TRACING_NO_NULL_MISS_SHADERS = Self(value = PipelineCreateFlagBits2.RAY_TRACING_NO_NULL_MISS_SHADERS.value())
-    comptime RAY_TRACING_NO_NULL_INTERSECTION_SHADERS = Self(value = PipelineCreateFlagBits2.RAY_TRACING_NO_NULL_INTERSECTION_SHADERS.value())
-    comptime INDIRECT_BINDABLE = Self(value = PipelineCreateFlagBits2.INDIRECT_BINDABLE.value())
-    comptime RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY = Self(value = PipelineCreateFlagBits2.RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY.value())
-    comptime RAY_TRACING_ALLOW_MOTION = Self(value = PipelineCreateFlagBits2.RAY_TRACING_ALLOW_MOTION.value())
-    comptime RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT = Self(value = PipelineCreateFlagBits2.RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT.value())
-    comptime RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT = Self(value = PipelineCreateFlagBits2.RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT.value())
-    comptime RETAIN_LINK_TIME_OPTIMIZATION_INFO = Self(value = PipelineCreateFlagBits2.RETAIN_LINK_TIME_OPTIMIZATION_INFO.value())
-    comptime RAY_TRACING_OPACITY_MICROMAP = Self(value = PipelineCreateFlagBits2.RAY_TRACING_OPACITY_MICROMAP.value())
-    comptime COLOR_ATTACHMENT_FEEDBACK_LOOP = Self(value = PipelineCreateFlagBits2.COLOR_ATTACHMENT_FEEDBACK_LOOP.value())
-    comptime DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP = Self(value = PipelineCreateFlagBits2.DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP.value())
-    comptime NO_PROTECTED_ACCESS = Self(value = PipelineCreateFlagBits2.NO_PROTECTED_ACCESS.value())
-    comptime RAY_TRACING_DISPLACEMENT_MICROMAP = Self(value = PipelineCreateFlagBits2.RAY_TRACING_DISPLACEMENT_MICROMAP.value())
-    comptime DESCRIPTOR_BUFFER = Self(value = PipelineCreateFlagBits2.DESCRIPTOR_BUFFER.value())
-    comptime PROTECTED_ACCESS_ONLY = Self(value = PipelineCreateFlagBits2.PROTECTED_ACCESS_ONLY.value())
-    comptime CAPTURE_DATA = Self(value = PipelineCreateFlagBits2.CAPTURE_DATA.value())
-    comptime EXECUTION_GRAPH = Self(value = PipelineCreateFlagBits2.EXECUTION_GRAPH.value())
-    comptime RAY_TRACING_ALLOW_SPHERES_AND_LINEAR_SWEPT_SPHERES = Self(value = PipelineCreateFlagBits2.RAY_TRACING_ALLOW_SPHERES_AND_LINEAR_SWEPT_SPHERES.value())
-    comptime ENABLE_LEGACY_DITHERING = Self(value = PipelineCreateFlagBits2.ENABLE_LEGACY_DITHERING.value())
-    comptime RESERVED_35 = Self(value = PipelineCreateFlagBits2.RESERVED_35.value())
-    comptime DESCRIPTOR_HEAP = Self(value = PipelineCreateFlagBits2.DESCRIPTOR_HEAP.value())
-    comptime DISALLOW_OPACITY_MICROMAP = Self(value = PipelineCreateFlagBits2.DISALLOW_OPACITY_MICROMAP.value())
-    comptime PER_LAYER_FRAGMENT_DENSITY = Self(value = PipelineCreateFlagBits2.PER_LAYER_FRAGMENT_DENSITY.value())
-    comptime RESERVED_41 = Self(value = PipelineCreateFlagBits2.RESERVED_41.value())
-    comptime CREATE_64_BIT_INDEXING = Self(value = PipelineCreateFlagBits2.CREATE_64_BIT_INDEXING.value())
-    comptime PIPELINE_CREATE_RESERVED_44 = Self(value = PipelineCreateFlagBits2.PIPELINE_CREATE_RESERVED_44.value())
-    comptime RESERVED_45 = Self(value = PipelineCreateFlagBits2.RESERVED_45.value())
-    comptime RESERVED_46 = Self(value = PipelineCreateFlagBits2.RESERVED_46.value())
-    comptime RESERVED_47 = Self(value = PipelineCreateFlagBits2.RESERVED_47.value())
-    comptime RESERVED_48 = Self(value = PipelineCreateFlagBits2.RESERVED_48.value())
+    comptime DISABLE_OPTIMIZATION = Self(
+        value=PipelineCreateFlagBits2.DISABLE_OPTIMIZATION.value()
+    )
+    comptime ALLOW_DERIVATIVES = Self(
+        value=PipelineCreateFlagBits2.ALLOW_DERIVATIVES.value()
+    )
+    comptime DERIVATIVE = Self(value=PipelineCreateFlagBits2.DERIVATIVE.value())
+    comptime VIEW_INDEX_FROM_DEVICE_INDEX = Self(
+        value=PipelineCreateFlagBits2.VIEW_INDEX_FROM_DEVICE_INDEX.value()
+    )
+    comptime DISPATCH_BASE = Self(
+        value=PipelineCreateFlagBits2.DISPATCH_BASE.value()
+    )
+    comptime DEFER_COMPILE = Self(
+        value=PipelineCreateFlagBits2.DEFER_COMPILE.value()
+    )
+    comptime CAPTURE_STATISTICS = Self(
+        value=PipelineCreateFlagBits2.CAPTURE_STATISTICS.value()
+    )
+    comptime CAPTURE_INTERNAL_REPRESENTATIONS = Self(
+        value=PipelineCreateFlagBits2.CAPTURE_INTERNAL_REPRESENTATIONS.value()
+    )
+    comptime FAIL_ON_PIPELINE_COMPILE_REQUIRED = Self(
+        value=PipelineCreateFlagBits2.FAIL_ON_PIPELINE_COMPILE_REQUIRED.value()
+    )
+    comptime EARLY_RETURN_ON_FAILURE = Self(
+        value=PipelineCreateFlagBits2.EARLY_RETURN_ON_FAILURE.value()
+    )
+    comptime LINK_TIME_OPTIMIZATION = Self(
+        value=PipelineCreateFlagBits2.LINK_TIME_OPTIMIZATION.value()
+    )
+    comptime LIBRARY = Self(value=PipelineCreateFlagBits2.LIBRARY.value())
+    comptime RAY_TRACING_SKIP_TRIANGLES = Self(
+        value=PipelineCreateFlagBits2.RAY_TRACING_SKIP_TRIANGLES.value()
+    )
+    comptime RAY_TRACING_SKIP_AABBS = Self(
+        value=PipelineCreateFlagBits2.RAY_TRACING_SKIP_AABBS.value()
+    )
+    comptime RAY_TRACING_NO_NULL_ANY_HIT_SHADERS = Self(
+        value=PipelineCreateFlagBits2.RAY_TRACING_NO_NULL_ANY_HIT_SHADERS.value()
+    )
+    comptime RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS = Self(
+        value=PipelineCreateFlagBits2.RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS.value()
+    )
+    comptime RAY_TRACING_NO_NULL_MISS_SHADERS = Self(
+        value=PipelineCreateFlagBits2.RAY_TRACING_NO_NULL_MISS_SHADERS.value()
+    )
+    comptime RAY_TRACING_NO_NULL_INTERSECTION_SHADERS = Self(
+        value=PipelineCreateFlagBits2.RAY_TRACING_NO_NULL_INTERSECTION_SHADERS.value()
+    )
+    comptime INDIRECT_BINDABLE = Self(
+        value=PipelineCreateFlagBits2.INDIRECT_BINDABLE.value()
+    )
+    comptime RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY = Self(
+        value=PipelineCreateFlagBits2.RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY.value()
+    )
+    comptime RAY_TRACING_ALLOW_MOTION = Self(
+        value=PipelineCreateFlagBits2.RAY_TRACING_ALLOW_MOTION.value()
+    )
+    comptime RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT = Self(
+        value=PipelineCreateFlagBits2.RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT.value()
+    )
+    comptime RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT = Self(
+        value=PipelineCreateFlagBits2.RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT.value()
+    )
+    comptime RETAIN_LINK_TIME_OPTIMIZATION_INFO = Self(
+        value=PipelineCreateFlagBits2.RETAIN_LINK_TIME_OPTIMIZATION_INFO.value()
+    )
+    comptime RAY_TRACING_OPACITY_MICROMAP = Self(
+        value=PipelineCreateFlagBits2.RAY_TRACING_OPACITY_MICROMAP.value()
+    )
+    comptime COLOR_ATTACHMENT_FEEDBACK_LOOP = Self(
+        value=PipelineCreateFlagBits2.COLOR_ATTACHMENT_FEEDBACK_LOOP.value()
+    )
+    comptime DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP = Self(
+        value=PipelineCreateFlagBits2.DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP.value()
+    )
+    comptime NO_PROTECTED_ACCESS = Self(
+        value=PipelineCreateFlagBits2.NO_PROTECTED_ACCESS.value()
+    )
+    comptime RAY_TRACING_DISPLACEMENT_MICROMAP = Self(
+        value=PipelineCreateFlagBits2.RAY_TRACING_DISPLACEMENT_MICROMAP.value()
+    )
+    comptime DESCRIPTOR_BUFFER = Self(
+        value=PipelineCreateFlagBits2.DESCRIPTOR_BUFFER.value()
+    )
+    comptime PROTECTED_ACCESS_ONLY = Self(
+        value=PipelineCreateFlagBits2.PROTECTED_ACCESS_ONLY.value()
+    )
+    comptime CAPTURE_DATA = Self(
+        value=PipelineCreateFlagBits2.CAPTURE_DATA.value()
+    )
+    comptime EXECUTION_GRAPH = Self(
+        value=PipelineCreateFlagBits2.EXECUTION_GRAPH.value()
+    )
+    comptime RAY_TRACING_ALLOW_SPHERES_AND_LINEAR_SWEPT_SPHERES = Self(
+        value=PipelineCreateFlagBits2.RAY_TRACING_ALLOW_SPHERES_AND_LINEAR_SWEPT_SPHERES.value()
+    )
+    comptime ENABLE_LEGACY_DITHERING = Self(
+        value=PipelineCreateFlagBits2.ENABLE_LEGACY_DITHERING.value()
+    )
+    comptime RESERVED_35 = Self(
+        value=PipelineCreateFlagBits2.RESERVED_35.value()
+    )
+    comptime DESCRIPTOR_HEAP = Self(
+        value=PipelineCreateFlagBits2.DESCRIPTOR_HEAP.value()
+    )
+    comptime DISALLOW_OPACITY_MICROMAP = Self(
+        value=PipelineCreateFlagBits2.DISALLOW_OPACITY_MICROMAP.value()
+    )
+    comptime PER_LAYER_FRAGMENT_DENSITY = Self(
+        value=PipelineCreateFlagBits2.PER_LAYER_FRAGMENT_DENSITY.value()
+    )
+    comptime RESERVED_41 = Self(
+        value=PipelineCreateFlagBits2.RESERVED_41.value()
+    )
+    comptime CREATE_64_BIT_INDEXING = Self(
+        value=PipelineCreateFlagBits2.CREATE_64_BIT_INDEXING.value()
+    )
+    comptime PIPELINE_CREATE_RESERVED_44 = Self(
+        value=PipelineCreateFlagBits2.PIPELINE_CREATE_RESERVED_44.value()
+    )
+    comptime RESERVED_45 = Self(
+        value=PipelineCreateFlagBits2.RESERVED_45.value()
+    )
+    comptime RESERVED_46 = Self(
+        value=PipelineCreateFlagBits2.RESERVED_46.value()
+    )
+    comptime RESERVED_47 = Self(
+        value=PipelineCreateFlagBits2.RESERVED_47.value()
+    )
+    comptime RESERVED_48 = Self(
+        value=PipelineCreateFlagBits2.RESERVED_48.value()
+    )
 
 
-struct PipelineCreateFlagBits2(TrivialRegisterPassable, Hashable, Writable):
+struct PipelineCreateFlagBits2(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt64
 
     def __init__(out self, *, value: UInt64):
@@ -6957,57 +8283,63 @@ struct PipelineCreateFlagBits2(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> PipelineCreateFlags2:
-        return PipelineCreateFlags2(value = self._value | other._value)
+        return PipelineCreateFlags2(value=self._value | other._value)
 
-    comptime DISABLE_OPTIMIZATION = Self(value = 1 << 0)
-    comptime ALLOW_DERIVATIVES = Self(value = 1 << 1)
-    comptime DERIVATIVE = Self(value = 1 << 2)
-    comptime VIEW_INDEX_FROM_DEVICE_INDEX = Self(value = 1 << 3)
-    comptime DISPATCH_BASE = Self(value = 1 << 4)
-    comptime DEFER_COMPILE = Self(value = 1 << 5)
-    comptime CAPTURE_STATISTICS = Self(value = 1 << 6)
-    comptime CAPTURE_INTERNAL_REPRESENTATIONS = Self(value = 1 << 7)
-    comptime FAIL_ON_PIPELINE_COMPILE_REQUIRED = Self(value = 1 << 8)
-    comptime EARLY_RETURN_ON_FAILURE = Self(value = 1 << 9)
-    comptime LINK_TIME_OPTIMIZATION = Self(value = 1 << 10)
-    comptime LIBRARY = Self(value = 1 << 11)
-    comptime RAY_TRACING_SKIP_TRIANGLES = Self(value = 1 << 12)
-    comptime RAY_TRACING_SKIP_AABBS = Self(value = 1 << 13)
-    comptime RAY_TRACING_NO_NULL_ANY_HIT_SHADERS = Self(value = 1 << 14)
-    comptime RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS = Self(value = 1 << 15)
-    comptime RAY_TRACING_NO_NULL_MISS_SHADERS = Self(value = 1 << 16)
-    comptime RAY_TRACING_NO_NULL_INTERSECTION_SHADERS = Self(value = 1 << 17)
-    comptime INDIRECT_BINDABLE = Self(value = 1 << 18)
-    comptime RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY = Self(value = 1 << 19)
-    comptime RAY_TRACING_ALLOW_MOTION = Self(value = 1 << 20)
-    comptime RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT = Self(value = 1 << 21)
-    comptime RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT = Self(value = 1 << 22)
-    comptime RETAIN_LINK_TIME_OPTIMIZATION_INFO = Self(value = 1 << 23)
-    comptime RAY_TRACING_OPACITY_MICROMAP = Self(value = 1 << 24)
-    comptime COLOR_ATTACHMENT_FEEDBACK_LOOP = Self(value = 1 << 25)
-    comptime DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP = Self(value = 1 << 26)
-    comptime NO_PROTECTED_ACCESS = Self(value = 1 << 27)
-    comptime RAY_TRACING_DISPLACEMENT_MICROMAP = Self(value = 1 << 28)
-    comptime DESCRIPTOR_BUFFER = Self(value = 1 << 29)
-    comptime PROTECTED_ACCESS_ONLY = Self(value = 1 << 30)
-    comptime CAPTURE_DATA = Self(value = 1 << 31)
-    comptime EXECUTION_GRAPH = Self(value = 1 << 32)
-    comptime RAY_TRACING_ALLOW_SPHERES_AND_LINEAR_SWEPT_SPHERES = Self(value = 1 << 33)
-    comptime ENABLE_LEGACY_DITHERING = Self(value = 1 << 34)
-    comptime RESERVED_35 = Self(value = 1 << 35)
-    comptime DESCRIPTOR_HEAP = Self(value = 1 << 36)
-    comptime DISALLOW_OPACITY_MICROMAP = Self(value = 1 << 37)
-    comptime PER_LAYER_FRAGMENT_DENSITY = Self(value = 1 << 40)
-    comptime RESERVED_41 = Self(value = 1 << 41)
-    comptime CREATE_64_BIT_INDEXING = Self(value = 1 << 43)
-    comptime PIPELINE_CREATE_RESERVED_44 = Self(value = 1 << 44)
-    comptime RESERVED_45 = Self(value = 1 << 45)
-    comptime RESERVED_46 = Self(value = 1 << 46)
-    comptime RESERVED_47 = Self(value = 1 << 47)
-    comptime RESERVED_48 = Self(value = 1 << 48)
+    comptime DISABLE_OPTIMIZATION = Self(value=1 << 0)
+    comptime ALLOW_DERIVATIVES = Self(value=1 << 1)
+    comptime DERIVATIVE = Self(value=1 << 2)
+    comptime VIEW_INDEX_FROM_DEVICE_INDEX = Self(value=1 << 3)
+    comptime DISPATCH_BASE = Self(value=1 << 4)
+    comptime DEFER_COMPILE = Self(value=1 << 5)
+    comptime CAPTURE_STATISTICS = Self(value=1 << 6)
+    comptime CAPTURE_INTERNAL_REPRESENTATIONS = Self(value=1 << 7)
+    comptime FAIL_ON_PIPELINE_COMPILE_REQUIRED = Self(value=1 << 8)
+    comptime EARLY_RETURN_ON_FAILURE = Self(value=1 << 9)
+    comptime LINK_TIME_OPTIMIZATION = Self(value=1 << 10)
+    comptime LIBRARY = Self(value=1 << 11)
+    comptime RAY_TRACING_SKIP_TRIANGLES = Self(value=1 << 12)
+    comptime RAY_TRACING_SKIP_AABBS = Self(value=1 << 13)
+    comptime RAY_TRACING_NO_NULL_ANY_HIT_SHADERS = Self(value=1 << 14)
+    comptime RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS = Self(value=1 << 15)
+    comptime RAY_TRACING_NO_NULL_MISS_SHADERS = Self(value=1 << 16)
+    comptime RAY_TRACING_NO_NULL_INTERSECTION_SHADERS = Self(value=1 << 17)
+    comptime INDIRECT_BINDABLE = Self(value=1 << 18)
+    comptime RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY = Self(
+        value=1 << 19
+    )
+    comptime RAY_TRACING_ALLOW_MOTION = Self(value=1 << 20)
+    comptime RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT = Self(value=1 << 21)
+    comptime RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT = Self(value=1 << 22)
+    comptime RETAIN_LINK_TIME_OPTIMIZATION_INFO = Self(value=1 << 23)
+    comptime RAY_TRACING_OPACITY_MICROMAP = Self(value=1 << 24)
+    comptime COLOR_ATTACHMENT_FEEDBACK_LOOP = Self(value=1 << 25)
+    comptime DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP = Self(value=1 << 26)
+    comptime NO_PROTECTED_ACCESS = Self(value=1 << 27)
+    comptime RAY_TRACING_DISPLACEMENT_MICROMAP = Self(value=1 << 28)
+    comptime DESCRIPTOR_BUFFER = Self(value=1 << 29)
+    comptime PROTECTED_ACCESS_ONLY = Self(value=1 << 30)
+    comptime CAPTURE_DATA = Self(value=1 << 31)
+    comptime EXECUTION_GRAPH = Self(value=1 << 32)
+    comptime RAY_TRACING_ALLOW_SPHERES_AND_LINEAR_SWEPT_SPHERES = Self(
+        value=1 << 33
+    )
+    comptime ENABLE_LEGACY_DITHERING = Self(value=1 << 34)
+    comptime RESERVED_35 = Self(value=1 << 35)
+    comptime DESCRIPTOR_HEAP = Self(value=1 << 36)
+    comptime DISALLOW_OPACITY_MICROMAP = Self(value=1 << 37)
+    comptime PER_LAYER_FRAGMENT_DENSITY = Self(value=1 << 40)
+    comptime RESERVED_41 = Self(value=1 << 41)
+    comptime CREATE_64_BIT_INDEXING = Self(value=1 << 43)
+    comptime PIPELINE_CREATE_RESERVED_44 = Self(value=1 << 44)
+    comptime RESERVED_45 = Self(value=1 << 45)
+    comptime RESERVED_46 = Self(value=1 << 46)
+    comptime RESERVED_47 = Self(value=1 << 47)
+    comptime RESERVED_48 = Self(value=1 << 48)
 
 
-struct BufferUsageFlags2(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct BufferUsageFlags2(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
 
     def __init__(out self):
@@ -7027,19 +8359,19 @@ struct BufferUsageFlags2(TrivialRegisterPassable, Equatable, Hashable, Writable)
         return Bool(self._value)
 
     def __or__(self, other: BufferUsageFlags2) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: BufferUsageFlags2) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: BufferUsageFlags2):
         self._value |= other.value()
 
     def __and__(self, other: BufferUsageFlags2) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: BufferUsageFlags2) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: BufferUsageFlags2):
         self._value &= other.value()
@@ -7053,45 +8385,107 @@ struct BufferUsageFlags2(TrivialRegisterPassable, Equatable, Hashable, Writable)
     def is_superset(self, other: BufferUsageFlags2) -> Bool:
         return self & other == other
 
-    comptime TRANSFER_SRC = Self(value = BufferUsageFlagBits2.TRANSFER_SRC.value())
-    comptime TRANSFER_DST = Self(value = BufferUsageFlagBits2.TRANSFER_DST.value())
-    comptime UNIFORM_TEXEL_BUFFER = Self(value = BufferUsageFlagBits2.UNIFORM_TEXEL_BUFFER.value())
-    comptime STORAGE_TEXEL_BUFFER = Self(value = BufferUsageFlagBits2.STORAGE_TEXEL_BUFFER.value())
-    comptime UNIFORM_BUFFER = Self(value = BufferUsageFlagBits2.UNIFORM_BUFFER.value())
-    comptime STORAGE_BUFFER = Self(value = BufferUsageFlagBits2.STORAGE_BUFFER.value())
-    comptime INDEX_BUFFER = Self(value = BufferUsageFlagBits2.INDEX_BUFFER.value())
-    comptime VERTEX_BUFFER = Self(value = BufferUsageFlagBits2.VERTEX_BUFFER.value())
-    comptime INDIRECT_BUFFER = Self(value = BufferUsageFlagBits2.INDIRECT_BUFFER.value())
-    comptime CONDITIONAL_RENDERING = Self(value = BufferUsageFlagBits2.CONDITIONAL_RENDERING.value())
-    comptime SHADER_BINDING_TABLE = Self(value = BufferUsageFlagBits2.SHADER_BINDING_TABLE.value())
-    comptime TRANSFORM_FEEDBACK_BUFFER = Self(value = BufferUsageFlagBits2.TRANSFORM_FEEDBACK_BUFFER.value())
-    comptime TRANSFORM_FEEDBACK_COUNTER_BUFFER = Self(value = BufferUsageFlagBits2.TRANSFORM_FEEDBACK_COUNTER_BUFFER.value())
-    comptime VIDEO_DECODE_SRC = Self(value = BufferUsageFlagBits2.VIDEO_DECODE_SRC.value())
-    comptime VIDEO_DECODE_DST = Self(value = BufferUsageFlagBits2.VIDEO_DECODE_DST.value())
-    comptime VIDEO_ENCODE_DST = Self(value = BufferUsageFlagBits2.VIDEO_ENCODE_DST.value())
-    comptime VIDEO_ENCODE_SRC = Self(value = BufferUsageFlagBits2.VIDEO_ENCODE_SRC.value())
-    comptime SHADER_DEVICE_ADDRESS = Self(value = BufferUsageFlagBits2.SHADER_DEVICE_ADDRESS.value())
-    comptime ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY = Self(value = BufferUsageFlagBits2.ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY.value())
-    comptime ACCELERATION_STRUCTURE_STORAGE = Self(value = BufferUsageFlagBits2.ACCELERATION_STRUCTURE_STORAGE.value())
-    comptime SAMPLER_DESCRIPTOR_BUFFER = Self(value = BufferUsageFlagBits2.SAMPLER_DESCRIPTOR_BUFFER.value())
-    comptime RESOURCE_DESCRIPTOR_BUFFER = Self(value = BufferUsageFlagBits2.RESOURCE_DESCRIPTOR_BUFFER.value())
-    comptime MICROMAP_BUILD_INPUT_READ_ONLY = Self(value = BufferUsageFlagBits2.MICROMAP_BUILD_INPUT_READ_ONLY.value())
-    comptime MICROMAP_STORAGE = Self(value = BufferUsageFlagBits2.MICROMAP_STORAGE.value())
-    comptime EXECUTION_GRAPH_SCRATCH = Self(value = BufferUsageFlagBits2.EXECUTION_GRAPH_SCRATCH.value())
-    comptime PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER = Self(value = BufferUsageFlagBits2.PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER.value())
-    comptime TILE_MEMORY = Self(value = BufferUsageFlagBits2.TILE_MEMORY.value())
-    comptime DESCRIPTOR_HEAP = Self(value = BufferUsageFlagBits2.DESCRIPTOR_HEAP.value())
-    comptime DATA_GRAPH_FOREIGN_DESCRIPTOR = Self(value = BufferUsageFlagBits2.DATA_GRAPH_FOREIGN_DESCRIPTOR.value())
-    comptime PREPROCESS_BUFFER = Self(value = BufferUsageFlagBits2.PREPROCESS_BUFFER.value())
-    comptime MEMORY_DECOMPRESSION = Self(value = BufferUsageFlagBits2.MEMORY_DECOMPRESSION.value())
-    comptime COMPRESSED_DATA_DGF1 = Self(value = BufferUsageFlagBits2.COMPRESSED_DATA_DGF1.value())
-    comptime RESERVED_34 = Self(value = BufferUsageFlagBits2.RESERVED_34.value())
-    comptime RESERVED_35 = Self(value = BufferUsageFlagBits2.RESERVED_35.value())
-    comptime RESERVED_36 = Self(value = BufferUsageFlagBits2.RESERVED_36.value())
-    comptime RESERVED_37 = Self(value = BufferUsageFlagBits2.RESERVED_37.value())
+    comptime TRANSFER_SRC = Self(
+        value=BufferUsageFlagBits2.TRANSFER_SRC.value()
+    )
+    comptime TRANSFER_DST = Self(
+        value=BufferUsageFlagBits2.TRANSFER_DST.value()
+    )
+    comptime UNIFORM_TEXEL_BUFFER = Self(
+        value=BufferUsageFlagBits2.UNIFORM_TEXEL_BUFFER.value()
+    )
+    comptime STORAGE_TEXEL_BUFFER = Self(
+        value=BufferUsageFlagBits2.STORAGE_TEXEL_BUFFER.value()
+    )
+    comptime UNIFORM_BUFFER = Self(
+        value=BufferUsageFlagBits2.UNIFORM_BUFFER.value()
+    )
+    comptime STORAGE_BUFFER = Self(
+        value=BufferUsageFlagBits2.STORAGE_BUFFER.value()
+    )
+    comptime INDEX_BUFFER = Self(
+        value=BufferUsageFlagBits2.INDEX_BUFFER.value()
+    )
+    comptime VERTEX_BUFFER = Self(
+        value=BufferUsageFlagBits2.VERTEX_BUFFER.value()
+    )
+    comptime INDIRECT_BUFFER = Self(
+        value=BufferUsageFlagBits2.INDIRECT_BUFFER.value()
+    )
+    comptime CONDITIONAL_RENDERING = Self(
+        value=BufferUsageFlagBits2.CONDITIONAL_RENDERING.value()
+    )
+    comptime SHADER_BINDING_TABLE = Self(
+        value=BufferUsageFlagBits2.SHADER_BINDING_TABLE.value()
+    )
+    comptime TRANSFORM_FEEDBACK_BUFFER = Self(
+        value=BufferUsageFlagBits2.TRANSFORM_FEEDBACK_BUFFER.value()
+    )
+    comptime TRANSFORM_FEEDBACK_COUNTER_BUFFER = Self(
+        value=BufferUsageFlagBits2.TRANSFORM_FEEDBACK_COUNTER_BUFFER.value()
+    )
+    comptime VIDEO_DECODE_SRC = Self(
+        value=BufferUsageFlagBits2.VIDEO_DECODE_SRC.value()
+    )
+    comptime VIDEO_DECODE_DST = Self(
+        value=BufferUsageFlagBits2.VIDEO_DECODE_DST.value()
+    )
+    comptime VIDEO_ENCODE_DST = Self(
+        value=BufferUsageFlagBits2.VIDEO_ENCODE_DST.value()
+    )
+    comptime VIDEO_ENCODE_SRC = Self(
+        value=BufferUsageFlagBits2.VIDEO_ENCODE_SRC.value()
+    )
+    comptime SHADER_DEVICE_ADDRESS = Self(
+        value=BufferUsageFlagBits2.SHADER_DEVICE_ADDRESS.value()
+    )
+    comptime ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY = Self(
+        value=BufferUsageFlagBits2.ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY.value()
+    )
+    comptime ACCELERATION_STRUCTURE_STORAGE = Self(
+        value=BufferUsageFlagBits2.ACCELERATION_STRUCTURE_STORAGE.value()
+    )
+    comptime SAMPLER_DESCRIPTOR_BUFFER = Self(
+        value=BufferUsageFlagBits2.SAMPLER_DESCRIPTOR_BUFFER.value()
+    )
+    comptime RESOURCE_DESCRIPTOR_BUFFER = Self(
+        value=BufferUsageFlagBits2.RESOURCE_DESCRIPTOR_BUFFER.value()
+    )
+    comptime MICROMAP_BUILD_INPUT_READ_ONLY = Self(
+        value=BufferUsageFlagBits2.MICROMAP_BUILD_INPUT_READ_ONLY.value()
+    )
+    comptime MICROMAP_STORAGE = Self(
+        value=BufferUsageFlagBits2.MICROMAP_STORAGE.value()
+    )
+    comptime EXECUTION_GRAPH_SCRATCH = Self(
+        value=BufferUsageFlagBits2.EXECUTION_GRAPH_SCRATCH.value()
+    )
+    comptime PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER = Self(
+        value=BufferUsageFlagBits2.PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER.value()
+    )
+    comptime TILE_MEMORY = Self(value=BufferUsageFlagBits2.TILE_MEMORY.value())
+    comptime DESCRIPTOR_HEAP = Self(
+        value=BufferUsageFlagBits2.DESCRIPTOR_HEAP.value()
+    )
+    comptime DATA_GRAPH_FOREIGN_DESCRIPTOR = Self(
+        value=BufferUsageFlagBits2.DATA_GRAPH_FOREIGN_DESCRIPTOR.value()
+    )
+    comptime PREPROCESS_BUFFER = Self(
+        value=BufferUsageFlagBits2.PREPROCESS_BUFFER.value()
+    )
+    comptime MEMORY_DECOMPRESSION = Self(
+        value=BufferUsageFlagBits2.MEMORY_DECOMPRESSION.value()
+    )
+    comptime COMPRESSED_DATA_DGF1 = Self(
+        value=BufferUsageFlagBits2.COMPRESSED_DATA_DGF1.value()
+    )
+    comptime RESERVED_34 = Self(value=BufferUsageFlagBits2.RESERVED_34.value())
+    comptime RESERVED_35 = Self(value=BufferUsageFlagBits2.RESERVED_35.value())
+    comptime RESERVED_36 = Self(value=BufferUsageFlagBits2.RESERVED_36.value())
+    comptime RESERVED_37 = Self(value=BufferUsageFlagBits2.RESERVED_37.value())
 
 
-struct BufferUsageFlagBits2(TrivialRegisterPassable, Hashable, Writable):
+struct BufferUsageFlagBits2(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt64
 
     def __init__(out self, *, value: UInt64):
@@ -7101,47 +8495,49 @@ struct BufferUsageFlagBits2(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> BufferUsageFlags2:
-        return BufferUsageFlags2(value = self._value | other._value)
+        return BufferUsageFlags2(value=self._value | other._value)
 
-    comptime TRANSFER_SRC = Self(value = 1 << 0)
-    comptime TRANSFER_DST = Self(value = 1 << 1)
-    comptime UNIFORM_TEXEL_BUFFER = Self(value = 1 << 2)
-    comptime STORAGE_TEXEL_BUFFER = Self(value = 1 << 3)
-    comptime UNIFORM_BUFFER = Self(value = 1 << 4)
-    comptime STORAGE_BUFFER = Self(value = 1 << 5)
-    comptime INDEX_BUFFER = Self(value = 1 << 6)
-    comptime VERTEX_BUFFER = Self(value = 1 << 7)
-    comptime INDIRECT_BUFFER = Self(value = 1 << 8)
-    comptime CONDITIONAL_RENDERING = Self(value = 1 << 9)
-    comptime SHADER_BINDING_TABLE = Self(value = 1 << 10)
-    comptime TRANSFORM_FEEDBACK_BUFFER = Self(value = 1 << 11)
-    comptime TRANSFORM_FEEDBACK_COUNTER_BUFFER = Self(value = 1 << 12)
-    comptime VIDEO_DECODE_SRC = Self(value = 1 << 13)
-    comptime VIDEO_DECODE_DST = Self(value = 1 << 14)
-    comptime VIDEO_ENCODE_DST = Self(value = 1 << 15)
-    comptime VIDEO_ENCODE_SRC = Self(value = 1 << 16)
-    comptime SHADER_DEVICE_ADDRESS = Self(value = 1 << 17)
-    comptime ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY = Self(value = 1 << 19)
-    comptime ACCELERATION_STRUCTURE_STORAGE = Self(value = 1 << 20)
-    comptime SAMPLER_DESCRIPTOR_BUFFER = Self(value = 1 << 21)
-    comptime RESOURCE_DESCRIPTOR_BUFFER = Self(value = 1 << 22)
-    comptime MICROMAP_BUILD_INPUT_READ_ONLY = Self(value = 1 << 23)
-    comptime MICROMAP_STORAGE = Self(value = 1 << 24)
-    comptime EXECUTION_GRAPH_SCRATCH = Self(value = 1 << 25)
-    comptime PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER = Self(value = 1 << 26)
-    comptime TILE_MEMORY = Self(value = 1 << 27)
-    comptime DESCRIPTOR_HEAP = Self(value = 1 << 28)
-    comptime DATA_GRAPH_FOREIGN_DESCRIPTOR = Self(value = 1 << 29)
-    comptime PREPROCESS_BUFFER = Self(value = 1 << 31)
-    comptime MEMORY_DECOMPRESSION = Self(value = 1 << 32)
-    comptime COMPRESSED_DATA_DGF1 = Self(value = 1 << 33)
-    comptime RESERVED_34 = Self(value = 1 << 34)
-    comptime RESERVED_35 = Self(value = 1 << 35)
-    comptime RESERVED_36 = Self(value = 1 << 36)
-    comptime RESERVED_37 = Self(value = 1 << 37)
+    comptime TRANSFER_SRC = Self(value=1 << 0)
+    comptime TRANSFER_DST = Self(value=1 << 1)
+    comptime UNIFORM_TEXEL_BUFFER = Self(value=1 << 2)
+    comptime STORAGE_TEXEL_BUFFER = Self(value=1 << 3)
+    comptime UNIFORM_BUFFER = Self(value=1 << 4)
+    comptime STORAGE_BUFFER = Self(value=1 << 5)
+    comptime INDEX_BUFFER = Self(value=1 << 6)
+    comptime VERTEX_BUFFER = Self(value=1 << 7)
+    comptime INDIRECT_BUFFER = Self(value=1 << 8)
+    comptime CONDITIONAL_RENDERING = Self(value=1 << 9)
+    comptime SHADER_BINDING_TABLE = Self(value=1 << 10)
+    comptime TRANSFORM_FEEDBACK_BUFFER = Self(value=1 << 11)
+    comptime TRANSFORM_FEEDBACK_COUNTER_BUFFER = Self(value=1 << 12)
+    comptime VIDEO_DECODE_SRC = Self(value=1 << 13)
+    comptime VIDEO_DECODE_DST = Self(value=1 << 14)
+    comptime VIDEO_ENCODE_DST = Self(value=1 << 15)
+    comptime VIDEO_ENCODE_SRC = Self(value=1 << 16)
+    comptime SHADER_DEVICE_ADDRESS = Self(value=1 << 17)
+    comptime ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY = Self(value=1 << 19)
+    comptime ACCELERATION_STRUCTURE_STORAGE = Self(value=1 << 20)
+    comptime SAMPLER_DESCRIPTOR_BUFFER = Self(value=1 << 21)
+    comptime RESOURCE_DESCRIPTOR_BUFFER = Self(value=1 << 22)
+    comptime MICROMAP_BUILD_INPUT_READ_ONLY = Self(value=1 << 23)
+    comptime MICROMAP_STORAGE = Self(value=1 << 24)
+    comptime EXECUTION_GRAPH_SCRATCH = Self(value=1 << 25)
+    comptime PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER = Self(value=1 << 26)
+    comptime TILE_MEMORY = Self(value=1 << 27)
+    comptime DESCRIPTOR_HEAP = Self(value=1 << 28)
+    comptime DATA_GRAPH_FOREIGN_DESCRIPTOR = Self(value=1 << 29)
+    comptime PREPROCESS_BUFFER = Self(value=1 << 31)
+    comptime MEMORY_DECOMPRESSION = Self(value=1 << 32)
+    comptime COMPRESSED_DATA_DGF1 = Self(value=1 << 33)
+    comptime RESERVED_34 = Self(value=1 << 34)
+    comptime RESERVED_35 = Self(value=1 << 35)
+    comptime RESERVED_36 = Self(value=1 << 36)
+    comptime RESERVED_37 = Self(value=1 << 37)
 
 
-struct AddressCopyFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct AddressCopyFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -7161,19 +8557,19 @@ struct AddressCopyFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writabl
         return Bool(self._value)
 
     def __or__(self, other: AddressCopyFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: AddressCopyFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: AddressCopyFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: AddressCopyFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: AddressCopyFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: AddressCopyFlagsKHR):
         self._value &= other.value()
@@ -7187,12 +8583,14 @@ struct AddressCopyFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writabl
     def is_superset(self, other: AddressCopyFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime DEVICE_LOCAL = Self(value = AddressCopyFlagBitsKHR.DEVICE_LOCAL.value())
-    comptime SPARSE = Self(value = AddressCopyFlagBitsKHR.SPARSE.value())
-    comptime PROTECTED = Self(value = AddressCopyFlagBitsKHR.PROTECTED.value())
+    comptime DEVICE_LOCAL = Self(
+        value=AddressCopyFlagBitsKHR.DEVICE_LOCAL.value()
+    )
+    comptime SPARSE = Self(value=AddressCopyFlagBitsKHR.SPARSE.value())
+    comptime PROTECTED = Self(value=AddressCopyFlagBitsKHR.PROTECTED.value())
 
 
-struct AddressCopyFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct AddressCopyFlagBitsKHR(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -7202,14 +8600,16 @@ struct AddressCopyFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> AddressCopyFlagsKHR:
-        return AddressCopyFlagsKHR(value = self._value | other._value)
+        return AddressCopyFlagsKHR(value=self._value | other._value)
 
-    comptime DEVICE_LOCAL = Self(value = 1 << 0)
-    comptime SPARSE = Self(value = 1 << 1)
-    comptime PROTECTED = Self(value = 1 << 2)
+    comptime DEVICE_LOCAL = Self(value=1 << 0)
+    comptime SPARSE = Self(value=1 << 1)
+    comptime PROTECTED = Self(value=1 << 2)
 
 
-struct TensorCreateFlagsARM(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct TensorCreateFlagsARM(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
 
     def __init__(out self):
@@ -7229,19 +8629,19 @@ struct TensorCreateFlagsARM(TrivialRegisterPassable, Equatable, Hashable, Writab
         return Bool(self._value)
 
     def __or__(self, other: TensorCreateFlagsARM) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: TensorCreateFlagsARM) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: TensorCreateFlagsARM):
         self._value |= other.value()
 
     def __and__(self, other: TensorCreateFlagsARM) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: TensorCreateFlagsARM) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: TensorCreateFlagsARM):
         self._value &= other.value()
@@ -7255,13 +8655,19 @@ struct TensorCreateFlagsARM(TrivialRegisterPassable, Equatable, Hashable, Writab
     def is_superset(self, other: TensorCreateFlagsARM) -> Bool:
         return self & other == other
 
-    comptime MUTABLE_FORMAT = Self(value = TensorCreateFlagBitsARM.MUTABLE_FORMAT.value())
-    comptime PROTECTED = Self(value = TensorCreateFlagBitsARM.PROTECTED.value())
-    comptime DESCRIPTOR_BUFFER_CAPTURE_REPLAY = Self(value = TensorCreateFlagBitsARM.DESCRIPTOR_BUFFER_CAPTURE_REPLAY.value())
-    comptime DESCRIPTOR_HEAP_CAPTURE_REPLAY = Self(value = TensorCreateFlagBitsARM.DESCRIPTOR_HEAP_CAPTURE_REPLAY.value())
+    comptime MUTABLE_FORMAT = Self(
+        value=TensorCreateFlagBitsARM.MUTABLE_FORMAT.value()
+    )
+    comptime PROTECTED = Self(value=TensorCreateFlagBitsARM.PROTECTED.value())
+    comptime DESCRIPTOR_BUFFER_CAPTURE_REPLAY = Self(
+        value=TensorCreateFlagBitsARM.DESCRIPTOR_BUFFER_CAPTURE_REPLAY.value()
+    )
+    comptime DESCRIPTOR_HEAP_CAPTURE_REPLAY = Self(
+        value=TensorCreateFlagBitsARM.DESCRIPTOR_HEAP_CAPTURE_REPLAY.value()
+    )
 
 
-struct TensorCreateFlagBitsARM(TrivialRegisterPassable, Hashable, Writable):
+struct TensorCreateFlagBitsARM(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt64
 
     def __init__(out self, *, value: UInt64):
@@ -7271,15 +8677,17 @@ struct TensorCreateFlagBitsARM(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> TensorCreateFlagsARM:
-        return TensorCreateFlagsARM(value = self._value | other._value)
+        return TensorCreateFlagsARM(value=self._value | other._value)
 
-    comptime MUTABLE_FORMAT = Self(value = 1 << 0)
-    comptime PROTECTED = Self(value = 1 << 1)
-    comptime DESCRIPTOR_BUFFER_CAPTURE_REPLAY = Self(value = 1 << 2)
-    comptime DESCRIPTOR_HEAP_CAPTURE_REPLAY = Self(value = 1 << 3)
+    comptime MUTABLE_FORMAT = Self(value=1 << 0)
+    comptime PROTECTED = Self(value=1 << 1)
+    comptime DESCRIPTOR_BUFFER_CAPTURE_REPLAY = Self(value=1 << 2)
+    comptime DESCRIPTOR_HEAP_CAPTURE_REPLAY = Self(value=1 << 3)
 
 
-struct TensorUsageFlagsARM(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct TensorUsageFlagsARM(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
 
     def __init__(out self):
@@ -7299,19 +8707,19 @@ struct TensorUsageFlagsARM(TrivialRegisterPassable, Equatable, Hashable, Writabl
         return Bool(self._value)
 
     def __or__(self, other: TensorUsageFlagsARM) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: TensorUsageFlagsARM) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: TensorUsageFlagsARM):
         self._value |= other.value()
 
     def __and__(self, other: TensorUsageFlagsARM) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: TensorUsageFlagsARM) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: TensorUsageFlagsARM):
         self._value &= other.value()
@@ -7325,14 +8733,20 @@ struct TensorUsageFlagsARM(TrivialRegisterPassable, Equatable, Hashable, Writabl
     def is_superset(self, other: TensorUsageFlagsARM) -> Bool:
         return self & other == other
 
-    comptime SHADER = Self(value = TensorUsageFlagBitsARM.SHADER.value())
-    comptime TRANSFER_SRC = Self(value = TensorUsageFlagBitsARM.TRANSFER_SRC.value())
-    comptime TRANSFER_DST = Self(value = TensorUsageFlagBitsARM.TRANSFER_DST.value())
-    comptime IMAGE_ALIASING = Self(value = TensorUsageFlagBitsARM.IMAGE_ALIASING.value())
-    comptime DATA_GRAPH = Self(value = TensorUsageFlagBitsARM.DATA_GRAPH.value())
+    comptime SHADER = Self(value=TensorUsageFlagBitsARM.SHADER.value())
+    comptime TRANSFER_SRC = Self(
+        value=TensorUsageFlagBitsARM.TRANSFER_SRC.value()
+    )
+    comptime TRANSFER_DST = Self(
+        value=TensorUsageFlagBitsARM.TRANSFER_DST.value()
+    )
+    comptime IMAGE_ALIASING = Self(
+        value=TensorUsageFlagBitsARM.IMAGE_ALIASING.value()
+    )
+    comptime DATA_GRAPH = Self(value=TensorUsageFlagBitsARM.DATA_GRAPH.value())
 
 
-struct TensorUsageFlagBitsARM(TrivialRegisterPassable, Hashable, Writable):
+struct TensorUsageFlagBitsARM(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt64
 
     def __init__(out self, *, value: UInt64):
@@ -7342,16 +8756,18 @@ struct TensorUsageFlagBitsARM(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> TensorUsageFlagsARM:
-        return TensorUsageFlagsARM(value = self._value | other._value)
+        return TensorUsageFlagsARM(value=self._value | other._value)
 
-    comptime SHADER = Self(value = 1 << 1)
-    comptime TRANSFER_SRC = Self(value = 1 << 2)
-    comptime TRANSFER_DST = Self(value = 1 << 3)
-    comptime IMAGE_ALIASING = Self(value = 1 << 4)
-    comptime DATA_GRAPH = Self(value = 1 << 5)
+    comptime SHADER = Self(value=1 << 1)
+    comptime TRANSFER_SRC = Self(value=1 << 2)
+    comptime TRANSFER_DST = Self(value=1 << 3)
+    comptime IMAGE_ALIASING = Self(value=1 << 4)
+    comptime DATA_GRAPH = Self(value=1 << 5)
 
 
-struct TensorViewCreateFlagsARM(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct TensorViewCreateFlagsARM(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
 
     def __init__(out self):
@@ -7371,19 +8787,19 @@ struct TensorViewCreateFlagsARM(TrivialRegisterPassable, Equatable, Hashable, Wr
         return Bool(self._value)
 
     def __or__(self, other: TensorViewCreateFlagsARM) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: TensorViewCreateFlagsARM) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: TensorViewCreateFlagsARM):
         self._value |= other.value()
 
     def __and__(self, other: TensorViewCreateFlagsARM) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: TensorViewCreateFlagsARM) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: TensorViewCreateFlagsARM):
         self._value &= other.value()
@@ -7397,10 +8813,12 @@ struct TensorViewCreateFlagsARM(TrivialRegisterPassable, Equatable, Hashable, Wr
     def is_superset(self, other: TensorViewCreateFlagsARM) -> Bool:
         return self & other == other
 
-    comptime DESCRIPTOR_BUFFER_CAPTURE_REPLAY = Self(value = TensorViewCreateFlagBitsARM.DESCRIPTOR_BUFFER_CAPTURE_REPLAY.value())
+    comptime DESCRIPTOR_BUFFER_CAPTURE_REPLAY = Self(
+        value=TensorViewCreateFlagBitsARM.DESCRIPTOR_BUFFER_CAPTURE_REPLAY.value()
+    )
 
 
-struct TensorViewCreateFlagBitsARM(TrivialRegisterPassable, Hashable, Writable):
+struct TensorViewCreateFlagBitsARM(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt64
 
     def __init__(out self, *, value: UInt64):
@@ -7410,12 +8828,14 @@ struct TensorViewCreateFlagBitsARM(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> TensorViewCreateFlagsARM:
-        return TensorViewCreateFlagsARM(value = self._value | other._value)
+        return TensorViewCreateFlagsARM(value=self._value | other._value)
 
-    comptime DESCRIPTOR_BUFFER_CAPTURE_REPLAY = Self(value = 1 << 0)
+    comptime DESCRIPTOR_BUFFER_CAPTURE_REPLAY = Self(value=1 << 0)
 
 
-struct DataGraphPipelineSessionCreateFlagsARM(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct DataGraphPipelineSessionCreateFlagsARM(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
 
     def __init__(out self):
@@ -7435,36 +8855,44 @@ struct DataGraphPipelineSessionCreateFlagsARM(TrivialRegisterPassable, Equatable
         return Bool(self._value)
 
     def __or__(self, other: DataGraphPipelineSessionCreateFlagsARM) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: DataGraphPipelineSessionCreateFlagsARM) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: DataGraphPipelineSessionCreateFlagsARM):
         self._value |= other.value()
 
     def __and__(self, other: DataGraphPipelineSessionCreateFlagsARM) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: DataGraphPipelineSessionCreateFlagsARM) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: DataGraphPipelineSessionCreateFlagsARM):
         self._value &= other.value()
 
-    def __contains__(self, other: DataGraphPipelineSessionCreateFlagsARM) -> Bool:
+    def __contains__(
+        self, other: DataGraphPipelineSessionCreateFlagsARM
+    ) -> Bool:
         return self.is_superset(other)
 
     def is_subset(self, other: DataGraphPipelineSessionCreateFlagsARM) -> Bool:
         return self & other == self
 
-    def is_superset(self, other: DataGraphPipelineSessionCreateFlagsARM) -> Bool:
+    def is_superset(
+        self, other: DataGraphPipelineSessionCreateFlagsARM
+    ) -> Bool:
         return self & other == other
 
-    comptime PROTECTED = Self(value = DataGraphPipelineSessionCreateFlagBitsARM.PROTECTED.value())
+    comptime PROTECTED = Self(
+        value=DataGraphPipelineSessionCreateFlagBitsARM.PROTECTED.value()
+    )
 
 
-struct DataGraphPipelineSessionCreateFlagBitsARM(TrivialRegisterPassable, Hashable, Writable):
+struct DataGraphPipelineSessionCreateFlagBitsARM(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
 
     def __init__(out self, *, value: UInt64):
@@ -7474,12 +8902,16 @@ struct DataGraphPipelineSessionCreateFlagBitsARM(TrivialRegisterPassable, Hashab
         return self._value
 
     def __or__(self, other: Self) -> DataGraphPipelineSessionCreateFlagsARM:
-        return DataGraphPipelineSessionCreateFlagsARM(value = self._value | other._value)
+        return DataGraphPipelineSessionCreateFlagsARM(
+            value=self._value | other._value
+        )
 
-    comptime PROTECTED = Self(value = 1 << 0)
+    comptime PROTECTED = Self(value=1 << 0)
 
 
-struct DataGraphPipelineDispatchFlagsARM(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct DataGraphPipelineDispatchFlagsARM(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
 
     def __init__(out self):
@@ -7499,19 +8931,19 @@ struct DataGraphPipelineDispatchFlagsARM(TrivialRegisterPassable, Equatable, Has
         return Bool(self._value)
 
     def __or__(self, other: DataGraphPipelineDispatchFlagsARM) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: DataGraphPipelineDispatchFlagsARM) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: DataGraphPipelineDispatchFlagsARM):
         self._value |= other.value()
 
     def __and__(self, other: DataGraphPipelineDispatchFlagsARM) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: DataGraphPipelineDispatchFlagsARM) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: DataGraphPipelineDispatchFlagsARM):
         self._value &= other.value()
@@ -7526,7 +8958,9 @@ struct DataGraphPipelineDispatchFlagsARM(TrivialRegisterPassable, Equatable, Has
         return self & other == other
 
 
-struct DataGraphPipelineDispatchFlagBitsARM(TrivialRegisterPassable, Hashable, Writable):
+struct DataGraphPipelineDispatchFlagBitsARM(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
 
     def __init__(out self, *, value: UInt64):
@@ -7536,10 +8970,14 @@ struct DataGraphPipelineDispatchFlagBitsARM(TrivialRegisterPassable, Hashable, W
         return self._value
 
     def __or__(self, other: Self) -> DataGraphPipelineDispatchFlagsARM:
-        return DataGraphPipelineDispatchFlagsARM(value = self._value | other._value)
+        return DataGraphPipelineDispatchFlagsARM(
+            value=self._value | other._value
+        )
 
 
-struct VideoEncodeRgbModelConversionFlagsVALVE(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoEncodeRgbModelConversionFlagsVALVE(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -7559,40 +8997,56 @@ struct VideoEncodeRgbModelConversionFlagsVALVE(TrivialRegisterPassable, Equatabl
         return Bool(self._value)
 
     def __or__(self, other: VideoEncodeRgbModelConversionFlagsVALVE) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoEncodeRgbModelConversionFlagsVALVE) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoEncodeRgbModelConversionFlagsVALVE):
         self._value |= other.value()
 
     def __and__(self, other: VideoEncodeRgbModelConversionFlagsVALVE) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoEncodeRgbModelConversionFlagsVALVE) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoEncodeRgbModelConversionFlagsVALVE):
         self._value &= other.value()
 
-    def __contains__(self, other: VideoEncodeRgbModelConversionFlagsVALVE) -> Bool:
+    def __contains__(
+        self, other: VideoEncodeRgbModelConversionFlagsVALVE
+    ) -> Bool:
         return self.is_superset(other)
 
     def is_subset(self, other: VideoEncodeRgbModelConversionFlagsVALVE) -> Bool:
         return self & other == self
 
-    def is_superset(self, other: VideoEncodeRgbModelConversionFlagsVALVE) -> Bool:
+    def is_superset(
+        self, other: VideoEncodeRgbModelConversionFlagsVALVE
+    ) -> Bool:
         return self & other == other
 
-    comptime RGB_IDENTITY = Self(value = VideoEncodeRgbModelConversionFlagBitsVALVE.RGB_IDENTITY.value())
-    comptime YCBCR_IDENTITY = Self(value = VideoEncodeRgbModelConversionFlagBitsVALVE.YCBCR_IDENTITY.value())
-    comptime YCBCR_709 = Self(value = VideoEncodeRgbModelConversionFlagBitsVALVE.YCBCR_709.value())
-    comptime YCBCR_601 = Self(value = VideoEncodeRgbModelConversionFlagBitsVALVE.YCBCR_601.value())
-    comptime YCBCR_2020 = Self(value = VideoEncodeRgbModelConversionFlagBitsVALVE.YCBCR_2020.value())
+    comptime RGB_IDENTITY = Self(
+        value=VideoEncodeRgbModelConversionFlagBitsVALVE.RGB_IDENTITY.value()
+    )
+    comptime YCBCR_IDENTITY = Self(
+        value=VideoEncodeRgbModelConversionFlagBitsVALVE.YCBCR_IDENTITY.value()
+    )
+    comptime YCBCR_709 = Self(
+        value=VideoEncodeRgbModelConversionFlagBitsVALVE.YCBCR_709.value()
+    )
+    comptime YCBCR_601 = Self(
+        value=VideoEncodeRgbModelConversionFlagBitsVALVE.YCBCR_601.value()
+    )
+    comptime YCBCR_2020 = Self(
+        value=VideoEncodeRgbModelConversionFlagBitsVALVE.YCBCR_2020.value()
+    )
 
 
-struct VideoEncodeRgbModelConversionFlagBitsVALVE(TrivialRegisterPassable, Hashable, Writable):
+struct VideoEncodeRgbModelConversionFlagBitsVALVE(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -7602,16 +9056,20 @@ struct VideoEncodeRgbModelConversionFlagBitsVALVE(TrivialRegisterPassable, Hasha
         return self._value
 
     def __or__(self, other: Self) -> VideoEncodeRgbModelConversionFlagsVALVE:
-        return VideoEncodeRgbModelConversionFlagsVALVE(value = self._value | other._value)
+        return VideoEncodeRgbModelConversionFlagsVALVE(
+            value=self._value | other._value
+        )
 
-    comptime RGB_IDENTITY = Self(value = 1 << 0)
-    comptime YCBCR_IDENTITY = Self(value = 1 << 1)
-    comptime YCBCR_709 = Self(value = 1 << 2)
-    comptime YCBCR_601 = Self(value = 1 << 3)
-    comptime YCBCR_2020 = Self(value = 1 << 4)
+    comptime RGB_IDENTITY = Self(value=1 << 0)
+    comptime YCBCR_IDENTITY = Self(value=1 << 1)
+    comptime YCBCR_709 = Self(value=1 << 2)
+    comptime YCBCR_601 = Self(value=1 << 3)
+    comptime YCBCR_2020 = Self(value=1 << 4)
 
 
-struct VideoEncodeRgbRangeCompressionFlagsVALVE(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoEncodeRgbRangeCompressionFlagsVALVE(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -7631,37 +9089,49 @@ struct VideoEncodeRgbRangeCompressionFlagsVALVE(TrivialRegisterPassable, Equatab
         return Bool(self._value)
 
     def __or__(self, other: VideoEncodeRgbRangeCompressionFlagsVALVE) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoEncodeRgbRangeCompressionFlagsVALVE) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoEncodeRgbRangeCompressionFlagsVALVE):
         self._value |= other.value()
 
     def __and__(self, other: VideoEncodeRgbRangeCompressionFlagsVALVE) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoEncodeRgbRangeCompressionFlagsVALVE) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoEncodeRgbRangeCompressionFlagsVALVE):
         self._value &= other.value()
 
-    def __contains__(self, other: VideoEncodeRgbRangeCompressionFlagsVALVE) -> Bool:
+    def __contains__(
+        self, other: VideoEncodeRgbRangeCompressionFlagsVALVE
+    ) -> Bool:
         return self.is_superset(other)
 
-    def is_subset(self, other: VideoEncodeRgbRangeCompressionFlagsVALVE) -> Bool:
+    def is_subset(
+        self, other: VideoEncodeRgbRangeCompressionFlagsVALVE
+    ) -> Bool:
         return self & other == self
 
-    def is_superset(self, other: VideoEncodeRgbRangeCompressionFlagsVALVE) -> Bool:
+    def is_superset(
+        self, other: VideoEncodeRgbRangeCompressionFlagsVALVE
+    ) -> Bool:
         return self & other == other
 
-    comptime FULL_RANGE = Self(value = VideoEncodeRgbRangeCompressionFlagBitsVALVE.FULL_RANGE.value())
-    comptime NARROW_RANGE = Self(value = VideoEncodeRgbRangeCompressionFlagBitsVALVE.NARROW_RANGE.value())
+    comptime FULL_RANGE = Self(
+        value=VideoEncodeRgbRangeCompressionFlagBitsVALVE.FULL_RANGE.value()
+    )
+    comptime NARROW_RANGE = Self(
+        value=VideoEncodeRgbRangeCompressionFlagBitsVALVE.NARROW_RANGE.value()
+    )
 
 
-struct VideoEncodeRgbRangeCompressionFlagBitsVALVE(TrivialRegisterPassable, Hashable, Writable):
+struct VideoEncodeRgbRangeCompressionFlagBitsVALVE(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -7671,13 +9141,17 @@ struct VideoEncodeRgbRangeCompressionFlagBitsVALVE(TrivialRegisterPassable, Hash
         return self._value
 
     def __or__(self, other: Self) -> VideoEncodeRgbRangeCompressionFlagsVALVE:
-        return VideoEncodeRgbRangeCompressionFlagsVALVE(value = self._value | other._value)
+        return VideoEncodeRgbRangeCompressionFlagsVALVE(
+            value=self._value | other._value
+        )
 
-    comptime FULL_RANGE = Self(value = 1 << 0)
-    comptime NARROW_RANGE = Self(value = 1 << 1)
+    comptime FULL_RANGE = Self(value=1 << 0)
+    comptime NARROW_RANGE = Self(value=1 << 1)
 
 
-struct VideoEncodeRgbChromaOffsetFlagsVALVE(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoEncodeRgbChromaOffsetFlagsVALVE(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -7697,19 +9171,19 @@ struct VideoEncodeRgbChromaOffsetFlagsVALVE(TrivialRegisterPassable, Equatable, 
         return Bool(self._value)
 
     def __or__(self, other: VideoEncodeRgbChromaOffsetFlagsVALVE) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoEncodeRgbChromaOffsetFlagsVALVE) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoEncodeRgbChromaOffsetFlagsVALVE):
         self._value |= other.value()
 
     def __and__(self, other: VideoEncodeRgbChromaOffsetFlagsVALVE) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoEncodeRgbChromaOffsetFlagsVALVE) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoEncodeRgbChromaOffsetFlagsVALVE):
         self._value &= other.value()
@@ -7723,11 +9197,17 @@ struct VideoEncodeRgbChromaOffsetFlagsVALVE(TrivialRegisterPassable, Equatable, 
     def is_superset(self, other: VideoEncodeRgbChromaOffsetFlagsVALVE) -> Bool:
         return self & other == other
 
-    comptime COSITED_EVEN = Self(value = VideoEncodeRgbChromaOffsetFlagBitsVALVE.COSITED_EVEN.value())
-    comptime MIDPOINT = Self(value = VideoEncodeRgbChromaOffsetFlagBitsVALVE.MIDPOINT.value())
+    comptime COSITED_EVEN = Self(
+        value=VideoEncodeRgbChromaOffsetFlagBitsVALVE.COSITED_EVEN.value()
+    )
+    comptime MIDPOINT = Self(
+        value=VideoEncodeRgbChromaOffsetFlagBitsVALVE.MIDPOINT.value()
+    )
 
 
-struct VideoEncodeRgbChromaOffsetFlagBitsVALVE(TrivialRegisterPassable, Hashable, Writable):
+struct VideoEncodeRgbChromaOffsetFlagBitsVALVE(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -7737,13 +9217,17 @@ struct VideoEncodeRgbChromaOffsetFlagBitsVALVE(TrivialRegisterPassable, Hashable
         return self._value
 
     def __or__(self, other: Self) -> VideoEncodeRgbChromaOffsetFlagsVALVE:
-        return VideoEncodeRgbChromaOffsetFlagsVALVE(value = self._value | other._value)
+        return VideoEncodeRgbChromaOffsetFlagsVALVE(
+            value=self._value | other._value
+        )
 
-    comptime COSITED_EVEN = Self(value = 1 << 0)
-    comptime MIDPOINT = Self(value = 1 << 1)
+    comptime COSITED_EVEN = Self(value=1 << 0)
+    comptime MIDPOINT = Self(value=1 << 1)
 
 
-struct SpirvResourceTypeFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct SpirvResourceTypeFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -7763,19 +9247,19 @@ struct SpirvResourceTypeFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, W
         return Bool(self._value)
 
     def __or__(self, other: SpirvResourceTypeFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: SpirvResourceTypeFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: SpirvResourceTypeFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: SpirvResourceTypeFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: SpirvResourceTypeFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: SpirvResourceTypeFlagsEXT):
         self._value &= other.value()
@@ -7789,20 +9273,38 @@ struct SpirvResourceTypeFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, W
     def is_superset(self, other: SpirvResourceTypeFlagsEXT) -> Bool:
         return self & other == other
 
-    comptime ALL = Self(value = SpirvResourceTypeFlagBitsEXT.ALL.value())
-    comptime SAMPLER = Self(value = SpirvResourceTypeFlagBitsEXT.SAMPLER.value())
-    comptime SAMPLED_IMAGE = Self(value = SpirvResourceTypeFlagBitsEXT.SAMPLED_IMAGE.value())
-    comptime READ_ONLY_IMAGE = Self(value = SpirvResourceTypeFlagBitsEXT.READ_ONLY_IMAGE.value())
-    comptime READ_WRITE_IMAGE = Self(value = SpirvResourceTypeFlagBitsEXT.READ_WRITE_IMAGE.value())
-    comptime COMBINED_SAMPLED_IMAGE = Self(value = SpirvResourceTypeFlagBitsEXT.COMBINED_SAMPLED_IMAGE.value())
-    comptime UNIFORM_BUFFER = Self(value = SpirvResourceTypeFlagBitsEXT.UNIFORM_BUFFER.value())
-    comptime READ_ONLY_STORAGE_BUFFER = Self(value = SpirvResourceTypeFlagBitsEXT.READ_ONLY_STORAGE_BUFFER.value())
-    comptime READ_WRITE_STORAGE_BUFFER = Self(value = SpirvResourceTypeFlagBitsEXT.READ_WRITE_STORAGE_BUFFER.value())
-    comptime ACCELERATION_STRUCTURE = Self(value = SpirvResourceTypeFlagBitsEXT.ACCELERATION_STRUCTURE.value())
-    comptime TENSOR = Self(value = SpirvResourceTypeFlagBitsEXT.TENSOR.value())
+    comptime ALL = Self(value=SpirvResourceTypeFlagBitsEXT.ALL.value())
+    comptime SAMPLER = Self(value=SpirvResourceTypeFlagBitsEXT.SAMPLER.value())
+    comptime SAMPLED_IMAGE = Self(
+        value=SpirvResourceTypeFlagBitsEXT.SAMPLED_IMAGE.value()
+    )
+    comptime READ_ONLY_IMAGE = Self(
+        value=SpirvResourceTypeFlagBitsEXT.READ_ONLY_IMAGE.value()
+    )
+    comptime READ_WRITE_IMAGE = Self(
+        value=SpirvResourceTypeFlagBitsEXT.READ_WRITE_IMAGE.value()
+    )
+    comptime COMBINED_SAMPLED_IMAGE = Self(
+        value=SpirvResourceTypeFlagBitsEXT.COMBINED_SAMPLED_IMAGE.value()
+    )
+    comptime UNIFORM_BUFFER = Self(
+        value=SpirvResourceTypeFlagBitsEXT.UNIFORM_BUFFER.value()
+    )
+    comptime READ_ONLY_STORAGE_BUFFER = Self(
+        value=SpirvResourceTypeFlagBitsEXT.READ_ONLY_STORAGE_BUFFER.value()
+    )
+    comptime READ_WRITE_STORAGE_BUFFER = Self(
+        value=SpirvResourceTypeFlagBitsEXT.READ_WRITE_STORAGE_BUFFER.value()
+    )
+    comptime ACCELERATION_STRUCTURE = Self(
+        value=SpirvResourceTypeFlagBitsEXT.ACCELERATION_STRUCTURE.value()
+    )
+    comptime TENSOR = Self(value=SpirvResourceTypeFlagBitsEXT.TENSOR.value())
 
 
-struct SpirvResourceTypeFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct SpirvResourceTypeFlagBitsEXT(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -7812,22 +9314,24 @@ struct SpirvResourceTypeFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable)
         return self._value
 
     def __or__(self, other: Self) -> SpirvResourceTypeFlagsEXT:
-        return SpirvResourceTypeFlagsEXT(value = self._value | other._value)
+        return SpirvResourceTypeFlagsEXT(value=self._value | other._value)
 
-    comptime ALL = Self(value = 2147483647)
-    comptime SAMPLER = Self(value = 1 << 0)
-    comptime SAMPLED_IMAGE = Self(value = 1 << 1)
-    comptime READ_ONLY_IMAGE = Self(value = 1 << 2)
-    comptime READ_WRITE_IMAGE = Self(value = 1 << 3)
-    comptime COMBINED_SAMPLED_IMAGE = Self(value = 1 << 4)
-    comptime UNIFORM_BUFFER = Self(value = 1 << 5)
-    comptime READ_ONLY_STORAGE_BUFFER = Self(value = 1 << 6)
-    comptime READ_WRITE_STORAGE_BUFFER = Self(value = 1 << 7)
-    comptime ACCELERATION_STRUCTURE = Self(value = 1 << 8)
-    comptime TENSOR = Self(value = 1 << 9)
+    comptime ALL = Self(value=2147483647)
+    comptime SAMPLER = Self(value=1 << 0)
+    comptime SAMPLED_IMAGE = Self(value=1 << 1)
+    comptime READ_ONLY_IMAGE = Self(value=1 << 2)
+    comptime READ_WRITE_IMAGE = Self(value=1 << 3)
+    comptime COMBINED_SAMPLED_IMAGE = Self(value=1 << 4)
+    comptime UNIFORM_BUFFER = Self(value=1 << 5)
+    comptime READ_ONLY_STORAGE_BUFFER = Self(value=1 << 6)
+    comptime READ_WRITE_STORAGE_BUFFER = Self(value=1 << 7)
+    comptime ACCELERATION_STRUCTURE = Self(value=1 << 8)
+    comptime TENSOR = Self(value=1 << 9)
 
 
-struct CompositeAlphaFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct CompositeAlphaFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -7847,19 +9351,19 @@ struct CompositeAlphaFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writ
         return Bool(self._value)
 
     def __or__(self, other: CompositeAlphaFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: CompositeAlphaFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: CompositeAlphaFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: CompositeAlphaFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: CompositeAlphaFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: CompositeAlphaFlagsKHR):
         self._value &= other.value()
@@ -7873,13 +9377,17 @@ struct CompositeAlphaFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writ
     def is_superset(self, other: CompositeAlphaFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime OPAQUE = Self(value = CompositeAlphaFlagBitsKHR.OPAQUE.value())
-    comptime PRE_MULTIPLIED = Self(value = CompositeAlphaFlagBitsKHR.PRE_MULTIPLIED.value())
-    comptime POST_MULTIPLIED = Self(value = CompositeAlphaFlagBitsKHR.POST_MULTIPLIED.value())
-    comptime INHERIT = Self(value = CompositeAlphaFlagBitsKHR.INHERIT.value())
+    comptime OPAQUE = Self(value=CompositeAlphaFlagBitsKHR.OPAQUE.value())
+    comptime PRE_MULTIPLIED = Self(
+        value=CompositeAlphaFlagBitsKHR.PRE_MULTIPLIED.value()
+    )
+    comptime POST_MULTIPLIED = Self(
+        value=CompositeAlphaFlagBitsKHR.POST_MULTIPLIED.value()
+    )
+    comptime INHERIT = Self(value=CompositeAlphaFlagBitsKHR.INHERIT.value())
 
 
-struct CompositeAlphaFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct CompositeAlphaFlagBitsKHR(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -7889,15 +9397,17 @@ struct CompositeAlphaFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> CompositeAlphaFlagsKHR:
-        return CompositeAlphaFlagsKHR(value = self._value | other._value)
+        return CompositeAlphaFlagsKHR(value=self._value | other._value)
 
-    comptime OPAQUE = Self(value = 1 << 0)
-    comptime PRE_MULTIPLIED = Self(value = 1 << 1)
-    comptime POST_MULTIPLIED = Self(value = 1 << 2)
-    comptime INHERIT = Self(value = 1 << 3)
+    comptime OPAQUE = Self(value=1 << 0)
+    comptime PRE_MULTIPLIED = Self(value=1 << 1)
+    comptime POST_MULTIPLIED = Self(value=1 << 2)
+    comptime INHERIT = Self(value=1 << 3)
 
 
-struct DisplayPlaneAlphaFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct DisplayPlaneAlphaFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -7917,19 +9427,19 @@ struct DisplayPlaneAlphaFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, W
         return Bool(self._value)
 
     def __or__(self, other: DisplayPlaneAlphaFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: DisplayPlaneAlphaFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: DisplayPlaneAlphaFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: DisplayPlaneAlphaFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: DisplayPlaneAlphaFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: DisplayPlaneAlphaFlagsKHR):
         self._value &= other.value()
@@ -7943,13 +9453,19 @@ struct DisplayPlaneAlphaFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, W
     def is_superset(self, other: DisplayPlaneAlphaFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime OPAQUE = Self(value = DisplayPlaneAlphaFlagBitsKHR.OPAQUE.value())
-    comptime GLOBAL = Self(value = DisplayPlaneAlphaFlagBitsKHR.GLOBAL.value())
-    comptime PER_PIXEL = Self(value = DisplayPlaneAlphaFlagBitsKHR.PER_PIXEL.value())
-    comptime PER_PIXEL_PREMULTIPLIED = Self(value = DisplayPlaneAlphaFlagBitsKHR.PER_PIXEL_PREMULTIPLIED.value())
+    comptime OPAQUE = Self(value=DisplayPlaneAlphaFlagBitsKHR.OPAQUE.value())
+    comptime GLOBAL = Self(value=DisplayPlaneAlphaFlagBitsKHR.GLOBAL.value())
+    comptime PER_PIXEL = Self(
+        value=DisplayPlaneAlphaFlagBitsKHR.PER_PIXEL.value()
+    )
+    comptime PER_PIXEL_PREMULTIPLIED = Self(
+        value=DisplayPlaneAlphaFlagBitsKHR.PER_PIXEL_PREMULTIPLIED.value()
+    )
 
 
-struct DisplayPlaneAlphaFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct DisplayPlaneAlphaFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -7959,15 +9475,17 @@ struct DisplayPlaneAlphaFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable)
         return self._value
 
     def __or__(self, other: Self) -> DisplayPlaneAlphaFlagsKHR:
-        return DisplayPlaneAlphaFlagsKHR(value = self._value | other._value)
+        return DisplayPlaneAlphaFlagsKHR(value=self._value | other._value)
 
-    comptime OPAQUE = Self(value = 1 << 0)
-    comptime GLOBAL = Self(value = 1 << 1)
-    comptime PER_PIXEL = Self(value = 1 << 2)
-    comptime PER_PIXEL_PREMULTIPLIED = Self(value = 1 << 3)
+    comptime OPAQUE = Self(value=1 << 0)
+    comptime GLOBAL = Self(value=1 << 1)
+    comptime PER_PIXEL = Self(value=1 << 2)
+    comptime PER_PIXEL_PREMULTIPLIED = Self(value=1 << 3)
 
 
-struct SurfaceTransformFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct SurfaceTransformFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -7987,19 +9505,19 @@ struct SurfaceTransformFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Wr
         return Bool(self._value)
 
     def __or__(self, other: SurfaceTransformFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: SurfaceTransformFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: SurfaceTransformFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: SurfaceTransformFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: SurfaceTransformFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: SurfaceTransformFlagsKHR):
         self._value &= other.value()
@@ -8013,18 +9531,32 @@ struct SurfaceTransformFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Wr
     def is_superset(self, other: SurfaceTransformFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime IDENTITY = Self(value = SurfaceTransformFlagBitsKHR.IDENTITY.value())
-    comptime ROTATE_90 = Self(value = SurfaceTransformFlagBitsKHR.ROTATE_90.value())
-    comptime ROTATE_180 = Self(value = SurfaceTransformFlagBitsKHR.ROTATE_180.value())
-    comptime ROTATE_270 = Self(value = SurfaceTransformFlagBitsKHR.ROTATE_270.value())
-    comptime HORIZONTAL_MIRROR = Self(value = SurfaceTransformFlagBitsKHR.HORIZONTAL_MIRROR.value())
-    comptime HORIZONTAL_MIRROR_ROTATE_90 = Self(value = SurfaceTransformFlagBitsKHR.HORIZONTAL_MIRROR_ROTATE_90.value())
-    comptime HORIZONTAL_MIRROR_ROTATE_180 = Self(value = SurfaceTransformFlagBitsKHR.HORIZONTAL_MIRROR_ROTATE_180.value())
-    comptime HORIZONTAL_MIRROR_ROTATE_270 = Self(value = SurfaceTransformFlagBitsKHR.HORIZONTAL_MIRROR_ROTATE_270.value())
-    comptime INHERIT = Self(value = SurfaceTransformFlagBitsKHR.INHERIT.value())
+    comptime IDENTITY = Self(value=SurfaceTransformFlagBitsKHR.IDENTITY.value())
+    comptime ROTATE_90 = Self(
+        value=SurfaceTransformFlagBitsKHR.ROTATE_90.value()
+    )
+    comptime ROTATE_180 = Self(
+        value=SurfaceTransformFlagBitsKHR.ROTATE_180.value()
+    )
+    comptime ROTATE_270 = Self(
+        value=SurfaceTransformFlagBitsKHR.ROTATE_270.value()
+    )
+    comptime HORIZONTAL_MIRROR = Self(
+        value=SurfaceTransformFlagBitsKHR.HORIZONTAL_MIRROR.value()
+    )
+    comptime HORIZONTAL_MIRROR_ROTATE_90 = Self(
+        value=SurfaceTransformFlagBitsKHR.HORIZONTAL_MIRROR_ROTATE_90.value()
+    )
+    comptime HORIZONTAL_MIRROR_ROTATE_180 = Self(
+        value=SurfaceTransformFlagBitsKHR.HORIZONTAL_MIRROR_ROTATE_180.value()
+    )
+    comptime HORIZONTAL_MIRROR_ROTATE_270 = Self(
+        value=SurfaceTransformFlagBitsKHR.HORIZONTAL_MIRROR_ROTATE_270.value()
+    )
+    comptime INHERIT = Self(value=SurfaceTransformFlagBitsKHR.INHERIT.value())
 
 
-struct SurfaceTransformFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct SurfaceTransformFlagBitsKHR(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -8034,20 +9566,22 @@ struct SurfaceTransformFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> SurfaceTransformFlagsKHR:
-        return SurfaceTransformFlagsKHR(value = self._value | other._value)
+        return SurfaceTransformFlagsKHR(value=self._value | other._value)
 
-    comptime IDENTITY = Self(value = 1 << 0)
-    comptime ROTATE_90 = Self(value = 1 << 1)
-    comptime ROTATE_180 = Self(value = 1 << 2)
-    comptime ROTATE_270 = Self(value = 1 << 3)
-    comptime HORIZONTAL_MIRROR = Self(value = 1 << 4)
-    comptime HORIZONTAL_MIRROR_ROTATE_90 = Self(value = 1 << 5)
-    comptime HORIZONTAL_MIRROR_ROTATE_180 = Self(value = 1 << 6)
-    comptime HORIZONTAL_MIRROR_ROTATE_270 = Self(value = 1 << 7)
-    comptime INHERIT = Self(value = 1 << 8)
+    comptime IDENTITY = Self(value=1 << 0)
+    comptime ROTATE_90 = Self(value=1 << 1)
+    comptime ROTATE_180 = Self(value=1 << 2)
+    comptime ROTATE_270 = Self(value=1 << 3)
+    comptime HORIZONTAL_MIRROR = Self(value=1 << 4)
+    comptime HORIZONTAL_MIRROR_ROTATE_90 = Self(value=1 << 5)
+    comptime HORIZONTAL_MIRROR_ROTATE_180 = Self(value=1 << 6)
+    comptime HORIZONTAL_MIRROR_ROTATE_270 = Self(value=1 << 7)
+    comptime INHERIT = Self(value=1 << 8)
 
 
-struct SwapchainCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct SwapchainCreateFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -8067,19 +9601,19 @@ struct SwapchainCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Wri
         return Bool(self._value)
 
     def __or__(self, other: SwapchainCreateFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: SwapchainCreateFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: SwapchainCreateFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: SwapchainCreateFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: SwapchainCreateFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: SwapchainCreateFlagsKHR):
         self._value &= other.value()
@@ -8093,18 +9627,36 @@ struct SwapchainCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Wri
     def is_superset(self, other: SwapchainCreateFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime SPLIT_INSTANCE_BIND_REGIONS = Self(value = SwapchainCreateFlagBitsKHR.SPLIT_INSTANCE_BIND_REGIONS.value())
-    comptime PROTECTED = Self(value = SwapchainCreateFlagBitsKHR.PROTECTED.value())
-    comptime MUTABLE_FORMAT = Self(value = SwapchainCreateFlagBitsKHR.MUTABLE_FORMAT.value())
-    comptime RESERVED_4 = Self(value = SwapchainCreateFlagBitsKHR.RESERVED_4.value())
-    comptime RESERVED_5 = Self(value = SwapchainCreateFlagBitsKHR.RESERVED_5.value())
-    comptime PRESENT_ID_2 = Self(value = SwapchainCreateFlagBitsKHR.PRESENT_ID_2.value())
-    comptime PRESENT_WAIT_2 = Self(value = SwapchainCreateFlagBitsKHR.PRESENT_WAIT_2.value())
-    comptime RESERVED_8 = Self(value = SwapchainCreateFlagBitsKHR.RESERVED_8.value())
-    comptime PRESENT_TIMING = Self(value = SwapchainCreateFlagBitsKHR.PRESENT_TIMING.value())
+    comptime SPLIT_INSTANCE_BIND_REGIONS = Self(
+        value=SwapchainCreateFlagBitsKHR.SPLIT_INSTANCE_BIND_REGIONS.value()
+    )
+    comptime PROTECTED = Self(
+        value=SwapchainCreateFlagBitsKHR.PROTECTED.value()
+    )
+    comptime MUTABLE_FORMAT = Self(
+        value=SwapchainCreateFlagBitsKHR.MUTABLE_FORMAT.value()
+    )
+    comptime RESERVED_4 = Self(
+        value=SwapchainCreateFlagBitsKHR.RESERVED_4.value()
+    )
+    comptime RESERVED_5 = Self(
+        value=SwapchainCreateFlagBitsKHR.RESERVED_5.value()
+    )
+    comptime PRESENT_ID_2 = Self(
+        value=SwapchainCreateFlagBitsKHR.PRESENT_ID_2.value()
+    )
+    comptime PRESENT_WAIT_2 = Self(
+        value=SwapchainCreateFlagBitsKHR.PRESENT_WAIT_2.value()
+    )
+    comptime RESERVED_8 = Self(
+        value=SwapchainCreateFlagBitsKHR.RESERVED_8.value()
+    )
+    comptime PRESENT_TIMING = Self(
+        value=SwapchainCreateFlagBitsKHR.PRESENT_TIMING.value()
+    )
 
 
-struct SwapchainCreateFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct SwapchainCreateFlagBitsKHR(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -8114,20 +9666,22 @@ struct SwapchainCreateFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> SwapchainCreateFlagsKHR:
-        return SwapchainCreateFlagsKHR(value = self._value | other._value)
+        return SwapchainCreateFlagsKHR(value=self._value | other._value)
 
-    comptime SPLIT_INSTANCE_BIND_REGIONS = Self(value = 1 << 0)
-    comptime PROTECTED = Self(value = 1 << 1)
-    comptime MUTABLE_FORMAT = Self(value = 1 << 2)
-    comptime RESERVED_4 = Self(value = 1 << 4)
-    comptime RESERVED_5 = Self(value = 1 << 5)
-    comptime PRESENT_ID_2 = Self(value = 1 << 6)
-    comptime PRESENT_WAIT_2 = Self(value = 1 << 7)
-    comptime RESERVED_8 = Self(value = 1 << 8)
-    comptime PRESENT_TIMING = Self(value = 1 << 9)
+    comptime SPLIT_INSTANCE_BIND_REGIONS = Self(value=1 << 0)
+    comptime PROTECTED = Self(value=1 << 1)
+    comptime MUTABLE_FORMAT = Self(value=1 << 2)
+    comptime RESERVED_4 = Self(value=1 << 4)
+    comptime RESERVED_5 = Self(value=1 << 5)
+    comptime PRESENT_ID_2 = Self(value=1 << 6)
+    comptime PRESENT_WAIT_2 = Self(value=1 << 7)
+    comptime RESERVED_8 = Self(value=1 << 8)
+    comptime PRESENT_TIMING = Self(value=1 << 9)
 
 
-struct DisplayModeCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct DisplayModeCreateFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -8147,19 +9701,19 @@ struct DisplayModeCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, W
         return Bool(self._value)
 
     def __or__(self, other: DisplayModeCreateFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: DisplayModeCreateFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: DisplayModeCreateFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: DisplayModeCreateFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: DisplayModeCreateFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: DisplayModeCreateFlagsKHR):
         self._value &= other.value()
@@ -8174,7 +9728,9 @@ struct DisplayModeCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, W
         return self & other == other
 
 
-struct DisplayModeCreateFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct DisplayModeCreateFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -8184,10 +9740,12 @@ struct DisplayModeCreateFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable)
         return self._value
 
     def __or__(self, other: Self) -> DisplayModeCreateFlagsKHR:
-        return DisplayModeCreateFlagsKHR(value = self._value | other._value)
+        return DisplayModeCreateFlagsKHR(value=self._value | other._value)
 
 
-struct DisplaySurfaceCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct DisplaySurfaceCreateFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -8207,19 +9765,19 @@ struct DisplaySurfaceCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable
         return Bool(self._value)
 
     def __or__(self, other: DisplaySurfaceCreateFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: DisplaySurfaceCreateFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: DisplaySurfaceCreateFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: DisplaySurfaceCreateFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: DisplaySurfaceCreateFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: DisplaySurfaceCreateFlagsKHR):
         self._value &= other.value()
@@ -8234,7 +9792,9 @@ struct DisplaySurfaceCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable
         return self & other == other
 
 
-struct DisplaySurfaceCreateFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct DisplaySurfaceCreateFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -8244,10 +9804,12 @@ struct DisplaySurfaceCreateFlagBitsKHR(TrivialRegisterPassable, Hashable, Writab
         return self._value
 
     def __or__(self, other: Self) -> DisplaySurfaceCreateFlagsKHR:
-        return DisplaySurfaceCreateFlagsKHR(value = self._value | other._value)
+        return DisplaySurfaceCreateFlagsKHR(value=self._value | other._value)
 
 
-struct AndroidSurfaceCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct AndroidSurfaceCreateFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -8267,19 +9829,19 @@ struct AndroidSurfaceCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable
         return Bool(self._value)
 
     def __or__(self, other: AndroidSurfaceCreateFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: AndroidSurfaceCreateFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: AndroidSurfaceCreateFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: AndroidSurfaceCreateFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: AndroidSurfaceCreateFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: AndroidSurfaceCreateFlagsKHR):
         self._value &= other.value()
@@ -8294,7 +9856,9 @@ struct AndroidSurfaceCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable
         return self & other == other
 
 
-struct AndroidSurfaceCreateFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct AndroidSurfaceCreateFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -8304,10 +9868,12 @@ struct AndroidSurfaceCreateFlagBitsKHR(TrivialRegisterPassable, Hashable, Writab
         return self._value
 
     def __or__(self, other: Self) -> AndroidSurfaceCreateFlagsKHR:
-        return AndroidSurfaceCreateFlagsKHR(value = self._value | other._value)
+        return AndroidSurfaceCreateFlagsKHR(value=self._value | other._value)
 
 
-struct ViSurfaceCreateFlagsNN(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ViSurfaceCreateFlagsNN(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -8327,19 +9893,19 @@ struct ViSurfaceCreateFlagsNN(TrivialRegisterPassable, Equatable, Hashable, Writ
         return Bool(self._value)
 
     def __or__(self, other: ViSurfaceCreateFlagsNN) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ViSurfaceCreateFlagsNN) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ViSurfaceCreateFlagsNN):
         self._value |= other.value()
 
     def __and__(self, other: ViSurfaceCreateFlagsNN) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ViSurfaceCreateFlagsNN) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ViSurfaceCreateFlagsNN):
         self._value &= other.value()
@@ -8354,7 +9920,7 @@ struct ViSurfaceCreateFlagsNN(TrivialRegisterPassable, Equatable, Hashable, Writ
         return self & other == other
 
 
-struct ViSurfaceCreateFlagBitsNN(TrivialRegisterPassable, Hashable, Writable):
+struct ViSurfaceCreateFlagBitsNN(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -8364,10 +9930,12 @@ struct ViSurfaceCreateFlagBitsNN(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> ViSurfaceCreateFlagsNN:
-        return ViSurfaceCreateFlagsNN(value = self._value | other._value)
+        return ViSurfaceCreateFlagsNN(value=self._value | other._value)
 
 
-struct WaylandSurfaceCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct WaylandSurfaceCreateFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -8387,19 +9955,19 @@ struct WaylandSurfaceCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable
         return Bool(self._value)
 
     def __or__(self, other: WaylandSurfaceCreateFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: WaylandSurfaceCreateFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: WaylandSurfaceCreateFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: WaylandSurfaceCreateFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: WaylandSurfaceCreateFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: WaylandSurfaceCreateFlagsKHR):
         self._value &= other.value()
@@ -8413,10 +9981,14 @@ struct WaylandSurfaceCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable
     def is_superset(self, other: WaylandSurfaceCreateFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime DISABLE_COLOR_MANAGEMENT = Self(value = WaylandSurfaceCreateFlagBitsKHR.DISABLE_COLOR_MANAGEMENT.value())
+    comptime DISABLE_COLOR_MANAGEMENT = Self(
+        value=WaylandSurfaceCreateFlagBitsKHR.DISABLE_COLOR_MANAGEMENT.value()
+    )
 
 
-struct WaylandSurfaceCreateFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct WaylandSurfaceCreateFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -8426,12 +9998,14 @@ struct WaylandSurfaceCreateFlagBitsKHR(TrivialRegisterPassable, Hashable, Writab
         return self._value
 
     def __or__(self, other: Self) -> WaylandSurfaceCreateFlagsKHR:
-        return WaylandSurfaceCreateFlagsKHR(value = self._value | other._value)
+        return WaylandSurfaceCreateFlagsKHR(value=self._value | other._value)
 
-    comptime DISABLE_COLOR_MANAGEMENT = Self(value = 1 << 0)
+    comptime DISABLE_COLOR_MANAGEMENT = Self(value=1 << 0)
 
 
-struct Win32SurfaceCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct Win32SurfaceCreateFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -8451,19 +10025,19 @@ struct Win32SurfaceCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, 
         return Bool(self._value)
 
     def __or__(self, other: Win32SurfaceCreateFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: Win32SurfaceCreateFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: Win32SurfaceCreateFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: Win32SurfaceCreateFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: Win32SurfaceCreateFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: Win32SurfaceCreateFlagsKHR):
         self._value &= other.value()
@@ -8478,7 +10052,9 @@ struct Win32SurfaceCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, 
         return self & other == other
 
 
-struct Win32SurfaceCreateFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct Win32SurfaceCreateFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -8488,10 +10064,12 @@ struct Win32SurfaceCreateFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable
         return self._value
 
     def __or__(self, other: Self) -> Win32SurfaceCreateFlagsKHR:
-        return Win32SurfaceCreateFlagsKHR(value = self._value | other._value)
+        return Win32SurfaceCreateFlagsKHR(value=self._value | other._value)
 
 
-struct XlibSurfaceCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct XlibSurfaceCreateFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -8511,19 +10089,19 @@ struct XlibSurfaceCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, W
         return Bool(self._value)
 
     def __or__(self, other: XlibSurfaceCreateFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: XlibSurfaceCreateFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: XlibSurfaceCreateFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: XlibSurfaceCreateFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: XlibSurfaceCreateFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: XlibSurfaceCreateFlagsKHR):
         self._value &= other.value()
@@ -8538,7 +10116,9 @@ struct XlibSurfaceCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, W
         return self & other == other
 
 
-struct XlibSurfaceCreateFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct XlibSurfaceCreateFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -8548,10 +10128,12 @@ struct XlibSurfaceCreateFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable)
         return self._value
 
     def __or__(self, other: Self) -> XlibSurfaceCreateFlagsKHR:
-        return XlibSurfaceCreateFlagsKHR(value = self._value | other._value)
+        return XlibSurfaceCreateFlagsKHR(value=self._value | other._value)
 
 
-struct XcbSurfaceCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct XcbSurfaceCreateFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -8571,19 +10153,19 @@ struct XcbSurfaceCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Wr
         return Bool(self._value)
 
     def __or__(self, other: XcbSurfaceCreateFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: XcbSurfaceCreateFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: XcbSurfaceCreateFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: XcbSurfaceCreateFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: XcbSurfaceCreateFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: XcbSurfaceCreateFlagsKHR):
         self._value &= other.value()
@@ -8598,7 +10180,7 @@ struct XcbSurfaceCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Wr
         return self & other == other
 
 
-struct XcbSurfaceCreateFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct XcbSurfaceCreateFlagBitsKHR(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -8608,10 +10190,12 @@ struct XcbSurfaceCreateFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> XcbSurfaceCreateFlagsKHR:
-        return XcbSurfaceCreateFlagsKHR(value = self._value | other._value)
+        return XcbSurfaceCreateFlagsKHR(value=self._value | other._value)
 
 
-struct DirectFBSurfaceCreateFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct DirectFBSurfaceCreateFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -8631,19 +10215,19 @@ struct DirectFBSurfaceCreateFlagsEXT(TrivialRegisterPassable, Equatable, Hashabl
         return Bool(self._value)
 
     def __or__(self, other: DirectFBSurfaceCreateFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: DirectFBSurfaceCreateFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: DirectFBSurfaceCreateFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: DirectFBSurfaceCreateFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: DirectFBSurfaceCreateFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: DirectFBSurfaceCreateFlagsEXT):
         self._value &= other.value()
@@ -8658,7 +10242,9 @@ struct DirectFBSurfaceCreateFlagsEXT(TrivialRegisterPassable, Equatable, Hashabl
         return self & other == other
 
 
-struct DirectFBSurfaceCreateFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct DirectFBSurfaceCreateFlagBitsEXT(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -8668,10 +10254,12 @@ struct DirectFBSurfaceCreateFlagBitsEXT(TrivialRegisterPassable, Hashable, Writa
         return self._value
 
     def __or__(self, other: Self) -> DirectFBSurfaceCreateFlagsEXT:
-        return DirectFBSurfaceCreateFlagsEXT(value = self._value | other._value)
+        return DirectFBSurfaceCreateFlagsEXT(value=self._value | other._value)
 
 
-struct IOSSurfaceCreateFlagsMVK(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct IOSSurfaceCreateFlagsMVK(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -8691,19 +10279,19 @@ struct IOSSurfaceCreateFlagsMVK(TrivialRegisterPassable, Equatable, Hashable, Wr
         return Bool(self._value)
 
     def __or__(self, other: IOSSurfaceCreateFlagsMVK) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: IOSSurfaceCreateFlagsMVK) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: IOSSurfaceCreateFlagsMVK):
         self._value |= other.value()
 
     def __and__(self, other: IOSSurfaceCreateFlagsMVK) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: IOSSurfaceCreateFlagsMVK) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: IOSSurfaceCreateFlagsMVK):
         self._value &= other.value()
@@ -8718,7 +10306,7 @@ struct IOSSurfaceCreateFlagsMVK(TrivialRegisterPassable, Equatable, Hashable, Wr
         return self & other == other
 
 
-struct IOSSurfaceCreateFlagBitsMVK(TrivialRegisterPassable, Hashable, Writable):
+struct IOSSurfaceCreateFlagBitsMVK(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -8728,10 +10316,12 @@ struct IOSSurfaceCreateFlagBitsMVK(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> IOSSurfaceCreateFlagsMVK:
-        return IOSSurfaceCreateFlagsMVK(value = self._value | other._value)
+        return IOSSurfaceCreateFlagsMVK(value=self._value | other._value)
 
 
-struct MacOSSurfaceCreateFlagsMVK(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct MacOSSurfaceCreateFlagsMVK(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -8751,19 +10341,19 @@ struct MacOSSurfaceCreateFlagsMVK(TrivialRegisterPassable, Equatable, Hashable, 
         return Bool(self._value)
 
     def __or__(self, other: MacOSSurfaceCreateFlagsMVK) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: MacOSSurfaceCreateFlagsMVK) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: MacOSSurfaceCreateFlagsMVK):
         self._value |= other.value()
 
     def __and__(self, other: MacOSSurfaceCreateFlagsMVK) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: MacOSSurfaceCreateFlagsMVK) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: MacOSSurfaceCreateFlagsMVK):
         self._value &= other.value()
@@ -8778,7 +10368,9 @@ struct MacOSSurfaceCreateFlagsMVK(TrivialRegisterPassable, Equatable, Hashable, 
         return self & other == other
 
 
-struct MacOSSurfaceCreateFlagBitsMVK(TrivialRegisterPassable, Hashable, Writable):
+struct MacOSSurfaceCreateFlagBitsMVK(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -8788,10 +10380,12 @@ struct MacOSSurfaceCreateFlagBitsMVK(TrivialRegisterPassable, Hashable, Writable
         return self._value
 
     def __or__(self, other: Self) -> MacOSSurfaceCreateFlagsMVK:
-        return MacOSSurfaceCreateFlagsMVK(value = self._value | other._value)
+        return MacOSSurfaceCreateFlagsMVK(value=self._value | other._value)
 
 
-struct MetalSurfaceCreateFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct MetalSurfaceCreateFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -8811,19 +10405,19 @@ struct MetalSurfaceCreateFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, 
         return Bool(self._value)
 
     def __or__(self, other: MetalSurfaceCreateFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: MetalSurfaceCreateFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: MetalSurfaceCreateFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: MetalSurfaceCreateFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: MetalSurfaceCreateFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: MetalSurfaceCreateFlagsEXT):
         self._value &= other.value()
@@ -8838,7 +10432,9 @@ struct MetalSurfaceCreateFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, 
         return self & other == other
 
 
-struct MetalSurfaceCreateFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct MetalSurfaceCreateFlagBitsEXT(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -8848,10 +10444,12 @@ struct MetalSurfaceCreateFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable
         return self._value
 
     def __or__(self, other: Self) -> MetalSurfaceCreateFlagsEXT:
-        return MetalSurfaceCreateFlagsEXT(value = self._value | other._value)
+        return MetalSurfaceCreateFlagsEXT(value=self._value | other._value)
 
 
-struct ImagePipeSurfaceCreateFlagsFUCHSIA(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ImagePipeSurfaceCreateFlagsFUCHSIA(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -8871,19 +10469,19 @@ struct ImagePipeSurfaceCreateFlagsFUCHSIA(TrivialRegisterPassable, Equatable, Ha
         return Bool(self._value)
 
     def __or__(self, other: ImagePipeSurfaceCreateFlagsFUCHSIA) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ImagePipeSurfaceCreateFlagsFUCHSIA) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ImagePipeSurfaceCreateFlagsFUCHSIA):
         self._value |= other.value()
 
     def __and__(self, other: ImagePipeSurfaceCreateFlagsFUCHSIA) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ImagePipeSurfaceCreateFlagsFUCHSIA) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ImagePipeSurfaceCreateFlagsFUCHSIA):
         self._value &= other.value()
@@ -8898,7 +10496,9 @@ struct ImagePipeSurfaceCreateFlagsFUCHSIA(TrivialRegisterPassable, Equatable, Ha
         return self & other == other
 
 
-struct ImagePipeSurfaceCreateFlagBitsFUCHSIA(TrivialRegisterPassable, Hashable, Writable):
+struct ImagePipeSurfaceCreateFlagBitsFUCHSIA(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -8908,10 +10508,14 @@ struct ImagePipeSurfaceCreateFlagBitsFUCHSIA(TrivialRegisterPassable, Hashable, 
         return self._value
 
     def __or__(self, other: Self) -> ImagePipeSurfaceCreateFlagsFUCHSIA:
-        return ImagePipeSurfaceCreateFlagsFUCHSIA(value = self._value | other._value)
+        return ImagePipeSurfaceCreateFlagsFUCHSIA(
+            value=self._value | other._value
+        )
 
 
-struct StreamDescriptorSurfaceCreateFlagsGGP(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct StreamDescriptorSurfaceCreateFlagsGGP(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -8931,24 +10535,26 @@ struct StreamDescriptorSurfaceCreateFlagsGGP(TrivialRegisterPassable, Equatable,
         return Bool(self._value)
 
     def __or__(self, other: StreamDescriptorSurfaceCreateFlagsGGP) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: StreamDescriptorSurfaceCreateFlagsGGP) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: StreamDescriptorSurfaceCreateFlagsGGP):
         self._value |= other.value()
 
     def __and__(self, other: StreamDescriptorSurfaceCreateFlagsGGP) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: StreamDescriptorSurfaceCreateFlagsGGP) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: StreamDescriptorSurfaceCreateFlagsGGP):
         self._value &= other.value()
 
-    def __contains__(self, other: StreamDescriptorSurfaceCreateFlagsGGP) -> Bool:
+    def __contains__(
+        self, other: StreamDescriptorSurfaceCreateFlagsGGP
+    ) -> Bool:
         return self.is_superset(other)
 
     def is_subset(self, other: StreamDescriptorSurfaceCreateFlagsGGP) -> Bool:
@@ -8958,7 +10564,9 @@ struct StreamDescriptorSurfaceCreateFlagsGGP(TrivialRegisterPassable, Equatable,
         return self & other == other
 
 
-struct StreamDescriptorSurfaceCreateFlagBitsGGP(TrivialRegisterPassable, Hashable, Writable):
+struct StreamDescriptorSurfaceCreateFlagBitsGGP(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -8968,10 +10576,14 @@ struct StreamDescriptorSurfaceCreateFlagBitsGGP(TrivialRegisterPassable, Hashabl
         return self._value
 
     def __or__(self, other: Self) -> StreamDescriptorSurfaceCreateFlagsGGP:
-        return StreamDescriptorSurfaceCreateFlagsGGP(value = self._value | other._value)
+        return StreamDescriptorSurfaceCreateFlagsGGP(
+            value=self._value | other._value
+        )
 
 
-struct HeadlessSurfaceCreateFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct HeadlessSurfaceCreateFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -8991,19 +10603,19 @@ struct HeadlessSurfaceCreateFlagsEXT(TrivialRegisterPassable, Equatable, Hashabl
         return Bool(self._value)
 
     def __or__(self, other: HeadlessSurfaceCreateFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: HeadlessSurfaceCreateFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: HeadlessSurfaceCreateFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: HeadlessSurfaceCreateFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: HeadlessSurfaceCreateFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: HeadlessSurfaceCreateFlagsEXT):
         self._value &= other.value()
@@ -9018,7 +10630,9 @@ struct HeadlessSurfaceCreateFlagsEXT(TrivialRegisterPassable, Equatable, Hashabl
         return self & other == other
 
 
-struct HeadlessSurfaceCreateFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct HeadlessSurfaceCreateFlagBitsEXT(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -9028,10 +10642,12 @@ struct HeadlessSurfaceCreateFlagBitsEXT(TrivialRegisterPassable, Hashable, Writa
         return self._value
 
     def __or__(self, other: Self) -> HeadlessSurfaceCreateFlagsEXT:
-        return HeadlessSurfaceCreateFlagsEXT(value = self._value | other._value)
+        return HeadlessSurfaceCreateFlagsEXT(value=self._value | other._value)
 
 
-struct ScreenSurfaceCreateFlagsQNX(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ScreenSurfaceCreateFlagsQNX(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -9051,19 +10667,19 @@ struct ScreenSurfaceCreateFlagsQNX(TrivialRegisterPassable, Equatable, Hashable,
         return Bool(self._value)
 
     def __or__(self, other: ScreenSurfaceCreateFlagsQNX) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ScreenSurfaceCreateFlagsQNX) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ScreenSurfaceCreateFlagsQNX):
         self._value |= other.value()
 
     def __and__(self, other: ScreenSurfaceCreateFlagsQNX) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ScreenSurfaceCreateFlagsQNX) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ScreenSurfaceCreateFlagsQNX):
         self._value &= other.value()
@@ -9078,7 +10694,9 @@ struct ScreenSurfaceCreateFlagsQNX(TrivialRegisterPassable, Equatable, Hashable,
         return self & other == other
 
 
-struct ScreenSurfaceCreateFlagBitsQNX(TrivialRegisterPassable, Hashable, Writable):
+struct ScreenSurfaceCreateFlagBitsQNX(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -9088,10 +10706,12 @@ struct ScreenSurfaceCreateFlagBitsQNX(TrivialRegisterPassable, Hashable, Writabl
         return self._value
 
     def __or__(self, other: Self) -> ScreenSurfaceCreateFlagsQNX:
-        return ScreenSurfaceCreateFlagsQNX(value = self._value | other._value)
+        return ScreenSurfaceCreateFlagsQNX(value=self._value | other._value)
 
 
-struct PeerMemoryFeatureFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PeerMemoryFeatureFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -9111,19 +10731,19 @@ struct PeerMemoryFeatureFlags(TrivialRegisterPassable, Equatable, Hashable, Writ
         return Bool(self._value)
 
     def __or__(self, other: PeerMemoryFeatureFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PeerMemoryFeatureFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PeerMemoryFeatureFlags):
         self._value |= other.value()
 
     def __and__(self, other: PeerMemoryFeatureFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PeerMemoryFeatureFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PeerMemoryFeatureFlags):
         self._value &= other.value()
@@ -9137,13 +10757,17 @@ struct PeerMemoryFeatureFlags(TrivialRegisterPassable, Equatable, Hashable, Writ
     def is_superset(self, other: PeerMemoryFeatureFlags) -> Bool:
         return self & other == other
 
-    comptime COPY_SRC = Self(value = PeerMemoryFeatureFlagBits.COPY_SRC.value())
-    comptime COPY_DST = Self(value = PeerMemoryFeatureFlagBits.COPY_DST.value())
-    comptime GENERIC_SRC = Self(value = PeerMemoryFeatureFlagBits.GENERIC_SRC.value())
-    comptime GENERIC_DST = Self(value = PeerMemoryFeatureFlagBits.GENERIC_DST.value())
+    comptime COPY_SRC = Self(value=PeerMemoryFeatureFlagBits.COPY_SRC.value())
+    comptime COPY_DST = Self(value=PeerMemoryFeatureFlagBits.COPY_DST.value())
+    comptime GENERIC_SRC = Self(
+        value=PeerMemoryFeatureFlagBits.GENERIC_SRC.value()
+    )
+    comptime GENERIC_DST = Self(
+        value=PeerMemoryFeatureFlagBits.GENERIC_DST.value()
+    )
 
 
-struct PeerMemoryFeatureFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct PeerMemoryFeatureFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -9153,15 +10777,17 @@ struct PeerMemoryFeatureFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> PeerMemoryFeatureFlags:
-        return PeerMemoryFeatureFlags(value = self._value | other._value)
+        return PeerMemoryFeatureFlags(value=self._value | other._value)
 
-    comptime COPY_SRC = Self(value = 1 << 0)
-    comptime COPY_DST = Self(value = 1 << 1)
-    comptime GENERIC_SRC = Self(value = 1 << 2)
-    comptime GENERIC_DST = Self(value = 1 << 3)
+    comptime COPY_SRC = Self(value=1 << 0)
+    comptime COPY_DST = Self(value=1 << 1)
+    comptime GENERIC_SRC = Self(value=1 << 2)
+    comptime GENERIC_DST = Self(value=1 << 3)
 
 
-struct MemoryAllocateFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct MemoryAllocateFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -9181,19 +10807,19 @@ struct MemoryAllocateFlags(TrivialRegisterPassable, Equatable, Hashable, Writabl
         return Bool(self._value)
 
     def __or__(self, other: MemoryAllocateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: MemoryAllocateFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: MemoryAllocateFlags):
         self._value |= other.value()
 
     def __and__(self, other: MemoryAllocateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: MemoryAllocateFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: MemoryAllocateFlags):
         self._value &= other.value()
@@ -9207,13 +10833,21 @@ struct MemoryAllocateFlags(TrivialRegisterPassable, Equatable, Hashable, Writabl
     def is_superset(self, other: MemoryAllocateFlags) -> Bool:
         return self & other == other
 
-    comptime DEVICE_MASK = Self(value = MemoryAllocateFlagBits.DEVICE_MASK.value())
-    comptime DEVICE_ADDRESS = Self(value = MemoryAllocateFlagBits.DEVICE_ADDRESS.value())
-    comptime DEVICE_ADDRESS_CAPTURE_REPLAY = Self(value = MemoryAllocateFlagBits.DEVICE_ADDRESS_CAPTURE_REPLAY.value())
-    comptime ZERO_INITIALIZE = Self(value = MemoryAllocateFlagBits.ZERO_INITIALIZE.value())
+    comptime DEVICE_MASK = Self(
+        value=MemoryAllocateFlagBits.DEVICE_MASK.value()
+    )
+    comptime DEVICE_ADDRESS = Self(
+        value=MemoryAllocateFlagBits.DEVICE_ADDRESS.value()
+    )
+    comptime DEVICE_ADDRESS_CAPTURE_REPLAY = Self(
+        value=MemoryAllocateFlagBits.DEVICE_ADDRESS_CAPTURE_REPLAY.value()
+    )
+    comptime ZERO_INITIALIZE = Self(
+        value=MemoryAllocateFlagBits.ZERO_INITIALIZE.value()
+    )
 
 
-struct MemoryAllocateFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct MemoryAllocateFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -9223,15 +10857,17 @@ struct MemoryAllocateFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> MemoryAllocateFlags:
-        return MemoryAllocateFlags(value = self._value | other._value)
+        return MemoryAllocateFlags(value=self._value | other._value)
 
-    comptime DEVICE_MASK = Self(value = 1 << 0)
-    comptime DEVICE_ADDRESS = Self(value = 1 << 1)
-    comptime DEVICE_ADDRESS_CAPTURE_REPLAY = Self(value = 1 << 2)
-    comptime ZERO_INITIALIZE = Self(value = 1 << 3)
+    comptime DEVICE_MASK = Self(value=1 << 0)
+    comptime DEVICE_ADDRESS = Self(value=1 << 1)
+    comptime DEVICE_ADDRESS_CAPTURE_REPLAY = Self(value=1 << 2)
+    comptime ZERO_INITIALIZE = Self(value=1 << 3)
 
 
-struct DeviceGroupPresentModeFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct DeviceGroupPresentModeFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -9251,19 +10887,19 @@ struct DeviceGroupPresentModeFlagsKHR(TrivialRegisterPassable, Equatable, Hashab
         return Bool(self._value)
 
     def __or__(self, other: DeviceGroupPresentModeFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: DeviceGroupPresentModeFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: DeviceGroupPresentModeFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: DeviceGroupPresentModeFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: DeviceGroupPresentModeFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: DeviceGroupPresentModeFlagsKHR):
         self._value &= other.value()
@@ -9277,13 +10913,19 @@ struct DeviceGroupPresentModeFlagsKHR(TrivialRegisterPassable, Equatable, Hashab
     def is_superset(self, other: DeviceGroupPresentModeFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime LOCAL = Self(value = DeviceGroupPresentModeFlagBitsKHR.LOCAL.value())
-    comptime REMOTE = Self(value = DeviceGroupPresentModeFlagBitsKHR.REMOTE.value())
-    comptime SUM = Self(value = DeviceGroupPresentModeFlagBitsKHR.SUM.value())
-    comptime LOCAL_MULTI_DEVICE = Self(value = DeviceGroupPresentModeFlagBitsKHR.LOCAL_MULTI_DEVICE.value())
+    comptime LOCAL = Self(value=DeviceGroupPresentModeFlagBitsKHR.LOCAL.value())
+    comptime REMOTE = Self(
+        value=DeviceGroupPresentModeFlagBitsKHR.REMOTE.value()
+    )
+    comptime SUM = Self(value=DeviceGroupPresentModeFlagBitsKHR.SUM.value())
+    comptime LOCAL_MULTI_DEVICE = Self(
+        value=DeviceGroupPresentModeFlagBitsKHR.LOCAL_MULTI_DEVICE.value()
+    )
 
 
-struct DeviceGroupPresentModeFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct DeviceGroupPresentModeFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -9293,15 +10935,17 @@ struct DeviceGroupPresentModeFlagBitsKHR(TrivialRegisterPassable, Hashable, Writ
         return self._value
 
     def __or__(self, other: Self) -> DeviceGroupPresentModeFlagsKHR:
-        return DeviceGroupPresentModeFlagsKHR(value = self._value | other._value)
+        return DeviceGroupPresentModeFlagsKHR(value=self._value | other._value)
 
-    comptime LOCAL = Self(value = 1 << 0)
-    comptime REMOTE = Self(value = 1 << 1)
-    comptime SUM = Self(value = 1 << 2)
-    comptime LOCAL_MULTI_DEVICE = Self(value = 1 << 3)
+    comptime LOCAL = Self(value=1 << 0)
+    comptime REMOTE = Self(value=1 << 1)
+    comptime SUM = Self(value=1 << 2)
+    comptime LOCAL_MULTI_DEVICE = Self(value=1 << 3)
 
 
-struct DebugReportFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct DebugReportFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -9321,19 +10965,19 @@ struct DebugReportFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writabl
         return Bool(self._value)
 
     def __or__(self, other: DebugReportFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: DebugReportFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: DebugReportFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: DebugReportFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: DebugReportFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: DebugReportFlagsEXT):
         self._value &= other.value()
@@ -9347,14 +10991,18 @@ struct DebugReportFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writabl
     def is_superset(self, other: DebugReportFlagsEXT) -> Bool:
         return self & other == other
 
-    comptime INFORMATION = Self(value = DebugReportFlagBitsEXT.INFORMATION.value())
-    comptime WARNING = Self(value = DebugReportFlagBitsEXT.WARNING.value())
-    comptime PERFORMANCE_WARNING = Self(value = DebugReportFlagBitsEXT.PERFORMANCE_WARNING.value())
-    comptime ERROR = Self(value = DebugReportFlagBitsEXT.ERROR.value())
-    comptime DEBUG = Self(value = DebugReportFlagBitsEXT.DEBUG.value())
+    comptime INFORMATION = Self(
+        value=DebugReportFlagBitsEXT.INFORMATION.value()
+    )
+    comptime WARNING = Self(value=DebugReportFlagBitsEXT.WARNING.value())
+    comptime PERFORMANCE_WARNING = Self(
+        value=DebugReportFlagBitsEXT.PERFORMANCE_WARNING.value()
+    )
+    comptime ERROR = Self(value=DebugReportFlagBitsEXT.ERROR.value())
+    comptime DEBUG = Self(value=DebugReportFlagBitsEXT.DEBUG.value())
 
 
-struct DebugReportFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct DebugReportFlagBitsEXT(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -9364,16 +11012,18 @@ struct DebugReportFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> DebugReportFlagsEXT:
-        return DebugReportFlagsEXT(value = self._value | other._value)
+        return DebugReportFlagsEXT(value=self._value | other._value)
 
-    comptime INFORMATION = Self(value = 1 << 0)
-    comptime WARNING = Self(value = 1 << 1)
-    comptime PERFORMANCE_WARNING = Self(value = 1 << 2)
-    comptime ERROR = Self(value = 1 << 3)
-    comptime DEBUG = Self(value = 1 << 4)
+    comptime INFORMATION = Self(value=1 << 0)
+    comptime WARNING = Self(value=1 << 1)
+    comptime PERFORMANCE_WARNING = Self(value=1 << 2)
+    comptime ERROR = Self(value=1 << 3)
+    comptime DEBUG = Self(value=1 << 4)
 
 
-struct CommandPoolTrimFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct CommandPoolTrimFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -9393,19 +11043,19 @@ struct CommandPoolTrimFlags(TrivialRegisterPassable, Equatable, Hashable, Writab
         return Bool(self._value)
 
     def __or__(self, other: CommandPoolTrimFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: CommandPoolTrimFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: CommandPoolTrimFlags):
         self._value |= other.value()
 
     def __and__(self, other: CommandPoolTrimFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: CommandPoolTrimFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: CommandPoolTrimFlags):
         self._value &= other.value()
@@ -9420,7 +11070,7 @@ struct CommandPoolTrimFlags(TrivialRegisterPassable, Equatable, Hashable, Writab
         return self & other == other
 
 
-struct CommandPoolTrimFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct CommandPoolTrimFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -9430,10 +11080,12 @@ struct CommandPoolTrimFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> CommandPoolTrimFlags:
-        return CommandPoolTrimFlags(value = self._value | other._value)
+        return CommandPoolTrimFlags(value=self._value | other._value)
 
 
-struct ExternalMemoryHandleTypeFlagsNV(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ExternalMemoryHandleTypeFlagsNV(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -9453,19 +11105,19 @@ struct ExternalMemoryHandleTypeFlagsNV(TrivialRegisterPassable, Equatable, Hasha
         return Bool(self._value)
 
     def __or__(self, other: ExternalMemoryHandleTypeFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ExternalMemoryHandleTypeFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ExternalMemoryHandleTypeFlagsNV):
         self._value |= other.value()
 
     def __and__(self, other: ExternalMemoryHandleTypeFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ExternalMemoryHandleTypeFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ExternalMemoryHandleTypeFlagsNV):
         self._value &= other.value()
@@ -9479,13 +11131,23 @@ struct ExternalMemoryHandleTypeFlagsNV(TrivialRegisterPassable, Equatable, Hasha
     def is_superset(self, other: ExternalMemoryHandleTypeFlagsNV) -> Bool:
         return self & other == other
 
-    comptime OPAQUE_WIN32 = Self(value = ExternalMemoryHandleTypeFlagBitsNV.OPAQUE_WIN32.value())
-    comptime OPAQUE_WIN32_KMT = Self(value = ExternalMemoryHandleTypeFlagBitsNV.OPAQUE_WIN32_KMT.value())
-    comptime D3D11_IMAGE = Self(value = ExternalMemoryHandleTypeFlagBitsNV.D3D11_IMAGE.value())
-    comptime D3D11_IMAGE_KMT = Self(value = ExternalMemoryHandleTypeFlagBitsNV.D3D11_IMAGE_KMT.value())
+    comptime OPAQUE_WIN32 = Self(
+        value=ExternalMemoryHandleTypeFlagBitsNV.OPAQUE_WIN32.value()
+    )
+    comptime OPAQUE_WIN32_KMT = Self(
+        value=ExternalMemoryHandleTypeFlagBitsNV.OPAQUE_WIN32_KMT.value()
+    )
+    comptime D3D11_IMAGE = Self(
+        value=ExternalMemoryHandleTypeFlagBitsNV.D3D11_IMAGE.value()
+    )
+    comptime D3D11_IMAGE_KMT = Self(
+        value=ExternalMemoryHandleTypeFlagBitsNV.D3D11_IMAGE_KMT.value()
+    )
 
 
-struct ExternalMemoryHandleTypeFlagBitsNV(TrivialRegisterPassable, Hashable, Writable):
+struct ExternalMemoryHandleTypeFlagBitsNV(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -9495,22 +11157,26 @@ struct ExternalMemoryHandleTypeFlagBitsNV(TrivialRegisterPassable, Hashable, Wri
         return self._value
 
     def __or__(self, other: Self) -> ExternalMemoryHandleTypeFlagsNV:
-        return ExternalMemoryHandleTypeFlagsNV(value = self._value | other._value)
+        return ExternalMemoryHandleTypeFlagsNV(value=self._value | other._value)
 
-    comptime OPAQUE_WIN32 = Self(value = 1 << 0)
-    comptime OPAQUE_WIN32_KMT = Self(value = 1 << 1)
-    comptime D3D11_IMAGE = Self(value = 1 << 2)
-    comptime D3D11_IMAGE_KMT = Self(value = 1 << 3)
+    comptime OPAQUE_WIN32 = Self(value=1 << 0)
+    comptime OPAQUE_WIN32_KMT = Self(value=1 << 1)
+    comptime D3D11_IMAGE = Self(value=1 << 2)
+    comptime D3D11_IMAGE_KMT = Self(value=1 << 3)
 
 
-struct ClusterAccelerationStructureIndexFormatFlagsNV(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ClusterAccelerationStructureIndexFormatFlagsNV(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
         self._value = 0
 
     @implicit
-    def __init__(out self, bit: ClusterAccelerationStructureIndexFormatFlagBitsNV):
+    def __init__(
+        out self, bit: ClusterAccelerationStructureIndexFormatFlagBitsNV
+    ):
         self._value = bit._value
 
     def __init__(out self, *, value: UInt32):
@@ -9522,39 +11188,65 @@ struct ClusterAccelerationStructureIndexFormatFlagsNV(TrivialRegisterPassable, E
     def __bool__(self) -> Bool:
         return Bool(self._value)
 
-    def __or__(self, other: ClusterAccelerationStructureIndexFormatFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+    def __or__(
+        self, other: ClusterAccelerationStructureIndexFormatFlagsNV
+    ) -> Self:
+        return Self(value=self.value() | other.value())
 
-    def __ror__(self, other: ClusterAccelerationStructureIndexFormatFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+    def __ror__(
+        self, other: ClusterAccelerationStructureIndexFormatFlagsNV
+    ) -> Self:
+        return Self(value=self.value() | other.value())
 
-    def __ior__(mut self, other: ClusterAccelerationStructureIndexFormatFlagsNV):
+    def __ior__(
+        mut self, other: ClusterAccelerationStructureIndexFormatFlagsNV
+    ):
         self._value |= other.value()
 
-    def __and__(self, other: ClusterAccelerationStructureIndexFormatFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+    def __and__(
+        self, other: ClusterAccelerationStructureIndexFormatFlagsNV
+    ) -> Self:
+        return Self(value=self.value() & other.value())
 
-    def __rand__(self, other: ClusterAccelerationStructureIndexFormatFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+    def __rand__(
+        self, other: ClusterAccelerationStructureIndexFormatFlagsNV
+    ) -> Self:
+        return Self(value=self.value() & other.value())
 
-    def __iand__(mut self, other: ClusterAccelerationStructureIndexFormatFlagsNV):
+    def __iand__(
+        mut self, other: ClusterAccelerationStructureIndexFormatFlagsNV
+    ):
         self._value &= other.value()
 
-    def __contains__(self, other: ClusterAccelerationStructureIndexFormatFlagsNV) -> Bool:
+    def __contains__(
+        self, other: ClusterAccelerationStructureIndexFormatFlagsNV
+    ) -> Bool:
         return self.is_superset(other)
 
-    def is_subset(self, other: ClusterAccelerationStructureIndexFormatFlagsNV) -> Bool:
+    def is_subset(
+        self, other: ClusterAccelerationStructureIndexFormatFlagsNV
+    ) -> Bool:
         return self & other == self
 
-    def is_superset(self, other: ClusterAccelerationStructureIndexFormatFlagsNV) -> Bool:
+    def is_superset(
+        self, other: ClusterAccelerationStructureIndexFormatFlagsNV
+    ) -> Bool:
         return self & other == other
 
-    comptime FORMAT_8BIT = Self(value = ClusterAccelerationStructureIndexFormatFlagBitsNV.FORMAT_8BIT.value())
-    comptime FORMAT_16BIT = Self(value = ClusterAccelerationStructureIndexFormatFlagBitsNV.FORMAT_16BIT.value())
-    comptime FORMAT_32BIT = Self(value = ClusterAccelerationStructureIndexFormatFlagBitsNV.FORMAT_32BIT.value())
+    comptime FORMAT_8BIT = Self(
+        value=ClusterAccelerationStructureIndexFormatFlagBitsNV.FORMAT_8BIT.value()
+    )
+    comptime FORMAT_16BIT = Self(
+        value=ClusterAccelerationStructureIndexFormatFlagBitsNV.FORMAT_16BIT.value()
+    )
+    comptime FORMAT_32BIT = Self(
+        value=ClusterAccelerationStructureIndexFormatFlagBitsNV.FORMAT_32BIT.value()
+    )
 
 
-struct ClusterAccelerationStructureIndexFormatFlagBitsNV(TrivialRegisterPassable, Hashable, Writable):
+struct ClusterAccelerationStructureIndexFormatFlagBitsNV(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -9563,15 +11255,21 @@ struct ClusterAccelerationStructureIndexFormatFlagBitsNV(TrivialRegisterPassable
     def value(self) -> UInt32:
         return self._value
 
-    def __or__(self, other: Self) -> ClusterAccelerationStructureIndexFormatFlagsNV:
-        return ClusterAccelerationStructureIndexFormatFlagsNV(value = self._value | other._value)
+    def __or__(
+        self, other: Self
+    ) -> ClusterAccelerationStructureIndexFormatFlagsNV:
+        return ClusterAccelerationStructureIndexFormatFlagsNV(
+            value=self._value | other._value
+        )
 
-    comptime FORMAT_8BIT = Self(value = 1 << 0)
-    comptime FORMAT_16BIT = Self(value = 1 << 1)
-    comptime FORMAT_32BIT = Self(value = 1 << 2)
+    comptime FORMAT_8BIT = Self(value=1 << 0)
+    comptime FORMAT_16BIT = Self(value=1 << 1)
+    comptime FORMAT_32BIT = Self(value=1 << 2)
 
 
-struct ExternalMemoryFeatureFlagsNV(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ExternalMemoryFeatureFlagsNV(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -9591,19 +11289,19 @@ struct ExternalMemoryFeatureFlagsNV(TrivialRegisterPassable, Equatable, Hashable
         return Bool(self._value)
 
     def __or__(self, other: ExternalMemoryFeatureFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ExternalMemoryFeatureFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ExternalMemoryFeatureFlagsNV):
         self._value |= other.value()
 
     def __and__(self, other: ExternalMemoryFeatureFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ExternalMemoryFeatureFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ExternalMemoryFeatureFlagsNV):
         self._value &= other.value()
@@ -9617,12 +11315,20 @@ struct ExternalMemoryFeatureFlagsNV(TrivialRegisterPassable, Equatable, Hashable
     def is_superset(self, other: ExternalMemoryFeatureFlagsNV) -> Bool:
         return self & other == other
 
-    comptime DEDICATED_ONLY = Self(value = ExternalMemoryFeatureFlagBitsNV.DEDICATED_ONLY.value())
-    comptime EXPORTABLE = Self(value = ExternalMemoryFeatureFlagBitsNV.EXPORTABLE.value())
-    comptime IMPORTABLE = Self(value = ExternalMemoryFeatureFlagBitsNV.IMPORTABLE.value())
+    comptime DEDICATED_ONLY = Self(
+        value=ExternalMemoryFeatureFlagBitsNV.DEDICATED_ONLY.value()
+    )
+    comptime EXPORTABLE = Self(
+        value=ExternalMemoryFeatureFlagBitsNV.EXPORTABLE.value()
+    )
+    comptime IMPORTABLE = Self(
+        value=ExternalMemoryFeatureFlagBitsNV.IMPORTABLE.value()
+    )
 
 
-struct ExternalMemoryFeatureFlagBitsNV(TrivialRegisterPassable, Hashable, Writable):
+struct ExternalMemoryFeatureFlagBitsNV(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -9632,14 +11338,16 @@ struct ExternalMemoryFeatureFlagBitsNV(TrivialRegisterPassable, Hashable, Writab
         return self._value
 
     def __or__(self, other: Self) -> ExternalMemoryFeatureFlagsNV:
-        return ExternalMemoryFeatureFlagsNV(value = self._value | other._value)
+        return ExternalMemoryFeatureFlagsNV(value=self._value | other._value)
 
-    comptime DEDICATED_ONLY = Self(value = 1 << 0)
-    comptime EXPORTABLE = Self(value = 1 << 1)
-    comptime IMPORTABLE = Self(value = 1 << 2)
+    comptime DEDICATED_ONLY = Self(value=1 << 0)
+    comptime EXPORTABLE = Self(value=1 << 1)
+    comptime IMPORTABLE = Self(value=1 << 2)
 
 
-struct ExternalMemoryHandleTypeFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ExternalMemoryHandleTypeFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -9659,19 +11367,19 @@ struct ExternalMemoryHandleTypeFlags(TrivialRegisterPassable, Equatable, Hashabl
         return Bool(self._value)
 
     def __or__(self, other: ExternalMemoryHandleTypeFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ExternalMemoryHandleTypeFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ExternalMemoryHandleTypeFlags):
         self._value |= other.value()
 
     def __and__(self, other: ExternalMemoryHandleTypeFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ExternalMemoryHandleTypeFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ExternalMemoryHandleTypeFlags):
         self._value &= other.value()
@@ -9685,28 +11393,68 @@ struct ExternalMemoryHandleTypeFlags(TrivialRegisterPassable, Equatable, Hashabl
     def is_superset(self, other: ExternalMemoryHandleTypeFlags) -> Bool:
         return self & other == other
 
-    comptime OPAQUE_FD = Self(value = ExternalMemoryHandleTypeFlagBits.OPAQUE_FD.value())
-    comptime OPAQUE_WIN32 = Self(value = ExternalMemoryHandleTypeFlagBits.OPAQUE_WIN32.value())
-    comptime OPAQUE_WIN32_KMT = Self(value = ExternalMemoryHandleTypeFlagBits.OPAQUE_WIN32_KMT.value())
-    comptime D3D11_TEXTURE = Self(value = ExternalMemoryHandleTypeFlagBits.D3D11_TEXTURE.value())
-    comptime D3D11_TEXTURE_KMT = Self(value = ExternalMemoryHandleTypeFlagBits.D3D11_TEXTURE_KMT.value())
-    comptime D3D12_HEAP = Self(value = ExternalMemoryHandleTypeFlagBits.D3D12_HEAP.value())
-    comptime D3D12_RESOURCE = Self(value = ExternalMemoryHandleTypeFlagBits.D3D12_RESOURCE.value())
-    comptime HOST_ALLOCATION = Self(value = ExternalMemoryHandleTypeFlagBits.HOST_ALLOCATION.value())
-    comptime HOST_MAPPED_FOREIGN_MEMORY = Self(value = ExternalMemoryHandleTypeFlagBits.HOST_MAPPED_FOREIGN_MEMORY.value())
-    comptime DMA_BUF = Self(value = ExternalMemoryHandleTypeFlagBits.DMA_BUF.value())
-    comptime ANDROID_HARDWARE_BUFFER = Self(value = ExternalMemoryHandleTypeFlagBits.ANDROID_HARDWARE_BUFFER.value())
-    comptime ZIRCON_VMO = Self(value = ExternalMemoryHandleTypeFlagBits.ZIRCON_VMO.value())
-    comptime RDMA_ADDRESS = Self(value = ExternalMemoryHandleTypeFlagBits.RDMA_ADDRESS.value())
-    comptime SCI_BUF = Self(value = ExternalMemoryHandleTypeFlagBits.SCI_BUF.value())
-    comptime SCREEN_BUFFER = Self(value = ExternalMemoryHandleTypeFlagBits.SCREEN_BUFFER.value())
-    comptime OH_NATIVE_BUFFER = Self(value = ExternalMemoryHandleTypeFlagBits.OH_NATIVE_BUFFER.value())
-    comptime MTLBUFFER = Self(value = ExternalMemoryHandleTypeFlagBits.MTLBUFFER.value())
-    comptime MTLTEXTURE = Self(value = ExternalMemoryHandleTypeFlagBits.MTLTEXTURE.value())
-    comptime MTLHEAP = Self(value = ExternalMemoryHandleTypeFlagBits.MTLHEAP.value())
+    comptime OPAQUE_FD = Self(
+        value=ExternalMemoryHandleTypeFlagBits.OPAQUE_FD.value()
+    )
+    comptime OPAQUE_WIN32 = Self(
+        value=ExternalMemoryHandleTypeFlagBits.OPAQUE_WIN32.value()
+    )
+    comptime OPAQUE_WIN32_KMT = Self(
+        value=ExternalMemoryHandleTypeFlagBits.OPAQUE_WIN32_KMT.value()
+    )
+    comptime D3D11_TEXTURE = Self(
+        value=ExternalMemoryHandleTypeFlagBits.D3D11_TEXTURE.value()
+    )
+    comptime D3D11_TEXTURE_KMT = Self(
+        value=ExternalMemoryHandleTypeFlagBits.D3D11_TEXTURE_KMT.value()
+    )
+    comptime D3D12_HEAP = Self(
+        value=ExternalMemoryHandleTypeFlagBits.D3D12_HEAP.value()
+    )
+    comptime D3D12_RESOURCE = Self(
+        value=ExternalMemoryHandleTypeFlagBits.D3D12_RESOURCE.value()
+    )
+    comptime HOST_ALLOCATION = Self(
+        value=ExternalMemoryHandleTypeFlagBits.HOST_ALLOCATION.value()
+    )
+    comptime HOST_MAPPED_FOREIGN_MEMORY = Self(
+        value=ExternalMemoryHandleTypeFlagBits.HOST_MAPPED_FOREIGN_MEMORY.value()
+    )
+    comptime DMA_BUF = Self(
+        value=ExternalMemoryHandleTypeFlagBits.DMA_BUF.value()
+    )
+    comptime ANDROID_HARDWARE_BUFFER = Self(
+        value=ExternalMemoryHandleTypeFlagBits.ANDROID_HARDWARE_BUFFER.value()
+    )
+    comptime ZIRCON_VMO = Self(
+        value=ExternalMemoryHandleTypeFlagBits.ZIRCON_VMO.value()
+    )
+    comptime RDMA_ADDRESS = Self(
+        value=ExternalMemoryHandleTypeFlagBits.RDMA_ADDRESS.value()
+    )
+    comptime SCI_BUF = Self(
+        value=ExternalMemoryHandleTypeFlagBits.SCI_BUF.value()
+    )
+    comptime SCREEN_BUFFER = Self(
+        value=ExternalMemoryHandleTypeFlagBits.SCREEN_BUFFER.value()
+    )
+    comptime OH_NATIVE_BUFFER = Self(
+        value=ExternalMemoryHandleTypeFlagBits.OH_NATIVE_BUFFER.value()
+    )
+    comptime MTLBUFFER = Self(
+        value=ExternalMemoryHandleTypeFlagBits.MTLBUFFER.value()
+    )
+    comptime MTLTEXTURE = Self(
+        value=ExternalMemoryHandleTypeFlagBits.MTLTEXTURE.value()
+    )
+    comptime MTLHEAP = Self(
+        value=ExternalMemoryHandleTypeFlagBits.MTLHEAP.value()
+    )
 
 
-struct ExternalMemoryHandleTypeFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct ExternalMemoryHandleTypeFlagBits(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -9716,30 +11464,32 @@ struct ExternalMemoryHandleTypeFlagBits(TrivialRegisterPassable, Hashable, Writa
         return self._value
 
     def __or__(self, other: Self) -> ExternalMemoryHandleTypeFlags:
-        return ExternalMemoryHandleTypeFlags(value = self._value | other._value)
+        return ExternalMemoryHandleTypeFlags(value=self._value | other._value)
 
-    comptime OPAQUE_FD = Self(value = 1 << 0)
-    comptime OPAQUE_WIN32 = Self(value = 1 << 1)
-    comptime OPAQUE_WIN32_KMT = Self(value = 1 << 2)
-    comptime D3D11_TEXTURE = Self(value = 1 << 3)
-    comptime D3D11_TEXTURE_KMT = Self(value = 1 << 4)
-    comptime D3D12_HEAP = Self(value = 1 << 5)
-    comptime D3D12_RESOURCE = Self(value = 1 << 6)
-    comptime HOST_ALLOCATION = Self(value = 1 << 7)
-    comptime HOST_MAPPED_FOREIGN_MEMORY = Self(value = 1 << 8)
-    comptime DMA_BUF = Self(value = 1 << 9)
-    comptime ANDROID_HARDWARE_BUFFER = Self(value = 1 << 10)
-    comptime ZIRCON_VMO = Self(value = 1 << 11)
-    comptime RDMA_ADDRESS = Self(value = 1 << 12)
-    comptime SCI_BUF = Self(value = 1 << 13)
-    comptime SCREEN_BUFFER = Self(value = 1 << 14)
-    comptime OH_NATIVE_BUFFER = Self(value = 1 << 15)
-    comptime MTLBUFFER = Self(value = 1 << 16)
-    comptime MTLTEXTURE = Self(value = 1 << 17)
-    comptime MTLHEAP = Self(value = 1 << 18)
+    comptime OPAQUE_FD = Self(value=1 << 0)
+    comptime OPAQUE_WIN32 = Self(value=1 << 1)
+    comptime OPAQUE_WIN32_KMT = Self(value=1 << 2)
+    comptime D3D11_TEXTURE = Self(value=1 << 3)
+    comptime D3D11_TEXTURE_KMT = Self(value=1 << 4)
+    comptime D3D12_HEAP = Self(value=1 << 5)
+    comptime D3D12_RESOURCE = Self(value=1 << 6)
+    comptime HOST_ALLOCATION = Self(value=1 << 7)
+    comptime HOST_MAPPED_FOREIGN_MEMORY = Self(value=1 << 8)
+    comptime DMA_BUF = Self(value=1 << 9)
+    comptime ANDROID_HARDWARE_BUFFER = Self(value=1 << 10)
+    comptime ZIRCON_VMO = Self(value=1 << 11)
+    comptime RDMA_ADDRESS = Self(value=1 << 12)
+    comptime SCI_BUF = Self(value=1 << 13)
+    comptime SCREEN_BUFFER = Self(value=1 << 14)
+    comptime OH_NATIVE_BUFFER = Self(value=1 << 15)
+    comptime MTLBUFFER = Self(value=1 << 16)
+    comptime MTLTEXTURE = Self(value=1 << 17)
+    comptime MTLHEAP = Self(value=1 << 18)
 
 
-struct ExternalMemoryFeatureFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ExternalMemoryFeatureFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -9759,19 +11509,19 @@ struct ExternalMemoryFeatureFlags(TrivialRegisterPassable, Equatable, Hashable, 
         return Bool(self._value)
 
     def __or__(self, other: ExternalMemoryFeatureFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ExternalMemoryFeatureFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ExternalMemoryFeatureFlags):
         self._value |= other.value()
 
     def __and__(self, other: ExternalMemoryFeatureFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ExternalMemoryFeatureFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ExternalMemoryFeatureFlags):
         self._value &= other.value()
@@ -9785,12 +11535,20 @@ struct ExternalMemoryFeatureFlags(TrivialRegisterPassable, Equatable, Hashable, 
     def is_superset(self, other: ExternalMemoryFeatureFlags) -> Bool:
         return self & other == other
 
-    comptime DEDICATED_ONLY = Self(value = ExternalMemoryFeatureFlagBits.DEDICATED_ONLY.value())
-    comptime EXPORTABLE = Self(value = ExternalMemoryFeatureFlagBits.EXPORTABLE.value())
-    comptime IMPORTABLE = Self(value = ExternalMemoryFeatureFlagBits.IMPORTABLE.value())
+    comptime DEDICATED_ONLY = Self(
+        value=ExternalMemoryFeatureFlagBits.DEDICATED_ONLY.value()
+    )
+    comptime EXPORTABLE = Self(
+        value=ExternalMemoryFeatureFlagBits.EXPORTABLE.value()
+    )
+    comptime IMPORTABLE = Self(
+        value=ExternalMemoryFeatureFlagBits.IMPORTABLE.value()
+    )
 
 
-struct ExternalMemoryFeatureFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct ExternalMemoryFeatureFlagBits(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -9800,14 +11558,16 @@ struct ExternalMemoryFeatureFlagBits(TrivialRegisterPassable, Hashable, Writable
         return self._value
 
     def __or__(self, other: Self) -> ExternalMemoryFeatureFlags:
-        return ExternalMemoryFeatureFlags(value = self._value | other._value)
+        return ExternalMemoryFeatureFlags(value=self._value | other._value)
 
-    comptime DEDICATED_ONLY = Self(value = 1 << 0)
-    comptime EXPORTABLE = Self(value = 1 << 1)
-    comptime IMPORTABLE = Self(value = 1 << 2)
+    comptime DEDICATED_ONLY = Self(value=1 << 0)
+    comptime EXPORTABLE = Self(value=1 << 1)
+    comptime IMPORTABLE = Self(value=1 << 2)
 
 
-struct ExternalSemaphoreHandleTypeFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ExternalSemaphoreHandleTypeFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -9827,19 +11587,19 @@ struct ExternalSemaphoreHandleTypeFlags(TrivialRegisterPassable, Equatable, Hash
         return Bool(self._value)
 
     def __or__(self, other: ExternalSemaphoreHandleTypeFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ExternalSemaphoreHandleTypeFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ExternalSemaphoreHandleTypeFlags):
         self._value |= other.value()
 
     def __and__(self, other: ExternalSemaphoreHandleTypeFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ExternalSemaphoreHandleTypeFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ExternalSemaphoreHandleTypeFlags):
         self._value &= other.value()
@@ -9853,16 +11613,32 @@ struct ExternalSemaphoreHandleTypeFlags(TrivialRegisterPassable, Equatable, Hash
     def is_superset(self, other: ExternalSemaphoreHandleTypeFlags) -> Bool:
         return self & other == other
 
-    comptime OPAQUE_FD = Self(value = ExternalSemaphoreHandleTypeFlagBits.OPAQUE_FD.value())
-    comptime OPAQUE_WIN32 = Self(value = ExternalSemaphoreHandleTypeFlagBits.OPAQUE_WIN32.value())
-    comptime OPAQUE_WIN32_KMT = Self(value = ExternalSemaphoreHandleTypeFlagBits.OPAQUE_WIN32_KMT.value())
-    comptime D3D12_FENCE = Self(value = ExternalSemaphoreHandleTypeFlagBits.D3D12_FENCE.value())
-    comptime SYNC_FD = Self(value = ExternalSemaphoreHandleTypeFlagBits.SYNC_FD.value())
-    comptime SCI_SYNC_OBJ = Self(value = ExternalSemaphoreHandleTypeFlagBits.SCI_SYNC_OBJ.value())
-    comptime ZIRCON_EVENT = Self(value = ExternalSemaphoreHandleTypeFlagBits.ZIRCON_EVENT.value())
+    comptime OPAQUE_FD = Self(
+        value=ExternalSemaphoreHandleTypeFlagBits.OPAQUE_FD.value()
+    )
+    comptime OPAQUE_WIN32 = Self(
+        value=ExternalSemaphoreHandleTypeFlagBits.OPAQUE_WIN32.value()
+    )
+    comptime OPAQUE_WIN32_KMT = Self(
+        value=ExternalSemaphoreHandleTypeFlagBits.OPAQUE_WIN32_KMT.value()
+    )
+    comptime D3D12_FENCE = Self(
+        value=ExternalSemaphoreHandleTypeFlagBits.D3D12_FENCE.value()
+    )
+    comptime SYNC_FD = Self(
+        value=ExternalSemaphoreHandleTypeFlagBits.SYNC_FD.value()
+    )
+    comptime SCI_SYNC_OBJ = Self(
+        value=ExternalSemaphoreHandleTypeFlagBits.SCI_SYNC_OBJ.value()
+    )
+    comptime ZIRCON_EVENT = Self(
+        value=ExternalSemaphoreHandleTypeFlagBits.ZIRCON_EVENT.value()
+    )
 
 
-struct ExternalSemaphoreHandleTypeFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct ExternalSemaphoreHandleTypeFlagBits(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -9872,18 +11648,22 @@ struct ExternalSemaphoreHandleTypeFlagBits(TrivialRegisterPassable, Hashable, Wr
         return self._value
 
     def __or__(self, other: Self) -> ExternalSemaphoreHandleTypeFlags:
-        return ExternalSemaphoreHandleTypeFlags(value = self._value | other._value)
+        return ExternalSemaphoreHandleTypeFlags(
+            value=self._value | other._value
+        )
 
-    comptime OPAQUE_FD = Self(value = 1 << 0)
-    comptime OPAQUE_WIN32 = Self(value = 1 << 1)
-    comptime OPAQUE_WIN32_KMT = Self(value = 1 << 2)
-    comptime D3D12_FENCE = Self(value = 1 << 3)
-    comptime SYNC_FD = Self(value = 1 << 4)
-    comptime SCI_SYNC_OBJ = Self(value = 1 << 5)
-    comptime ZIRCON_EVENT = Self(value = 1 << 7)
+    comptime OPAQUE_FD = Self(value=1 << 0)
+    comptime OPAQUE_WIN32 = Self(value=1 << 1)
+    comptime OPAQUE_WIN32_KMT = Self(value=1 << 2)
+    comptime D3D12_FENCE = Self(value=1 << 3)
+    comptime SYNC_FD = Self(value=1 << 4)
+    comptime SCI_SYNC_OBJ = Self(value=1 << 5)
+    comptime ZIRCON_EVENT = Self(value=1 << 7)
 
 
-struct ExternalSemaphoreFeatureFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ExternalSemaphoreFeatureFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -9903,19 +11683,19 @@ struct ExternalSemaphoreFeatureFlags(TrivialRegisterPassable, Equatable, Hashabl
         return Bool(self._value)
 
     def __or__(self, other: ExternalSemaphoreFeatureFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ExternalSemaphoreFeatureFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ExternalSemaphoreFeatureFlags):
         self._value |= other.value()
 
     def __and__(self, other: ExternalSemaphoreFeatureFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ExternalSemaphoreFeatureFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ExternalSemaphoreFeatureFlags):
         self._value &= other.value()
@@ -9929,11 +11709,17 @@ struct ExternalSemaphoreFeatureFlags(TrivialRegisterPassable, Equatable, Hashabl
     def is_superset(self, other: ExternalSemaphoreFeatureFlags) -> Bool:
         return self & other == other
 
-    comptime EXPORTABLE = Self(value = ExternalSemaphoreFeatureFlagBits.EXPORTABLE.value())
-    comptime IMPORTABLE = Self(value = ExternalSemaphoreFeatureFlagBits.IMPORTABLE.value())
+    comptime EXPORTABLE = Self(
+        value=ExternalSemaphoreFeatureFlagBits.EXPORTABLE.value()
+    )
+    comptime IMPORTABLE = Self(
+        value=ExternalSemaphoreFeatureFlagBits.IMPORTABLE.value()
+    )
 
 
-struct ExternalSemaphoreFeatureFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct ExternalSemaphoreFeatureFlagBits(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -9943,13 +11729,15 @@ struct ExternalSemaphoreFeatureFlagBits(TrivialRegisterPassable, Hashable, Writa
         return self._value
 
     def __or__(self, other: Self) -> ExternalSemaphoreFeatureFlags:
-        return ExternalSemaphoreFeatureFlags(value = self._value | other._value)
+        return ExternalSemaphoreFeatureFlags(value=self._value | other._value)
 
-    comptime EXPORTABLE = Self(value = 1 << 0)
-    comptime IMPORTABLE = Self(value = 1 << 1)
+    comptime EXPORTABLE = Self(value=1 << 0)
+    comptime IMPORTABLE = Self(value=1 << 1)
 
 
-struct SemaphoreImportFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct SemaphoreImportFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -9969,19 +11757,19 @@ struct SemaphoreImportFlags(TrivialRegisterPassable, Equatable, Hashable, Writab
         return Bool(self._value)
 
     def __or__(self, other: SemaphoreImportFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: SemaphoreImportFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: SemaphoreImportFlags):
         self._value |= other.value()
 
     def __and__(self, other: SemaphoreImportFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: SemaphoreImportFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: SemaphoreImportFlags):
         self._value &= other.value()
@@ -9995,10 +11783,10 @@ struct SemaphoreImportFlags(TrivialRegisterPassable, Equatable, Hashable, Writab
     def is_superset(self, other: SemaphoreImportFlags) -> Bool:
         return self & other == other
 
-    comptime TEMPORARY = Self(value = SemaphoreImportFlagBits.TEMPORARY.value())
+    comptime TEMPORARY = Self(value=SemaphoreImportFlagBits.TEMPORARY.value())
 
 
-struct SemaphoreImportFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct SemaphoreImportFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -10008,12 +11796,14 @@ struct SemaphoreImportFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> SemaphoreImportFlags:
-        return SemaphoreImportFlags(value = self._value | other._value)
+        return SemaphoreImportFlags(value=self._value | other._value)
 
-    comptime TEMPORARY = Self(value = 1 << 0)
+    comptime TEMPORARY = Self(value=1 << 0)
 
 
-struct ExternalFenceHandleTypeFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ExternalFenceHandleTypeFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -10033,19 +11823,19 @@ struct ExternalFenceHandleTypeFlags(TrivialRegisterPassable, Equatable, Hashable
         return Bool(self._value)
 
     def __or__(self, other: ExternalFenceHandleTypeFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ExternalFenceHandleTypeFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ExternalFenceHandleTypeFlags):
         self._value |= other.value()
 
     def __and__(self, other: ExternalFenceHandleTypeFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ExternalFenceHandleTypeFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ExternalFenceHandleTypeFlags):
         self._value &= other.value()
@@ -10059,15 +11849,29 @@ struct ExternalFenceHandleTypeFlags(TrivialRegisterPassable, Equatable, Hashable
     def is_superset(self, other: ExternalFenceHandleTypeFlags) -> Bool:
         return self & other == other
 
-    comptime OPAQUE_FD = Self(value = ExternalFenceHandleTypeFlagBits.OPAQUE_FD.value())
-    comptime OPAQUE_WIN32 = Self(value = ExternalFenceHandleTypeFlagBits.OPAQUE_WIN32.value())
-    comptime OPAQUE_WIN32_KMT = Self(value = ExternalFenceHandleTypeFlagBits.OPAQUE_WIN32_KMT.value())
-    comptime SYNC_FD = Self(value = ExternalFenceHandleTypeFlagBits.SYNC_FD.value())
-    comptime SCI_SYNC_OBJ = Self(value = ExternalFenceHandleTypeFlagBits.SCI_SYNC_OBJ.value())
-    comptime SCI_SYNC_FENCE = Self(value = ExternalFenceHandleTypeFlagBits.SCI_SYNC_FENCE.value())
+    comptime OPAQUE_FD = Self(
+        value=ExternalFenceHandleTypeFlagBits.OPAQUE_FD.value()
+    )
+    comptime OPAQUE_WIN32 = Self(
+        value=ExternalFenceHandleTypeFlagBits.OPAQUE_WIN32.value()
+    )
+    comptime OPAQUE_WIN32_KMT = Self(
+        value=ExternalFenceHandleTypeFlagBits.OPAQUE_WIN32_KMT.value()
+    )
+    comptime SYNC_FD = Self(
+        value=ExternalFenceHandleTypeFlagBits.SYNC_FD.value()
+    )
+    comptime SCI_SYNC_OBJ = Self(
+        value=ExternalFenceHandleTypeFlagBits.SCI_SYNC_OBJ.value()
+    )
+    comptime SCI_SYNC_FENCE = Self(
+        value=ExternalFenceHandleTypeFlagBits.SCI_SYNC_FENCE.value()
+    )
 
 
-struct ExternalFenceHandleTypeFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct ExternalFenceHandleTypeFlagBits(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -10077,17 +11881,19 @@ struct ExternalFenceHandleTypeFlagBits(TrivialRegisterPassable, Hashable, Writab
         return self._value
 
     def __or__(self, other: Self) -> ExternalFenceHandleTypeFlags:
-        return ExternalFenceHandleTypeFlags(value = self._value | other._value)
+        return ExternalFenceHandleTypeFlags(value=self._value | other._value)
 
-    comptime OPAQUE_FD = Self(value = 1 << 0)
-    comptime OPAQUE_WIN32 = Self(value = 1 << 1)
-    comptime OPAQUE_WIN32_KMT = Self(value = 1 << 2)
-    comptime SYNC_FD = Self(value = 1 << 3)
-    comptime SCI_SYNC_OBJ = Self(value = 1 << 4)
-    comptime SCI_SYNC_FENCE = Self(value = 1 << 5)
+    comptime OPAQUE_FD = Self(value=1 << 0)
+    comptime OPAQUE_WIN32 = Self(value=1 << 1)
+    comptime OPAQUE_WIN32_KMT = Self(value=1 << 2)
+    comptime SYNC_FD = Self(value=1 << 3)
+    comptime SCI_SYNC_OBJ = Self(value=1 << 4)
+    comptime SCI_SYNC_FENCE = Self(value=1 << 5)
 
 
-struct ExternalFenceFeatureFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ExternalFenceFeatureFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -10107,19 +11913,19 @@ struct ExternalFenceFeatureFlags(TrivialRegisterPassable, Equatable, Hashable, W
         return Bool(self._value)
 
     def __or__(self, other: ExternalFenceFeatureFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ExternalFenceFeatureFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ExternalFenceFeatureFlags):
         self._value |= other.value()
 
     def __and__(self, other: ExternalFenceFeatureFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ExternalFenceFeatureFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ExternalFenceFeatureFlags):
         self._value &= other.value()
@@ -10133,11 +11939,17 @@ struct ExternalFenceFeatureFlags(TrivialRegisterPassable, Equatable, Hashable, W
     def is_superset(self, other: ExternalFenceFeatureFlags) -> Bool:
         return self & other == other
 
-    comptime EXPORTABLE = Self(value = ExternalFenceFeatureFlagBits.EXPORTABLE.value())
-    comptime IMPORTABLE = Self(value = ExternalFenceFeatureFlagBits.IMPORTABLE.value())
+    comptime EXPORTABLE = Self(
+        value=ExternalFenceFeatureFlagBits.EXPORTABLE.value()
+    )
+    comptime IMPORTABLE = Self(
+        value=ExternalFenceFeatureFlagBits.IMPORTABLE.value()
+    )
 
 
-struct ExternalFenceFeatureFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct ExternalFenceFeatureFlagBits(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -10147,13 +11959,13 @@ struct ExternalFenceFeatureFlagBits(TrivialRegisterPassable, Hashable, Writable)
         return self._value
 
     def __or__(self, other: Self) -> ExternalFenceFeatureFlags:
-        return ExternalFenceFeatureFlags(value = self._value | other._value)
+        return ExternalFenceFeatureFlags(value=self._value | other._value)
 
-    comptime EXPORTABLE = Self(value = 1 << 0)
-    comptime IMPORTABLE = Self(value = 1 << 1)
+    comptime EXPORTABLE = Self(value=1 << 0)
+    comptime IMPORTABLE = Self(value=1 << 1)
 
 
-struct FenceImportFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct FenceImportFlags(Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self):
@@ -10173,19 +11985,19 @@ struct FenceImportFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
         return Bool(self._value)
 
     def __or__(self, other: FenceImportFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: FenceImportFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: FenceImportFlags):
         self._value |= other.value()
 
     def __and__(self, other: FenceImportFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: FenceImportFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: FenceImportFlags):
         self._value &= other.value()
@@ -10199,10 +12011,10 @@ struct FenceImportFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
     def is_superset(self, other: FenceImportFlags) -> Bool:
         return self & other == other
 
-    comptime TEMPORARY = Self(value = FenceImportFlagBits.TEMPORARY.value())
+    comptime TEMPORARY = Self(value=FenceImportFlagBits.TEMPORARY.value())
 
 
-struct FenceImportFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct FenceImportFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -10212,12 +12024,14 @@ struct FenceImportFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> FenceImportFlags:
-        return FenceImportFlags(value = self._value | other._value)
+        return FenceImportFlags(value=self._value | other._value)
 
-    comptime TEMPORARY = Self(value = 1 << 0)
+    comptime TEMPORARY = Self(value=1 << 0)
 
 
-struct SurfaceCounterFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct SurfaceCounterFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -10237,19 +12051,19 @@ struct SurfaceCounterFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writ
         return Bool(self._value)
 
     def __or__(self, other: SurfaceCounterFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: SurfaceCounterFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: SurfaceCounterFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: SurfaceCounterFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: SurfaceCounterFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: SurfaceCounterFlagsEXT):
         self._value &= other.value()
@@ -10263,10 +12077,10 @@ struct SurfaceCounterFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writ
     def is_superset(self, other: SurfaceCounterFlagsEXT) -> Bool:
         return self & other == other
 
-    comptime VBLANK = Self(value = SurfaceCounterFlagBitsEXT.VBLANK.value())
+    comptime VBLANK = Self(value=SurfaceCounterFlagBitsEXT.VBLANK.value())
 
 
-struct SurfaceCounterFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct SurfaceCounterFlagBitsEXT(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -10276,12 +12090,14 @@ struct SurfaceCounterFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> SurfaceCounterFlagsEXT:
-        return SurfaceCounterFlagsEXT(value = self._value | other._value)
+        return SurfaceCounterFlagsEXT(value=self._value | other._value)
 
-    comptime VBLANK = Self(value = 1 << 0)
+    comptime VBLANK = Self(value=1 << 0)
 
 
-struct PipelineViewportSwizzleStateCreateFlagsNV(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PipelineViewportSwizzleStateCreateFlagsNV(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -10301,34 +12117,44 @@ struct PipelineViewportSwizzleStateCreateFlagsNV(TrivialRegisterPassable, Equata
         return Bool(self._value)
 
     def __or__(self, other: PipelineViewportSwizzleStateCreateFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PipelineViewportSwizzleStateCreateFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PipelineViewportSwizzleStateCreateFlagsNV):
         self._value |= other.value()
 
     def __and__(self, other: PipelineViewportSwizzleStateCreateFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
-    def __rand__(self, other: PipelineViewportSwizzleStateCreateFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+    def __rand__(
+        self, other: PipelineViewportSwizzleStateCreateFlagsNV
+    ) -> Self:
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PipelineViewportSwizzleStateCreateFlagsNV):
         self._value &= other.value()
 
-    def __contains__(self, other: PipelineViewportSwizzleStateCreateFlagsNV) -> Bool:
+    def __contains__(
+        self, other: PipelineViewportSwizzleStateCreateFlagsNV
+    ) -> Bool:
         return self.is_superset(other)
 
-    def is_subset(self, other: PipelineViewportSwizzleStateCreateFlagsNV) -> Bool:
+    def is_subset(
+        self, other: PipelineViewportSwizzleStateCreateFlagsNV
+    ) -> Bool:
         return self & other == self
 
-    def is_superset(self, other: PipelineViewportSwizzleStateCreateFlagsNV) -> Bool:
+    def is_superset(
+        self, other: PipelineViewportSwizzleStateCreateFlagsNV
+    ) -> Bool:
         return self & other == other
 
 
-struct PipelineViewportSwizzleStateCreateFlagBitsNV(TrivialRegisterPassable, Hashable, Writable):
+struct PipelineViewportSwizzleStateCreateFlagBitsNV(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -10338,10 +12164,14 @@ struct PipelineViewportSwizzleStateCreateFlagBitsNV(TrivialRegisterPassable, Has
         return self._value
 
     def __or__(self, other: Self) -> PipelineViewportSwizzleStateCreateFlagsNV:
-        return PipelineViewportSwizzleStateCreateFlagsNV(value = self._value | other._value)
+        return PipelineViewportSwizzleStateCreateFlagsNV(
+            value=self._value | other._value
+        )
 
 
-struct PipelineDiscardRectangleStateCreateFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PipelineDiscardRectangleStateCreateFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -10360,35 +12190,51 @@ struct PipelineDiscardRectangleStateCreateFlagsEXT(TrivialRegisterPassable, Equa
     def __bool__(self) -> Bool:
         return Bool(self._value)
 
-    def __or__(self, other: PipelineDiscardRectangleStateCreateFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+    def __or__(
+        self, other: PipelineDiscardRectangleStateCreateFlagsEXT
+    ) -> Self:
+        return Self(value=self.value() | other.value())
 
-    def __ror__(self, other: PipelineDiscardRectangleStateCreateFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+    def __ror__(
+        self, other: PipelineDiscardRectangleStateCreateFlagsEXT
+    ) -> Self:
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PipelineDiscardRectangleStateCreateFlagsEXT):
         self._value |= other.value()
 
-    def __and__(self, other: PipelineDiscardRectangleStateCreateFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+    def __and__(
+        self, other: PipelineDiscardRectangleStateCreateFlagsEXT
+    ) -> Self:
+        return Self(value=self.value() & other.value())
 
-    def __rand__(self, other: PipelineDiscardRectangleStateCreateFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+    def __rand__(
+        self, other: PipelineDiscardRectangleStateCreateFlagsEXT
+    ) -> Self:
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PipelineDiscardRectangleStateCreateFlagsEXT):
         self._value &= other.value()
 
-    def __contains__(self, other: PipelineDiscardRectangleStateCreateFlagsEXT) -> Bool:
+    def __contains__(
+        self, other: PipelineDiscardRectangleStateCreateFlagsEXT
+    ) -> Bool:
         return self.is_superset(other)
 
-    def is_subset(self, other: PipelineDiscardRectangleStateCreateFlagsEXT) -> Bool:
+    def is_subset(
+        self, other: PipelineDiscardRectangleStateCreateFlagsEXT
+    ) -> Bool:
         return self & other == self
 
-    def is_superset(self, other: PipelineDiscardRectangleStateCreateFlagsEXT) -> Bool:
+    def is_superset(
+        self, other: PipelineDiscardRectangleStateCreateFlagsEXT
+    ) -> Bool:
         return self & other == other
 
 
-struct PipelineDiscardRectangleStateCreateFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct PipelineDiscardRectangleStateCreateFlagBitsEXT(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -10397,11 +12243,17 @@ struct PipelineDiscardRectangleStateCreateFlagBitsEXT(TrivialRegisterPassable, H
     def value(self) -> UInt32:
         return self._value
 
-    def __or__(self, other: Self) -> PipelineDiscardRectangleStateCreateFlagsEXT:
-        return PipelineDiscardRectangleStateCreateFlagsEXT(value = self._value | other._value)
+    def __or__(
+        self, other: Self
+    ) -> PipelineDiscardRectangleStateCreateFlagsEXT:
+        return PipelineDiscardRectangleStateCreateFlagsEXT(
+            value=self._value | other._value
+        )
 
 
-struct PipelineCoverageToColorStateCreateFlagsNV(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PipelineCoverageToColorStateCreateFlagsNV(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -10421,34 +12273,44 @@ struct PipelineCoverageToColorStateCreateFlagsNV(TrivialRegisterPassable, Equata
         return Bool(self._value)
 
     def __or__(self, other: PipelineCoverageToColorStateCreateFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PipelineCoverageToColorStateCreateFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PipelineCoverageToColorStateCreateFlagsNV):
         self._value |= other.value()
 
     def __and__(self, other: PipelineCoverageToColorStateCreateFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
-    def __rand__(self, other: PipelineCoverageToColorStateCreateFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+    def __rand__(
+        self, other: PipelineCoverageToColorStateCreateFlagsNV
+    ) -> Self:
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PipelineCoverageToColorStateCreateFlagsNV):
         self._value &= other.value()
 
-    def __contains__(self, other: PipelineCoverageToColorStateCreateFlagsNV) -> Bool:
+    def __contains__(
+        self, other: PipelineCoverageToColorStateCreateFlagsNV
+    ) -> Bool:
         return self.is_superset(other)
 
-    def is_subset(self, other: PipelineCoverageToColorStateCreateFlagsNV) -> Bool:
+    def is_subset(
+        self, other: PipelineCoverageToColorStateCreateFlagsNV
+    ) -> Bool:
         return self & other == self
 
-    def is_superset(self, other: PipelineCoverageToColorStateCreateFlagsNV) -> Bool:
+    def is_superset(
+        self, other: PipelineCoverageToColorStateCreateFlagsNV
+    ) -> Bool:
         return self & other == other
 
 
-struct PipelineCoverageToColorStateCreateFlagBitsNV(TrivialRegisterPassable, Hashable, Writable):
+struct PipelineCoverageToColorStateCreateFlagBitsNV(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -10458,17 +12320,23 @@ struct PipelineCoverageToColorStateCreateFlagBitsNV(TrivialRegisterPassable, Has
         return self._value
 
     def __or__(self, other: Self) -> PipelineCoverageToColorStateCreateFlagsNV:
-        return PipelineCoverageToColorStateCreateFlagsNV(value = self._value | other._value)
+        return PipelineCoverageToColorStateCreateFlagsNV(
+            value=self._value | other._value
+        )
 
 
-struct PipelineCoverageModulationStateCreateFlagsNV(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PipelineCoverageModulationStateCreateFlagsNV(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
         self._value = 0
 
     @implicit
-    def __init__(out self, bit: PipelineCoverageModulationStateCreateFlagBitsNV):
+    def __init__(
+        out self, bit: PipelineCoverageModulationStateCreateFlagBitsNV
+    ):
         self._value = bit._value
 
     def __init__(out self, *, value: UInt32):
@@ -10480,35 +12348,51 @@ struct PipelineCoverageModulationStateCreateFlagsNV(TrivialRegisterPassable, Equ
     def __bool__(self) -> Bool:
         return Bool(self._value)
 
-    def __or__(self, other: PipelineCoverageModulationStateCreateFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+    def __or__(
+        self, other: PipelineCoverageModulationStateCreateFlagsNV
+    ) -> Self:
+        return Self(value=self.value() | other.value())
 
-    def __ror__(self, other: PipelineCoverageModulationStateCreateFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+    def __ror__(
+        self, other: PipelineCoverageModulationStateCreateFlagsNV
+    ) -> Self:
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PipelineCoverageModulationStateCreateFlagsNV):
         self._value |= other.value()
 
-    def __and__(self, other: PipelineCoverageModulationStateCreateFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+    def __and__(
+        self, other: PipelineCoverageModulationStateCreateFlagsNV
+    ) -> Self:
+        return Self(value=self.value() & other.value())
 
-    def __rand__(self, other: PipelineCoverageModulationStateCreateFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+    def __rand__(
+        self, other: PipelineCoverageModulationStateCreateFlagsNV
+    ) -> Self:
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PipelineCoverageModulationStateCreateFlagsNV):
         self._value &= other.value()
 
-    def __contains__(self, other: PipelineCoverageModulationStateCreateFlagsNV) -> Bool:
+    def __contains__(
+        self, other: PipelineCoverageModulationStateCreateFlagsNV
+    ) -> Bool:
         return self.is_superset(other)
 
-    def is_subset(self, other: PipelineCoverageModulationStateCreateFlagsNV) -> Bool:
+    def is_subset(
+        self, other: PipelineCoverageModulationStateCreateFlagsNV
+    ) -> Bool:
         return self & other == self
 
-    def is_superset(self, other: PipelineCoverageModulationStateCreateFlagsNV) -> Bool:
+    def is_superset(
+        self, other: PipelineCoverageModulationStateCreateFlagsNV
+    ) -> Bool:
         return self & other == other
 
 
-struct PipelineCoverageModulationStateCreateFlagBitsNV(TrivialRegisterPassable, Hashable, Writable):
+struct PipelineCoverageModulationStateCreateFlagBitsNV(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -10517,11 +12401,17 @@ struct PipelineCoverageModulationStateCreateFlagBitsNV(TrivialRegisterPassable, 
     def value(self) -> UInt32:
         return self._value
 
-    def __or__(self, other: Self) -> PipelineCoverageModulationStateCreateFlagsNV:
-        return PipelineCoverageModulationStateCreateFlagsNV(value = self._value | other._value)
+    def __or__(
+        self, other: Self
+    ) -> PipelineCoverageModulationStateCreateFlagsNV:
+        return PipelineCoverageModulationStateCreateFlagsNV(
+            value=self._value | other._value
+        )
 
 
-struct PipelineCoverageReductionStateCreateFlagsNV(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PipelineCoverageReductionStateCreateFlagsNV(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -10540,35 +12430,51 @@ struct PipelineCoverageReductionStateCreateFlagsNV(TrivialRegisterPassable, Equa
     def __bool__(self) -> Bool:
         return Bool(self._value)
 
-    def __or__(self, other: PipelineCoverageReductionStateCreateFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+    def __or__(
+        self, other: PipelineCoverageReductionStateCreateFlagsNV
+    ) -> Self:
+        return Self(value=self.value() | other.value())
 
-    def __ror__(self, other: PipelineCoverageReductionStateCreateFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+    def __ror__(
+        self, other: PipelineCoverageReductionStateCreateFlagsNV
+    ) -> Self:
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PipelineCoverageReductionStateCreateFlagsNV):
         self._value |= other.value()
 
-    def __and__(self, other: PipelineCoverageReductionStateCreateFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+    def __and__(
+        self, other: PipelineCoverageReductionStateCreateFlagsNV
+    ) -> Self:
+        return Self(value=self.value() & other.value())
 
-    def __rand__(self, other: PipelineCoverageReductionStateCreateFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+    def __rand__(
+        self, other: PipelineCoverageReductionStateCreateFlagsNV
+    ) -> Self:
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PipelineCoverageReductionStateCreateFlagsNV):
         self._value &= other.value()
 
-    def __contains__(self, other: PipelineCoverageReductionStateCreateFlagsNV) -> Bool:
+    def __contains__(
+        self, other: PipelineCoverageReductionStateCreateFlagsNV
+    ) -> Bool:
         return self.is_superset(other)
 
-    def is_subset(self, other: PipelineCoverageReductionStateCreateFlagsNV) -> Bool:
+    def is_subset(
+        self, other: PipelineCoverageReductionStateCreateFlagsNV
+    ) -> Bool:
         return self & other == self
 
-    def is_superset(self, other: PipelineCoverageReductionStateCreateFlagsNV) -> Bool:
+    def is_superset(
+        self, other: PipelineCoverageReductionStateCreateFlagsNV
+    ) -> Bool:
         return self & other == other
 
 
-struct PipelineCoverageReductionStateCreateFlagBitsNV(TrivialRegisterPassable, Hashable, Writable):
+struct PipelineCoverageReductionStateCreateFlagBitsNV(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -10577,11 +12483,17 @@ struct PipelineCoverageReductionStateCreateFlagBitsNV(TrivialRegisterPassable, H
     def value(self) -> UInt32:
         return self._value
 
-    def __or__(self, other: Self) -> PipelineCoverageReductionStateCreateFlagsNV:
-        return PipelineCoverageReductionStateCreateFlagsNV(value = self._value | other._value)
+    def __or__(
+        self, other: Self
+    ) -> PipelineCoverageReductionStateCreateFlagsNV:
+        return PipelineCoverageReductionStateCreateFlagsNV(
+            value=self._value | other._value
+        )
 
 
-struct ValidationCacheCreateFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ValidationCacheCreateFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -10601,19 +12513,19 @@ struct ValidationCacheCreateFlagsEXT(TrivialRegisterPassable, Equatable, Hashabl
         return Bool(self._value)
 
     def __or__(self, other: ValidationCacheCreateFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ValidationCacheCreateFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ValidationCacheCreateFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: ValidationCacheCreateFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ValidationCacheCreateFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ValidationCacheCreateFlagsEXT):
         self._value &= other.value()
@@ -10628,7 +12540,9 @@ struct ValidationCacheCreateFlagsEXT(TrivialRegisterPassable, Equatable, Hashabl
         return self & other == other
 
 
-struct ValidationCacheCreateFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct ValidationCacheCreateFlagBitsEXT(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -10638,10 +12552,12 @@ struct ValidationCacheCreateFlagBitsEXT(TrivialRegisterPassable, Hashable, Writa
         return self._value
 
     def __or__(self, other: Self) -> ValidationCacheCreateFlagsEXT:
-        return ValidationCacheCreateFlagsEXT(value = self._value | other._value)
+        return ValidationCacheCreateFlagsEXT(value=self._value | other._value)
 
 
-struct DebugUtilsMessageSeverityFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct DebugUtilsMessageSeverityFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -10661,19 +12577,19 @@ struct DebugUtilsMessageSeverityFlagsEXT(TrivialRegisterPassable, Equatable, Has
         return Bool(self._value)
 
     def __or__(self, other: DebugUtilsMessageSeverityFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: DebugUtilsMessageSeverityFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: DebugUtilsMessageSeverityFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: DebugUtilsMessageSeverityFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: DebugUtilsMessageSeverityFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: DebugUtilsMessageSeverityFlagsEXT):
         self._value &= other.value()
@@ -10687,13 +12603,23 @@ struct DebugUtilsMessageSeverityFlagsEXT(TrivialRegisterPassable, Equatable, Has
     def is_superset(self, other: DebugUtilsMessageSeverityFlagsEXT) -> Bool:
         return self & other == other
 
-    comptime VERBOSE = Self(value = DebugUtilsMessageSeverityFlagBitsEXT.VERBOSE.value())
-    comptime INFO = Self(value = DebugUtilsMessageSeverityFlagBitsEXT.INFO.value())
-    comptime WARNING = Self(value = DebugUtilsMessageSeverityFlagBitsEXT.WARNING.value())
-    comptime ERROR = Self(value = DebugUtilsMessageSeverityFlagBitsEXT.ERROR.value())
+    comptime VERBOSE = Self(
+        value=DebugUtilsMessageSeverityFlagBitsEXT.VERBOSE.value()
+    )
+    comptime INFO = Self(
+        value=DebugUtilsMessageSeverityFlagBitsEXT.INFO.value()
+    )
+    comptime WARNING = Self(
+        value=DebugUtilsMessageSeverityFlagBitsEXT.WARNING.value()
+    )
+    comptime ERROR = Self(
+        value=DebugUtilsMessageSeverityFlagBitsEXT.ERROR.value()
+    )
 
 
-struct DebugUtilsMessageSeverityFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct DebugUtilsMessageSeverityFlagBitsEXT(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -10703,15 +12629,19 @@ struct DebugUtilsMessageSeverityFlagBitsEXT(TrivialRegisterPassable, Hashable, W
         return self._value
 
     def __or__(self, other: Self) -> DebugUtilsMessageSeverityFlagsEXT:
-        return DebugUtilsMessageSeverityFlagsEXT(value = self._value | other._value)
+        return DebugUtilsMessageSeverityFlagsEXT(
+            value=self._value | other._value
+        )
 
-    comptime VERBOSE = Self(value = 1 << 0)
-    comptime INFO = Self(value = 1 << 4)
-    comptime WARNING = Self(value = 1 << 8)
-    comptime ERROR = Self(value = 1 << 12)
+    comptime VERBOSE = Self(value=1 << 0)
+    comptime INFO = Self(value=1 << 4)
+    comptime WARNING = Self(value=1 << 8)
+    comptime ERROR = Self(value=1 << 12)
 
 
-struct DebugUtilsMessageTypeFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct DebugUtilsMessageTypeFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -10731,19 +12661,19 @@ struct DebugUtilsMessageTypeFlagsEXT(TrivialRegisterPassable, Equatable, Hashabl
         return Bool(self._value)
 
     def __or__(self, other: DebugUtilsMessageTypeFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: DebugUtilsMessageTypeFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: DebugUtilsMessageTypeFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: DebugUtilsMessageTypeFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: DebugUtilsMessageTypeFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: DebugUtilsMessageTypeFlagsEXT):
         self._value &= other.value()
@@ -10757,13 +12687,23 @@ struct DebugUtilsMessageTypeFlagsEXT(TrivialRegisterPassable, Equatable, Hashabl
     def is_superset(self, other: DebugUtilsMessageTypeFlagsEXT) -> Bool:
         return self & other == other
 
-    comptime GENERAL = Self(value = DebugUtilsMessageTypeFlagBitsEXT.GENERAL.value())
-    comptime VALIDATION = Self(value = DebugUtilsMessageTypeFlagBitsEXT.VALIDATION.value())
-    comptime PERFORMANCE = Self(value = DebugUtilsMessageTypeFlagBitsEXT.PERFORMANCE.value())
-    comptime DEVICE_ADDRESS_BINDING = Self(value = DebugUtilsMessageTypeFlagBitsEXT.DEVICE_ADDRESS_BINDING.value())
+    comptime GENERAL = Self(
+        value=DebugUtilsMessageTypeFlagBitsEXT.GENERAL.value()
+    )
+    comptime VALIDATION = Self(
+        value=DebugUtilsMessageTypeFlagBitsEXT.VALIDATION.value()
+    )
+    comptime PERFORMANCE = Self(
+        value=DebugUtilsMessageTypeFlagBitsEXT.PERFORMANCE.value()
+    )
+    comptime DEVICE_ADDRESS_BINDING = Self(
+        value=DebugUtilsMessageTypeFlagBitsEXT.DEVICE_ADDRESS_BINDING.value()
+    )
 
 
-struct DebugUtilsMessageTypeFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct DebugUtilsMessageTypeFlagBitsEXT(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -10773,15 +12713,17 @@ struct DebugUtilsMessageTypeFlagBitsEXT(TrivialRegisterPassable, Hashable, Writa
         return self._value
 
     def __or__(self, other: Self) -> DebugUtilsMessageTypeFlagsEXT:
-        return DebugUtilsMessageTypeFlagsEXT(value = self._value | other._value)
+        return DebugUtilsMessageTypeFlagsEXT(value=self._value | other._value)
 
-    comptime GENERAL = Self(value = 1 << 0)
-    comptime VALIDATION = Self(value = 1 << 1)
-    comptime PERFORMANCE = Self(value = 1 << 2)
-    comptime DEVICE_ADDRESS_BINDING = Self(value = 1 << 3)
+    comptime GENERAL = Self(value=1 << 0)
+    comptime VALIDATION = Self(value=1 << 1)
+    comptime PERFORMANCE = Self(value=1 << 2)
+    comptime DEVICE_ADDRESS_BINDING = Self(value=1 << 3)
 
 
-struct DebugUtilsMessengerCreateFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct DebugUtilsMessengerCreateFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -10801,19 +12743,19 @@ struct DebugUtilsMessengerCreateFlagsEXT(TrivialRegisterPassable, Equatable, Has
         return Bool(self._value)
 
     def __or__(self, other: DebugUtilsMessengerCreateFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: DebugUtilsMessengerCreateFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: DebugUtilsMessengerCreateFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: DebugUtilsMessengerCreateFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: DebugUtilsMessengerCreateFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: DebugUtilsMessengerCreateFlagsEXT):
         self._value &= other.value()
@@ -10828,7 +12770,9 @@ struct DebugUtilsMessengerCreateFlagsEXT(TrivialRegisterPassable, Equatable, Has
         return self & other == other
 
 
-struct DebugUtilsMessengerCreateFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct DebugUtilsMessengerCreateFlagBitsEXT(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -10838,10 +12782,14 @@ struct DebugUtilsMessengerCreateFlagBitsEXT(TrivialRegisterPassable, Hashable, W
         return self._value
 
     def __or__(self, other: Self) -> DebugUtilsMessengerCreateFlagsEXT:
-        return DebugUtilsMessengerCreateFlagsEXT(value = self._value | other._value)
+        return DebugUtilsMessengerCreateFlagsEXT(
+            value=self._value | other._value
+        )
 
 
-struct DebugUtilsMessengerCallbackDataFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct DebugUtilsMessengerCallbackDataFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -10861,34 +12809,40 @@ struct DebugUtilsMessengerCallbackDataFlagsEXT(TrivialRegisterPassable, Equatabl
         return Bool(self._value)
 
     def __or__(self, other: DebugUtilsMessengerCallbackDataFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: DebugUtilsMessengerCallbackDataFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: DebugUtilsMessengerCallbackDataFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: DebugUtilsMessengerCallbackDataFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: DebugUtilsMessengerCallbackDataFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: DebugUtilsMessengerCallbackDataFlagsEXT):
         self._value &= other.value()
 
-    def __contains__(self, other: DebugUtilsMessengerCallbackDataFlagsEXT) -> Bool:
+    def __contains__(
+        self, other: DebugUtilsMessengerCallbackDataFlagsEXT
+    ) -> Bool:
         return self.is_superset(other)
 
     def is_subset(self, other: DebugUtilsMessengerCallbackDataFlagsEXT) -> Bool:
         return self & other == self
 
-    def is_superset(self, other: DebugUtilsMessengerCallbackDataFlagsEXT) -> Bool:
+    def is_superset(
+        self, other: DebugUtilsMessengerCallbackDataFlagsEXT
+    ) -> Bool:
         return self & other == other
 
 
-struct DebugUtilsMessengerCallbackDataFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct DebugUtilsMessengerCallbackDataFlagBitsEXT(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -10898,10 +12852,14 @@ struct DebugUtilsMessengerCallbackDataFlagBitsEXT(TrivialRegisterPassable, Hasha
         return self._value
 
     def __or__(self, other: Self) -> DebugUtilsMessengerCallbackDataFlagsEXT:
-        return DebugUtilsMessengerCallbackDataFlagsEXT(value = self._value | other._value)
+        return DebugUtilsMessengerCallbackDataFlagsEXT(
+            value=self._value | other._value
+        )
 
 
-struct DeviceMemoryReportFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct DeviceMemoryReportFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -10921,19 +12879,19 @@ struct DeviceMemoryReportFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, 
         return Bool(self._value)
 
     def __or__(self, other: DeviceMemoryReportFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: DeviceMemoryReportFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: DeviceMemoryReportFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: DeviceMemoryReportFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: DeviceMemoryReportFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: DeviceMemoryReportFlagsEXT):
         self._value &= other.value()
@@ -10948,7 +12906,9 @@ struct DeviceMemoryReportFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, 
         return self & other == other
 
 
-struct DeviceMemoryReportFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct DeviceMemoryReportFlagBitsEXT(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -10958,17 +12918,21 @@ struct DeviceMemoryReportFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable
         return self._value
 
     def __or__(self, other: Self) -> DeviceMemoryReportFlagsEXT:
-        return DeviceMemoryReportFlagsEXT(value = self._value | other._value)
+        return DeviceMemoryReportFlagsEXT(value=self._value | other._value)
 
 
-struct PipelineRasterizationConservativeStateCreateFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PipelineRasterizationConservativeStateCreateFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
         self._value = 0
 
     @implicit
-    def __init__(out self, bit: PipelineRasterizationConservativeStateCreateFlagBitsEXT):
+    def __init__(
+        out self, bit: PipelineRasterizationConservativeStateCreateFlagBitsEXT
+    ):
         self._value = bit._value
 
     def __init__(out self, *, value: UInt32):
@@ -10980,35 +12944,55 @@ struct PipelineRasterizationConservativeStateCreateFlagsEXT(TrivialRegisterPassa
     def __bool__(self) -> Bool:
         return Bool(self._value)
 
-    def __or__(self, other: PipelineRasterizationConservativeStateCreateFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+    def __or__(
+        self, other: PipelineRasterizationConservativeStateCreateFlagsEXT
+    ) -> Self:
+        return Self(value=self.value() | other.value())
 
-    def __ror__(self, other: PipelineRasterizationConservativeStateCreateFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+    def __ror__(
+        self, other: PipelineRasterizationConservativeStateCreateFlagsEXT
+    ) -> Self:
+        return Self(value=self.value() | other.value())
 
-    def __ior__(mut self, other: PipelineRasterizationConservativeStateCreateFlagsEXT):
+    def __ior__(
+        mut self, other: PipelineRasterizationConservativeStateCreateFlagsEXT
+    ):
         self._value |= other.value()
 
-    def __and__(self, other: PipelineRasterizationConservativeStateCreateFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+    def __and__(
+        self, other: PipelineRasterizationConservativeStateCreateFlagsEXT
+    ) -> Self:
+        return Self(value=self.value() & other.value())
 
-    def __rand__(self, other: PipelineRasterizationConservativeStateCreateFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+    def __rand__(
+        self, other: PipelineRasterizationConservativeStateCreateFlagsEXT
+    ) -> Self:
+        return Self(value=self.value() & other.value())
 
-    def __iand__(mut self, other: PipelineRasterizationConservativeStateCreateFlagsEXT):
+    def __iand__(
+        mut self, other: PipelineRasterizationConservativeStateCreateFlagsEXT
+    ):
         self._value &= other.value()
 
-    def __contains__(self, other: PipelineRasterizationConservativeStateCreateFlagsEXT) -> Bool:
+    def __contains__(
+        self, other: PipelineRasterizationConservativeStateCreateFlagsEXT
+    ) -> Bool:
         return self.is_superset(other)
 
-    def is_subset(self, other: PipelineRasterizationConservativeStateCreateFlagsEXT) -> Bool:
+    def is_subset(
+        self, other: PipelineRasterizationConservativeStateCreateFlagsEXT
+    ) -> Bool:
         return self & other == self
 
-    def is_superset(self, other: PipelineRasterizationConservativeStateCreateFlagsEXT) -> Bool:
+    def is_superset(
+        self, other: PipelineRasterizationConservativeStateCreateFlagsEXT
+    ) -> Bool:
         return self & other == other
 
 
-struct PipelineRasterizationConservativeStateCreateFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct PipelineRasterizationConservativeStateCreateFlagBitsEXT(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -11017,11 +13001,17 @@ struct PipelineRasterizationConservativeStateCreateFlagBitsEXT(TrivialRegisterPa
     def value(self) -> UInt32:
         return self._value
 
-    def __or__(self, other: Self) -> PipelineRasterizationConservativeStateCreateFlagsEXT:
-        return PipelineRasterizationConservativeStateCreateFlagsEXT(value = self._value | other._value)
+    def __or__(
+        self, other: Self
+    ) -> PipelineRasterizationConservativeStateCreateFlagsEXT:
+        return PipelineRasterizationConservativeStateCreateFlagsEXT(
+            value=self._value | other._value
+        )
 
 
-struct DescriptorBindingFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct DescriptorBindingFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -11041,19 +13031,19 @@ struct DescriptorBindingFlags(TrivialRegisterPassable, Equatable, Hashable, Writ
         return Bool(self._value)
 
     def __or__(self, other: DescriptorBindingFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: DescriptorBindingFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: DescriptorBindingFlags):
         self._value |= other.value()
 
     def __and__(self, other: DescriptorBindingFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: DescriptorBindingFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: DescriptorBindingFlags):
         self._value &= other.value()
@@ -11067,14 +13057,24 @@ struct DescriptorBindingFlags(TrivialRegisterPassable, Equatable, Hashable, Writ
     def is_superset(self, other: DescriptorBindingFlags) -> Bool:
         return self & other == other
 
-    comptime UPDATE_AFTER_BIND = Self(value = DescriptorBindingFlagBits.UPDATE_AFTER_BIND.value())
-    comptime UPDATE_UNUSED_WHILE_PENDING = Self(value = DescriptorBindingFlagBits.UPDATE_UNUSED_WHILE_PENDING.value())
-    comptime PARTIALLY_BOUND = Self(value = DescriptorBindingFlagBits.PARTIALLY_BOUND.value())
-    comptime VARIABLE_DESCRIPTOR_COUNT = Self(value = DescriptorBindingFlagBits.VARIABLE_DESCRIPTOR_COUNT.value())
-    comptime RESERVED_4 = Self(value = DescriptorBindingFlagBits.RESERVED_4.value())
+    comptime UPDATE_AFTER_BIND = Self(
+        value=DescriptorBindingFlagBits.UPDATE_AFTER_BIND.value()
+    )
+    comptime UPDATE_UNUSED_WHILE_PENDING = Self(
+        value=DescriptorBindingFlagBits.UPDATE_UNUSED_WHILE_PENDING.value()
+    )
+    comptime PARTIALLY_BOUND = Self(
+        value=DescriptorBindingFlagBits.PARTIALLY_BOUND.value()
+    )
+    comptime VARIABLE_DESCRIPTOR_COUNT = Self(
+        value=DescriptorBindingFlagBits.VARIABLE_DESCRIPTOR_COUNT.value()
+    )
+    comptime RESERVED_4 = Self(
+        value=DescriptorBindingFlagBits.RESERVED_4.value()
+    )
 
 
-struct DescriptorBindingFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct DescriptorBindingFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -11084,16 +13084,18 @@ struct DescriptorBindingFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> DescriptorBindingFlags:
-        return DescriptorBindingFlags(value = self._value | other._value)
+        return DescriptorBindingFlags(value=self._value | other._value)
 
-    comptime UPDATE_AFTER_BIND = Self(value = 1 << 0)
-    comptime UPDATE_UNUSED_WHILE_PENDING = Self(value = 1 << 1)
-    comptime PARTIALLY_BOUND = Self(value = 1 << 2)
-    comptime VARIABLE_DESCRIPTOR_COUNT = Self(value = 1 << 3)
-    comptime RESERVED_4 = Self(value = 1 << 4)
+    comptime UPDATE_AFTER_BIND = Self(value=1 << 0)
+    comptime UPDATE_UNUSED_WHILE_PENDING = Self(value=1 << 1)
+    comptime PARTIALLY_BOUND = Self(value=1 << 2)
+    comptime VARIABLE_DESCRIPTOR_COUNT = Self(value=1 << 3)
+    comptime RESERVED_4 = Self(value=1 << 4)
 
 
-struct ConditionalRenderingFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ConditionalRenderingFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -11113,19 +13115,19 @@ struct ConditionalRenderingFlagsEXT(TrivialRegisterPassable, Equatable, Hashable
         return Bool(self._value)
 
     def __or__(self, other: ConditionalRenderingFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ConditionalRenderingFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ConditionalRenderingFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: ConditionalRenderingFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ConditionalRenderingFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ConditionalRenderingFlagsEXT):
         self._value &= other.value()
@@ -11139,10 +13141,14 @@ struct ConditionalRenderingFlagsEXT(TrivialRegisterPassable, Equatable, Hashable
     def is_superset(self, other: ConditionalRenderingFlagsEXT) -> Bool:
         return self & other == other
 
-    comptime INVERTED = Self(value = ConditionalRenderingFlagBitsEXT.INVERTED.value())
+    comptime INVERTED = Self(
+        value=ConditionalRenderingFlagBitsEXT.INVERTED.value()
+    )
 
 
-struct ConditionalRenderingFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct ConditionalRenderingFlagBitsEXT(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -11152,12 +13158,12 @@ struct ConditionalRenderingFlagBitsEXT(TrivialRegisterPassable, Hashable, Writab
         return self._value
 
     def __or__(self, other: Self) -> ConditionalRenderingFlagsEXT:
-        return ConditionalRenderingFlagsEXT(value = self._value | other._value)
+        return ConditionalRenderingFlagsEXT(value=self._value | other._value)
 
-    comptime INVERTED = Self(value = 1 << 0)
+    comptime INVERTED = Self(value=1 << 0)
 
 
-struct ResolveModeFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ResolveModeFlags(Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self):
@@ -11177,19 +13183,19 @@ struct ResolveModeFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
         return Bool(self._value)
 
     def __or__(self, other: ResolveModeFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ResolveModeFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ResolveModeFlags):
         self._value |= other.value()
 
     def __and__(self, other: ResolveModeFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ResolveModeFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ResolveModeFlags):
         self._value &= other.value()
@@ -11203,16 +13209,18 @@ struct ResolveModeFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
     def is_superset(self, other: ResolveModeFlags) -> Bool:
         return self & other == other
 
-    comptime NONE = Self(value = ResolveModeFlagBits.NONE.value())
-    comptime SAMPLE_ZERO = Self(value = ResolveModeFlagBits.SAMPLE_ZERO.value())
-    comptime AVERAGE = Self(value = ResolveModeFlagBits.AVERAGE.value())
-    comptime MIN = Self(value = ResolveModeFlagBits.MIN.value())
-    comptime MAX = Self(value = ResolveModeFlagBits.MAX.value())
-    comptime EXTERNAL_FORMAT_DOWNSAMPLE = Self(value = ResolveModeFlagBits.EXTERNAL_FORMAT_DOWNSAMPLE.value())
-    comptime CUSTOM = Self(value = ResolveModeFlagBits.CUSTOM.value())
+    comptime NONE = Self(value=ResolveModeFlagBits.NONE.value())
+    comptime SAMPLE_ZERO = Self(value=ResolveModeFlagBits.SAMPLE_ZERO.value())
+    comptime AVERAGE = Self(value=ResolveModeFlagBits.AVERAGE.value())
+    comptime MIN = Self(value=ResolveModeFlagBits.MIN.value())
+    comptime MAX = Self(value=ResolveModeFlagBits.MAX.value())
+    comptime EXTERNAL_FORMAT_DOWNSAMPLE = Self(
+        value=ResolveModeFlagBits.EXTERNAL_FORMAT_DOWNSAMPLE.value()
+    )
+    comptime CUSTOM = Self(value=ResolveModeFlagBits.CUSTOM.value())
 
 
-struct ResolveModeFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct ResolveModeFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -11222,25 +13230,29 @@ struct ResolveModeFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> ResolveModeFlags:
-        return ResolveModeFlags(value = self._value | other._value)
+        return ResolveModeFlags(value=self._value | other._value)
 
-    comptime NONE = Self(value = 0)
-    comptime SAMPLE_ZERO = Self(value = 1 << 0)
-    comptime AVERAGE = Self(value = 1 << 1)
-    comptime MIN = Self(value = 1 << 2)
-    comptime MAX = Self(value = 1 << 3)
-    comptime EXTERNAL_FORMAT_DOWNSAMPLE = Self(value = 1 << 4)
-    comptime CUSTOM = Self(value = 1 << 5)
+    comptime NONE = Self(value=0)
+    comptime SAMPLE_ZERO = Self(value=1 << 0)
+    comptime AVERAGE = Self(value=1 << 1)
+    comptime MIN = Self(value=1 << 2)
+    comptime MAX = Self(value=1 << 3)
+    comptime EXTERNAL_FORMAT_DOWNSAMPLE = Self(value=1 << 4)
+    comptime CUSTOM = Self(value=1 << 5)
 
 
-struct PipelineRasterizationStateStreamCreateFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PipelineRasterizationStateStreamCreateFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
         self._value = 0
 
     @implicit
-    def __init__(out self, bit: PipelineRasterizationStateStreamCreateFlagBitsEXT):
+    def __init__(
+        out self, bit: PipelineRasterizationStateStreamCreateFlagBitsEXT
+    ):
         self._value = bit._value
 
     def __init__(out self, *, value: UInt32):
@@ -11252,35 +13264,55 @@ struct PipelineRasterizationStateStreamCreateFlagsEXT(TrivialRegisterPassable, E
     def __bool__(self) -> Bool:
         return Bool(self._value)
 
-    def __or__(self, other: PipelineRasterizationStateStreamCreateFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+    def __or__(
+        self, other: PipelineRasterizationStateStreamCreateFlagsEXT
+    ) -> Self:
+        return Self(value=self.value() | other.value())
 
-    def __ror__(self, other: PipelineRasterizationStateStreamCreateFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+    def __ror__(
+        self, other: PipelineRasterizationStateStreamCreateFlagsEXT
+    ) -> Self:
+        return Self(value=self.value() | other.value())
 
-    def __ior__(mut self, other: PipelineRasterizationStateStreamCreateFlagsEXT):
+    def __ior__(
+        mut self, other: PipelineRasterizationStateStreamCreateFlagsEXT
+    ):
         self._value |= other.value()
 
-    def __and__(self, other: PipelineRasterizationStateStreamCreateFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+    def __and__(
+        self, other: PipelineRasterizationStateStreamCreateFlagsEXT
+    ) -> Self:
+        return Self(value=self.value() & other.value())
 
-    def __rand__(self, other: PipelineRasterizationStateStreamCreateFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+    def __rand__(
+        self, other: PipelineRasterizationStateStreamCreateFlagsEXT
+    ) -> Self:
+        return Self(value=self.value() & other.value())
 
-    def __iand__(mut self, other: PipelineRasterizationStateStreamCreateFlagsEXT):
+    def __iand__(
+        mut self, other: PipelineRasterizationStateStreamCreateFlagsEXT
+    ):
         self._value &= other.value()
 
-    def __contains__(self, other: PipelineRasterizationStateStreamCreateFlagsEXT) -> Bool:
+    def __contains__(
+        self, other: PipelineRasterizationStateStreamCreateFlagsEXT
+    ) -> Bool:
         return self.is_superset(other)
 
-    def is_subset(self, other: PipelineRasterizationStateStreamCreateFlagsEXT) -> Bool:
+    def is_subset(
+        self, other: PipelineRasterizationStateStreamCreateFlagsEXT
+    ) -> Bool:
         return self & other == self
 
-    def is_superset(self, other: PipelineRasterizationStateStreamCreateFlagsEXT) -> Bool:
+    def is_superset(
+        self, other: PipelineRasterizationStateStreamCreateFlagsEXT
+    ) -> Bool:
         return self & other == other
 
 
-struct PipelineRasterizationStateStreamCreateFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct PipelineRasterizationStateStreamCreateFlagBitsEXT(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -11289,18 +13321,26 @@ struct PipelineRasterizationStateStreamCreateFlagBitsEXT(TrivialRegisterPassable
     def value(self) -> UInt32:
         return self._value
 
-    def __or__(self, other: Self) -> PipelineRasterizationStateStreamCreateFlagsEXT:
-        return PipelineRasterizationStateStreamCreateFlagsEXT(value = self._value | other._value)
+    def __or__(
+        self, other: Self
+    ) -> PipelineRasterizationStateStreamCreateFlagsEXT:
+        return PipelineRasterizationStateStreamCreateFlagsEXT(
+            value=self._value | other._value
+        )
 
 
-struct PipelineRasterizationDepthClipStateCreateFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PipelineRasterizationDepthClipStateCreateFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
         self._value = 0
 
     @implicit
-    def __init__(out self, bit: PipelineRasterizationDepthClipStateCreateFlagBitsEXT):
+    def __init__(
+        out self, bit: PipelineRasterizationDepthClipStateCreateFlagBitsEXT
+    ):
         self._value = bit._value
 
     def __init__(out self, *, value: UInt32):
@@ -11312,35 +13352,55 @@ struct PipelineRasterizationDepthClipStateCreateFlagsEXT(TrivialRegisterPassable
     def __bool__(self) -> Bool:
         return Bool(self._value)
 
-    def __or__(self, other: PipelineRasterizationDepthClipStateCreateFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+    def __or__(
+        self, other: PipelineRasterizationDepthClipStateCreateFlagsEXT
+    ) -> Self:
+        return Self(value=self.value() | other.value())
 
-    def __ror__(self, other: PipelineRasterizationDepthClipStateCreateFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+    def __ror__(
+        self, other: PipelineRasterizationDepthClipStateCreateFlagsEXT
+    ) -> Self:
+        return Self(value=self.value() | other.value())
 
-    def __ior__(mut self, other: PipelineRasterizationDepthClipStateCreateFlagsEXT):
+    def __ior__(
+        mut self, other: PipelineRasterizationDepthClipStateCreateFlagsEXT
+    ):
         self._value |= other.value()
 
-    def __and__(self, other: PipelineRasterizationDepthClipStateCreateFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+    def __and__(
+        self, other: PipelineRasterizationDepthClipStateCreateFlagsEXT
+    ) -> Self:
+        return Self(value=self.value() & other.value())
 
-    def __rand__(self, other: PipelineRasterizationDepthClipStateCreateFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+    def __rand__(
+        self, other: PipelineRasterizationDepthClipStateCreateFlagsEXT
+    ) -> Self:
+        return Self(value=self.value() & other.value())
 
-    def __iand__(mut self, other: PipelineRasterizationDepthClipStateCreateFlagsEXT):
+    def __iand__(
+        mut self, other: PipelineRasterizationDepthClipStateCreateFlagsEXT
+    ):
         self._value &= other.value()
 
-    def __contains__(self, other: PipelineRasterizationDepthClipStateCreateFlagsEXT) -> Bool:
+    def __contains__(
+        self, other: PipelineRasterizationDepthClipStateCreateFlagsEXT
+    ) -> Bool:
         return self.is_superset(other)
 
-    def is_subset(self, other: PipelineRasterizationDepthClipStateCreateFlagsEXT) -> Bool:
+    def is_subset(
+        self, other: PipelineRasterizationDepthClipStateCreateFlagsEXT
+    ) -> Bool:
         return self & other == self
 
-    def is_superset(self, other: PipelineRasterizationDepthClipStateCreateFlagsEXT) -> Bool:
+    def is_superset(
+        self, other: PipelineRasterizationDepthClipStateCreateFlagsEXT
+    ) -> Bool:
         return self & other == other
 
 
-struct PipelineRasterizationDepthClipStateCreateFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct PipelineRasterizationDepthClipStateCreateFlagBitsEXT(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -11349,11 +13409,17 @@ struct PipelineRasterizationDepthClipStateCreateFlagBitsEXT(TrivialRegisterPassa
     def value(self) -> UInt32:
         return self._value
 
-    def __or__(self, other: Self) -> PipelineRasterizationDepthClipStateCreateFlagsEXT:
-        return PipelineRasterizationDepthClipStateCreateFlagsEXT(value = self._value | other._value)
+    def __or__(
+        self, other: Self
+    ) -> PipelineRasterizationDepthClipStateCreateFlagsEXT:
+        return PipelineRasterizationDepthClipStateCreateFlagsEXT(
+            value=self._value | other._value
+        )
 
 
-struct SwapchainImageUsageFlagsANDROID(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct SwapchainImageUsageFlagsANDROID(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -11373,19 +13439,19 @@ struct SwapchainImageUsageFlagsANDROID(TrivialRegisterPassable, Equatable, Hasha
         return Bool(self._value)
 
     def __or__(self, other: SwapchainImageUsageFlagsANDROID) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: SwapchainImageUsageFlagsANDROID) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: SwapchainImageUsageFlagsANDROID):
         self._value |= other.value()
 
     def __and__(self, other: SwapchainImageUsageFlagsANDROID) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: SwapchainImageUsageFlagsANDROID) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: SwapchainImageUsageFlagsANDROID):
         self._value &= other.value()
@@ -11399,10 +13465,14 @@ struct SwapchainImageUsageFlagsANDROID(TrivialRegisterPassable, Equatable, Hasha
     def is_superset(self, other: SwapchainImageUsageFlagsANDROID) -> Bool:
         return self & other == other
 
-    comptime SHARED = Self(value = SwapchainImageUsageFlagBitsANDROID.SHARED.value())
+    comptime SHARED = Self(
+        value=SwapchainImageUsageFlagBitsANDROID.SHARED.value()
+    )
 
 
-struct SwapchainImageUsageFlagBitsANDROID(TrivialRegisterPassable, Hashable, Writable):
+struct SwapchainImageUsageFlagBitsANDROID(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -11412,12 +13482,12 @@ struct SwapchainImageUsageFlagBitsANDROID(TrivialRegisterPassable, Hashable, Wri
         return self._value
 
     def __or__(self, other: Self) -> SwapchainImageUsageFlagsANDROID:
-        return SwapchainImageUsageFlagsANDROID(value = self._value | other._value)
+        return SwapchainImageUsageFlagsANDROID(value=self._value | other._value)
 
-    comptime SHARED = Self(value = 1 << 0)
+    comptime SHARED = Self(value=1 << 0)
 
 
-struct ToolPurposeFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ToolPurposeFlags(Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self):
@@ -11437,19 +13507,19 @@ struct ToolPurposeFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
         return Bool(self._value)
 
     def __or__(self, other: ToolPurposeFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ToolPurposeFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ToolPurposeFlags):
         self._value |= other.value()
 
     def __and__(self, other: ToolPurposeFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ToolPurposeFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ToolPurposeFlags):
         self._value &= other.value()
@@ -11463,16 +13533,24 @@ struct ToolPurposeFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
     def is_superset(self, other: ToolPurposeFlags) -> Bool:
         return self & other == other
 
-    comptime VALIDATION = Self(value = ToolPurposeFlagBits.VALIDATION.value())
-    comptime PROFILING = Self(value = ToolPurposeFlagBits.PROFILING.value())
-    comptime TRACING = Self(value = ToolPurposeFlagBits.TRACING.value())
-    comptime ADDITIONAL_FEATURES = Self(value = ToolPurposeFlagBits.ADDITIONAL_FEATURES.value())
-    comptime MODIFYING_FEATURES = Self(value = ToolPurposeFlagBits.MODIFYING_FEATURES.value())
-    comptime DEBUG_REPORTING = Self(value = ToolPurposeFlagBits.DEBUG_REPORTING.value())
-    comptime DEBUG_MARKERS = Self(value = ToolPurposeFlagBits.DEBUG_MARKERS.value())
+    comptime VALIDATION = Self(value=ToolPurposeFlagBits.VALIDATION.value())
+    comptime PROFILING = Self(value=ToolPurposeFlagBits.PROFILING.value())
+    comptime TRACING = Self(value=ToolPurposeFlagBits.TRACING.value())
+    comptime ADDITIONAL_FEATURES = Self(
+        value=ToolPurposeFlagBits.ADDITIONAL_FEATURES.value()
+    )
+    comptime MODIFYING_FEATURES = Self(
+        value=ToolPurposeFlagBits.MODIFYING_FEATURES.value()
+    )
+    comptime DEBUG_REPORTING = Self(
+        value=ToolPurposeFlagBits.DEBUG_REPORTING.value()
+    )
+    comptime DEBUG_MARKERS = Self(
+        value=ToolPurposeFlagBits.DEBUG_MARKERS.value()
+    )
 
 
-struct ToolPurposeFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct ToolPurposeFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -11482,18 +13560,18 @@ struct ToolPurposeFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> ToolPurposeFlags:
-        return ToolPurposeFlags(value = self._value | other._value)
+        return ToolPurposeFlags(value=self._value | other._value)
 
-    comptime VALIDATION = Self(value = 1 << 0)
-    comptime PROFILING = Self(value = 1 << 1)
-    comptime TRACING = Self(value = 1 << 2)
-    comptime ADDITIONAL_FEATURES = Self(value = 1 << 3)
-    comptime MODIFYING_FEATURES = Self(value = 1 << 4)
-    comptime DEBUG_REPORTING = Self(value = 1 << 5)
-    comptime DEBUG_MARKERS = Self(value = 1 << 6)
+    comptime VALIDATION = Self(value=1 << 0)
+    comptime PROFILING = Self(value=1 << 1)
+    comptime TRACING = Self(value=1 << 2)
+    comptime ADDITIONAL_FEATURES = Self(value=1 << 3)
+    comptime MODIFYING_FEATURES = Self(value=1 << 4)
+    comptime DEBUG_REPORTING = Self(value=1 << 5)
+    comptime DEBUG_MARKERS = Self(value=1 << 6)
 
 
-struct SubmitFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct SubmitFlags(Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self):
@@ -11513,19 +13591,19 @@ struct SubmitFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
         return Bool(self._value)
 
     def __or__(self, other: SubmitFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: SubmitFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: SubmitFlags):
         self._value |= other.value()
 
     def __and__(self, other: SubmitFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: SubmitFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: SubmitFlags):
         self._value &= other.value()
@@ -11539,10 +13617,10 @@ struct SubmitFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
     def is_superset(self, other: SubmitFlags) -> Bool:
         return self & other == other
 
-    comptime PROTECTED = Self(value = SubmitFlagBits.PROTECTED.value())
+    comptime PROTECTED = Self(value=SubmitFlagBits.PROTECTED.value())
 
 
-struct SubmitFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct SubmitFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -11552,12 +13630,14 @@ struct SubmitFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> SubmitFlags:
-        return SubmitFlags(value = self._value | other._value)
+        return SubmitFlags(value=self._value | other._value)
 
-    comptime PROTECTED = Self(value = 1 << 0)
+    comptime PROTECTED = Self(value=1 << 0)
 
 
-struct ImageFormatConstraintsFlagsFUCHSIA(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ImageFormatConstraintsFlagsFUCHSIA(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -11577,19 +13657,19 @@ struct ImageFormatConstraintsFlagsFUCHSIA(TrivialRegisterPassable, Equatable, Ha
         return Bool(self._value)
 
     def __or__(self, other: ImageFormatConstraintsFlagsFUCHSIA) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ImageFormatConstraintsFlagsFUCHSIA) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ImageFormatConstraintsFlagsFUCHSIA):
         self._value |= other.value()
 
     def __and__(self, other: ImageFormatConstraintsFlagsFUCHSIA) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ImageFormatConstraintsFlagsFUCHSIA) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ImageFormatConstraintsFlagsFUCHSIA):
         self._value &= other.value()
@@ -11604,7 +13684,9 @@ struct ImageFormatConstraintsFlagsFUCHSIA(TrivialRegisterPassable, Equatable, Ha
         return self & other == other
 
 
-struct ImageFormatConstraintsFlagBitsFUCHSIA(TrivialRegisterPassable, Hashable, Writable):
+struct ImageFormatConstraintsFlagBitsFUCHSIA(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -11614,10 +13696,14 @@ struct ImageFormatConstraintsFlagBitsFUCHSIA(TrivialRegisterPassable, Hashable, 
         return self._value
 
     def __or__(self, other: Self) -> ImageFormatConstraintsFlagsFUCHSIA:
-        return ImageFormatConstraintsFlagsFUCHSIA(value = self._value | other._value)
+        return ImageFormatConstraintsFlagsFUCHSIA(
+            value=self._value | other._value
+        )
 
 
-struct HostImageCopyFlags(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct HostImageCopyFlags(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -11637,19 +13723,19 @@ struct HostImageCopyFlags(TrivialRegisterPassable, Equatable, Hashable, Writable
         return Bool(self._value)
 
     def __or__(self, other: HostImageCopyFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: HostImageCopyFlags) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: HostImageCopyFlags):
         self._value |= other.value()
 
     def __and__(self, other: HostImageCopyFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: HostImageCopyFlags) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: HostImageCopyFlags):
         self._value &= other.value()
@@ -11663,10 +13749,10 @@ struct HostImageCopyFlags(TrivialRegisterPassable, Equatable, Hashable, Writable
     def is_superset(self, other: HostImageCopyFlags) -> Bool:
         return self & other == other
 
-    comptime MEMCPY = Self(value = HostImageCopyFlagBits.MEMCPY.value())
+    comptime MEMCPY = Self(value=HostImageCopyFlagBits.MEMCPY.value())
 
 
-struct HostImageCopyFlagBits(TrivialRegisterPassable, Hashable, Writable):
+struct HostImageCopyFlagBits(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -11676,19 +13762,23 @@ struct HostImageCopyFlagBits(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> HostImageCopyFlags:
-        return HostImageCopyFlags(value = self._value | other._value)
+        return HostImageCopyFlags(value=self._value | other._value)
 
-    comptime MEMCPY = Self(value = 1 << 0)
+    comptime MEMCPY = Self(value=1 << 0)
 
 
-struct PartitionedAccelerationStructureInstanceFlagsNV(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PartitionedAccelerationStructureInstanceFlagsNV(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
         self._value = 0
 
     @implicit
-    def __init__(out self, bit: PartitionedAccelerationStructureInstanceFlagBitsNV):
+    def __init__(
+        out self, bit: PartitionedAccelerationStructureInstanceFlagBitsNV
+    ):
         self._value = bit._value
 
     def __init__(out self, *, value: UInt32):
@@ -11700,41 +13790,71 @@ struct PartitionedAccelerationStructureInstanceFlagsNV(TrivialRegisterPassable, 
     def __bool__(self) -> Bool:
         return Bool(self._value)
 
-    def __or__(self, other: PartitionedAccelerationStructureInstanceFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+    def __or__(
+        self, other: PartitionedAccelerationStructureInstanceFlagsNV
+    ) -> Self:
+        return Self(value=self.value() | other.value())
 
-    def __ror__(self, other: PartitionedAccelerationStructureInstanceFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+    def __ror__(
+        self, other: PartitionedAccelerationStructureInstanceFlagsNV
+    ) -> Self:
+        return Self(value=self.value() | other.value())
 
-    def __ior__(mut self, other: PartitionedAccelerationStructureInstanceFlagsNV):
+    def __ior__(
+        mut self, other: PartitionedAccelerationStructureInstanceFlagsNV
+    ):
         self._value |= other.value()
 
-    def __and__(self, other: PartitionedAccelerationStructureInstanceFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+    def __and__(
+        self, other: PartitionedAccelerationStructureInstanceFlagsNV
+    ) -> Self:
+        return Self(value=self.value() & other.value())
 
-    def __rand__(self, other: PartitionedAccelerationStructureInstanceFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+    def __rand__(
+        self, other: PartitionedAccelerationStructureInstanceFlagsNV
+    ) -> Self:
+        return Self(value=self.value() & other.value())
 
-    def __iand__(mut self, other: PartitionedAccelerationStructureInstanceFlagsNV):
+    def __iand__(
+        mut self, other: PartitionedAccelerationStructureInstanceFlagsNV
+    ):
         self._value &= other.value()
 
-    def __contains__(self, other: PartitionedAccelerationStructureInstanceFlagsNV) -> Bool:
+    def __contains__(
+        self, other: PartitionedAccelerationStructureInstanceFlagsNV
+    ) -> Bool:
         return self.is_superset(other)
 
-    def is_subset(self, other: PartitionedAccelerationStructureInstanceFlagsNV) -> Bool:
+    def is_subset(
+        self, other: PartitionedAccelerationStructureInstanceFlagsNV
+    ) -> Bool:
         return self & other == self
 
-    def is_superset(self, other: PartitionedAccelerationStructureInstanceFlagsNV) -> Bool:
+    def is_superset(
+        self, other: PartitionedAccelerationStructureInstanceFlagsNV
+    ) -> Bool:
         return self & other == other
 
-    comptime FLAG_TRIANGLE_FACING_CULL_DISABLE = Self(value = PartitionedAccelerationStructureInstanceFlagBitsNV.FLAG_TRIANGLE_FACING_CULL_DISABLE.value())
-    comptime FLAG_TRIANGLE_FLIP_FACING = Self(value = PartitionedAccelerationStructureInstanceFlagBitsNV.FLAG_TRIANGLE_FLIP_FACING.value())
-    comptime FLAG_FORCE_OPAQUE = Self(value = PartitionedAccelerationStructureInstanceFlagBitsNV.FLAG_FORCE_OPAQUE.value())
-    comptime FLAG_FORCE_NO_OPAQUE = Self(value = PartitionedAccelerationStructureInstanceFlagBitsNV.FLAG_FORCE_NO_OPAQUE.value())
-    comptime FLAG_ENABLE_EXPLICIT_BOUNDING_BOX = Self(value = PartitionedAccelerationStructureInstanceFlagBitsNV.FLAG_ENABLE_EXPLICIT_BOUNDING_BOX.value())
+    comptime FLAG_TRIANGLE_FACING_CULL_DISABLE = Self(
+        value=PartitionedAccelerationStructureInstanceFlagBitsNV.FLAG_TRIANGLE_FACING_CULL_DISABLE.value()
+    )
+    comptime FLAG_TRIANGLE_FLIP_FACING = Self(
+        value=PartitionedAccelerationStructureInstanceFlagBitsNV.FLAG_TRIANGLE_FLIP_FACING.value()
+    )
+    comptime FLAG_FORCE_OPAQUE = Self(
+        value=PartitionedAccelerationStructureInstanceFlagBitsNV.FLAG_FORCE_OPAQUE.value()
+    )
+    comptime FLAG_FORCE_NO_OPAQUE = Self(
+        value=PartitionedAccelerationStructureInstanceFlagBitsNV.FLAG_FORCE_NO_OPAQUE.value()
+    )
+    comptime FLAG_ENABLE_EXPLICIT_BOUNDING_BOX = Self(
+        value=PartitionedAccelerationStructureInstanceFlagBitsNV.FLAG_ENABLE_EXPLICIT_BOUNDING_BOX.value()
+    )
 
 
-struct PartitionedAccelerationStructureInstanceFlagBitsNV(TrivialRegisterPassable, Hashable, Writable):
+struct PartitionedAccelerationStructureInstanceFlagBitsNV(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -11743,17 +13863,23 @@ struct PartitionedAccelerationStructureInstanceFlagBitsNV(TrivialRegisterPassabl
     def value(self) -> UInt32:
         return self._value
 
-    def __or__(self, other: Self) -> PartitionedAccelerationStructureInstanceFlagsNV:
-        return PartitionedAccelerationStructureInstanceFlagsNV(value = self._value | other._value)
+    def __or__(
+        self, other: Self
+    ) -> PartitionedAccelerationStructureInstanceFlagsNV:
+        return PartitionedAccelerationStructureInstanceFlagsNV(
+            value=self._value | other._value
+        )
 
-    comptime FLAG_TRIANGLE_FACING_CULL_DISABLE = Self(value = 1 << 0)
-    comptime FLAG_TRIANGLE_FLIP_FACING = Self(value = 1 << 1)
-    comptime FLAG_FORCE_OPAQUE = Self(value = 1 << 2)
-    comptime FLAG_FORCE_NO_OPAQUE = Self(value = 1 << 3)
-    comptime FLAG_ENABLE_EXPLICIT_BOUNDING_BOX = Self(value = 1 << 4)
+    comptime FLAG_TRIANGLE_FACING_CULL_DISABLE = Self(value=1 << 0)
+    comptime FLAG_TRIANGLE_FLIP_FACING = Self(value=1 << 1)
+    comptime FLAG_FORCE_OPAQUE = Self(value=1 << 2)
+    comptime FLAG_FORCE_NO_OPAQUE = Self(value=1 << 3)
+    comptime FLAG_ENABLE_EXPLICIT_BOUNDING_BOX = Self(value=1 << 4)
 
 
-struct ImageConstraintsInfoFlagsFUCHSIA(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ImageConstraintsInfoFlagsFUCHSIA(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -11773,19 +13899,19 @@ struct ImageConstraintsInfoFlagsFUCHSIA(TrivialRegisterPassable, Equatable, Hash
         return Bool(self._value)
 
     def __or__(self, other: ImageConstraintsInfoFlagsFUCHSIA) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ImageConstraintsInfoFlagsFUCHSIA) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ImageConstraintsInfoFlagsFUCHSIA):
         self._value |= other.value()
 
     def __and__(self, other: ImageConstraintsInfoFlagsFUCHSIA) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ImageConstraintsInfoFlagsFUCHSIA) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ImageConstraintsInfoFlagsFUCHSIA):
         self._value &= other.value()
@@ -11799,14 +13925,26 @@ struct ImageConstraintsInfoFlagsFUCHSIA(TrivialRegisterPassable, Equatable, Hash
     def is_superset(self, other: ImageConstraintsInfoFlagsFUCHSIA) -> Bool:
         return self & other == other
 
-    comptime CPU_READ_RARELY = Self(value = ImageConstraintsInfoFlagBitsFUCHSIA.CPU_READ_RARELY.value())
-    comptime CPU_READ_OFTEN = Self(value = ImageConstraintsInfoFlagBitsFUCHSIA.CPU_READ_OFTEN.value())
-    comptime CPU_WRITE_RARELY = Self(value = ImageConstraintsInfoFlagBitsFUCHSIA.CPU_WRITE_RARELY.value())
-    comptime CPU_WRITE_OFTEN = Self(value = ImageConstraintsInfoFlagBitsFUCHSIA.CPU_WRITE_OFTEN.value())
-    comptime PROTECTED_OPTIONAL = Self(value = ImageConstraintsInfoFlagBitsFUCHSIA.PROTECTED_OPTIONAL.value())
+    comptime CPU_READ_RARELY = Self(
+        value=ImageConstraintsInfoFlagBitsFUCHSIA.CPU_READ_RARELY.value()
+    )
+    comptime CPU_READ_OFTEN = Self(
+        value=ImageConstraintsInfoFlagBitsFUCHSIA.CPU_READ_OFTEN.value()
+    )
+    comptime CPU_WRITE_RARELY = Self(
+        value=ImageConstraintsInfoFlagBitsFUCHSIA.CPU_WRITE_RARELY.value()
+    )
+    comptime CPU_WRITE_OFTEN = Self(
+        value=ImageConstraintsInfoFlagBitsFUCHSIA.CPU_WRITE_OFTEN.value()
+    )
+    comptime PROTECTED_OPTIONAL = Self(
+        value=ImageConstraintsInfoFlagBitsFUCHSIA.PROTECTED_OPTIONAL.value()
+    )
 
 
-struct ImageConstraintsInfoFlagBitsFUCHSIA(TrivialRegisterPassable, Hashable, Writable):
+struct ImageConstraintsInfoFlagBitsFUCHSIA(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -11816,16 +13954,20 @@ struct ImageConstraintsInfoFlagBitsFUCHSIA(TrivialRegisterPassable, Hashable, Wr
         return self._value
 
     def __or__(self, other: Self) -> ImageConstraintsInfoFlagsFUCHSIA:
-        return ImageConstraintsInfoFlagsFUCHSIA(value = self._value | other._value)
+        return ImageConstraintsInfoFlagsFUCHSIA(
+            value=self._value | other._value
+        )
 
-    comptime CPU_READ_RARELY = Self(value = 1 << 0)
-    comptime CPU_READ_OFTEN = Self(value = 1 << 1)
-    comptime CPU_WRITE_RARELY = Self(value = 1 << 2)
-    comptime CPU_WRITE_OFTEN = Self(value = 1 << 3)
-    comptime PROTECTED_OPTIONAL = Self(value = 1 << 4)
+    comptime CPU_READ_RARELY = Self(value=1 << 0)
+    comptime CPU_READ_OFTEN = Self(value=1 << 1)
+    comptime CPU_WRITE_RARELY = Self(value=1 << 2)
+    comptime CPU_WRITE_OFTEN = Self(value=1 << 3)
+    comptime PROTECTED_OPTIONAL = Self(value=1 << 4)
 
 
-struct GraphicsPipelineLibraryFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct GraphicsPipelineLibraryFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -11845,19 +13987,19 @@ struct GraphicsPipelineLibraryFlagsEXT(TrivialRegisterPassable, Equatable, Hasha
         return Bool(self._value)
 
     def __or__(self, other: GraphicsPipelineLibraryFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: GraphicsPipelineLibraryFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: GraphicsPipelineLibraryFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: GraphicsPipelineLibraryFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: GraphicsPipelineLibraryFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: GraphicsPipelineLibraryFlagsEXT):
         self._value &= other.value()
@@ -11871,13 +14013,23 @@ struct GraphicsPipelineLibraryFlagsEXT(TrivialRegisterPassable, Equatable, Hasha
     def is_superset(self, other: GraphicsPipelineLibraryFlagsEXT) -> Bool:
         return self & other == other
 
-    comptime VERTEX_INPUT_INTERFACE = Self(value = GraphicsPipelineLibraryFlagBitsEXT.VERTEX_INPUT_INTERFACE.value())
-    comptime PRE_RASTERIZATION_SHADERS = Self(value = GraphicsPipelineLibraryFlagBitsEXT.PRE_RASTERIZATION_SHADERS.value())
-    comptime FRAGMENT_SHADER = Self(value = GraphicsPipelineLibraryFlagBitsEXT.FRAGMENT_SHADER.value())
-    comptime FRAGMENT_OUTPUT_INTERFACE = Self(value = GraphicsPipelineLibraryFlagBitsEXT.FRAGMENT_OUTPUT_INTERFACE.value())
+    comptime VERTEX_INPUT_INTERFACE = Self(
+        value=GraphicsPipelineLibraryFlagBitsEXT.VERTEX_INPUT_INTERFACE.value()
+    )
+    comptime PRE_RASTERIZATION_SHADERS = Self(
+        value=GraphicsPipelineLibraryFlagBitsEXT.PRE_RASTERIZATION_SHADERS.value()
+    )
+    comptime FRAGMENT_SHADER = Self(
+        value=GraphicsPipelineLibraryFlagBitsEXT.FRAGMENT_SHADER.value()
+    )
+    comptime FRAGMENT_OUTPUT_INTERFACE = Self(
+        value=GraphicsPipelineLibraryFlagBitsEXT.FRAGMENT_OUTPUT_INTERFACE.value()
+    )
 
 
-struct GraphicsPipelineLibraryFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct GraphicsPipelineLibraryFlagBitsEXT(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -11887,15 +14039,17 @@ struct GraphicsPipelineLibraryFlagBitsEXT(TrivialRegisterPassable, Hashable, Wri
         return self._value
 
     def __or__(self, other: Self) -> GraphicsPipelineLibraryFlagsEXT:
-        return GraphicsPipelineLibraryFlagsEXT(value = self._value | other._value)
+        return GraphicsPipelineLibraryFlagsEXT(value=self._value | other._value)
 
-    comptime VERTEX_INPUT_INTERFACE = Self(value = 1 << 0)
-    comptime PRE_RASTERIZATION_SHADERS = Self(value = 1 << 1)
-    comptime FRAGMENT_SHADER = Self(value = 1 << 2)
-    comptime FRAGMENT_OUTPUT_INTERFACE = Self(value = 1 << 3)
+    comptime VERTEX_INPUT_INTERFACE = Self(value=1 << 0)
+    comptime PRE_RASTERIZATION_SHADERS = Self(value=1 << 1)
+    comptime FRAGMENT_SHADER = Self(value=1 << 2)
+    comptime FRAGMENT_OUTPUT_INTERFACE = Self(value=1 << 3)
 
 
-struct ImageCompressionFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ImageCompressionFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -11915,19 +14069,19 @@ struct ImageCompressionFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Wr
         return Bool(self._value)
 
     def __or__(self, other: ImageCompressionFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ImageCompressionFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ImageCompressionFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: ImageCompressionFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ImageCompressionFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ImageCompressionFlagsEXT):
         self._value &= other.value()
@@ -11941,13 +14095,17 @@ struct ImageCompressionFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Wr
     def is_superset(self, other: ImageCompressionFlagsEXT) -> Bool:
         return self & other == other
 
-    comptime DEFAULT = Self(value = ImageCompressionFlagBitsEXT.DEFAULT.value())
-    comptime FIXED_RATE_DEFAULT = Self(value = ImageCompressionFlagBitsEXT.FIXED_RATE_DEFAULT.value())
-    comptime FIXED_RATE_EXPLICIT = Self(value = ImageCompressionFlagBitsEXT.FIXED_RATE_EXPLICIT.value())
-    comptime DISABLED = Self(value = ImageCompressionFlagBitsEXT.DISABLED.value())
+    comptime DEFAULT = Self(value=ImageCompressionFlagBitsEXT.DEFAULT.value())
+    comptime FIXED_RATE_DEFAULT = Self(
+        value=ImageCompressionFlagBitsEXT.FIXED_RATE_DEFAULT.value()
+    )
+    comptime FIXED_RATE_EXPLICIT = Self(
+        value=ImageCompressionFlagBitsEXT.FIXED_RATE_EXPLICIT.value()
+    )
+    comptime DISABLED = Self(value=ImageCompressionFlagBitsEXT.DISABLED.value())
 
 
-struct ImageCompressionFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct ImageCompressionFlagBitsEXT(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -11957,15 +14115,17 @@ struct ImageCompressionFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> ImageCompressionFlagsEXT:
-        return ImageCompressionFlagsEXT(value = self._value | other._value)
+        return ImageCompressionFlagsEXT(value=self._value | other._value)
 
-    comptime DEFAULT = Self(value = 0)
-    comptime FIXED_RATE_DEFAULT = Self(value = 1 << 0)
-    comptime FIXED_RATE_EXPLICIT = Self(value = 1 << 1)
-    comptime DISABLED = Self(value = 1 << 2)
+    comptime DEFAULT = Self(value=0)
+    comptime FIXED_RATE_DEFAULT = Self(value=1 << 0)
+    comptime FIXED_RATE_EXPLICIT = Self(value=1 << 1)
+    comptime DISABLED = Self(value=1 << 2)
 
 
-struct ImageCompressionFixedRateFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ImageCompressionFixedRateFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -11985,19 +14145,19 @@ struct ImageCompressionFixedRateFlagsEXT(TrivialRegisterPassable, Equatable, Has
         return Bool(self._value)
 
     def __or__(self, other: ImageCompressionFixedRateFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ImageCompressionFixedRateFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ImageCompressionFixedRateFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: ImageCompressionFixedRateFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ImageCompressionFixedRateFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ImageCompressionFixedRateFlagsEXT):
         self._value &= other.value()
@@ -12011,34 +14171,86 @@ struct ImageCompressionFixedRateFlagsEXT(TrivialRegisterPassable, Equatable, Has
     def is_superset(self, other: ImageCompressionFixedRateFlagsEXT) -> Bool:
         return self & other == other
 
-    comptime NONE = Self(value = ImageCompressionFixedRateFlagBitsEXT.NONE.value())
-    comptime RATE_1BPC = Self(value = ImageCompressionFixedRateFlagBitsEXT.RATE_1BPC.value())
-    comptime RATE_2BPC = Self(value = ImageCompressionFixedRateFlagBitsEXT.RATE_2BPC.value())
-    comptime RATE_3BPC = Self(value = ImageCompressionFixedRateFlagBitsEXT.RATE_3BPC.value())
-    comptime RATE_4BPC = Self(value = ImageCompressionFixedRateFlagBitsEXT.RATE_4BPC.value())
-    comptime RATE_5BPC = Self(value = ImageCompressionFixedRateFlagBitsEXT.RATE_5BPC.value())
-    comptime RATE_6BPC = Self(value = ImageCompressionFixedRateFlagBitsEXT.RATE_6BPC.value())
-    comptime RATE_7BPC = Self(value = ImageCompressionFixedRateFlagBitsEXT.RATE_7BPC.value())
-    comptime RATE_8BPC = Self(value = ImageCompressionFixedRateFlagBitsEXT.RATE_8BPC.value())
-    comptime RATE_9BPC = Self(value = ImageCompressionFixedRateFlagBitsEXT.RATE_9BPC.value())
-    comptime RATE_10BPC = Self(value = ImageCompressionFixedRateFlagBitsEXT.RATE_10BPC.value())
-    comptime RATE_11BPC = Self(value = ImageCompressionFixedRateFlagBitsEXT.RATE_11BPC.value())
-    comptime RATE_12BPC = Self(value = ImageCompressionFixedRateFlagBitsEXT.RATE_12BPC.value())
-    comptime RATE_13BPC = Self(value = ImageCompressionFixedRateFlagBitsEXT.RATE_13BPC.value())
-    comptime RATE_14BPC = Self(value = ImageCompressionFixedRateFlagBitsEXT.RATE_14BPC.value())
-    comptime RATE_15BPC = Self(value = ImageCompressionFixedRateFlagBitsEXT.RATE_15BPC.value())
-    comptime RATE_16BPC = Self(value = ImageCompressionFixedRateFlagBitsEXT.RATE_16BPC.value())
-    comptime RATE_17BPC = Self(value = ImageCompressionFixedRateFlagBitsEXT.RATE_17BPC.value())
-    comptime RATE_18BPC = Self(value = ImageCompressionFixedRateFlagBitsEXT.RATE_18BPC.value())
-    comptime RATE_19BPC = Self(value = ImageCompressionFixedRateFlagBitsEXT.RATE_19BPC.value())
-    comptime RATE_20BPC = Self(value = ImageCompressionFixedRateFlagBitsEXT.RATE_20BPC.value())
-    comptime RATE_21BPC = Self(value = ImageCompressionFixedRateFlagBitsEXT.RATE_21BPC.value())
-    comptime RATE_22BPC = Self(value = ImageCompressionFixedRateFlagBitsEXT.RATE_22BPC.value())
-    comptime RATE_23BPC = Self(value = ImageCompressionFixedRateFlagBitsEXT.RATE_23BPC.value())
-    comptime RATE_24BPC = Self(value = ImageCompressionFixedRateFlagBitsEXT.RATE_24BPC.value())
+    comptime NONE = Self(
+        value=ImageCompressionFixedRateFlagBitsEXT.NONE.value()
+    )
+    comptime RATE_1BPC = Self(
+        value=ImageCompressionFixedRateFlagBitsEXT.RATE_1BPC.value()
+    )
+    comptime RATE_2BPC = Self(
+        value=ImageCompressionFixedRateFlagBitsEXT.RATE_2BPC.value()
+    )
+    comptime RATE_3BPC = Self(
+        value=ImageCompressionFixedRateFlagBitsEXT.RATE_3BPC.value()
+    )
+    comptime RATE_4BPC = Self(
+        value=ImageCompressionFixedRateFlagBitsEXT.RATE_4BPC.value()
+    )
+    comptime RATE_5BPC = Self(
+        value=ImageCompressionFixedRateFlagBitsEXT.RATE_5BPC.value()
+    )
+    comptime RATE_6BPC = Self(
+        value=ImageCompressionFixedRateFlagBitsEXT.RATE_6BPC.value()
+    )
+    comptime RATE_7BPC = Self(
+        value=ImageCompressionFixedRateFlagBitsEXT.RATE_7BPC.value()
+    )
+    comptime RATE_8BPC = Self(
+        value=ImageCompressionFixedRateFlagBitsEXT.RATE_8BPC.value()
+    )
+    comptime RATE_9BPC = Self(
+        value=ImageCompressionFixedRateFlagBitsEXT.RATE_9BPC.value()
+    )
+    comptime RATE_10BPC = Self(
+        value=ImageCompressionFixedRateFlagBitsEXT.RATE_10BPC.value()
+    )
+    comptime RATE_11BPC = Self(
+        value=ImageCompressionFixedRateFlagBitsEXT.RATE_11BPC.value()
+    )
+    comptime RATE_12BPC = Self(
+        value=ImageCompressionFixedRateFlagBitsEXT.RATE_12BPC.value()
+    )
+    comptime RATE_13BPC = Self(
+        value=ImageCompressionFixedRateFlagBitsEXT.RATE_13BPC.value()
+    )
+    comptime RATE_14BPC = Self(
+        value=ImageCompressionFixedRateFlagBitsEXT.RATE_14BPC.value()
+    )
+    comptime RATE_15BPC = Self(
+        value=ImageCompressionFixedRateFlagBitsEXT.RATE_15BPC.value()
+    )
+    comptime RATE_16BPC = Self(
+        value=ImageCompressionFixedRateFlagBitsEXT.RATE_16BPC.value()
+    )
+    comptime RATE_17BPC = Self(
+        value=ImageCompressionFixedRateFlagBitsEXT.RATE_17BPC.value()
+    )
+    comptime RATE_18BPC = Self(
+        value=ImageCompressionFixedRateFlagBitsEXT.RATE_18BPC.value()
+    )
+    comptime RATE_19BPC = Self(
+        value=ImageCompressionFixedRateFlagBitsEXT.RATE_19BPC.value()
+    )
+    comptime RATE_20BPC = Self(
+        value=ImageCompressionFixedRateFlagBitsEXT.RATE_20BPC.value()
+    )
+    comptime RATE_21BPC = Self(
+        value=ImageCompressionFixedRateFlagBitsEXT.RATE_21BPC.value()
+    )
+    comptime RATE_22BPC = Self(
+        value=ImageCompressionFixedRateFlagBitsEXT.RATE_22BPC.value()
+    )
+    comptime RATE_23BPC = Self(
+        value=ImageCompressionFixedRateFlagBitsEXT.RATE_23BPC.value()
+    )
+    comptime RATE_24BPC = Self(
+        value=ImageCompressionFixedRateFlagBitsEXT.RATE_24BPC.value()
+    )
 
 
-struct ImageCompressionFixedRateFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct ImageCompressionFixedRateFlagBitsEXT(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -12048,36 +14260,40 @@ struct ImageCompressionFixedRateFlagBitsEXT(TrivialRegisterPassable, Hashable, W
         return self._value
 
     def __or__(self, other: Self) -> ImageCompressionFixedRateFlagsEXT:
-        return ImageCompressionFixedRateFlagsEXT(value = self._value | other._value)
+        return ImageCompressionFixedRateFlagsEXT(
+            value=self._value | other._value
+        )
 
-    comptime NONE = Self(value = 0)
-    comptime RATE_1BPC = Self(value = 1 << 0)
-    comptime RATE_2BPC = Self(value = 1 << 1)
-    comptime RATE_3BPC = Self(value = 1 << 2)
-    comptime RATE_4BPC = Self(value = 1 << 3)
-    comptime RATE_5BPC = Self(value = 1 << 4)
-    comptime RATE_6BPC = Self(value = 1 << 5)
-    comptime RATE_7BPC = Self(value = 1 << 6)
-    comptime RATE_8BPC = Self(value = 1 << 7)
-    comptime RATE_9BPC = Self(value = 1 << 8)
-    comptime RATE_10BPC = Self(value = 1 << 9)
-    comptime RATE_11BPC = Self(value = 1 << 10)
-    comptime RATE_12BPC = Self(value = 1 << 11)
-    comptime RATE_13BPC = Self(value = 1 << 12)
-    comptime RATE_14BPC = Self(value = 1 << 13)
-    comptime RATE_15BPC = Self(value = 1 << 14)
-    comptime RATE_16BPC = Self(value = 1 << 15)
-    comptime RATE_17BPC = Self(value = 1 << 16)
-    comptime RATE_18BPC = Self(value = 1 << 17)
-    comptime RATE_19BPC = Self(value = 1 << 18)
-    comptime RATE_20BPC = Self(value = 1 << 19)
-    comptime RATE_21BPC = Self(value = 1 << 20)
-    comptime RATE_22BPC = Self(value = 1 << 21)
-    comptime RATE_23BPC = Self(value = 1 << 22)
-    comptime RATE_24BPC = Self(value = 1 << 23)
+    comptime NONE = Self(value=0)
+    comptime RATE_1BPC = Self(value=1 << 0)
+    comptime RATE_2BPC = Self(value=1 << 1)
+    comptime RATE_3BPC = Self(value=1 << 2)
+    comptime RATE_4BPC = Self(value=1 << 3)
+    comptime RATE_5BPC = Self(value=1 << 4)
+    comptime RATE_6BPC = Self(value=1 << 5)
+    comptime RATE_7BPC = Self(value=1 << 6)
+    comptime RATE_8BPC = Self(value=1 << 7)
+    comptime RATE_9BPC = Self(value=1 << 8)
+    comptime RATE_10BPC = Self(value=1 << 9)
+    comptime RATE_11BPC = Self(value=1 << 10)
+    comptime RATE_12BPC = Self(value=1 << 11)
+    comptime RATE_13BPC = Self(value=1 << 12)
+    comptime RATE_14BPC = Self(value=1 << 13)
+    comptime RATE_15BPC = Self(value=1 << 14)
+    comptime RATE_16BPC = Self(value=1 << 15)
+    comptime RATE_17BPC = Self(value=1 << 16)
+    comptime RATE_18BPC = Self(value=1 << 17)
+    comptime RATE_19BPC = Self(value=1 << 18)
+    comptime RATE_20BPC = Self(value=1 << 19)
+    comptime RATE_21BPC = Self(value=1 << 20)
+    comptime RATE_22BPC = Self(value=1 << 21)
+    comptime RATE_23BPC = Self(value=1 << 22)
+    comptime RATE_24BPC = Self(value=1 << 23)
 
 
-struct ExportMetalObjectTypeFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ExportMetalObjectTypeFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -12097,19 +14313,19 @@ struct ExportMetalObjectTypeFlagsEXT(TrivialRegisterPassable, Equatable, Hashabl
         return Bool(self._value)
 
     def __or__(self, other: ExportMetalObjectTypeFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ExportMetalObjectTypeFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ExportMetalObjectTypeFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: ExportMetalObjectTypeFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ExportMetalObjectTypeFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ExportMetalObjectTypeFlagsEXT):
         self._value &= other.value()
@@ -12123,15 +14339,29 @@ struct ExportMetalObjectTypeFlagsEXT(TrivialRegisterPassable, Equatable, Hashabl
     def is_superset(self, other: ExportMetalObjectTypeFlagsEXT) -> Bool:
         return self & other == other
 
-    comptime METAL_DEVICE = Self(value = ExportMetalObjectTypeFlagBitsEXT.METAL_DEVICE.value())
-    comptime METAL_COMMAND_QUEUE = Self(value = ExportMetalObjectTypeFlagBitsEXT.METAL_COMMAND_QUEUE.value())
-    comptime METAL_BUFFER = Self(value = ExportMetalObjectTypeFlagBitsEXT.METAL_BUFFER.value())
-    comptime METAL_TEXTURE = Self(value = ExportMetalObjectTypeFlagBitsEXT.METAL_TEXTURE.value())
-    comptime METAL_IOSURFACE = Self(value = ExportMetalObjectTypeFlagBitsEXT.METAL_IOSURFACE.value())
-    comptime METAL_SHARED_EVENT = Self(value = ExportMetalObjectTypeFlagBitsEXT.METAL_SHARED_EVENT.value())
+    comptime METAL_DEVICE = Self(
+        value=ExportMetalObjectTypeFlagBitsEXT.METAL_DEVICE.value()
+    )
+    comptime METAL_COMMAND_QUEUE = Self(
+        value=ExportMetalObjectTypeFlagBitsEXT.METAL_COMMAND_QUEUE.value()
+    )
+    comptime METAL_BUFFER = Self(
+        value=ExportMetalObjectTypeFlagBitsEXT.METAL_BUFFER.value()
+    )
+    comptime METAL_TEXTURE = Self(
+        value=ExportMetalObjectTypeFlagBitsEXT.METAL_TEXTURE.value()
+    )
+    comptime METAL_IOSURFACE = Self(
+        value=ExportMetalObjectTypeFlagBitsEXT.METAL_IOSURFACE.value()
+    )
+    comptime METAL_SHARED_EVENT = Self(
+        value=ExportMetalObjectTypeFlagBitsEXT.METAL_SHARED_EVENT.value()
+    )
 
 
-struct ExportMetalObjectTypeFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct ExportMetalObjectTypeFlagBitsEXT(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -12141,17 +14371,19 @@ struct ExportMetalObjectTypeFlagBitsEXT(TrivialRegisterPassable, Hashable, Writa
         return self._value
 
     def __or__(self, other: Self) -> ExportMetalObjectTypeFlagsEXT:
-        return ExportMetalObjectTypeFlagsEXT(value = self._value | other._value)
+        return ExportMetalObjectTypeFlagsEXT(value=self._value | other._value)
 
-    comptime METAL_DEVICE = Self(value = 1 << 0)
-    comptime METAL_COMMAND_QUEUE = Self(value = 1 << 1)
-    comptime METAL_BUFFER = Self(value = 1 << 2)
-    comptime METAL_TEXTURE = Self(value = 1 << 3)
-    comptime METAL_IOSURFACE = Self(value = 1 << 4)
-    comptime METAL_SHARED_EVENT = Self(value = 1 << 5)
+    comptime METAL_DEVICE = Self(value=1 << 0)
+    comptime METAL_COMMAND_QUEUE = Self(value=1 << 1)
+    comptime METAL_BUFFER = Self(value=1 << 2)
+    comptime METAL_TEXTURE = Self(value=1 << 3)
+    comptime METAL_IOSURFACE = Self(value=1 << 4)
+    comptime METAL_SHARED_EVENT = Self(value=1 << 5)
 
 
-struct RenderingAttachmentFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct RenderingAttachmentFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -12171,19 +14403,19 @@ struct RenderingAttachmentFlagsKHR(TrivialRegisterPassable, Equatable, Hashable,
         return Bool(self._value)
 
     def __or__(self, other: RenderingAttachmentFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: RenderingAttachmentFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: RenderingAttachmentFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: RenderingAttachmentFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: RenderingAttachmentFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: RenderingAttachmentFlagsKHR):
         self._value &= other.value()
@@ -12197,12 +14429,20 @@ struct RenderingAttachmentFlagsKHR(TrivialRegisterPassable, Equatable, Hashable,
     def is_superset(self, other: RenderingAttachmentFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime INPUT_ATTACHMENT_FEEDBACK = Self(value = RenderingAttachmentFlagBitsKHR.INPUT_ATTACHMENT_FEEDBACK.value())
-    comptime RESOLVE_SKIP_TRANSFER_FUNCTION = Self(value = RenderingAttachmentFlagBitsKHR.RESOLVE_SKIP_TRANSFER_FUNCTION.value())
-    comptime RESOLVE_ENABLE_TRANSFER_FUNCTION = Self(value = RenderingAttachmentFlagBitsKHR.RESOLVE_ENABLE_TRANSFER_FUNCTION.value())
+    comptime INPUT_ATTACHMENT_FEEDBACK = Self(
+        value=RenderingAttachmentFlagBitsKHR.INPUT_ATTACHMENT_FEEDBACK.value()
+    )
+    comptime RESOLVE_SKIP_TRANSFER_FUNCTION = Self(
+        value=RenderingAttachmentFlagBitsKHR.RESOLVE_SKIP_TRANSFER_FUNCTION.value()
+    )
+    comptime RESOLVE_ENABLE_TRANSFER_FUNCTION = Self(
+        value=RenderingAttachmentFlagBitsKHR.RESOLVE_ENABLE_TRANSFER_FUNCTION.value()
+    )
 
 
-struct RenderingAttachmentFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct RenderingAttachmentFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -12212,14 +14452,16 @@ struct RenderingAttachmentFlagBitsKHR(TrivialRegisterPassable, Hashable, Writabl
         return self._value
 
     def __or__(self, other: Self) -> RenderingAttachmentFlagsKHR:
-        return RenderingAttachmentFlagsKHR(value = self._value | other._value)
+        return RenderingAttachmentFlagsKHR(value=self._value | other._value)
 
-    comptime INPUT_ATTACHMENT_FEEDBACK = Self(value = 1 << 0)
-    comptime RESOLVE_SKIP_TRANSFER_FUNCTION = Self(value = 1 << 1)
-    comptime RESOLVE_ENABLE_TRANSFER_FUNCTION = Self(value = 1 << 2)
+    comptime INPUT_ATTACHMENT_FEEDBACK = Self(value=1 << 0)
+    comptime RESOLVE_SKIP_TRANSFER_FUNCTION = Self(value=1 << 1)
+    comptime RESOLVE_ENABLE_TRANSFER_FUNCTION = Self(value=1 << 2)
 
 
-struct ResolveImageFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ResolveImageFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -12239,19 +14481,19 @@ struct ResolveImageFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writab
         return Bool(self._value)
 
     def __or__(self, other: ResolveImageFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ResolveImageFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ResolveImageFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: ResolveImageFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ResolveImageFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ResolveImageFlagsKHR):
         self._value &= other.value()
@@ -12265,11 +14507,15 @@ struct ResolveImageFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writab
     def is_superset(self, other: ResolveImageFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime SKIP_TRANSFER_FUNCTION = Self(value = ResolveImageFlagBitsKHR.SKIP_TRANSFER_FUNCTION.value())
-    comptime ENABLE_TRANSFER_FUNCTION = Self(value = ResolveImageFlagBitsKHR.ENABLE_TRANSFER_FUNCTION.value())
+    comptime SKIP_TRANSFER_FUNCTION = Self(
+        value=ResolveImageFlagBitsKHR.SKIP_TRANSFER_FUNCTION.value()
+    )
+    comptime ENABLE_TRANSFER_FUNCTION = Self(
+        value=ResolveImageFlagBitsKHR.ENABLE_TRANSFER_FUNCTION.value()
+    )
 
 
-struct ResolveImageFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct ResolveImageFlagBitsKHR(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -12279,13 +14525,15 @@ struct ResolveImageFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> ResolveImageFlagsKHR:
-        return ResolveImageFlagsKHR(value = self._value | other._value)
+        return ResolveImageFlagsKHR(value=self._value | other._value)
 
-    comptime SKIP_TRANSFER_FUNCTION = Self(value = 1 << 0)
-    comptime ENABLE_TRANSFER_FUNCTION = Self(value = 1 << 1)
+    comptime SKIP_TRANSFER_FUNCTION = Self(value=1 << 0)
+    comptime ENABLE_TRANSFER_FUNCTION = Self(value=1 << 1)
 
 
-struct DeviceAddressBindingFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct DeviceAddressBindingFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -12305,19 +14553,19 @@ struct DeviceAddressBindingFlagsEXT(TrivialRegisterPassable, Equatable, Hashable
         return Bool(self._value)
 
     def __or__(self, other: DeviceAddressBindingFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: DeviceAddressBindingFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: DeviceAddressBindingFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: DeviceAddressBindingFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: DeviceAddressBindingFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: DeviceAddressBindingFlagsEXT):
         self._value &= other.value()
@@ -12331,10 +14579,14 @@ struct DeviceAddressBindingFlagsEXT(TrivialRegisterPassable, Equatable, Hashable
     def is_superset(self, other: DeviceAddressBindingFlagsEXT) -> Bool:
         return self & other == other
 
-    comptime INTERNAL_OBJECT = Self(value = DeviceAddressBindingFlagBitsEXT.INTERNAL_OBJECT.value())
+    comptime INTERNAL_OBJECT = Self(
+        value=DeviceAddressBindingFlagBitsEXT.INTERNAL_OBJECT.value()
+    )
 
 
-struct DeviceAddressBindingFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct DeviceAddressBindingFlagBitsEXT(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -12344,12 +14596,14 @@ struct DeviceAddressBindingFlagBitsEXT(TrivialRegisterPassable, Hashable, Writab
         return self._value
 
     def __or__(self, other: Self) -> DeviceAddressBindingFlagsEXT:
-        return DeviceAddressBindingFlagsEXT(value = self._value | other._value)
+        return DeviceAddressBindingFlagsEXT(value=self._value | other._value)
 
-    comptime INTERNAL_OBJECT = Self(value = 1 << 0)
+    comptime INTERNAL_OBJECT = Self(value=1 << 0)
 
 
-struct OpticalFlowGridSizeFlagsNV(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct OpticalFlowGridSizeFlagsNV(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -12369,19 +14623,19 @@ struct OpticalFlowGridSizeFlagsNV(TrivialRegisterPassable, Equatable, Hashable, 
         return Bool(self._value)
 
     def __or__(self, other: OpticalFlowGridSizeFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: OpticalFlowGridSizeFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: OpticalFlowGridSizeFlagsNV):
         self._value |= other.value()
 
     def __and__(self, other: OpticalFlowGridSizeFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: OpticalFlowGridSizeFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: OpticalFlowGridSizeFlagsNV):
         self._value &= other.value()
@@ -12395,14 +14649,24 @@ struct OpticalFlowGridSizeFlagsNV(TrivialRegisterPassable, Equatable, Hashable, 
     def is_superset(self, other: OpticalFlowGridSizeFlagsNV) -> Bool:
         return self & other == other
 
-    comptime UNKNOWN = Self(value = OpticalFlowGridSizeFlagBitsNV.UNKNOWN.value())
-    comptime SIZE_1X1 = Self(value = OpticalFlowGridSizeFlagBitsNV.SIZE_1X1.value())
-    comptime SIZE_2X2 = Self(value = OpticalFlowGridSizeFlagBitsNV.SIZE_2X2.value())
-    comptime SIZE_4X4 = Self(value = OpticalFlowGridSizeFlagBitsNV.SIZE_4X4.value())
-    comptime SIZE_8X8 = Self(value = OpticalFlowGridSizeFlagBitsNV.SIZE_8X8.value())
+    comptime UNKNOWN = Self(value=OpticalFlowGridSizeFlagBitsNV.UNKNOWN.value())
+    comptime SIZE_1X1 = Self(
+        value=OpticalFlowGridSizeFlagBitsNV.SIZE_1X1.value()
+    )
+    comptime SIZE_2X2 = Self(
+        value=OpticalFlowGridSizeFlagBitsNV.SIZE_2X2.value()
+    )
+    comptime SIZE_4X4 = Self(
+        value=OpticalFlowGridSizeFlagBitsNV.SIZE_4X4.value()
+    )
+    comptime SIZE_8X8 = Self(
+        value=OpticalFlowGridSizeFlagBitsNV.SIZE_8X8.value()
+    )
 
 
-struct OpticalFlowGridSizeFlagBitsNV(TrivialRegisterPassable, Hashable, Writable):
+struct OpticalFlowGridSizeFlagBitsNV(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -12412,16 +14676,18 @@ struct OpticalFlowGridSizeFlagBitsNV(TrivialRegisterPassable, Hashable, Writable
         return self._value
 
     def __or__(self, other: Self) -> OpticalFlowGridSizeFlagsNV:
-        return OpticalFlowGridSizeFlagsNV(value = self._value | other._value)
+        return OpticalFlowGridSizeFlagsNV(value=self._value | other._value)
 
-    comptime UNKNOWN = Self(value = 0)
-    comptime SIZE_1X1 = Self(value = 1 << 0)
-    comptime SIZE_2X2 = Self(value = 1 << 1)
-    comptime SIZE_4X4 = Self(value = 1 << 2)
-    comptime SIZE_8X8 = Self(value = 1 << 3)
+    comptime UNKNOWN = Self(value=0)
+    comptime SIZE_1X1 = Self(value=1 << 0)
+    comptime SIZE_2X2 = Self(value=1 << 1)
+    comptime SIZE_4X4 = Self(value=1 << 2)
+    comptime SIZE_8X8 = Self(value=1 << 3)
 
 
-struct OpticalFlowUsageFlagsNV(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct OpticalFlowUsageFlagsNV(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -12441,19 +14707,19 @@ struct OpticalFlowUsageFlagsNV(TrivialRegisterPassable, Equatable, Hashable, Wri
         return Bool(self._value)
 
     def __or__(self, other: OpticalFlowUsageFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: OpticalFlowUsageFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: OpticalFlowUsageFlagsNV):
         self._value |= other.value()
 
     def __and__(self, other: OpticalFlowUsageFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: OpticalFlowUsageFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: OpticalFlowUsageFlagsNV):
         self._value &= other.value()
@@ -12467,15 +14733,17 @@ struct OpticalFlowUsageFlagsNV(TrivialRegisterPassable, Equatable, Hashable, Wri
     def is_superset(self, other: OpticalFlowUsageFlagsNV) -> Bool:
         return self & other == other
 
-    comptime UNKNOWN = Self(value = OpticalFlowUsageFlagBitsNV.UNKNOWN.value())
-    comptime INPUT = Self(value = OpticalFlowUsageFlagBitsNV.INPUT.value())
-    comptime OUTPUT = Self(value = OpticalFlowUsageFlagBitsNV.OUTPUT.value())
-    comptime HINT = Self(value = OpticalFlowUsageFlagBitsNV.HINT.value())
-    comptime COST = Self(value = OpticalFlowUsageFlagBitsNV.COST.value())
-    comptime GLOBAL_FLOW = Self(value = OpticalFlowUsageFlagBitsNV.GLOBAL_FLOW.value())
+    comptime UNKNOWN = Self(value=OpticalFlowUsageFlagBitsNV.UNKNOWN.value())
+    comptime INPUT = Self(value=OpticalFlowUsageFlagBitsNV.INPUT.value())
+    comptime OUTPUT = Self(value=OpticalFlowUsageFlagBitsNV.OUTPUT.value())
+    comptime HINT = Self(value=OpticalFlowUsageFlagBitsNV.HINT.value())
+    comptime COST = Self(value=OpticalFlowUsageFlagBitsNV.COST.value())
+    comptime GLOBAL_FLOW = Self(
+        value=OpticalFlowUsageFlagBitsNV.GLOBAL_FLOW.value()
+    )
 
 
-struct OpticalFlowUsageFlagBitsNV(TrivialRegisterPassable, Hashable, Writable):
+struct OpticalFlowUsageFlagBitsNV(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -12485,17 +14753,19 @@ struct OpticalFlowUsageFlagBitsNV(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> OpticalFlowUsageFlagsNV:
-        return OpticalFlowUsageFlagsNV(value = self._value | other._value)
+        return OpticalFlowUsageFlagsNV(value=self._value | other._value)
 
-    comptime UNKNOWN = Self(value = 0)
-    comptime INPUT = Self(value = 1 << 0)
-    comptime OUTPUT = Self(value = 1 << 1)
-    comptime HINT = Self(value = 1 << 2)
-    comptime COST = Self(value = 1 << 3)
-    comptime GLOBAL_FLOW = Self(value = 1 << 4)
+    comptime UNKNOWN = Self(value=0)
+    comptime INPUT = Self(value=1 << 0)
+    comptime OUTPUT = Self(value=1 << 1)
+    comptime HINT = Self(value=1 << 2)
+    comptime COST = Self(value=1 << 3)
+    comptime GLOBAL_FLOW = Self(value=1 << 4)
 
 
-struct OpticalFlowSessionCreateFlagsNV(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct OpticalFlowSessionCreateFlagsNV(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -12515,19 +14785,19 @@ struct OpticalFlowSessionCreateFlagsNV(TrivialRegisterPassable, Equatable, Hasha
         return Bool(self._value)
 
     def __or__(self, other: OpticalFlowSessionCreateFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: OpticalFlowSessionCreateFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: OpticalFlowSessionCreateFlagsNV):
         self._value |= other.value()
 
     def __and__(self, other: OpticalFlowSessionCreateFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: OpticalFlowSessionCreateFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: OpticalFlowSessionCreateFlagsNV):
         self._value &= other.value()
@@ -12541,14 +14811,26 @@ struct OpticalFlowSessionCreateFlagsNV(TrivialRegisterPassable, Equatable, Hasha
     def is_superset(self, other: OpticalFlowSessionCreateFlagsNV) -> Bool:
         return self & other == other
 
-    comptime ENABLE_HINT = Self(value = OpticalFlowSessionCreateFlagBitsNV.ENABLE_HINT.value())
-    comptime ENABLE_COST = Self(value = OpticalFlowSessionCreateFlagBitsNV.ENABLE_COST.value())
-    comptime ENABLE_GLOBAL_FLOW = Self(value = OpticalFlowSessionCreateFlagBitsNV.ENABLE_GLOBAL_FLOW.value())
-    comptime ALLOW_REGIONS = Self(value = OpticalFlowSessionCreateFlagBitsNV.ALLOW_REGIONS.value())
-    comptime BOTH_DIRECTIONS = Self(value = OpticalFlowSessionCreateFlagBitsNV.BOTH_DIRECTIONS.value())
+    comptime ENABLE_HINT = Self(
+        value=OpticalFlowSessionCreateFlagBitsNV.ENABLE_HINT.value()
+    )
+    comptime ENABLE_COST = Self(
+        value=OpticalFlowSessionCreateFlagBitsNV.ENABLE_COST.value()
+    )
+    comptime ENABLE_GLOBAL_FLOW = Self(
+        value=OpticalFlowSessionCreateFlagBitsNV.ENABLE_GLOBAL_FLOW.value()
+    )
+    comptime ALLOW_REGIONS = Self(
+        value=OpticalFlowSessionCreateFlagBitsNV.ALLOW_REGIONS.value()
+    )
+    comptime BOTH_DIRECTIONS = Self(
+        value=OpticalFlowSessionCreateFlagBitsNV.BOTH_DIRECTIONS.value()
+    )
 
 
-struct OpticalFlowSessionCreateFlagBitsNV(TrivialRegisterPassable, Hashable, Writable):
+struct OpticalFlowSessionCreateFlagBitsNV(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -12558,16 +14840,18 @@ struct OpticalFlowSessionCreateFlagBitsNV(TrivialRegisterPassable, Hashable, Wri
         return self._value
 
     def __or__(self, other: Self) -> OpticalFlowSessionCreateFlagsNV:
-        return OpticalFlowSessionCreateFlagsNV(value = self._value | other._value)
+        return OpticalFlowSessionCreateFlagsNV(value=self._value | other._value)
 
-    comptime ENABLE_HINT = Self(value = 1 << 0)
-    comptime ENABLE_COST = Self(value = 1 << 1)
-    comptime ENABLE_GLOBAL_FLOW = Self(value = 1 << 2)
-    comptime ALLOW_REGIONS = Self(value = 1 << 3)
-    comptime BOTH_DIRECTIONS = Self(value = 1 << 4)
+    comptime ENABLE_HINT = Self(value=1 << 0)
+    comptime ENABLE_COST = Self(value=1 << 1)
+    comptime ENABLE_GLOBAL_FLOW = Self(value=1 << 2)
+    comptime ALLOW_REGIONS = Self(value=1 << 3)
+    comptime BOTH_DIRECTIONS = Self(value=1 << 4)
 
 
-struct OpticalFlowExecuteFlagsNV(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct OpticalFlowExecuteFlagsNV(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -12587,19 +14871,19 @@ struct OpticalFlowExecuteFlagsNV(TrivialRegisterPassable, Equatable, Hashable, W
         return Bool(self._value)
 
     def __or__(self, other: OpticalFlowExecuteFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: OpticalFlowExecuteFlagsNV) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: OpticalFlowExecuteFlagsNV):
         self._value |= other.value()
 
     def __and__(self, other: OpticalFlowExecuteFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: OpticalFlowExecuteFlagsNV) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: OpticalFlowExecuteFlagsNV):
         self._value &= other.value()
@@ -12613,10 +14897,14 @@ struct OpticalFlowExecuteFlagsNV(TrivialRegisterPassable, Equatable, Hashable, W
     def is_superset(self, other: OpticalFlowExecuteFlagsNV) -> Bool:
         return self & other == other
 
-    comptime DISABLE_TEMPORAL_HINTS = Self(value = OpticalFlowExecuteFlagBitsNV.DISABLE_TEMPORAL_HINTS.value())
+    comptime DISABLE_TEMPORAL_HINTS = Self(
+        value=OpticalFlowExecuteFlagBitsNV.DISABLE_TEMPORAL_HINTS.value()
+    )
 
 
-struct OpticalFlowExecuteFlagBitsNV(TrivialRegisterPassable, Hashable, Writable):
+struct OpticalFlowExecuteFlagBitsNV(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -12626,12 +14914,14 @@ struct OpticalFlowExecuteFlagBitsNV(TrivialRegisterPassable, Hashable, Writable)
         return self._value
 
     def __or__(self, other: Self) -> OpticalFlowExecuteFlagsNV:
-        return OpticalFlowExecuteFlagsNV(value = self._value | other._value)
+        return OpticalFlowExecuteFlagsNV(value=self._value | other._value)
 
-    comptime DISABLE_TEMPORAL_HINTS = Self(value = 1 << 0)
+    comptime DISABLE_TEMPORAL_HINTS = Self(value=1 << 0)
 
 
-struct FrameBoundaryFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct FrameBoundaryFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -12651,19 +14941,19 @@ struct FrameBoundaryFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writa
         return Bool(self._value)
 
     def __or__(self, other: FrameBoundaryFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: FrameBoundaryFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: FrameBoundaryFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: FrameBoundaryFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: FrameBoundaryFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: FrameBoundaryFlagsEXT):
         self._value &= other.value()
@@ -12677,10 +14967,10 @@ struct FrameBoundaryFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writa
     def is_superset(self, other: FrameBoundaryFlagsEXT) -> Bool:
         return self & other == other
 
-    comptime FRAME_END = Self(value = FrameBoundaryFlagBitsEXT.FRAME_END.value())
+    comptime FRAME_END = Self(value=FrameBoundaryFlagBitsEXT.FRAME_END.value())
 
 
-struct FrameBoundaryFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct FrameBoundaryFlagBitsEXT(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -12690,12 +14980,14 @@ struct FrameBoundaryFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> FrameBoundaryFlagsEXT:
-        return FrameBoundaryFlagsEXT(value = self._value | other._value)
+        return FrameBoundaryFlagsEXT(value=self._value | other._value)
 
-    comptime FRAME_END = Self(value = 1 << 0)
+    comptime FRAME_END = Self(value=1 << 0)
 
 
-struct PresentScalingFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PresentScalingFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -12715,19 +15007,19 @@ struct PresentScalingFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writ
         return Bool(self._value)
 
     def __or__(self, other: PresentScalingFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PresentScalingFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PresentScalingFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: PresentScalingFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PresentScalingFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PresentScalingFlagsKHR):
         self._value &= other.value()
@@ -12741,12 +15033,16 @@ struct PresentScalingFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writ
     def is_superset(self, other: PresentScalingFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime ONE_TO_ONE = Self(value = PresentScalingFlagBitsKHR.ONE_TO_ONE.value())
-    comptime ASPECT_RATIO_STRETCH = Self(value = PresentScalingFlagBitsKHR.ASPECT_RATIO_STRETCH.value())
-    comptime STRETCH = Self(value = PresentScalingFlagBitsKHR.STRETCH.value())
+    comptime ONE_TO_ONE = Self(
+        value=PresentScalingFlagBitsKHR.ONE_TO_ONE.value()
+    )
+    comptime ASPECT_RATIO_STRETCH = Self(
+        value=PresentScalingFlagBitsKHR.ASPECT_RATIO_STRETCH.value()
+    )
+    comptime STRETCH = Self(value=PresentScalingFlagBitsKHR.STRETCH.value())
 
 
-struct PresentScalingFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct PresentScalingFlagBitsKHR(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -12756,14 +15052,16 @@ struct PresentScalingFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> PresentScalingFlagsKHR:
-        return PresentScalingFlagsKHR(value = self._value | other._value)
+        return PresentScalingFlagsKHR(value=self._value | other._value)
 
-    comptime ONE_TO_ONE = Self(value = 1 << 0)
-    comptime ASPECT_RATIO_STRETCH = Self(value = 1 << 1)
-    comptime STRETCH = Self(value = 1 << 2)
+    comptime ONE_TO_ONE = Self(value=1 << 0)
+    comptime ASPECT_RATIO_STRETCH = Self(value=1 << 1)
+    comptime STRETCH = Self(value=1 << 2)
 
 
-struct PresentGravityFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PresentGravityFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -12783,19 +15081,19 @@ struct PresentGravityFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writ
         return Bool(self._value)
 
     def __or__(self, other: PresentGravityFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PresentGravityFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PresentGravityFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: PresentGravityFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PresentGravityFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PresentGravityFlagsKHR):
         self._value &= other.value()
@@ -12809,12 +15107,12 @@ struct PresentGravityFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writ
     def is_superset(self, other: PresentGravityFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime MIN = Self(value = PresentGravityFlagBitsKHR.MIN.value())
-    comptime MAX = Self(value = PresentGravityFlagBitsKHR.MAX.value())
-    comptime CENTERED = Self(value = PresentGravityFlagBitsKHR.CENTERED.value())
+    comptime MIN = Self(value=PresentGravityFlagBitsKHR.MIN.value())
+    comptime MAX = Self(value=PresentGravityFlagBitsKHR.MAX.value())
+    comptime CENTERED = Self(value=PresentGravityFlagBitsKHR.CENTERED.value())
 
 
-struct PresentGravityFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct PresentGravityFlagBitsKHR(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -12824,14 +15122,16 @@ struct PresentGravityFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> PresentGravityFlagsKHR:
-        return PresentGravityFlagsKHR(value = self._value | other._value)
+        return PresentGravityFlagsKHR(value=self._value | other._value)
 
-    comptime MIN = Self(value = 1 << 0)
-    comptime MAX = Self(value = 1 << 1)
-    comptime CENTERED = Self(value = 1 << 2)
+    comptime MIN = Self(value=1 << 0)
+    comptime MAX = Self(value=1 << 1)
+    comptime CENTERED = Self(value=1 << 2)
 
 
-struct ShaderCreateFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct ShaderCreateFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -12851,19 +15151,19 @@ struct ShaderCreateFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writab
         return Bool(self._value)
 
     def __or__(self, other: ShaderCreateFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: ShaderCreateFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: ShaderCreateFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: ShaderCreateFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: ShaderCreateFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: ShaderCreateFlagsEXT):
         self._value &= other.value()
@@ -12877,25 +15177,51 @@ struct ShaderCreateFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writab
     def is_superset(self, other: ShaderCreateFlagsEXT) -> Bool:
         return self & other == other
 
-    comptime LINK_STAGE = Self(value = ShaderCreateFlagBitsEXT.LINK_STAGE.value())
-    comptime ALLOW_VARYING_SUBGROUP_SIZE = Self(value = ShaderCreateFlagBitsEXT.ALLOW_VARYING_SUBGROUP_SIZE.value())
-    comptime REQUIRE_FULL_SUBGROUPS = Self(value = ShaderCreateFlagBitsEXT.REQUIRE_FULL_SUBGROUPS.value())
-    comptime NO_TASK_SHADER = Self(value = ShaderCreateFlagBitsEXT.NO_TASK_SHADER.value())
-    comptime DISPATCH_BASE = Self(value = ShaderCreateFlagBitsEXT.DISPATCH_BASE.value())
-    comptime FRAGMENT_SHADING_RATE_ATTACHMENT = Self(value = ShaderCreateFlagBitsEXT.FRAGMENT_SHADING_RATE_ATTACHMENT.value())
-    comptime FRAGMENT_DENSITY_MAP_ATTACHMENT = Self(value = ShaderCreateFlagBitsEXT.FRAGMENT_DENSITY_MAP_ATTACHMENT.value())
-    comptime INDIRECT_BINDABLE = Self(value = ShaderCreateFlagBitsEXT.INDIRECT_BINDABLE.value())
-    comptime RESERVED_8 = Self(value = ShaderCreateFlagBitsEXT.RESERVED_8.value())
-    comptime RESERVED_9 = Self(value = ShaderCreateFlagBitsEXT.RESERVED_9.value())
-    comptime DESCRIPTOR_HEAP = Self(value = ShaderCreateFlagBitsEXT.DESCRIPTOR_HEAP.value())
-    comptime RESERVED_12 = Self(value = ShaderCreateFlagBitsEXT.RESERVED_12.value())
-    comptime CREATE_64_BIT_INDEXING = Self(value = ShaderCreateFlagBitsEXT.CREATE_64_BIT_INDEXING.value())
-    comptime RESERVED_16 = Self(value = ShaderCreateFlagBitsEXT.RESERVED_16.value())
-    comptime RESERVED_17 = Self(value = ShaderCreateFlagBitsEXT.RESERVED_17.value())
-    comptime RESERVED_18 = Self(value = ShaderCreateFlagBitsEXT.RESERVED_18.value())
+    comptime LINK_STAGE = Self(value=ShaderCreateFlagBitsEXT.LINK_STAGE.value())
+    comptime ALLOW_VARYING_SUBGROUP_SIZE = Self(
+        value=ShaderCreateFlagBitsEXT.ALLOW_VARYING_SUBGROUP_SIZE.value()
+    )
+    comptime REQUIRE_FULL_SUBGROUPS = Self(
+        value=ShaderCreateFlagBitsEXT.REQUIRE_FULL_SUBGROUPS.value()
+    )
+    comptime NO_TASK_SHADER = Self(
+        value=ShaderCreateFlagBitsEXT.NO_TASK_SHADER.value()
+    )
+    comptime DISPATCH_BASE = Self(
+        value=ShaderCreateFlagBitsEXT.DISPATCH_BASE.value()
+    )
+    comptime FRAGMENT_SHADING_RATE_ATTACHMENT = Self(
+        value=ShaderCreateFlagBitsEXT.FRAGMENT_SHADING_RATE_ATTACHMENT.value()
+    )
+    comptime FRAGMENT_DENSITY_MAP_ATTACHMENT = Self(
+        value=ShaderCreateFlagBitsEXT.FRAGMENT_DENSITY_MAP_ATTACHMENT.value()
+    )
+    comptime INDIRECT_BINDABLE = Self(
+        value=ShaderCreateFlagBitsEXT.INDIRECT_BINDABLE.value()
+    )
+    comptime RESERVED_8 = Self(value=ShaderCreateFlagBitsEXT.RESERVED_8.value())
+    comptime RESERVED_9 = Self(value=ShaderCreateFlagBitsEXT.RESERVED_9.value())
+    comptime DESCRIPTOR_HEAP = Self(
+        value=ShaderCreateFlagBitsEXT.DESCRIPTOR_HEAP.value()
+    )
+    comptime RESERVED_12 = Self(
+        value=ShaderCreateFlagBitsEXT.RESERVED_12.value()
+    )
+    comptime CREATE_64_BIT_INDEXING = Self(
+        value=ShaderCreateFlagBitsEXT.CREATE_64_BIT_INDEXING.value()
+    )
+    comptime RESERVED_16 = Self(
+        value=ShaderCreateFlagBitsEXT.RESERVED_16.value()
+    )
+    comptime RESERVED_17 = Self(
+        value=ShaderCreateFlagBitsEXT.RESERVED_17.value()
+    )
+    comptime RESERVED_18 = Self(
+        value=ShaderCreateFlagBitsEXT.RESERVED_18.value()
+    )
 
 
-struct ShaderCreateFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct ShaderCreateFlagBitsEXT(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -12905,27 +15231,29 @@ struct ShaderCreateFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> ShaderCreateFlagsEXT:
-        return ShaderCreateFlagsEXT(value = self._value | other._value)
+        return ShaderCreateFlagsEXT(value=self._value | other._value)
 
-    comptime LINK_STAGE = Self(value = 1 << 0)
-    comptime ALLOW_VARYING_SUBGROUP_SIZE = Self(value = 1 << 1)
-    comptime REQUIRE_FULL_SUBGROUPS = Self(value = 1 << 2)
-    comptime NO_TASK_SHADER = Self(value = 1 << 3)
-    comptime DISPATCH_BASE = Self(value = 1 << 4)
-    comptime FRAGMENT_SHADING_RATE_ATTACHMENT = Self(value = 1 << 5)
-    comptime FRAGMENT_DENSITY_MAP_ATTACHMENT = Self(value = 1 << 6)
-    comptime INDIRECT_BINDABLE = Self(value = 1 << 7)
-    comptime RESERVED_8 = Self(value = 1 << 8)
-    comptime RESERVED_9 = Self(value = 1 << 9)
-    comptime DESCRIPTOR_HEAP = Self(value = 1 << 10)
-    comptime RESERVED_12 = Self(value = 1 << 12)
-    comptime CREATE_64_BIT_INDEXING = Self(value = 1 << 15)
-    comptime RESERVED_16 = Self(value = 1 << 16)
-    comptime RESERVED_17 = Self(value = 1 << 17)
-    comptime RESERVED_18 = Self(value = 1 << 18)
+    comptime LINK_STAGE = Self(value=1 << 0)
+    comptime ALLOW_VARYING_SUBGROUP_SIZE = Self(value=1 << 1)
+    comptime REQUIRE_FULL_SUBGROUPS = Self(value=1 << 2)
+    comptime NO_TASK_SHADER = Self(value=1 << 3)
+    comptime DISPATCH_BASE = Self(value=1 << 4)
+    comptime FRAGMENT_SHADING_RATE_ATTACHMENT = Self(value=1 << 5)
+    comptime FRAGMENT_DENSITY_MAP_ATTACHMENT = Self(value=1 << 6)
+    comptime INDIRECT_BINDABLE = Self(value=1 << 7)
+    comptime RESERVED_8 = Self(value=1 << 8)
+    comptime RESERVED_9 = Self(value=1 << 9)
+    comptime DESCRIPTOR_HEAP = Self(value=1 << 10)
+    comptime RESERVED_12 = Self(value=1 << 12)
+    comptime CREATE_64_BIT_INDEXING = Self(value=1 << 15)
+    comptime RESERVED_16 = Self(value=1 << 16)
+    comptime RESERVED_17 = Self(value=1 << 17)
+    comptime RESERVED_18 = Self(value=1 << 18)
 
 
-struct TileShadingRenderPassFlagsQCOM(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct TileShadingRenderPassFlagsQCOM(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -12945,19 +15273,19 @@ struct TileShadingRenderPassFlagsQCOM(TrivialRegisterPassable, Equatable, Hashab
         return Bool(self._value)
 
     def __or__(self, other: TileShadingRenderPassFlagsQCOM) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: TileShadingRenderPassFlagsQCOM) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: TileShadingRenderPassFlagsQCOM):
         self._value |= other.value()
 
     def __and__(self, other: TileShadingRenderPassFlagsQCOM) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: TileShadingRenderPassFlagsQCOM) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: TileShadingRenderPassFlagsQCOM):
         self._value &= other.value()
@@ -12971,11 +15299,17 @@ struct TileShadingRenderPassFlagsQCOM(TrivialRegisterPassable, Equatable, Hashab
     def is_superset(self, other: TileShadingRenderPassFlagsQCOM) -> Bool:
         return self & other == other
 
-    comptime ENABLE = Self(value = TileShadingRenderPassFlagBitsQCOM.ENABLE.value())
-    comptime PER_TILE_EXECUTION = Self(value = TileShadingRenderPassFlagBitsQCOM.PER_TILE_EXECUTION.value())
+    comptime ENABLE = Self(
+        value=TileShadingRenderPassFlagBitsQCOM.ENABLE.value()
+    )
+    comptime PER_TILE_EXECUTION = Self(
+        value=TileShadingRenderPassFlagBitsQCOM.PER_TILE_EXECUTION.value()
+    )
 
 
-struct TileShadingRenderPassFlagBitsQCOM(TrivialRegisterPassable, Hashable, Writable):
+struct TileShadingRenderPassFlagBitsQCOM(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -12985,13 +15319,15 @@ struct TileShadingRenderPassFlagBitsQCOM(TrivialRegisterPassable, Hashable, Writ
         return self._value
 
     def __or__(self, other: Self) -> TileShadingRenderPassFlagsQCOM:
-        return TileShadingRenderPassFlagsQCOM(value = self._value | other._value)
+        return TileShadingRenderPassFlagsQCOM(value=self._value | other._value)
 
-    comptime ENABLE = Self(value = 1 << 0)
-    comptime PER_TILE_EXECUTION = Self(value = 1 << 1)
+    comptime ENABLE = Self(value=1 << 0)
+    comptime PER_TILE_EXECUTION = Self(value=1 << 1)
 
 
-struct PhysicalDeviceSchedulingControlsFlagsARM(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PhysicalDeviceSchedulingControlsFlagsARM(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
 
     def __init__(out self):
@@ -13011,36 +15347,46 @@ struct PhysicalDeviceSchedulingControlsFlagsARM(TrivialRegisterPassable, Equatab
         return Bool(self._value)
 
     def __or__(self, other: PhysicalDeviceSchedulingControlsFlagsARM) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PhysicalDeviceSchedulingControlsFlagsARM) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PhysicalDeviceSchedulingControlsFlagsARM):
         self._value |= other.value()
 
     def __and__(self, other: PhysicalDeviceSchedulingControlsFlagsARM) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PhysicalDeviceSchedulingControlsFlagsARM) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PhysicalDeviceSchedulingControlsFlagsARM):
         self._value &= other.value()
 
-    def __contains__(self, other: PhysicalDeviceSchedulingControlsFlagsARM) -> Bool:
+    def __contains__(
+        self, other: PhysicalDeviceSchedulingControlsFlagsARM
+    ) -> Bool:
         return self.is_superset(other)
 
-    def is_subset(self, other: PhysicalDeviceSchedulingControlsFlagsARM) -> Bool:
+    def is_subset(
+        self, other: PhysicalDeviceSchedulingControlsFlagsARM
+    ) -> Bool:
         return self & other == self
 
-    def is_superset(self, other: PhysicalDeviceSchedulingControlsFlagsARM) -> Bool:
+    def is_superset(
+        self, other: PhysicalDeviceSchedulingControlsFlagsARM
+    ) -> Bool:
         return self & other == other
 
-    comptime SHADER_CORE_COUNT = Self(value = PhysicalDeviceSchedulingControlsFlagBitsARM.SHADER_CORE_COUNT.value())
+    comptime SHADER_CORE_COUNT = Self(
+        value=PhysicalDeviceSchedulingControlsFlagBitsARM.SHADER_CORE_COUNT.value()
+    )
 
 
-struct PhysicalDeviceSchedulingControlsFlagBitsARM(TrivialRegisterPassable, Hashable, Writable):
+struct PhysicalDeviceSchedulingControlsFlagBitsARM(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt64
 
     def __init__(out self, *, value: UInt64):
@@ -13050,12 +15396,16 @@ struct PhysicalDeviceSchedulingControlsFlagBitsARM(TrivialRegisterPassable, Hash
         return self._value
 
     def __or__(self, other: Self) -> PhysicalDeviceSchedulingControlsFlagsARM:
-        return PhysicalDeviceSchedulingControlsFlagsARM(value = self._value | other._value)
+        return PhysicalDeviceSchedulingControlsFlagsARM(
+            value=self._value | other._value
+        )
 
-    comptime SHADER_CORE_COUNT = Self(value = 1 << 0)
+    comptime SHADER_CORE_COUNT = Self(value=1 << 0)
 
 
-struct SurfaceCreateFlagsOHOS(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct SurfaceCreateFlagsOHOS(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -13075,19 +15425,19 @@ struct SurfaceCreateFlagsOHOS(TrivialRegisterPassable, Equatable, Hashable, Writ
         return Bool(self._value)
 
     def __or__(self, other: SurfaceCreateFlagsOHOS) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: SurfaceCreateFlagsOHOS) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: SurfaceCreateFlagsOHOS):
         self._value |= other.value()
 
     def __and__(self, other: SurfaceCreateFlagsOHOS) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: SurfaceCreateFlagsOHOS) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: SurfaceCreateFlagsOHOS):
         self._value &= other.value()
@@ -13102,7 +15452,7 @@ struct SurfaceCreateFlagsOHOS(TrivialRegisterPassable, Equatable, Hashable, Writ
         return self & other == other
 
 
-struct SurfaceCreateFlagBitsOHOS(TrivialRegisterPassable, Hashable, Writable):
+struct SurfaceCreateFlagBitsOHOS(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -13112,10 +15462,12 @@ struct SurfaceCreateFlagBitsOHOS(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> SurfaceCreateFlagsOHOS:
-        return SurfaceCreateFlagsOHOS(value = self._value | other._value)
+        return SurfaceCreateFlagsOHOS(value=self._value | other._value)
 
 
-struct PresentStageFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PresentStageFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -13135,19 +15487,19 @@ struct PresentStageFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writab
         return Bool(self._value)
 
     def __or__(self, other: PresentStageFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PresentStageFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PresentStageFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: PresentStageFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PresentStageFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PresentStageFlagsEXT):
         self._value &= other.value()
@@ -13161,13 +15513,21 @@ struct PresentStageFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writab
     def is_superset(self, other: PresentStageFlagsEXT) -> Bool:
         return self & other == other
 
-    comptime QUEUE_OPERATIONS_END = Self(value = PresentStageFlagBitsEXT.QUEUE_OPERATIONS_END.value())
-    comptime REQUEST_DEQUEUED = Self(value = PresentStageFlagBitsEXT.REQUEST_DEQUEUED.value())
-    comptime IMAGE_FIRST_PIXEL_OUT = Self(value = PresentStageFlagBitsEXT.IMAGE_FIRST_PIXEL_OUT.value())
-    comptime IMAGE_FIRST_PIXEL_VISIBLE = Self(value = PresentStageFlagBitsEXT.IMAGE_FIRST_PIXEL_VISIBLE.value())
+    comptime QUEUE_OPERATIONS_END = Self(
+        value=PresentStageFlagBitsEXT.QUEUE_OPERATIONS_END.value()
+    )
+    comptime REQUEST_DEQUEUED = Self(
+        value=PresentStageFlagBitsEXT.REQUEST_DEQUEUED.value()
+    )
+    comptime IMAGE_FIRST_PIXEL_OUT = Self(
+        value=PresentStageFlagBitsEXT.IMAGE_FIRST_PIXEL_OUT.value()
+    )
+    comptime IMAGE_FIRST_PIXEL_VISIBLE = Self(
+        value=PresentStageFlagBitsEXT.IMAGE_FIRST_PIXEL_VISIBLE.value()
+    )
 
 
-struct PresentStageFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct PresentStageFlagBitsEXT(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -13177,15 +15537,17 @@ struct PresentStageFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> PresentStageFlagsEXT:
-        return PresentStageFlagsEXT(value = self._value | other._value)
+        return PresentStageFlagsEXT(value=self._value | other._value)
 
-    comptime QUEUE_OPERATIONS_END = Self(value = 1 << 0)
-    comptime REQUEST_DEQUEUED = Self(value = 1 << 1)
-    comptime IMAGE_FIRST_PIXEL_OUT = Self(value = 1 << 2)
-    comptime IMAGE_FIRST_PIXEL_VISIBLE = Self(value = 1 << 3)
+    comptime QUEUE_OPERATIONS_END = Self(value=1 << 0)
+    comptime REQUEST_DEQUEUED = Self(value=1 << 1)
+    comptime IMAGE_FIRST_PIXEL_OUT = Self(value=1 << 2)
+    comptime IMAGE_FIRST_PIXEL_VISIBLE = Self(value=1 << 3)
 
 
-struct PastPresentationTimingFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PastPresentationTimingFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -13205,19 +15567,19 @@ struct PastPresentationTimingFlagsEXT(TrivialRegisterPassable, Equatable, Hashab
         return Bool(self._value)
 
     def __or__(self, other: PastPresentationTimingFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PastPresentationTimingFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PastPresentationTimingFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: PastPresentationTimingFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PastPresentationTimingFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PastPresentationTimingFlagsEXT):
         self._value &= other.value()
@@ -13231,11 +15593,17 @@ struct PastPresentationTimingFlagsEXT(TrivialRegisterPassable, Equatable, Hashab
     def is_superset(self, other: PastPresentationTimingFlagsEXT) -> Bool:
         return self & other == other
 
-    comptime ALLOW_PARTIAL_RESULTS = Self(value = PastPresentationTimingFlagBitsEXT.ALLOW_PARTIAL_RESULTS.value())
-    comptime ALLOW_OUT_OF_ORDER_RESULTS = Self(value = PastPresentationTimingFlagBitsEXT.ALLOW_OUT_OF_ORDER_RESULTS.value())
+    comptime ALLOW_PARTIAL_RESULTS = Self(
+        value=PastPresentationTimingFlagBitsEXT.ALLOW_PARTIAL_RESULTS.value()
+    )
+    comptime ALLOW_OUT_OF_ORDER_RESULTS = Self(
+        value=PastPresentationTimingFlagBitsEXT.ALLOW_OUT_OF_ORDER_RESULTS.value()
+    )
 
 
-struct PastPresentationTimingFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct PastPresentationTimingFlagBitsEXT(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -13245,13 +15613,15 @@ struct PastPresentationTimingFlagBitsEXT(TrivialRegisterPassable, Hashable, Writ
         return self._value
 
     def __or__(self, other: Self) -> PastPresentationTimingFlagsEXT:
-        return PastPresentationTimingFlagsEXT(value = self._value | other._value)
+        return PastPresentationTimingFlagsEXT(value=self._value | other._value)
 
-    comptime ALLOW_PARTIAL_RESULTS = Self(value = 1 << 0)
-    comptime ALLOW_OUT_OF_ORDER_RESULTS = Self(value = 1 << 1)
+    comptime ALLOW_PARTIAL_RESULTS = Self(value=1 << 0)
+    comptime ALLOW_OUT_OF_ORDER_RESULTS = Self(value=1 << 1)
 
 
-struct PresentTimingInfoFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PresentTimingInfoFlagsEXT(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -13271,19 +15641,19 @@ struct PresentTimingInfoFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, W
         return Bool(self._value)
 
     def __or__(self, other: PresentTimingInfoFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PresentTimingInfoFlagsEXT) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PresentTimingInfoFlagsEXT):
         self._value |= other.value()
 
     def __and__(self, other: PresentTimingInfoFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PresentTimingInfoFlagsEXT) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PresentTimingInfoFlagsEXT):
         self._value &= other.value()
@@ -13297,11 +15667,17 @@ struct PresentTimingInfoFlagsEXT(TrivialRegisterPassable, Equatable, Hashable, W
     def is_superset(self, other: PresentTimingInfoFlagsEXT) -> Bool:
         return self & other == other
 
-    comptime PRESENT_AT_RELATIVE_TIME = Self(value = PresentTimingInfoFlagBitsEXT.PRESENT_AT_RELATIVE_TIME.value())
-    comptime PRESENT_AT_NEAREST_REFRESH_CYCLE = Self(value = PresentTimingInfoFlagBitsEXT.PRESENT_AT_NEAREST_REFRESH_CYCLE.value())
+    comptime PRESENT_AT_RELATIVE_TIME = Self(
+        value=PresentTimingInfoFlagBitsEXT.PRESENT_AT_RELATIVE_TIME.value()
+    )
+    comptime PRESENT_AT_NEAREST_REFRESH_CYCLE = Self(
+        value=PresentTimingInfoFlagBitsEXT.PRESENT_AT_NEAREST_REFRESH_CYCLE.value()
+    )
 
 
-struct PresentTimingInfoFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable):
+struct PresentTimingInfoFlagBitsEXT(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -13311,13 +15687,15 @@ struct PresentTimingInfoFlagBitsEXT(TrivialRegisterPassable, Hashable, Writable)
         return self._value
 
     def __or__(self, other: Self) -> PresentTimingInfoFlagsEXT:
-        return PresentTimingInfoFlagsEXT(value = self._value | other._value)
+        return PresentTimingInfoFlagsEXT(value=self._value | other._value)
 
-    comptime PRESENT_AT_RELATIVE_TIME = Self(value = 1 << 0)
-    comptime PRESENT_AT_NEAREST_REFRESH_CYCLE = Self(value = 1 << 1)
+    comptime PRESENT_AT_RELATIVE_TIME = Self(value=1 << 0)
+    comptime PRESENT_AT_NEAREST_REFRESH_CYCLE = Self(value=1 << 1)
 
 
-struct SwapchainImageUsageFlagsOHOS(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct SwapchainImageUsageFlagsOHOS(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -13337,19 +15715,19 @@ struct SwapchainImageUsageFlagsOHOS(TrivialRegisterPassable, Equatable, Hashable
         return Bool(self._value)
 
     def __or__(self, other: SwapchainImageUsageFlagsOHOS) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: SwapchainImageUsageFlagsOHOS) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: SwapchainImageUsageFlagsOHOS):
         self._value |= other.value()
 
     def __and__(self, other: SwapchainImageUsageFlagsOHOS) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: SwapchainImageUsageFlagsOHOS) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: SwapchainImageUsageFlagsOHOS):
         self._value &= other.value()
@@ -13363,10 +15741,12 @@ struct SwapchainImageUsageFlagsOHOS(TrivialRegisterPassable, Equatable, Hashable
     def is_superset(self, other: SwapchainImageUsageFlagsOHOS) -> Bool:
         return self & other == other
 
-    comptime SHARED = Self(value = SwapchainImageUsageFlagBitsOHOS.SHARED.value())
+    comptime SHARED = Self(value=SwapchainImageUsageFlagBitsOHOS.SHARED.value())
 
 
-struct SwapchainImageUsageFlagBitsOHOS(TrivialRegisterPassable, Hashable, Writable):
+struct SwapchainImageUsageFlagBitsOHOS(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -13376,12 +15756,14 @@ struct SwapchainImageUsageFlagBitsOHOS(TrivialRegisterPassable, Hashable, Writab
         return self._value
 
     def __or__(self, other: Self) -> SwapchainImageUsageFlagsOHOS:
-        return SwapchainImageUsageFlagsOHOS(value = self._value | other._value)
+        return SwapchainImageUsageFlagsOHOS(value=self._value | other._value)
 
-    comptime SHARED = Self(value = 1 << 0)
+    comptime SHARED = Self(value=1 << 0)
 
 
-struct PerformanceCounterDescriptionFlagsARM(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct PerformanceCounterDescriptionFlagsARM(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -13401,24 +15783,26 @@ struct PerformanceCounterDescriptionFlagsARM(TrivialRegisterPassable, Equatable,
         return Bool(self._value)
 
     def __or__(self, other: PerformanceCounterDescriptionFlagsARM) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: PerformanceCounterDescriptionFlagsARM) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: PerformanceCounterDescriptionFlagsARM):
         self._value |= other.value()
 
     def __and__(self, other: PerformanceCounterDescriptionFlagsARM) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: PerformanceCounterDescriptionFlagsARM) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: PerformanceCounterDescriptionFlagsARM):
         self._value &= other.value()
 
-    def __contains__(self, other: PerformanceCounterDescriptionFlagsARM) -> Bool:
+    def __contains__(
+        self, other: PerformanceCounterDescriptionFlagsARM
+    ) -> Bool:
         return self.is_superset(other)
 
     def is_subset(self, other: PerformanceCounterDescriptionFlagsARM) -> Bool:
@@ -13428,7 +15812,9 @@ struct PerformanceCounterDescriptionFlagsARM(TrivialRegisterPassable, Equatable,
         return self & other == other
 
 
-struct PerformanceCounterDescriptionFlagBitsARM(TrivialRegisterPassable, Hashable, Writable):
+struct PerformanceCounterDescriptionFlagBitsARM(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -13438,10 +15824,14 @@ struct PerformanceCounterDescriptionFlagBitsARM(TrivialRegisterPassable, Hashabl
         return self._value
 
     def __or__(self, other: Self) -> PerformanceCounterDescriptionFlagsARM:
-        return PerformanceCounterDescriptionFlagsARM(value = self._value | other._value)
+        return PerformanceCounterDescriptionFlagsARM(
+            value=self._value | other._value
+        )
 
 
-struct VideoCodecOperationFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoCodecOperationFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -13461,19 +15851,19 @@ struct VideoCodecOperationFlagsKHR(TrivialRegisterPassable, Equatable, Hashable,
         return Bool(self._value)
 
     def __or__(self, other: VideoCodecOperationFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoCodecOperationFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoCodecOperationFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoCodecOperationFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoCodecOperationFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoCodecOperationFlagsKHR):
         self._value &= other.value()
@@ -13487,17 +15877,33 @@ struct VideoCodecOperationFlagsKHR(TrivialRegisterPassable, Equatable, Hashable,
     def is_superset(self, other: VideoCodecOperationFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime NONE = Self(value = VideoCodecOperationFlagBitsKHR.NONE.value())
-    comptime DECODE_H264 = Self(value = VideoCodecOperationFlagBitsKHR.DECODE_H264.value())
-    comptime DECODE_H265 = Self(value = VideoCodecOperationFlagBitsKHR.DECODE_H265.value())
-    comptime DECODE_AV1 = Self(value = VideoCodecOperationFlagBitsKHR.DECODE_AV1.value())
-    comptime DECODE_VP9 = Self(value = VideoCodecOperationFlagBitsKHR.DECODE_VP9.value())
-    comptime ENCODE_H264 = Self(value = VideoCodecOperationFlagBitsKHR.ENCODE_H264.value())
-    comptime ENCODE_H265 = Self(value = VideoCodecOperationFlagBitsKHR.ENCODE_H265.value())
-    comptime ENCODE_AV1 = Self(value = VideoCodecOperationFlagBitsKHR.ENCODE_AV1.value())
+    comptime NONE = Self(value=VideoCodecOperationFlagBitsKHR.NONE.value())
+    comptime DECODE_H264 = Self(
+        value=VideoCodecOperationFlagBitsKHR.DECODE_H264.value()
+    )
+    comptime DECODE_H265 = Self(
+        value=VideoCodecOperationFlagBitsKHR.DECODE_H265.value()
+    )
+    comptime DECODE_AV1 = Self(
+        value=VideoCodecOperationFlagBitsKHR.DECODE_AV1.value()
+    )
+    comptime DECODE_VP9 = Self(
+        value=VideoCodecOperationFlagBitsKHR.DECODE_VP9.value()
+    )
+    comptime ENCODE_H264 = Self(
+        value=VideoCodecOperationFlagBitsKHR.ENCODE_H264.value()
+    )
+    comptime ENCODE_H265 = Self(
+        value=VideoCodecOperationFlagBitsKHR.ENCODE_H265.value()
+    )
+    comptime ENCODE_AV1 = Self(
+        value=VideoCodecOperationFlagBitsKHR.ENCODE_AV1.value()
+    )
 
 
-struct VideoCodecOperationFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoCodecOperationFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -13507,19 +15913,21 @@ struct VideoCodecOperationFlagBitsKHR(TrivialRegisterPassable, Hashable, Writabl
         return self._value
 
     def __or__(self, other: Self) -> VideoCodecOperationFlagsKHR:
-        return VideoCodecOperationFlagsKHR(value = self._value | other._value)
+        return VideoCodecOperationFlagsKHR(value=self._value | other._value)
 
-    comptime NONE = Self(value = 0)
-    comptime DECODE_H264 = Self(value = 1 << 0)
-    comptime DECODE_H265 = Self(value = 1 << 1)
-    comptime DECODE_AV1 = Self(value = 1 << 2)
-    comptime DECODE_VP9 = Self(value = 1 << 3)
-    comptime ENCODE_H264 = Self(value = 1 << 16)
-    comptime ENCODE_H265 = Self(value = 1 << 17)
-    comptime ENCODE_AV1 = Self(value = 1 << 18)
+    comptime NONE = Self(value=0)
+    comptime DECODE_H264 = Self(value=1 << 0)
+    comptime DECODE_H265 = Self(value=1 << 1)
+    comptime DECODE_AV1 = Self(value=1 << 2)
+    comptime DECODE_VP9 = Self(value=1 << 3)
+    comptime ENCODE_H264 = Self(value=1 << 16)
+    comptime ENCODE_H265 = Self(value=1 << 17)
+    comptime ENCODE_AV1 = Self(value=1 << 18)
 
 
-struct VideoCapabilityFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoCapabilityFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -13539,19 +15947,19 @@ struct VideoCapabilityFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Wri
         return Bool(self._value)
 
     def __or__(self, other: VideoCapabilityFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoCapabilityFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoCapabilityFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoCapabilityFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoCapabilityFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoCapabilityFlagsKHR):
         self._value &= other.value()
@@ -13565,11 +15973,15 @@ struct VideoCapabilityFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Wri
     def is_superset(self, other: VideoCapabilityFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime PROTECTED_CONTENT = Self(value = VideoCapabilityFlagBitsKHR.PROTECTED_CONTENT.value())
-    comptime SEPARATE_REFERENCE_IMAGES = Self(value = VideoCapabilityFlagBitsKHR.SEPARATE_REFERENCE_IMAGES.value())
+    comptime PROTECTED_CONTENT = Self(
+        value=VideoCapabilityFlagBitsKHR.PROTECTED_CONTENT.value()
+    )
+    comptime SEPARATE_REFERENCE_IMAGES = Self(
+        value=VideoCapabilityFlagBitsKHR.SEPARATE_REFERENCE_IMAGES.value()
+    )
 
 
-struct VideoCapabilityFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoCapabilityFlagBitsKHR(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -13579,13 +15991,15 @@ struct VideoCapabilityFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> VideoCapabilityFlagsKHR:
-        return VideoCapabilityFlagsKHR(value = self._value | other._value)
+        return VideoCapabilityFlagsKHR(value=self._value | other._value)
 
-    comptime PROTECTED_CONTENT = Self(value = 1 << 0)
-    comptime SEPARATE_REFERENCE_IMAGES = Self(value = 1 << 1)
+    comptime PROTECTED_CONTENT = Self(value=1 << 0)
+    comptime SEPARATE_REFERENCE_IMAGES = Self(value=1 << 1)
 
 
-struct VideoSessionCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoSessionCreateFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -13605,19 +16019,19 @@ struct VideoSessionCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, 
         return Bool(self._value)
 
     def __or__(self, other: VideoSessionCreateFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoSessionCreateFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoSessionCreateFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoSessionCreateFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoSessionCreateFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoSessionCreateFlagsKHR):
         self._value &= other.value()
@@ -13631,15 +16045,29 @@ struct VideoSessionCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, 
     def is_superset(self, other: VideoSessionCreateFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime PROTECTED_CONTENT = Self(value = VideoSessionCreateFlagBitsKHR.PROTECTED_CONTENT.value())
-    comptime ALLOW_ENCODE_PARAMETER_OPTIMIZATIONS = Self(value = VideoSessionCreateFlagBitsKHR.ALLOW_ENCODE_PARAMETER_OPTIMIZATIONS.value())
-    comptime INLINE_QUERIES = Self(value = VideoSessionCreateFlagBitsKHR.INLINE_QUERIES.value())
-    comptime ALLOW_ENCODE_QUANTIZATION_DELTA_MAP = Self(value = VideoSessionCreateFlagBitsKHR.ALLOW_ENCODE_QUANTIZATION_DELTA_MAP.value())
-    comptime ALLOW_ENCODE_EMPHASIS_MAP = Self(value = VideoSessionCreateFlagBitsKHR.ALLOW_ENCODE_EMPHASIS_MAP.value())
-    comptime INLINE_SESSION_PARAMETERS = Self(value = VideoSessionCreateFlagBitsKHR.INLINE_SESSION_PARAMETERS.value())
+    comptime PROTECTED_CONTENT = Self(
+        value=VideoSessionCreateFlagBitsKHR.PROTECTED_CONTENT.value()
+    )
+    comptime ALLOW_ENCODE_PARAMETER_OPTIMIZATIONS = Self(
+        value=VideoSessionCreateFlagBitsKHR.ALLOW_ENCODE_PARAMETER_OPTIMIZATIONS.value()
+    )
+    comptime INLINE_QUERIES = Self(
+        value=VideoSessionCreateFlagBitsKHR.INLINE_QUERIES.value()
+    )
+    comptime ALLOW_ENCODE_QUANTIZATION_DELTA_MAP = Self(
+        value=VideoSessionCreateFlagBitsKHR.ALLOW_ENCODE_QUANTIZATION_DELTA_MAP.value()
+    )
+    comptime ALLOW_ENCODE_EMPHASIS_MAP = Self(
+        value=VideoSessionCreateFlagBitsKHR.ALLOW_ENCODE_EMPHASIS_MAP.value()
+    )
+    comptime INLINE_SESSION_PARAMETERS = Self(
+        value=VideoSessionCreateFlagBitsKHR.INLINE_SESSION_PARAMETERS.value()
+    )
 
 
-struct VideoSessionCreateFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoSessionCreateFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -13649,17 +16077,19 @@ struct VideoSessionCreateFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable
         return self._value
 
     def __or__(self, other: Self) -> VideoSessionCreateFlagsKHR:
-        return VideoSessionCreateFlagsKHR(value = self._value | other._value)
+        return VideoSessionCreateFlagsKHR(value=self._value | other._value)
 
-    comptime PROTECTED_CONTENT = Self(value = 1 << 0)
-    comptime ALLOW_ENCODE_PARAMETER_OPTIMIZATIONS = Self(value = 1 << 1)
-    comptime INLINE_QUERIES = Self(value = 1 << 2)
-    comptime ALLOW_ENCODE_QUANTIZATION_DELTA_MAP = Self(value = 1 << 3)
-    comptime ALLOW_ENCODE_EMPHASIS_MAP = Self(value = 1 << 4)
-    comptime INLINE_SESSION_PARAMETERS = Self(value = 1 << 5)
+    comptime PROTECTED_CONTENT = Self(value=1 << 0)
+    comptime ALLOW_ENCODE_PARAMETER_OPTIMIZATIONS = Self(value=1 << 1)
+    comptime INLINE_QUERIES = Self(value=1 << 2)
+    comptime ALLOW_ENCODE_QUANTIZATION_DELTA_MAP = Self(value=1 << 3)
+    comptime ALLOW_ENCODE_EMPHASIS_MAP = Self(value=1 << 4)
+    comptime INLINE_SESSION_PARAMETERS = Self(value=1 << 5)
 
 
-struct VideoSessionParametersCreateFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoSessionParametersCreateFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -13679,19 +16109,19 @@ struct VideoSessionParametersCreateFlagsKHR(TrivialRegisterPassable, Equatable, 
         return Bool(self._value)
 
     def __or__(self, other: VideoSessionParametersCreateFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoSessionParametersCreateFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoSessionParametersCreateFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoSessionParametersCreateFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoSessionParametersCreateFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoSessionParametersCreateFlagsKHR):
         self._value &= other.value()
@@ -13705,10 +16135,14 @@ struct VideoSessionParametersCreateFlagsKHR(TrivialRegisterPassable, Equatable, 
     def is_superset(self, other: VideoSessionParametersCreateFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime QUANTIZATION_MAP_COMPATIBLE = Self(value = VideoSessionParametersCreateFlagBitsKHR.QUANTIZATION_MAP_COMPATIBLE.value())
+    comptime QUANTIZATION_MAP_COMPATIBLE = Self(
+        value=VideoSessionParametersCreateFlagBitsKHR.QUANTIZATION_MAP_COMPATIBLE.value()
+    )
 
 
-struct VideoSessionParametersCreateFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoSessionParametersCreateFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -13718,12 +16152,16 @@ struct VideoSessionParametersCreateFlagBitsKHR(TrivialRegisterPassable, Hashable
         return self._value
 
     def __or__(self, other: Self) -> VideoSessionParametersCreateFlagsKHR:
-        return VideoSessionParametersCreateFlagsKHR(value = self._value | other._value)
+        return VideoSessionParametersCreateFlagsKHR(
+            value=self._value | other._value
+        )
 
-    comptime QUANTIZATION_MAP_COMPATIBLE = Self(value = 1 << 0)
+    comptime QUANTIZATION_MAP_COMPATIBLE = Self(value=1 << 0)
 
 
-struct VideoBeginCodingFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoBeginCodingFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -13743,19 +16181,19 @@ struct VideoBeginCodingFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Wr
         return Bool(self._value)
 
     def __or__(self, other: VideoBeginCodingFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoBeginCodingFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoBeginCodingFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoBeginCodingFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoBeginCodingFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoBeginCodingFlagsKHR):
         self._value &= other.value()
@@ -13770,7 +16208,7 @@ struct VideoBeginCodingFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Wr
         return self & other == other
 
 
-struct VideoBeginCodingFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoBeginCodingFlagBitsKHR(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -13780,10 +16218,12 @@ struct VideoBeginCodingFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> VideoBeginCodingFlagsKHR:
-        return VideoBeginCodingFlagsKHR(value = self._value | other._value)
+        return VideoBeginCodingFlagsKHR(value=self._value | other._value)
 
 
-struct VideoEndCodingFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoEndCodingFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -13803,19 +16243,19 @@ struct VideoEndCodingFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writ
         return Bool(self._value)
 
     def __or__(self, other: VideoEndCodingFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoEndCodingFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoEndCodingFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoEndCodingFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoEndCodingFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoEndCodingFlagsKHR):
         self._value &= other.value()
@@ -13830,7 +16270,7 @@ struct VideoEndCodingFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writ
         return self & other == other
 
 
-struct VideoEndCodingFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoEndCodingFlagBitsKHR(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -13840,10 +16280,12 @@ struct VideoEndCodingFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> VideoEndCodingFlagsKHR:
-        return VideoEndCodingFlagsKHR(value = self._value | other._value)
+        return VideoEndCodingFlagsKHR(value=self._value | other._value)
 
 
-struct VideoCodingControlFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoCodingControlFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -13863,19 +16305,19 @@ struct VideoCodingControlFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, 
         return Bool(self._value)
 
     def __or__(self, other: VideoCodingControlFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoCodingControlFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoCodingControlFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoCodingControlFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoCodingControlFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoCodingControlFlagsKHR):
         self._value &= other.value()
@@ -13889,12 +16331,18 @@ struct VideoCodingControlFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, 
     def is_superset(self, other: VideoCodingControlFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime RESET = Self(value = VideoCodingControlFlagBitsKHR.RESET.value())
-    comptime ENCODE_RATE_CONTROL = Self(value = VideoCodingControlFlagBitsKHR.ENCODE_RATE_CONTROL.value())
-    comptime ENCODE_QUALITY_LEVEL = Self(value = VideoCodingControlFlagBitsKHR.ENCODE_QUALITY_LEVEL.value())
+    comptime RESET = Self(value=VideoCodingControlFlagBitsKHR.RESET.value())
+    comptime ENCODE_RATE_CONTROL = Self(
+        value=VideoCodingControlFlagBitsKHR.ENCODE_RATE_CONTROL.value()
+    )
+    comptime ENCODE_QUALITY_LEVEL = Self(
+        value=VideoCodingControlFlagBitsKHR.ENCODE_QUALITY_LEVEL.value()
+    )
 
 
-struct VideoCodingControlFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoCodingControlFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -13904,14 +16352,16 @@ struct VideoCodingControlFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable
         return self._value
 
     def __or__(self, other: Self) -> VideoCodingControlFlagsKHR:
-        return VideoCodingControlFlagsKHR(value = self._value | other._value)
+        return VideoCodingControlFlagsKHR(value=self._value | other._value)
 
-    comptime RESET = Self(value = 1 << 0)
-    comptime ENCODE_RATE_CONTROL = Self(value = 1 << 1)
-    comptime ENCODE_QUALITY_LEVEL = Self(value = 1 << 2)
+    comptime RESET = Self(value=1 << 0)
+    comptime ENCODE_RATE_CONTROL = Self(value=1 << 1)
+    comptime ENCODE_QUALITY_LEVEL = Self(value=1 << 2)
 
 
-struct VideoDecodeUsageFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoDecodeUsageFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -13931,19 +16381,19 @@ struct VideoDecodeUsageFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Wr
         return Bool(self._value)
 
     def __or__(self, other: VideoDecodeUsageFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoDecodeUsageFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoDecodeUsageFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoDecodeUsageFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoDecodeUsageFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoDecodeUsageFlagsKHR):
         self._value &= other.value()
@@ -13957,13 +16407,17 @@ struct VideoDecodeUsageFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Wr
     def is_superset(self, other: VideoDecodeUsageFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime DEFAULT = Self(value = VideoDecodeUsageFlagBitsKHR.DEFAULT.value())
-    comptime TRANSCODING = Self(value = VideoDecodeUsageFlagBitsKHR.TRANSCODING.value())
-    comptime OFFLINE = Self(value = VideoDecodeUsageFlagBitsKHR.OFFLINE.value())
-    comptime STREAMING = Self(value = VideoDecodeUsageFlagBitsKHR.STREAMING.value())
+    comptime DEFAULT = Self(value=VideoDecodeUsageFlagBitsKHR.DEFAULT.value())
+    comptime TRANSCODING = Self(
+        value=VideoDecodeUsageFlagBitsKHR.TRANSCODING.value()
+    )
+    comptime OFFLINE = Self(value=VideoDecodeUsageFlagBitsKHR.OFFLINE.value())
+    comptime STREAMING = Self(
+        value=VideoDecodeUsageFlagBitsKHR.STREAMING.value()
+    )
 
 
-struct VideoDecodeUsageFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoDecodeUsageFlagBitsKHR(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -13973,15 +16427,17 @@ struct VideoDecodeUsageFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> VideoDecodeUsageFlagsKHR:
-        return VideoDecodeUsageFlagsKHR(value = self._value | other._value)
+        return VideoDecodeUsageFlagsKHR(value=self._value | other._value)
 
-    comptime DEFAULT = Self(value = 0)
-    comptime TRANSCODING = Self(value = 1 << 0)
-    comptime OFFLINE = Self(value = 1 << 1)
-    comptime STREAMING = Self(value = 1 << 2)
+    comptime DEFAULT = Self(value=0)
+    comptime TRANSCODING = Self(value=1 << 0)
+    comptime OFFLINE = Self(value=1 << 1)
+    comptime STREAMING = Self(value=1 << 2)
 
 
-struct VideoDecodeCapabilityFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoDecodeCapabilityFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -14001,19 +16457,19 @@ struct VideoDecodeCapabilityFlagsKHR(TrivialRegisterPassable, Equatable, Hashabl
         return Bool(self._value)
 
     def __or__(self, other: VideoDecodeCapabilityFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoDecodeCapabilityFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoDecodeCapabilityFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoDecodeCapabilityFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoDecodeCapabilityFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoDecodeCapabilityFlagsKHR):
         self._value &= other.value()
@@ -14027,11 +16483,17 @@ struct VideoDecodeCapabilityFlagsKHR(TrivialRegisterPassable, Equatable, Hashabl
     def is_superset(self, other: VideoDecodeCapabilityFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime DPB_AND_OUTPUT_COINCIDE = Self(value = VideoDecodeCapabilityFlagBitsKHR.DPB_AND_OUTPUT_COINCIDE.value())
-    comptime DPB_AND_OUTPUT_DISTINCT = Self(value = VideoDecodeCapabilityFlagBitsKHR.DPB_AND_OUTPUT_DISTINCT.value())
+    comptime DPB_AND_OUTPUT_COINCIDE = Self(
+        value=VideoDecodeCapabilityFlagBitsKHR.DPB_AND_OUTPUT_COINCIDE.value()
+    )
+    comptime DPB_AND_OUTPUT_DISTINCT = Self(
+        value=VideoDecodeCapabilityFlagBitsKHR.DPB_AND_OUTPUT_DISTINCT.value()
+    )
 
 
-struct VideoDecodeCapabilityFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoDecodeCapabilityFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -14041,13 +16503,15 @@ struct VideoDecodeCapabilityFlagBitsKHR(TrivialRegisterPassable, Hashable, Writa
         return self._value
 
     def __or__(self, other: Self) -> VideoDecodeCapabilityFlagsKHR:
-        return VideoDecodeCapabilityFlagsKHR(value = self._value | other._value)
+        return VideoDecodeCapabilityFlagsKHR(value=self._value | other._value)
 
-    comptime DPB_AND_OUTPUT_COINCIDE = Self(value = 1 << 0)
-    comptime DPB_AND_OUTPUT_DISTINCT = Self(value = 1 << 1)
+    comptime DPB_AND_OUTPUT_COINCIDE = Self(value=1 << 0)
+    comptime DPB_AND_OUTPUT_DISTINCT = Self(value=1 << 1)
 
 
-struct VideoDecodeFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoDecodeFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -14067,19 +16531,19 @@ struct VideoDecodeFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writabl
         return Bool(self._value)
 
     def __or__(self, other: VideoDecodeFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoDecodeFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoDecodeFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoDecodeFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoDecodeFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoDecodeFlagsKHR):
         self._value &= other.value()
@@ -14094,7 +16558,7 @@ struct VideoDecodeFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writabl
         return self & other == other
 
 
-struct VideoDecodeFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoDecodeFlagBitsKHR(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -14104,10 +16568,12 @@ struct VideoDecodeFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> VideoDecodeFlagsKHR:
-        return VideoDecodeFlagsKHR(value = self._value | other._value)
+        return VideoDecodeFlagsKHR(value=self._value | other._value)
 
 
-struct VideoDecodeH264PictureLayoutFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoDecodeH264PictureLayoutFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -14127,19 +16593,19 @@ struct VideoDecodeH264PictureLayoutFlagsKHR(TrivialRegisterPassable, Equatable, 
         return Bool(self._value)
 
     def __or__(self, other: VideoDecodeH264PictureLayoutFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoDecodeH264PictureLayoutFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoDecodeH264PictureLayoutFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoDecodeH264PictureLayoutFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoDecodeH264PictureLayoutFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoDecodeH264PictureLayoutFlagsKHR):
         self._value &= other.value()
@@ -14153,12 +16619,20 @@ struct VideoDecodeH264PictureLayoutFlagsKHR(TrivialRegisterPassable, Equatable, 
     def is_superset(self, other: VideoDecodeH264PictureLayoutFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime PROGRESSIVE = Self(value = VideoDecodeH264PictureLayoutFlagBitsKHR.PROGRESSIVE.value())
-    comptime INTERLACED_INTERLEAVED_LINES = Self(value = VideoDecodeH264PictureLayoutFlagBitsKHR.INTERLACED_INTERLEAVED_LINES.value())
-    comptime INTERLACED_SEPARATE_PLANES = Self(value = VideoDecodeH264PictureLayoutFlagBitsKHR.INTERLACED_SEPARATE_PLANES.value())
+    comptime PROGRESSIVE = Self(
+        value=VideoDecodeH264PictureLayoutFlagBitsKHR.PROGRESSIVE.value()
+    )
+    comptime INTERLACED_INTERLEAVED_LINES = Self(
+        value=VideoDecodeH264PictureLayoutFlagBitsKHR.INTERLACED_INTERLEAVED_LINES.value()
+    )
+    comptime INTERLACED_SEPARATE_PLANES = Self(
+        value=VideoDecodeH264PictureLayoutFlagBitsKHR.INTERLACED_SEPARATE_PLANES.value()
+    )
 
 
-struct VideoDecodeH264PictureLayoutFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoDecodeH264PictureLayoutFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -14168,14 +16642,18 @@ struct VideoDecodeH264PictureLayoutFlagBitsKHR(TrivialRegisterPassable, Hashable
         return self._value
 
     def __or__(self, other: Self) -> VideoDecodeH264PictureLayoutFlagsKHR:
-        return VideoDecodeH264PictureLayoutFlagsKHR(value = self._value | other._value)
+        return VideoDecodeH264PictureLayoutFlagsKHR(
+            value=self._value | other._value
+        )
 
-    comptime PROGRESSIVE = Self(value = 0)
-    comptime INTERLACED_INTERLEAVED_LINES = Self(value = 1 << 0)
-    comptime INTERLACED_SEPARATE_PLANES = Self(value = 1 << 1)
+    comptime PROGRESSIVE = Self(value=0)
+    comptime INTERLACED_INTERLEAVED_LINES = Self(value=1 << 0)
+    comptime INTERLACED_SEPARATE_PLANES = Self(value=1 << 1)
 
 
-struct VideoEncodeFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoEncodeFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -14195,19 +16673,19 @@ struct VideoEncodeFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writabl
         return Bool(self._value)
 
     def __or__(self, other: VideoEncodeFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoEncodeFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoEncodeFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoEncodeFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoEncodeFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoEncodeFlagsKHR):
         self._value &= other.value()
@@ -14221,12 +16699,18 @@ struct VideoEncodeFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writabl
     def is_superset(self, other: VideoEncodeFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime WITH_QUANTIZATION_DELTA_MAP = Self(value = VideoEncodeFlagBitsKHR.WITH_QUANTIZATION_DELTA_MAP.value())
-    comptime WITH_EMPHASIS_MAP = Self(value = VideoEncodeFlagBitsKHR.WITH_EMPHASIS_MAP.value())
-    comptime INTRA_REFRESH = Self(value = VideoEncodeFlagBitsKHR.INTRA_REFRESH.value())
+    comptime WITH_QUANTIZATION_DELTA_MAP = Self(
+        value=VideoEncodeFlagBitsKHR.WITH_QUANTIZATION_DELTA_MAP.value()
+    )
+    comptime WITH_EMPHASIS_MAP = Self(
+        value=VideoEncodeFlagBitsKHR.WITH_EMPHASIS_MAP.value()
+    )
+    comptime INTRA_REFRESH = Self(
+        value=VideoEncodeFlagBitsKHR.INTRA_REFRESH.value()
+    )
 
 
-struct VideoEncodeFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoEncodeFlagBitsKHR(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -14236,14 +16720,16 @@ struct VideoEncodeFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> VideoEncodeFlagsKHR:
-        return VideoEncodeFlagsKHR(value = self._value | other._value)
+        return VideoEncodeFlagsKHR(value=self._value | other._value)
 
-    comptime WITH_QUANTIZATION_DELTA_MAP = Self(value = 1 << 0)
-    comptime WITH_EMPHASIS_MAP = Self(value = 1 << 1)
-    comptime INTRA_REFRESH = Self(value = 1 << 2)
+    comptime WITH_QUANTIZATION_DELTA_MAP = Self(value=1 << 0)
+    comptime WITH_EMPHASIS_MAP = Self(value=1 << 1)
+    comptime INTRA_REFRESH = Self(value=1 << 2)
 
 
-struct VideoEncodeUsageFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoEncodeUsageFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -14263,19 +16749,19 @@ struct VideoEncodeUsageFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Wr
         return Bool(self._value)
 
     def __or__(self, other: VideoEncodeUsageFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoEncodeUsageFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoEncodeUsageFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoEncodeUsageFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoEncodeUsageFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoEncodeUsageFlagsKHR):
         self._value &= other.value()
@@ -14289,14 +16775,22 @@ struct VideoEncodeUsageFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Wr
     def is_superset(self, other: VideoEncodeUsageFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime DEFAULT = Self(value = VideoEncodeUsageFlagBitsKHR.DEFAULT.value())
-    comptime TRANSCODING = Self(value = VideoEncodeUsageFlagBitsKHR.TRANSCODING.value())
-    comptime STREAMING = Self(value = VideoEncodeUsageFlagBitsKHR.STREAMING.value())
-    comptime RECORDING = Self(value = VideoEncodeUsageFlagBitsKHR.RECORDING.value())
-    comptime CONFERENCING = Self(value = VideoEncodeUsageFlagBitsKHR.CONFERENCING.value())
+    comptime DEFAULT = Self(value=VideoEncodeUsageFlagBitsKHR.DEFAULT.value())
+    comptime TRANSCODING = Self(
+        value=VideoEncodeUsageFlagBitsKHR.TRANSCODING.value()
+    )
+    comptime STREAMING = Self(
+        value=VideoEncodeUsageFlagBitsKHR.STREAMING.value()
+    )
+    comptime RECORDING = Self(
+        value=VideoEncodeUsageFlagBitsKHR.RECORDING.value()
+    )
+    comptime CONFERENCING = Self(
+        value=VideoEncodeUsageFlagBitsKHR.CONFERENCING.value()
+    )
 
 
-struct VideoEncodeUsageFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoEncodeUsageFlagBitsKHR(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -14306,16 +16800,18 @@ struct VideoEncodeUsageFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> VideoEncodeUsageFlagsKHR:
-        return VideoEncodeUsageFlagsKHR(value = self._value | other._value)
+        return VideoEncodeUsageFlagsKHR(value=self._value | other._value)
 
-    comptime DEFAULT = Self(value = 0)
-    comptime TRANSCODING = Self(value = 1 << 0)
-    comptime STREAMING = Self(value = 1 << 1)
-    comptime RECORDING = Self(value = 1 << 2)
-    comptime CONFERENCING = Self(value = 1 << 3)
+    comptime DEFAULT = Self(value=0)
+    comptime TRANSCODING = Self(value=1 << 0)
+    comptime STREAMING = Self(value=1 << 1)
+    comptime RECORDING = Self(value=1 << 2)
+    comptime CONFERENCING = Self(value=1 << 3)
 
 
-struct VideoEncodeContentFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoEncodeContentFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -14335,19 +16831,19 @@ struct VideoEncodeContentFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, 
         return Bool(self._value)
 
     def __or__(self, other: VideoEncodeContentFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoEncodeContentFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoEncodeContentFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoEncodeContentFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoEncodeContentFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoEncodeContentFlagsKHR):
         self._value &= other.value()
@@ -14361,13 +16857,17 @@ struct VideoEncodeContentFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, 
     def is_superset(self, other: VideoEncodeContentFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime DEFAULT = Self(value = VideoEncodeContentFlagBitsKHR.DEFAULT.value())
-    comptime CAMERA = Self(value = VideoEncodeContentFlagBitsKHR.CAMERA.value())
-    comptime DESKTOP = Self(value = VideoEncodeContentFlagBitsKHR.DESKTOP.value())
-    comptime RENDERED = Self(value = VideoEncodeContentFlagBitsKHR.RENDERED.value())
+    comptime DEFAULT = Self(value=VideoEncodeContentFlagBitsKHR.DEFAULT.value())
+    comptime CAMERA = Self(value=VideoEncodeContentFlagBitsKHR.CAMERA.value())
+    comptime DESKTOP = Self(value=VideoEncodeContentFlagBitsKHR.DESKTOP.value())
+    comptime RENDERED = Self(
+        value=VideoEncodeContentFlagBitsKHR.RENDERED.value()
+    )
 
 
-struct VideoEncodeContentFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoEncodeContentFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -14377,15 +16877,17 @@ struct VideoEncodeContentFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable
         return self._value
 
     def __or__(self, other: Self) -> VideoEncodeContentFlagsKHR:
-        return VideoEncodeContentFlagsKHR(value = self._value | other._value)
+        return VideoEncodeContentFlagsKHR(value=self._value | other._value)
 
-    comptime DEFAULT = Self(value = 0)
-    comptime CAMERA = Self(value = 1 << 0)
-    comptime DESKTOP = Self(value = 1 << 1)
-    comptime RENDERED = Self(value = 1 << 2)
+    comptime DEFAULT = Self(value=0)
+    comptime CAMERA = Self(value=1 << 0)
+    comptime DESKTOP = Self(value=1 << 1)
+    comptime RENDERED = Self(value=1 << 2)
 
 
-struct VideoEncodeCapabilityFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoEncodeCapabilityFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -14405,19 +16907,19 @@ struct VideoEncodeCapabilityFlagsKHR(TrivialRegisterPassable, Equatable, Hashabl
         return Bool(self._value)
 
     def __or__(self, other: VideoEncodeCapabilityFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoEncodeCapabilityFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoEncodeCapabilityFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoEncodeCapabilityFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoEncodeCapabilityFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoEncodeCapabilityFlagsKHR):
         self._value &= other.value()
@@ -14431,13 +16933,23 @@ struct VideoEncodeCapabilityFlagsKHR(TrivialRegisterPassable, Equatable, Hashabl
     def is_superset(self, other: VideoEncodeCapabilityFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime PRECEDING_EXTERNALLY_ENCODED_BYTES = Self(value = VideoEncodeCapabilityFlagBitsKHR.PRECEDING_EXTERNALLY_ENCODED_BYTES.value())
-    comptime INSUFFICIENT_BITSTREAM_BUFFER_RANGE_DETECTION = Self(value = VideoEncodeCapabilityFlagBitsKHR.INSUFFICIENT_BITSTREAM_BUFFER_RANGE_DETECTION.value())
-    comptime QUANTIZATION_DELTA_MAP = Self(value = VideoEncodeCapabilityFlagBitsKHR.QUANTIZATION_DELTA_MAP.value())
-    comptime EMPHASIS_MAP = Self(value = VideoEncodeCapabilityFlagBitsKHR.EMPHASIS_MAP.value())
+    comptime PRECEDING_EXTERNALLY_ENCODED_BYTES = Self(
+        value=VideoEncodeCapabilityFlagBitsKHR.PRECEDING_EXTERNALLY_ENCODED_BYTES.value()
+    )
+    comptime INSUFFICIENT_BITSTREAM_BUFFER_RANGE_DETECTION = Self(
+        value=VideoEncodeCapabilityFlagBitsKHR.INSUFFICIENT_BITSTREAM_BUFFER_RANGE_DETECTION.value()
+    )
+    comptime QUANTIZATION_DELTA_MAP = Self(
+        value=VideoEncodeCapabilityFlagBitsKHR.QUANTIZATION_DELTA_MAP.value()
+    )
+    comptime EMPHASIS_MAP = Self(
+        value=VideoEncodeCapabilityFlagBitsKHR.EMPHASIS_MAP.value()
+    )
 
 
-struct VideoEncodeCapabilityFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoEncodeCapabilityFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -14447,15 +16959,17 @@ struct VideoEncodeCapabilityFlagBitsKHR(TrivialRegisterPassable, Hashable, Writa
         return self._value
 
     def __or__(self, other: Self) -> VideoEncodeCapabilityFlagsKHR:
-        return VideoEncodeCapabilityFlagsKHR(value = self._value | other._value)
+        return VideoEncodeCapabilityFlagsKHR(value=self._value | other._value)
 
-    comptime PRECEDING_EXTERNALLY_ENCODED_BYTES = Self(value = 1 << 0)
-    comptime INSUFFICIENT_BITSTREAM_BUFFER_RANGE_DETECTION = Self(value = 1 << 1)
-    comptime QUANTIZATION_DELTA_MAP = Self(value = 1 << 2)
-    comptime EMPHASIS_MAP = Self(value = 1 << 3)
+    comptime PRECEDING_EXTERNALLY_ENCODED_BYTES = Self(value=1 << 0)
+    comptime INSUFFICIENT_BITSTREAM_BUFFER_RANGE_DETECTION = Self(value=1 << 1)
+    comptime QUANTIZATION_DELTA_MAP = Self(value=1 << 2)
+    comptime EMPHASIS_MAP = Self(value=1 << 3)
 
 
-struct VideoEncodeFeedbackFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoEncodeFeedbackFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -14475,19 +16989,19 @@ struct VideoEncodeFeedbackFlagsKHR(TrivialRegisterPassable, Equatable, Hashable,
         return Bool(self._value)
 
     def __or__(self, other: VideoEncodeFeedbackFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoEncodeFeedbackFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoEncodeFeedbackFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoEncodeFeedbackFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoEncodeFeedbackFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoEncodeFeedbackFlagsKHR):
         self._value &= other.value()
@@ -14501,19 +17015,41 @@ struct VideoEncodeFeedbackFlagsKHR(TrivialRegisterPassable, Equatable, Hashable,
     def is_superset(self, other: VideoEncodeFeedbackFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime BITSTREAM_BUFFER_OFFSET = Self(value = VideoEncodeFeedbackFlagBitsKHR.BITSTREAM_BUFFER_OFFSET.value())
-    comptime BITSTREAM_BYTES_WRITTEN = Self(value = VideoEncodeFeedbackFlagBitsKHR.BITSTREAM_BYTES_WRITTEN.value())
-    comptime BITSTREAM_HAS_OVERRIDES = Self(value = VideoEncodeFeedbackFlagBitsKHR.BITSTREAM_HAS_OVERRIDES.value())
-    comptime RESERVED_3 = Self(value = VideoEncodeFeedbackFlagBitsKHR.RESERVED_3.value())
-    comptime RESERVED_4 = Self(value = VideoEncodeFeedbackFlagBitsKHR.RESERVED_4.value())
-    comptime RESERVED_5 = Self(value = VideoEncodeFeedbackFlagBitsKHR.RESERVED_5.value())
-    comptime RESERVED_6 = Self(value = VideoEncodeFeedbackFlagBitsKHR.RESERVED_6.value())
-    comptime RESERVED_7 = Self(value = VideoEncodeFeedbackFlagBitsKHR.RESERVED_7.value())
-    comptime RESERVED_8 = Self(value = VideoEncodeFeedbackFlagBitsKHR.RESERVED_8.value())
-    comptime RESERVED_9 = Self(value = VideoEncodeFeedbackFlagBitsKHR.RESERVED_9.value())
+    comptime BITSTREAM_BUFFER_OFFSET = Self(
+        value=VideoEncodeFeedbackFlagBitsKHR.BITSTREAM_BUFFER_OFFSET.value()
+    )
+    comptime BITSTREAM_BYTES_WRITTEN = Self(
+        value=VideoEncodeFeedbackFlagBitsKHR.BITSTREAM_BYTES_WRITTEN.value()
+    )
+    comptime BITSTREAM_HAS_OVERRIDES = Self(
+        value=VideoEncodeFeedbackFlagBitsKHR.BITSTREAM_HAS_OVERRIDES.value()
+    )
+    comptime RESERVED_3 = Self(
+        value=VideoEncodeFeedbackFlagBitsKHR.RESERVED_3.value()
+    )
+    comptime RESERVED_4 = Self(
+        value=VideoEncodeFeedbackFlagBitsKHR.RESERVED_4.value()
+    )
+    comptime RESERVED_5 = Self(
+        value=VideoEncodeFeedbackFlagBitsKHR.RESERVED_5.value()
+    )
+    comptime RESERVED_6 = Self(
+        value=VideoEncodeFeedbackFlagBitsKHR.RESERVED_6.value()
+    )
+    comptime RESERVED_7 = Self(
+        value=VideoEncodeFeedbackFlagBitsKHR.RESERVED_7.value()
+    )
+    comptime RESERVED_8 = Self(
+        value=VideoEncodeFeedbackFlagBitsKHR.RESERVED_8.value()
+    )
+    comptime RESERVED_9 = Self(
+        value=VideoEncodeFeedbackFlagBitsKHR.RESERVED_9.value()
+    )
 
 
-struct VideoEncodeFeedbackFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoEncodeFeedbackFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -14523,21 +17059,23 @@ struct VideoEncodeFeedbackFlagBitsKHR(TrivialRegisterPassable, Hashable, Writabl
         return self._value
 
     def __or__(self, other: Self) -> VideoEncodeFeedbackFlagsKHR:
-        return VideoEncodeFeedbackFlagsKHR(value = self._value | other._value)
+        return VideoEncodeFeedbackFlagsKHR(value=self._value | other._value)
 
-    comptime BITSTREAM_BUFFER_OFFSET = Self(value = 1 << 0)
-    comptime BITSTREAM_BYTES_WRITTEN = Self(value = 1 << 1)
-    comptime BITSTREAM_HAS_OVERRIDES = Self(value = 1 << 2)
-    comptime RESERVED_3 = Self(value = 1 << 3)
-    comptime RESERVED_4 = Self(value = 1 << 4)
-    comptime RESERVED_5 = Self(value = 1 << 5)
-    comptime RESERVED_6 = Self(value = 1 << 6)
-    comptime RESERVED_7 = Self(value = 1 << 7)
-    comptime RESERVED_8 = Self(value = 1 << 8)
-    comptime RESERVED_9 = Self(value = 1 << 9)
+    comptime BITSTREAM_BUFFER_OFFSET = Self(value=1 << 0)
+    comptime BITSTREAM_BYTES_WRITTEN = Self(value=1 << 1)
+    comptime BITSTREAM_HAS_OVERRIDES = Self(value=1 << 2)
+    comptime RESERVED_3 = Self(value=1 << 3)
+    comptime RESERVED_4 = Self(value=1 << 4)
+    comptime RESERVED_5 = Self(value=1 << 5)
+    comptime RESERVED_6 = Self(value=1 << 6)
+    comptime RESERVED_7 = Self(value=1 << 7)
+    comptime RESERVED_8 = Self(value=1 << 8)
+    comptime RESERVED_9 = Self(value=1 << 9)
 
 
-struct VideoEncodeRateControlFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoEncodeRateControlFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -14557,19 +17095,19 @@ struct VideoEncodeRateControlFlagsKHR(TrivialRegisterPassable, Equatable, Hashab
         return Bool(self._value)
 
     def __or__(self, other: VideoEncodeRateControlFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoEncodeRateControlFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoEncodeRateControlFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoEncodeRateControlFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoEncodeRateControlFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoEncodeRateControlFlagsKHR):
         self._value &= other.value()
@@ -14584,7 +17122,9 @@ struct VideoEncodeRateControlFlagsKHR(TrivialRegisterPassable, Equatable, Hashab
         return self & other == other
 
 
-struct VideoEncodeRateControlFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoEncodeRateControlFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -14594,10 +17134,12 @@ struct VideoEncodeRateControlFlagBitsKHR(TrivialRegisterPassable, Hashable, Writ
         return self._value
 
     def __or__(self, other: Self) -> VideoEncodeRateControlFlagsKHR:
-        return VideoEncodeRateControlFlagsKHR(value = self._value | other._value)
+        return VideoEncodeRateControlFlagsKHR(value=self._value | other._value)
 
 
-struct VideoEncodeRateControlModeFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoEncodeRateControlModeFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -14617,19 +17159,19 @@ struct VideoEncodeRateControlModeFlagsKHR(TrivialRegisterPassable, Equatable, Ha
         return Bool(self._value)
 
     def __or__(self, other: VideoEncodeRateControlModeFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoEncodeRateControlModeFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoEncodeRateControlModeFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoEncodeRateControlModeFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoEncodeRateControlModeFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoEncodeRateControlModeFlagsKHR):
         self._value &= other.value()
@@ -14643,13 +17185,19 @@ struct VideoEncodeRateControlModeFlagsKHR(TrivialRegisterPassable, Equatable, Ha
     def is_superset(self, other: VideoEncodeRateControlModeFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime DEFAULT = Self(value = VideoEncodeRateControlModeFlagBitsKHR.DEFAULT.value())
-    comptime DISABLED = Self(value = VideoEncodeRateControlModeFlagBitsKHR.DISABLED.value())
-    comptime CBR = Self(value = VideoEncodeRateControlModeFlagBitsKHR.CBR.value())
-    comptime VBR = Self(value = VideoEncodeRateControlModeFlagBitsKHR.VBR.value())
+    comptime DEFAULT = Self(
+        value=VideoEncodeRateControlModeFlagBitsKHR.DEFAULT.value()
+    )
+    comptime DISABLED = Self(
+        value=VideoEncodeRateControlModeFlagBitsKHR.DISABLED.value()
+    )
+    comptime CBR = Self(value=VideoEncodeRateControlModeFlagBitsKHR.CBR.value())
+    comptime VBR = Self(value=VideoEncodeRateControlModeFlagBitsKHR.VBR.value())
 
 
-struct VideoEncodeRateControlModeFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoEncodeRateControlModeFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -14659,15 +17207,19 @@ struct VideoEncodeRateControlModeFlagBitsKHR(TrivialRegisterPassable, Hashable, 
         return self._value
 
     def __or__(self, other: Self) -> VideoEncodeRateControlModeFlagsKHR:
-        return VideoEncodeRateControlModeFlagsKHR(value = self._value | other._value)
+        return VideoEncodeRateControlModeFlagsKHR(
+            value=self._value | other._value
+        )
 
-    comptime DEFAULT = Self(value = 0)
-    comptime DISABLED = Self(value = 1 << 0)
-    comptime CBR = Self(value = 1 << 1)
-    comptime VBR = Self(value = 1 << 2)
+    comptime DEFAULT = Self(value=0)
+    comptime DISABLED = Self(value=1 << 0)
+    comptime CBR = Self(value=1 << 1)
+    comptime VBR = Self(value=1 << 2)
 
 
-struct VideoEncodeIntraRefreshModeFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoEncodeIntraRefreshModeFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -14687,19 +17239,19 @@ struct VideoEncodeIntraRefreshModeFlagsKHR(TrivialRegisterPassable, Equatable, H
         return Bool(self._value)
 
     def __or__(self, other: VideoEncodeIntraRefreshModeFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoEncodeIntraRefreshModeFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoEncodeIntraRefreshModeFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoEncodeIntraRefreshModeFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoEncodeIntraRefreshModeFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoEncodeIntraRefreshModeFlagsKHR):
         self._value &= other.value()
@@ -14713,14 +17265,26 @@ struct VideoEncodeIntraRefreshModeFlagsKHR(TrivialRegisterPassable, Equatable, H
     def is_superset(self, other: VideoEncodeIntraRefreshModeFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime NONE = Self(value = VideoEncodeIntraRefreshModeFlagBitsKHR.NONE.value())
-    comptime PER_PICTURE_PARTITION = Self(value = VideoEncodeIntraRefreshModeFlagBitsKHR.PER_PICTURE_PARTITION.value())
-    comptime BLOCK_BASED = Self(value = VideoEncodeIntraRefreshModeFlagBitsKHR.BLOCK_BASED.value())
-    comptime BLOCK_ROW_BASED = Self(value = VideoEncodeIntraRefreshModeFlagBitsKHR.BLOCK_ROW_BASED.value())
-    comptime BLOCK_COLUMN_BASED = Self(value = VideoEncodeIntraRefreshModeFlagBitsKHR.BLOCK_COLUMN_BASED.value())
+    comptime NONE = Self(
+        value=VideoEncodeIntraRefreshModeFlagBitsKHR.NONE.value()
+    )
+    comptime PER_PICTURE_PARTITION = Self(
+        value=VideoEncodeIntraRefreshModeFlagBitsKHR.PER_PICTURE_PARTITION.value()
+    )
+    comptime BLOCK_BASED = Self(
+        value=VideoEncodeIntraRefreshModeFlagBitsKHR.BLOCK_BASED.value()
+    )
+    comptime BLOCK_ROW_BASED = Self(
+        value=VideoEncodeIntraRefreshModeFlagBitsKHR.BLOCK_ROW_BASED.value()
+    )
+    comptime BLOCK_COLUMN_BASED = Self(
+        value=VideoEncodeIntraRefreshModeFlagBitsKHR.BLOCK_COLUMN_BASED.value()
+    )
 
 
-struct VideoEncodeIntraRefreshModeFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoEncodeIntraRefreshModeFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -14730,16 +17294,20 @@ struct VideoEncodeIntraRefreshModeFlagBitsKHR(TrivialRegisterPassable, Hashable,
         return self._value
 
     def __or__(self, other: Self) -> VideoEncodeIntraRefreshModeFlagsKHR:
-        return VideoEncodeIntraRefreshModeFlagsKHR(value = self._value | other._value)
+        return VideoEncodeIntraRefreshModeFlagsKHR(
+            value=self._value | other._value
+        )
 
-    comptime NONE = Self(value = 0)
-    comptime PER_PICTURE_PARTITION = Self(value = 1 << 0)
-    comptime BLOCK_BASED = Self(value = 1 << 1)
-    comptime BLOCK_ROW_BASED = Self(value = 1 << 2)
-    comptime BLOCK_COLUMN_BASED = Self(value = 1 << 3)
+    comptime NONE = Self(value=0)
+    comptime PER_PICTURE_PARTITION = Self(value=1 << 0)
+    comptime BLOCK_BASED = Self(value=1 << 1)
+    comptime BLOCK_ROW_BASED = Self(value=1 << 2)
+    comptime BLOCK_COLUMN_BASED = Self(value=1 << 3)
 
 
-struct VideoChromaSubsamplingFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoChromaSubsamplingFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -14759,19 +17327,19 @@ struct VideoChromaSubsamplingFlagsKHR(TrivialRegisterPassable, Equatable, Hashab
         return Bool(self._value)
 
     def __or__(self, other: VideoChromaSubsamplingFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoChromaSubsamplingFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoChromaSubsamplingFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoChromaSubsamplingFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoChromaSubsamplingFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoChromaSubsamplingFlagsKHR):
         self._value &= other.value()
@@ -14785,14 +17353,26 @@ struct VideoChromaSubsamplingFlagsKHR(TrivialRegisterPassable, Equatable, Hashab
     def is_superset(self, other: VideoChromaSubsamplingFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime INVALID = Self(value = VideoChromaSubsamplingFlagBitsKHR.INVALID.value())
-    comptime MONOCHROME = Self(value = VideoChromaSubsamplingFlagBitsKHR.MONOCHROME.value())
-    comptime SUBSAMPLING_420 = Self(value = VideoChromaSubsamplingFlagBitsKHR.SUBSAMPLING_420.value())
-    comptime SUBSAMPLING_422 = Self(value = VideoChromaSubsamplingFlagBitsKHR.SUBSAMPLING_422.value())
-    comptime SUBSAMPLING_444 = Self(value = VideoChromaSubsamplingFlagBitsKHR.SUBSAMPLING_444.value())
+    comptime INVALID = Self(
+        value=VideoChromaSubsamplingFlagBitsKHR.INVALID.value()
+    )
+    comptime MONOCHROME = Self(
+        value=VideoChromaSubsamplingFlagBitsKHR.MONOCHROME.value()
+    )
+    comptime SUBSAMPLING_420 = Self(
+        value=VideoChromaSubsamplingFlagBitsKHR.SUBSAMPLING_420.value()
+    )
+    comptime SUBSAMPLING_422 = Self(
+        value=VideoChromaSubsamplingFlagBitsKHR.SUBSAMPLING_422.value()
+    )
+    comptime SUBSAMPLING_444 = Self(
+        value=VideoChromaSubsamplingFlagBitsKHR.SUBSAMPLING_444.value()
+    )
 
 
-struct VideoChromaSubsamplingFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoChromaSubsamplingFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -14802,16 +17382,18 @@ struct VideoChromaSubsamplingFlagBitsKHR(TrivialRegisterPassable, Hashable, Writ
         return self._value
 
     def __or__(self, other: Self) -> VideoChromaSubsamplingFlagsKHR:
-        return VideoChromaSubsamplingFlagsKHR(value = self._value | other._value)
+        return VideoChromaSubsamplingFlagsKHR(value=self._value | other._value)
 
-    comptime INVALID = Self(value = 0)
-    comptime MONOCHROME = Self(value = 1 << 0)
-    comptime SUBSAMPLING_420 = Self(value = 1 << 1)
-    comptime SUBSAMPLING_422 = Self(value = 1 << 2)
-    comptime SUBSAMPLING_444 = Self(value = 1 << 3)
+    comptime INVALID = Self(value=0)
+    comptime MONOCHROME = Self(value=1 << 0)
+    comptime SUBSAMPLING_420 = Self(value=1 << 1)
+    comptime SUBSAMPLING_422 = Self(value=1 << 2)
+    comptime SUBSAMPLING_444 = Self(value=1 << 3)
 
 
-struct VideoComponentBitDepthFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoComponentBitDepthFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -14831,19 +17413,19 @@ struct VideoComponentBitDepthFlagsKHR(TrivialRegisterPassable, Equatable, Hashab
         return Bool(self._value)
 
     def __or__(self, other: VideoComponentBitDepthFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoComponentBitDepthFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoComponentBitDepthFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoComponentBitDepthFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoComponentBitDepthFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoComponentBitDepthFlagsKHR):
         self._value &= other.value()
@@ -14857,13 +17439,23 @@ struct VideoComponentBitDepthFlagsKHR(TrivialRegisterPassable, Equatable, Hashab
     def is_superset(self, other: VideoComponentBitDepthFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime INVALID = Self(value = VideoComponentBitDepthFlagBitsKHR.INVALID.value())
-    comptime DEPTH_8 = Self(value = VideoComponentBitDepthFlagBitsKHR.DEPTH_8.value())
-    comptime DEPTH_10 = Self(value = VideoComponentBitDepthFlagBitsKHR.DEPTH_10.value())
-    comptime DEPTH_12 = Self(value = VideoComponentBitDepthFlagBitsKHR.DEPTH_12.value())
+    comptime INVALID = Self(
+        value=VideoComponentBitDepthFlagBitsKHR.INVALID.value()
+    )
+    comptime DEPTH_8 = Self(
+        value=VideoComponentBitDepthFlagBitsKHR.DEPTH_8.value()
+    )
+    comptime DEPTH_10 = Self(
+        value=VideoComponentBitDepthFlagBitsKHR.DEPTH_10.value()
+    )
+    comptime DEPTH_12 = Self(
+        value=VideoComponentBitDepthFlagBitsKHR.DEPTH_12.value()
+    )
 
 
-struct VideoComponentBitDepthFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoComponentBitDepthFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -14873,15 +17465,17 @@ struct VideoComponentBitDepthFlagBitsKHR(TrivialRegisterPassable, Hashable, Writ
         return self._value
 
     def __or__(self, other: Self) -> VideoComponentBitDepthFlagsKHR:
-        return VideoComponentBitDepthFlagsKHR(value = self._value | other._value)
+        return VideoComponentBitDepthFlagsKHR(value=self._value | other._value)
 
-    comptime INVALID = Self(value = 0)
-    comptime DEPTH_8 = Self(value = 1 << 0)
-    comptime DEPTH_10 = Self(value = 1 << 2)
-    comptime DEPTH_12 = Self(value = 1 << 4)
+    comptime INVALID = Self(value=0)
+    comptime DEPTH_8 = Self(value=1 << 0)
+    comptime DEPTH_10 = Self(value=1 << 2)
+    comptime DEPTH_12 = Self(value=1 << 4)
 
 
-struct VideoEncodeH264CapabilityFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoEncodeH264CapabilityFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -14901,19 +17495,19 @@ struct VideoEncodeH264CapabilityFlagsKHR(TrivialRegisterPassable, Equatable, Has
         return Bool(self._value)
 
     def __or__(self, other: VideoEncodeH264CapabilityFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoEncodeH264CapabilityFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoEncodeH264CapabilityFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoEncodeH264CapabilityFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoEncodeH264CapabilityFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoEncodeH264CapabilityFlagsKHR):
         self._value &= other.value()
@@ -14927,20 +17521,44 @@ struct VideoEncodeH264CapabilityFlagsKHR(TrivialRegisterPassable, Equatable, Has
     def is_superset(self, other: VideoEncodeH264CapabilityFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime HRD_COMPLIANCE = Self(value = VideoEncodeH264CapabilityFlagBitsKHR.HRD_COMPLIANCE.value())
-    comptime PREDICTION_WEIGHT_TABLE_GENERATED = Self(value = VideoEncodeH264CapabilityFlagBitsKHR.PREDICTION_WEIGHT_TABLE_GENERATED.value())
-    comptime ROW_UNALIGNED_SLICE = Self(value = VideoEncodeH264CapabilityFlagBitsKHR.ROW_UNALIGNED_SLICE.value())
-    comptime DIFFERENT_SLICE_TYPE = Self(value = VideoEncodeH264CapabilityFlagBitsKHR.DIFFERENT_SLICE_TYPE.value())
-    comptime B_FRAME_IN_L0_LIST = Self(value = VideoEncodeH264CapabilityFlagBitsKHR.B_FRAME_IN_L0_LIST.value())
-    comptime B_FRAME_IN_L1_LIST = Self(value = VideoEncodeH264CapabilityFlagBitsKHR.B_FRAME_IN_L1_LIST.value())
-    comptime PER_PICTURE_TYPE_MIN_MAX_QP = Self(value = VideoEncodeH264CapabilityFlagBitsKHR.PER_PICTURE_TYPE_MIN_MAX_QP.value())
-    comptime PER_SLICE_CONSTANT_QP = Self(value = VideoEncodeH264CapabilityFlagBitsKHR.PER_SLICE_CONSTANT_QP.value())
-    comptime GENERATE_PREFIX_NALU = Self(value = VideoEncodeH264CapabilityFlagBitsKHR.GENERATE_PREFIX_NALU.value())
-    comptime MB_QP_DIFF_WRAPAROUND = Self(value = VideoEncodeH264CapabilityFlagBitsKHR.MB_QP_DIFF_WRAPAROUND.value())
-    comptime B_PICTURE_INTRA_REFRESH = Self(value = VideoEncodeH264CapabilityFlagBitsKHR.B_PICTURE_INTRA_REFRESH.value())
+    comptime HRD_COMPLIANCE = Self(
+        value=VideoEncodeH264CapabilityFlagBitsKHR.HRD_COMPLIANCE.value()
+    )
+    comptime PREDICTION_WEIGHT_TABLE_GENERATED = Self(
+        value=VideoEncodeH264CapabilityFlagBitsKHR.PREDICTION_WEIGHT_TABLE_GENERATED.value()
+    )
+    comptime ROW_UNALIGNED_SLICE = Self(
+        value=VideoEncodeH264CapabilityFlagBitsKHR.ROW_UNALIGNED_SLICE.value()
+    )
+    comptime DIFFERENT_SLICE_TYPE = Self(
+        value=VideoEncodeH264CapabilityFlagBitsKHR.DIFFERENT_SLICE_TYPE.value()
+    )
+    comptime B_FRAME_IN_L0_LIST = Self(
+        value=VideoEncodeH264CapabilityFlagBitsKHR.B_FRAME_IN_L0_LIST.value()
+    )
+    comptime B_FRAME_IN_L1_LIST = Self(
+        value=VideoEncodeH264CapabilityFlagBitsKHR.B_FRAME_IN_L1_LIST.value()
+    )
+    comptime PER_PICTURE_TYPE_MIN_MAX_QP = Self(
+        value=VideoEncodeH264CapabilityFlagBitsKHR.PER_PICTURE_TYPE_MIN_MAX_QP.value()
+    )
+    comptime PER_SLICE_CONSTANT_QP = Self(
+        value=VideoEncodeH264CapabilityFlagBitsKHR.PER_SLICE_CONSTANT_QP.value()
+    )
+    comptime GENERATE_PREFIX_NALU = Self(
+        value=VideoEncodeH264CapabilityFlagBitsKHR.GENERATE_PREFIX_NALU.value()
+    )
+    comptime MB_QP_DIFF_WRAPAROUND = Self(
+        value=VideoEncodeH264CapabilityFlagBitsKHR.MB_QP_DIFF_WRAPAROUND.value()
+    )
+    comptime B_PICTURE_INTRA_REFRESH = Self(
+        value=VideoEncodeH264CapabilityFlagBitsKHR.B_PICTURE_INTRA_REFRESH.value()
+    )
 
 
-struct VideoEncodeH264CapabilityFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoEncodeH264CapabilityFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -14950,22 +17568,26 @@ struct VideoEncodeH264CapabilityFlagBitsKHR(TrivialRegisterPassable, Hashable, W
         return self._value
 
     def __or__(self, other: Self) -> VideoEncodeH264CapabilityFlagsKHR:
-        return VideoEncodeH264CapabilityFlagsKHR(value = self._value | other._value)
+        return VideoEncodeH264CapabilityFlagsKHR(
+            value=self._value | other._value
+        )
 
-    comptime HRD_COMPLIANCE = Self(value = 1 << 0)
-    comptime PREDICTION_WEIGHT_TABLE_GENERATED = Self(value = 1 << 1)
-    comptime ROW_UNALIGNED_SLICE = Self(value = 1 << 2)
-    comptime DIFFERENT_SLICE_TYPE = Self(value = 1 << 3)
-    comptime B_FRAME_IN_L0_LIST = Self(value = 1 << 4)
-    comptime B_FRAME_IN_L1_LIST = Self(value = 1 << 5)
-    comptime PER_PICTURE_TYPE_MIN_MAX_QP = Self(value = 1 << 6)
-    comptime PER_SLICE_CONSTANT_QP = Self(value = 1 << 7)
-    comptime GENERATE_PREFIX_NALU = Self(value = 1 << 8)
-    comptime MB_QP_DIFF_WRAPAROUND = Self(value = 1 << 9)
-    comptime B_PICTURE_INTRA_REFRESH = Self(value = 1 << 10)
+    comptime HRD_COMPLIANCE = Self(value=1 << 0)
+    comptime PREDICTION_WEIGHT_TABLE_GENERATED = Self(value=1 << 1)
+    comptime ROW_UNALIGNED_SLICE = Self(value=1 << 2)
+    comptime DIFFERENT_SLICE_TYPE = Self(value=1 << 3)
+    comptime B_FRAME_IN_L0_LIST = Self(value=1 << 4)
+    comptime B_FRAME_IN_L1_LIST = Self(value=1 << 5)
+    comptime PER_PICTURE_TYPE_MIN_MAX_QP = Self(value=1 << 6)
+    comptime PER_SLICE_CONSTANT_QP = Self(value=1 << 7)
+    comptime GENERATE_PREFIX_NALU = Self(value=1 << 8)
+    comptime MB_QP_DIFF_WRAPAROUND = Self(value=1 << 9)
+    comptime B_PICTURE_INTRA_REFRESH = Self(value=1 << 10)
 
 
-struct VideoEncodeH264StdFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoEncodeH264StdFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -14985,19 +17607,19 @@ struct VideoEncodeH264StdFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, 
         return Bool(self._value)
 
     def __or__(self, other: VideoEncodeH264StdFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoEncodeH264StdFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoEncodeH264StdFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoEncodeH264StdFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoEncodeH264StdFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoEncodeH264StdFlagsKHR):
         self._value &= other.value()
@@ -15011,29 +17633,71 @@ struct VideoEncodeH264StdFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, 
     def is_superset(self, other: VideoEncodeH264StdFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime SEPARATE_COLOR_PLANE_FLAG_SET = Self(value = VideoEncodeH264StdFlagBitsKHR.SEPARATE_COLOR_PLANE_FLAG_SET.value())
-    comptime QPPRIME_Y_ZERO_TRANSFORM_BYPASS_FLAG_SET = Self(value = VideoEncodeH264StdFlagBitsKHR.QPPRIME_Y_ZERO_TRANSFORM_BYPASS_FLAG_SET.value())
-    comptime SCALING_MATRIX_PRESENT_FLAG_SET = Self(value = VideoEncodeH264StdFlagBitsKHR.SCALING_MATRIX_PRESENT_FLAG_SET.value())
-    comptime CHROMA_QP_INDEX_OFFSET = Self(value = VideoEncodeH264StdFlagBitsKHR.CHROMA_QP_INDEX_OFFSET.value())
-    comptime SECOND_CHROMA_QP_INDEX_OFFSET = Self(value = VideoEncodeH264StdFlagBitsKHR.SECOND_CHROMA_QP_INDEX_OFFSET.value())
-    comptime PIC_INIT_QP_MINUS26 = Self(value = VideoEncodeH264StdFlagBitsKHR.PIC_INIT_QP_MINUS26.value())
-    comptime WEIGHTED_PRED_FLAG_SET = Self(value = VideoEncodeH264StdFlagBitsKHR.WEIGHTED_PRED_FLAG_SET.value())
-    comptime WEIGHTED_BIPRED_IDC_EXPLICIT = Self(value = VideoEncodeH264StdFlagBitsKHR.WEIGHTED_BIPRED_IDC_EXPLICIT.value())
-    comptime WEIGHTED_BIPRED_IDC_IMPLICIT = Self(value = VideoEncodeH264StdFlagBitsKHR.WEIGHTED_BIPRED_IDC_IMPLICIT.value())
-    comptime TRANSFORM_8X8_MODE_FLAG_SET = Self(value = VideoEncodeH264StdFlagBitsKHR.TRANSFORM_8X8_MODE_FLAG_SET.value())
-    comptime DIRECT_SPATIAL_MV_PRED_FLAG_UNSET = Self(value = VideoEncodeH264StdFlagBitsKHR.DIRECT_SPATIAL_MV_PRED_FLAG_UNSET.value())
-    comptime ENTROPY_CODING_MODE_FLAG_UNSET = Self(value = VideoEncodeH264StdFlagBitsKHR.ENTROPY_CODING_MODE_FLAG_UNSET.value())
-    comptime ENTROPY_CODING_MODE_FLAG_SET = Self(value = VideoEncodeH264StdFlagBitsKHR.ENTROPY_CODING_MODE_FLAG_SET.value())
-    comptime DIRECT_8X8_INFERENCE_FLAG_UNSET = Self(value = VideoEncodeH264StdFlagBitsKHR.DIRECT_8X8_INFERENCE_FLAG_UNSET.value())
-    comptime CONSTRAINED_INTRA_PRED_FLAG_SET = Self(value = VideoEncodeH264StdFlagBitsKHR.CONSTRAINED_INTRA_PRED_FLAG_SET.value())
-    comptime DEBLOCKING_FILTER_DISABLED = Self(value = VideoEncodeH264StdFlagBitsKHR.DEBLOCKING_FILTER_DISABLED.value())
-    comptime DEBLOCKING_FILTER_ENABLED = Self(value = VideoEncodeH264StdFlagBitsKHR.DEBLOCKING_FILTER_ENABLED.value())
-    comptime DEBLOCKING_FILTER_PARTIAL = Self(value = VideoEncodeH264StdFlagBitsKHR.DEBLOCKING_FILTER_PARTIAL.value())
-    comptime SLICE_QP_DELTA = Self(value = VideoEncodeH264StdFlagBitsKHR.SLICE_QP_DELTA.value())
-    comptime DIFFERENT_SLICE_QP_DELTA = Self(value = VideoEncodeH264StdFlagBitsKHR.DIFFERENT_SLICE_QP_DELTA.value())
+    comptime SEPARATE_COLOR_PLANE_FLAG_SET = Self(
+        value=VideoEncodeH264StdFlagBitsKHR.SEPARATE_COLOR_PLANE_FLAG_SET.value()
+    )
+    comptime QPPRIME_Y_ZERO_TRANSFORM_BYPASS_FLAG_SET = Self(
+        value=VideoEncodeH264StdFlagBitsKHR.QPPRIME_Y_ZERO_TRANSFORM_BYPASS_FLAG_SET.value()
+    )
+    comptime SCALING_MATRIX_PRESENT_FLAG_SET = Self(
+        value=VideoEncodeH264StdFlagBitsKHR.SCALING_MATRIX_PRESENT_FLAG_SET.value()
+    )
+    comptime CHROMA_QP_INDEX_OFFSET = Self(
+        value=VideoEncodeH264StdFlagBitsKHR.CHROMA_QP_INDEX_OFFSET.value()
+    )
+    comptime SECOND_CHROMA_QP_INDEX_OFFSET = Self(
+        value=VideoEncodeH264StdFlagBitsKHR.SECOND_CHROMA_QP_INDEX_OFFSET.value()
+    )
+    comptime PIC_INIT_QP_MINUS26 = Self(
+        value=VideoEncodeH264StdFlagBitsKHR.PIC_INIT_QP_MINUS26.value()
+    )
+    comptime WEIGHTED_PRED_FLAG_SET = Self(
+        value=VideoEncodeH264StdFlagBitsKHR.WEIGHTED_PRED_FLAG_SET.value()
+    )
+    comptime WEIGHTED_BIPRED_IDC_EXPLICIT = Self(
+        value=VideoEncodeH264StdFlagBitsKHR.WEIGHTED_BIPRED_IDC_EXPLICIT.value()
+    )
+    comptime WEIGHTED_BIPRED_IDC_IMPLICIT = Self(
+        value=VideoEncodeH264StdFlagBitsKHR.WEIGHTED_BIPRED_IDC_IMPLICIT.value()
+    )
+    comptime TRANSFORM_8X8_MODE_FLAG_SET = Self(
+        value=VideoEncodeH264StdFlagBitsKHR.TRANSFORM_8X8_MODE_FLAG_SET.value()
+    )
+    comptime DIRECT_SPATIAL_MV_PRED_FLAG_UNSET = Self(
+        value=VideoEncodeH264StdFlagBitsKHR.DIRECT_SPATIAL_MV_PRED_FLAG_UNSET.value()
+    )
+    comptime ENTROPY_CODING_MODE_FLAG_UNSET = Self(
+        value=VideoEncodeH264StdFlagBitsKHR.ENTROPY_CODING_MODE_FLAG_UNSET.value()
+    )
+    comptime ENTROPY_CODING_MODE_FLAG_SET = Self(
+        value=VideoEncodeH264StdFlagBitsKHR.ENTROPY_CODING_MODE_FLAG_SET.value()
+    )
+    comptime DIRECT_8X8_INFERENCE_FLAG_UNSET = Self(
+        value=VideoEncodeH264StdFlagBitsKHR.DIRECT_8X8_INFERENCE_FLAG_UNSET.value()
+    )
+    comptime CONSTRAINED_INTRA_PRED_FLAG_SET = Self(
+        value=VideoEncodeH264StdFlagBitsKHR.CONSTRAINED_INTRA_PRED_FLAG_SET.value()
+    )
+    comptime DEBLOCKING_FILTER_DISABLED = Self(
+        value=VideoEncodeH264StdFlagBitsKHR.DEBLOCKING_FILTER_DISABLED.value()
+    )
+    comptime DEBLOCKING_FILTER_ENABLED = Self(
+        value=VideoEncodeH264StdFlagBitsKHR.DEBLOCKING_FILTER_ENABLED.value()
+    )
+    comptime DEBLOCKING_FILTER_PARTIAL = Self(
+        value=VideoEncodeH264StdFlagBitsKHR.DEBLOCKING_FILTER_PARTIAL.value()
+    )
+    comptime SLICE_QP_DELTA = Self(
+        value=VideoEncodeH264StdFlagBitsKHR.SLICE_QP_DELTA.value()
+    )
+    comptime DIFFERENT_SLICE_QP_DELTA = Self(
+        value=VideoEncodeH264StdFlagBitsKHR.DIFFERENT_SLICE_QP_DELTA.value()
+    )
 
 
-struct VideoEncodeH264StdFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoEncodeH264StdFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -15043,31 +17707,33 @@ struct VideoEncodeH264StdFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable
         return self._value
 
     def __or__(self, other: Self) -> VideoEncodeH264StdFlagsKHR:
-        return VideoEncodeH264StdFlagsKHR(value = self._value | other._value)
+        return VideoEncodeH264StdFlagsKHR(value=self._value | other._value)
 
-    comptime SEPARATE_COLOR_PLANE_FLAG_SET = Self(value = 1 << 0)
-    comptime QPPRIME_Y_ZERO_TRANSFORM_BYPASS_FLAG_SET = Self(value = 1 << 1)
-    comptime SCALING_MATRIX_PRESENT_FLAG_SET = Self(value = 1 << 2)
-    comptime CHROMA_QP_INDEX_OFFSET = Self(value = 1 << 3)
-    comptime SECOND_CHROMA_QP_INDEX_OFFSET = Self(value = 1 << 4)
-    comptime PIC_INIT_QP_MINUS26 = Self(value = 1 << 5)
-    comptime WEIGHTED_PRED_FLAG_SET = Self(value = 1 << 6)
-    comptime WEIGHTED_BIPRED_IDC_EXPLICIT = Self(value = 1 << 7)
-    comptime WEIGHTED_BIPRED_IDC_IMPLICIT = Self(value = 1 << 8)
-    comptime TRANSFORM_8X8_MODE_FLAG_SET = Self(value = 1 << 9)
-    comptime DIRECT_SPATIAL_MV_PRED_FLAG_UNSET = Self(value = 1 << 10)
-    comptime ENTROPY_CODING_MODE_FLAG_UNSET = Self(value = 1 << 11)
-    comptime ENTROPY_CODING_MODE_FLAG_SET = Self(value = 1 << 12)
-    comptime DIRECT_8X8_INFERENCE_FLAG_UNSET = Self(value = 1 << 13)
-    comptime CONSTRAINED_INTRA_PRED_FLAG_SET = Self(value = 1 << 14)
-    comptime DEBLOCKING_FILTER_DISABLED = Self(value = 1 << 15)
-    comptime DEBLOCKING_FILTER_ENABLED = Self(value = 1 << 16)
-    comptime DEBLOCKING_FILTER_PARTIAL = Self(value = 1 << 17)
-    comptime SLICE_QP_DELTA = Self(value = 1 << 19)
-    comptime DIFFERENT_SLICE_QP_DELTA = Self(value = 1 << 20)
+    comptime SEPARATE_COLOR_PLANE_FLAG_SET = Self(value=1 << 0)
+    comptime QPPRIME_Y_ZERO_TRANSFORM_BYPASS_FLAG_SET = Self(value=1 << 1)
+    comptime SCALING_MATRIX_PRESENT_FLAG_SET = Self(value=1 << 2)
+    comptime CHROMA_QP_INDEX_OFFSET = Self(value=1 << 3)
+    comptime SECOND_CHROMA_QP_INDEX_OFFSET = Self(value=1 << 4)
+    comptime PIC_INIT_QP_MINUS26 = Self(value=1 << 5)
+    comptime WEIGHTED_PRED_FLAG_SET = Self(value=1 << 6)
+    comptime WEIGHTED_BIPRED_IDC_EXPLICIT = Self(value=1 << 7)
+    comptime WEIGHTED_BIPRED_IDC_IMPLICIT = Self(value=1 << 8)
+    comptime TRANSFORM_8X8_MODE_FLAG_SET = Self(value=1 << 9)
+    comptime DIRECT_SPATIAL_MV_PRED_FLAG_UNSET = Self(value=1 << 10)
+    comptime ENTROPY_CODING_MODE_FLAG_UNSET = Self(value=1 << 11)
+    comptime ENTROPY_CODING_MODE_FLAG_SET = Self(value=1 << 12)
+    comptime DIRECT_8X8_INFERENCE_FLAG_UNSET = Self(value=1 << 13)
+    comptime CONSTRAINED_INTRA_PRED_FLAG_SET = Self(value=1 << 14)
+    comptime DEBLOCKING_FILTER_DISABLED = Self(value=1 << 15)
+    comptime DEBLOCKING_FILTER_ENABLED = Self(value=1 << 16)
+    comptime DEBLOCKING_FILTER_PARTIAL = Self(value=1 << 17)
+    comptime SLICE_QP_DELTA = Self(value=1 << 19)
+    comptime DIFFERENT_SLICE_QP_DELTA = Self(value=1 << 20)
 
 
-struct VideoEncodeH264RateControlFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoEncodeH264RateControlFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -15087,19 +17753,19 @@ struct VideoEncodeH264RateControlFlagsKHR(TrivialRegisterPassable, Equatable, Ha
         return Bool(self._value)
 
     def __or__(self, other: VideoEncodeH264RateControlFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoEncodeH264RateControlFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoEncodeH264RateControlFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoEncodeH264RateControlFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoEncodeH264RateControlFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoEncodeH264RateControlFlagsKHR):
         self._value &= other.value()
@@ -15113,14 +17779,26 @@ struct VideoEncodeH264RateControlFlagsKHR(TrivialRegisterPassable, Equatable, Ha
     def is_superset(self, other: VideoEncodeH264RateControlFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime ATTEMPT_HRD_COMPLIANCE = Self(value = VideoEncodeH264RateControlFlagBitsKHR.ATTEMPT_HRD_COMPLIANCE.value())
-    comptime REGULAR_GOP = Self(value = VideoEncodeH264RateControlFlagBitsKHR.REGULAR_GOP.value())
-    comptime REFERENCE_PATTERN_FLAT = Self(value = VideoEncodeH264RateControlFlagBitsKHR.REFERENCE_PATTERN_FLAT.value())
-    comptime REFERENCE_PATTERN_DYADIC = Self(value = VideoEncodeH264RateControlFlagBitsKHR.REFERENCE_PATTERN_DYADIC.value())
-    comptime TEMPORAL_LAYER_PATTERN_DYADIC = Self(value = VideoEncodeH264RateControlFlagBitsKHR.TEMPORAL_LAYER_PATTERN_DYADIC.value())
+    comptime ATTEMPT_HRD_COMPLIANCE = Self(
+        value=VideoEncodeH264RateControlFlagBitsKHR.ATTEMPT_HRD_COMPLIANCE.value()
+    )
+    comptime REGULAR_GOP = Self(
+        value=VideoEncodeH264RateControlFlagBitsKHR.REGULAR_GOP.value()
+    )
+    comptime REFERENCE_PATTERN_FLAT = Self(
+        value=VideoEncodeH264RateControlFlagBitsKHR.REFERENCE_PATTERN_FLAT.value()
+    )
+    comptime REFERENCE_PATTERN_DYADIC = Self(
+        value=VideoEncodeH264RateControlFlagBitsKHR.REFERENCE_PATTERN_DYADIC.value()
+    )
+    comptime TEMPORAL_LAYER_PATTERN_DYADIC = Self(
+        value=VideoEncodeH264RateControlFlagBitsKHR.TEMPORAL_LAYER_PATTERN_DYADIC.value()
+    )
 
 
-struct VideoEncodeH264RateControlFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoEncodeH264RateControlFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -15130,16 +17808,20 @@ struct VideoEncodeH264RateControlFlagBitsKHR(TrivialRegisterPassable, Hashable, 
         return self._value
 
     def __or__(self, other: Self) -> VideoEncodeH264RateControlFlagsKHR:
-        return VideoEncodeH264RateControlFlagsKHR(value = self._value | other._value)
+        return VideoEncodeH264RateControlFlagsKHR(
+            value=self._value | other._value
+        )
 
-    comptime ATTEMPT_HRD_COMPLIANCE = Self(value = 1 << 0)
-    comptime REGULAR_GOP = Self(value = 1 << 1)
-    comptime REFERENCE_PATTERN_FLAT = Self(value = 1 << 2)
-    comptime REFERENCE_PATTERN_DYADIC = Self(value = 1 << 3)
-    comptime TEMPORAL_LAYER_PATTERN_DYADIC = Self(value = 1 << 4)
+    comptime ATTEMPT_HRD_COMPLIANCE = Self(value=1 << 0)
+    comptime REGULAR_GOP = Self(value=1 << 1)
+    comptime REFERENCE_PATTERN_FLAT = Self(value=1 << 2)
+    comptime REFERENCE_PATTERN_DYADIC = Self(value=1 << 3)
+    comptime TEMPORAL_LAYER_PATTERN_DYADIC = Self(value=1 << 4)
 
 
-struct VideoEncodeH265CapabilityFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoEncodeH265CapabilityFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -15159,19 +17841,19 @@ struct VideoEncodeH265CapabilityFlagsKHR(TrivialRegisterPassable, Equatable, Has
         return Bool(self._value)
 
     def __or__(self, other: VideoEncodeH265CapabilityFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoEncodeH265CapabilityFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoEncodeH265CapabilityFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoEncodeH265CapabilityFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoEncodeH265CapabilityFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoEncodeH265CapabilityFlagsKHR):
         self._value &= other.value()
@@ -15185,21 +17867,47 @@ struct VideoEncodeH265CapabilityFlagsKHR(TrivialRegisterPassable, Equatable, Has
     def is_superset(self, other: VideoEncodeH265CapabilityFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime HRD_COMPLIANCE = Self(value = VideoEncodeH265CapabilityFlagBitsKHR.HRD_COMPLIANCE.value())
-    comptime PREDICTION_WEIGHT_TABLE_GENERATED = Self(value = VideoEncodeH265CapabilityFlagBitsKHR.PREDICTION_WEIGHT_TABLE_GENERATED.value())
-    comptime ROW_UNALIGNED_SLICE_SEGMENT = Self(value = VideoEncodeH265CapabilityFlagBitsKHR.ROW_UNALIGNED_SLICE_SEGMENT.value())
-    comptime DIFFERENT_SLICE_SEGMENT_TYPE = Self(value = VideoEncodeH265CapabilityFlagBitsKHR.DIFFERENT_SLICE_SEGMENT_TYPE.value())
-    comptime B_FRAME_IN_L0_LIST = Self(value = VideoEncodeH265CapabilityFlagBitsKHR.B_FRAME_IN_L0_LIST.value())
-    comptime B_FRAME_IN_L1_LIST = Self(value = VideoEncodeH265CapabilityFlagBitsKHR.B_FRAME_IN_L1_LIST.value())
-    comptime PER_PICTURE_TYPE_MIN_MAX_QP = Self(value = VideoEncodeH265CapabilityFlagBitsKHR.PER_PICTURE_TYPE_MIN_MAX_QP.value())
-    comptime PER_SLICE_SEGMENT_CONSTANT_QP = Self(value = VideoEncodeH265CapabilityFlagBitsKHR.PER_SLICE_SEGMENT_CONSTANT_QP.value())
-    comptime MULTIPLE_TILES_PER_SLICE_SEGMENT = Self(value = VideoEncodeH265CapabilityFlagBitsKHR.MULTIPLE_TILES_PER_SLICE_SEGMENT.value())
-    comptime MULTIPLE_SLICE_SEGMENTS_PER_TILE = Self(value = VideoEncodeH265CapabilityFlagBitsKHR.MULTIPLE_SLICE_SEGMENTS_PER_TILE.value())
-    comptime CU_QP_DIFF_WRAPAROUND = Self(value = VideoEncodeH265CapabilityFlagBitsKHR.CU_QP_DIFF_WRAPAROUND.value())
-    comptime B_PICTURE_INTRA_REFRESH = Self(value = VideoEncodeH265CapabilityFlagBitsKHR.B_PICTURE_INTRA_REFRESH.value())
+    comptime HRD_COMPLIANCE = Self(
+        value=VideoEncodeH265CapabilityFlagBitsKHR.HRD_COMPLIANCE.value()
+    )
+    comptime PREDICTION_WEIGHT_TABLE_GENERATED = Self(
+        value=VideoEncodeH265CapabilityFlagBitsKHR.PREDICTION_WEIGHT_TABLE_GENERATED.value()
+    )
+    comptime ROW_UNALIGNED_SLICE_SEGMENT = Self(
+        value=VideoEncodeH265CapabilityFlagBitsKHR.ROW_UNALIGNED_SLICE_SEGMENT.value()
+    )
+    comptime DIFFERENT_SLICE_SEGMENT_TYPE = Self(
+        value=VideoEncodeH265CapabilityFlagBitsKHR.DIFFERENT_SLICE_SEGMENT_TYPE.value()
+    )
+    comptime B_FRAME_IN_L0_LIST = Self(
+        value=VideoEncodeH265CapabilityFlagBitsKHR.B_FRAME_IN_L0_LIST.value()
+    )
+    comptime B_FRAME_IN_L1_LIST = Self(
+        value=VideoEncodeH265CapabilityFlagBitsKHR.B_FRAME_IN_L1_LIST.value()
+    )
+    comptime PER_PICTURE_TYPE_MIN_MAX_QP = Self(
+        value=VideoEncodeH265CapabilityFlagBitsKHR.PER_PICTURE_TYPE_MIN_MAX_QP.value()
+    )
+    comptime PER_SLICE_SEGMENT_CONSTANT_QP = Self(
+        value=VideoEncodeH265CapabilityFlagBitsKHR.PER_SLICE_SEGMENT_CONSTANT_QP.value()
+    )
+    comptime MULTIPLE_TILES_PER_SLICE_SEGMENT = Self(
+        value=VideoEncodeH265CapabilityFlagBitsKHR.MULTIPLE_TILES_PER_SLICE_SEGMENT.value()
+    )
+    comptime MULTIPLE_SLICE_SEGMENTS_PER_TILE = Self(
+        value=VideoEncodeH265CapabilityFlagBitsKHR.MULTIPLE_SLICE_SEGMENTS_PER_TILE.value()
+    )
+    comptime CU_QP_DIFF_WRAPAROUND = Self(
+        value=VideoEncodeH265CapabilityFlagBitsKHR.CU_QP_DIFF_WRAPAROUND.value()
+    )
+    comptime B_PICTURE_INTRA_REFRESH = Self(
+        value=VideoEncodeH265CapabilityFlagBitsKHR.B_PICTURE_INTRA_REFRESH.value()
+    )
 
 
-struct VideoEncodeH265CapabilityFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoEncodeH265CapabilityFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -15209,23 +17917,27 @@ struct VideoEncodeH265CapabilityFlagBitsKHR(TrivialRegisterPassable, Hashable, W
         return self._value
 
     def __or__(self, other: Self) -> VideoEncodeH265CapabilityFlagsKHR:
-        return VideoEncodeH265CapabilityFlagsKHR(value = self._value | other._value)
+        return VideoEncodeH265CapabilityFlagsKHR(
+            value=self._value | other._value
+        )
 
-    comptime HRD_COMPLIANCE = Self(value = 1 << 0)
-    comptime PREDICTION_WEIGHT_TABLE_GENERATED = Self(value = 1 << 1)
-    comptime ROW_UNALIGNED_SLICE_SEGMENT = Self(value = 1 << 2)
-    comptime DIFFERENT_SLICE_SEGMENT_TYPE = Self(value = 1 << 3)
-    comptime B_FRAME_IN_L0_LIST = Self(value = 1 << 4)
-    comptime B_FRAME_IN_L1_LIST = Self(value = 1 << 5)
-    comptime PER_PICTURE_TYPE_MIN_MAX_QP = Self(value = 1 << 6)
-    comptime PER_SLICE_SEGMENT_CONSTANT_QP = Self(value = 1 << 7)
-    comptime MULTIPLE_TILES_PER_SLICE_SEGMENT = Self(value = 1 << 8)
-    comptime MULTIPLE_SLICE_SEGMENTS_PER_TILE = Self(value = 1 << 9)
-    comptime CU_QP_DIFF_WRAPAROUND = Self(value = 1 << 10)
-    comptime B_PICTURE_INTRA_REFRESH = Self(value = 1 << 11)
+    comptime HRD_COMPLIANCE = Self(value=1 << 0)
+    comptime PREDICTION_WEIGHT_TABLE_GENERATED = Self(value=1 << 1)
+    comptime ROW_UNALIGNED_SLICE_SEGMENT = Self(value=1 << 2)
+    comptime DIFFERENT_SLICE_SEGMENT_TYPE = Self(value=1 << 3)
+    comptime B_FRAME_IN_L0_LIST = Self(value=1 << 4)
+    comptime B_FRAME_IN_L1_LIST = Self(value=1 << 5)
+    comptime PER_PICTURE_TYPE_MIN_MAX_QP = Self(value=1 << 6)
+    comptime PER_SLICE_SEGMENT_CONSTANT_QP = Self(value=1 << 7)
+    comptime MULTIPLE_TILES_PER_SLICE_SEGMENT = Self(value=1 << 8)
+    comptime MULTIPLE_SLICE_SEGMENTS_PER_TILE = Self(value=1 << 9)
+    comptime CU_QP_DIFF_WRAPAROUND = Self(value=1 << 10)
+    comptime B_PICTURE_INTRA_REFRESH = Self(value=1 << 11)
 
 
-struct VideoEncodeH265StdFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoEncodeH265StdFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -15245,19 +17957,19 @@ struct VideoEncodeH265StdFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, 
         return Bool(self._value)
 
     def __or__(self, other: VideoEncodeH265StdFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoEncodeH265StdFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoEncodeH265StdFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoEncodeH265StdFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoEncodeH265StdFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoEncodeH265StdFlagsKHR):
         self._value &= other.value()
@@ -15271,30 +17983,74 @@ struct VideoEncodeH265StdFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, 
     def is_superset(self, other: VideoEncodeH265StdFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime SEPARATE_COLOR_PLANE_FLAG_SET = Self(value = VideoEncodeH265StdFlagBitsKHR.SEPARATE_COLOR_PLANE_FLAG_SET.value())
-    comptime SAMPLE_ADAPTIVE_OFFSET_ENABLED_FLAG_SET = Self(value = VideoEncodeH265StdFlagBitsKHR.SAMPLE_ADAPTIVE_OFFSET_ENABLED_FLAG_SET.value())
-    comptime SCALING_LIST_DATA_PRESENT_FLAG_SET = Self(value = VideoEncodeH265StdFlagBitsKHR.SCALING_LIST_DATA_PRESENT_FLAG_SET.value())
-    comptime PCM_ENABLED_FLAG_SET = Self(value = VideoEncodeH265StdFlagBitsKHR.PCM_ENABLED_FLAG_SET.value())
-    comptime SPS_TEMPORAL_MVP_ENABLED_FLAG_SET = Self(value = VideoEncodeH265StdFlagBitsKHR.SPS_TEMPORAL_MVP_ENABLED_FLAG_SET.value())
-    comptime INIT_QP_MINUS26 = Self(value = VideoEncodeH265StdFlagBitsKHR.INIT_QP_MINUS26.value())
-    comptime WEIGHTED_PRED_FLAG_SET = Self(value = VideoEncodeH265StdFlagBitsKHR.WEIGHTED_PRED_FLAG_SET.value())
-    comptime WEIGHTED_BIPRED_FLAG_SET = Self(value = VideoEncodeH265StdFlagBitsKHR.WEIGHTED_BIPRED_FLAG_SET.value())
-    comptime LOG2_PARALLEL_MERGE_LEVEL_MINUS2 = Self(value = VideoEncodeH265StdFlagBitsKHR.LOG2_PARALLEL_MERGE_LEVEL_MINUS2.value())
-    comptime SIGN_DATA_HIDING_ENABLED_FLAG_SET = Self(value = VideoEncodeH265StdFlagBitsKHR.SIGN_DATA_HIDING_ENABLED_FLAG_SET.value())
-    comptime TRANSFORM_SKIP_ENABLED_FLAG_SET = Self(value = VideoEncodeH265StdFlagBitsKHR.TRANSFORM_SKIP_ENABLED_FLAG_SET.value())
-    comptime TRANSFORM_SKIP_ENABLED_FLAG_UNSET = Self(value = VideoEncodeH265StdFlagBitsKHR.TRANSFORM_SKIP_ENABLED_FLAG_UNSET.value())
-    comptime PPS_SLICE_CHROMA_QP_OFFSETS_PRESENT_FLAG_SET = Self(value = VideoEncodeH265StdFlagBitsKHR.PPS_SLICE_CHROMA_QP_OFFSETS_PRESENT_FLAG_SET.value())
-    comptime TRANSQUANT_BYPASS_ENABLED_FLAG_SET = Self(value = VideoEncodeH265StdFlagBitsKHR.TRANSQUANT_BYPASS_ENABLED_FLAG_SET.value())
-    comptime CONSTRAINED_INTRA_PRED_FLAG_SET = Self(value = VideoEncodeH265StdFlagBitsKHR.CONSTRAINED_INTRA_PRED_FLAG_SET.value())
-    comptime ENTROPY_CODING_SYNC_ENABLED_FLAG_SET = Self(value = VideoEncodeH265StdFlagBitsKHR.ENTROPY_CODING_SYNC_ENABLED_FLAG_SET.value())
-    comptime DEBLOCKING_FILTER_OVERRIDE_ENABLED_FLAG_SET = Self(value = VideoEncodeH265StdFlagBitsKHR.DEBLOCKING_FILTER_OVERRIDE_ENABLED_FLAG_SET.value())
-    comptime DEPENDENT_SLICE_SEGMENTS_ENABLED_FLAG_SET = Self(value = VideoEncodeH265StdFlagBitsKHR.DEPENDENT_SLICE_SEGMENTS_ENABLED_FLAG_SET.value())
-    comptime DEPENDENT_SLICE_SEGMENT_FLAG_SET = Self(value = VideoEncodeH265StdFlagBitsKHR.DEPENDENT_SLICE_SEGMENT_FLAG_SET.value())
-    comptime SLICE_QP_DELTA = Self(value = VideoEncodeH265StdFlagBitsKHR.SLICE_QP_DELTA.value())
-    comptime DIFFERENT_SLICE_QP_DELTA = Self(value = VideoEncodeH265StdFlagBitsKHR.DIFFERENT_SLICE_QP_DELTA.value())
+    comptime SEPARATE_COLOR_PLANE_FLAG_SET = Self(
+        value=VideoEncodeH265StdFlagBitsKHR.SEPARATE_COLOR_PLANE_FLAG_SET.value()
+    )
+    comptime SAMPLE_ADAPTIVE_OFFSET_ENABLED_FLAG_SET = Self(
+        value=VideoEncodeH265StdFlagBitsKHR.SAMPLE_ADAPTIVE_OFFSET_ENABLED_FLAG_SET.value()
+    )
+    comptime SCALING_LIST_DATA_PRESENT_FLAG_SET = Self(
+        value=VideoEncodeH265StdFlagBitsKHR.SCALING_LIST_DATA_PRESENT_FLAG_SET.value()
+    )
+    comptime PCM_ENABLED_FLAG_SET = Self(
+        value=VideoEncodeH265StdFlagBitsKHR.PCM_ENABLED_FLAG_SET.value()
+    )
+    comptime SPS_TEMPORAL_MVP_ENABLED_FLAG_SET = Self(
+        value=VideoEncodeH265StdFlagBitsKHR.SPS_TEMPORAL_MVP_ENABLED_FLAG_SET.value()
+    )
+    comptime INIT_QP_MINUS26 = Self(
+        value=VideoEncodeH265StdFlagBitsKHR.INIT_QP_MINUS26.value()
+    )
+    comptime WEIGHTED_PRED_FLAG_SET = Self(
+        value=VideoEncodeH265StdFlagBitsKHR.WEIGHTED_PRED_FLAG_SET.value()
+    )
+    comptime WEIGHTED_BIPRED_FLAG_SET = Self(
+        value=VideoEncodeH265StdFlagBitsKHR.WEIGHTED_BIPRED_FLAG_SET.value()
+    )
+    comptime LOG2_PARALLEL_MERGE_LEVEL_MINUS2 = Self(
+        value=VideoEncodeH265StdFlagBitsKHR.LOG2_PARALLEL_MERGE_LEVEL_MINUS2.value()
+    )
+    comptime SIGN_DATA_HIDING_ENABLED_FLAG_SET = Self(
+        value=VideoEncodeH265StdFlagBitsKHR.SIGN_DATA_HIDING_ENABLED_FLAG_SET.value()
+    )
+    comptime TRANSFORM_SKIP_ENABLED_FLAG_SET = Self(
+        value=VideoEncodeH265StdFlagBitsKHR.TRANSFORM_SKIP_ENABLED_FLAG_SET.value()
+    )
+    comptime TRANSFORM_SKIP_ENABLED_FLAG_UNSET = Self(
+        value=VideoEncodeH265StdFlagBitsKHR.TRANSFORM_SKIP_ENABLED_FLAG_UNSET.value()
+    )
+    comptime PPS_SLICE_CHROMA_QP_OFFSETS_PRESENT_FLAG_SET = Self(
+        value=VideoEncodeH265StdFlagBitsKHR.PPS_SLICE_CHROMA_QP_OFFSETS_PRESENT_FLAG_SET.value()
+    )
+    comptime TRANSQUANT_BYPASS_ENABLED_FLAG_SET = Self(
+        value=VideoEncodeH265StdFlagBitsKHR.TRANSQUANT_BYPASS_ENABLED_FLAG_SET.value()
+    )
+    comptime CONSTRAINED_INTRA_PRED_FLAG_SET = Self(
+        value=VideoEncodeH265StdFlagBitsKHR.CONSTRAINED_INTRA_PRED_FLAG_SET.value()
+    )
+    comptime ENTROPY_CODING_SYNC_ENABLED_FLAG_SET = Self(
+        value=VideoEncodeH265StdFlagBitsKHR.ENTROPY_CODING_SYNC_ENABLED_FLAG_SET.value()
+    )
+    comptime DEBLOCKING_FILTER_OVERRIDE_ENABLED_FLAG_SET = Self(
+        value=VideoEncodeH265StdFlagBitsKHR.DEBLOCKING_FILTER_OVERRIDE_ENABLED_FLAG_SET.value()
+    )
+    comptime DEPENDENT_SLICE_SEGMENTS_ENABLED_FLAG_SET = Self(
+        value=VideoEncodeH265StdFlagBitsKHR.DEPENDENT_SLICE_SEGMENTS_ENABLED_FLAG_SET.value()
+    )
+    comptime DEPENDENT_SLICE_SEGMENT_FLAG_SET = Self(
+        value=VideoEncodeH265StdFlagBitsKHR.DEPENDENT_SLICE_SEGMENT_FLAG_SET.value()
+    )
+    comptime SLICE_QP_DELTA = Self(
+        value=VideoEncodeH265StdFlagBitsKHR.SLICE_QP_DELTA.value()
+    )
+    comptime DIFFERENT_SLICE_QP_DELTA = Self(
+        value=VideoEncodeH265StdFlagBitsKHR.DIFFERENT_SLICE_QP_DELTA.value()
+    )
 
 
-struct VideoEncodeH265StdFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoEncodeH265StdFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -15304,32 +18060,34 @@ struct VideoEncodeH265StdFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable
         return self._value
 
     def __or__(self, other: Self) -> VideoEncodeH265StdFlagsKHR:
-        return VideoEncodeH265StdFlagsKHR(value = self._value | other._value)
+        return VideoEncodeH265StdFlagsKHR(value=self._value | other._value)
 
-    comptime SEPARATE_COLOR_PLANE_FLAG_SET = Self(value = 1 << 0)
-    comptime SAMPLE_ADAPTIVE_OFFSET_ENABLED_FLAG_SET = Self(value = 1 << 1)
-    comptime SCALING_LIST_DATA_PRESENT_FLAG_SET = Self(value = 1 << 2)
-    comptime PCM_ENABLED_FLAG_SET = Self(value = 1 << 3)
-    comptime SPS_TEMPORAL_MVP_ENABLED_FLAG_SET = Self(value = 1 << 4)
-    comptime INIT_QP_MINUS26 = Self(value = 1 << 5)
-    comptime WEIGHTED_PRED_FLAG_SET = Self(value = 1 << 6)
-    comptime WEIGHTED_BIPRED_FLAG_SET = Self(value = 1 << 7)
-    comptime LOG2_PARALLEL_MERGE_LEVEL_MINUS2 = Self(value = 1 << 8)
-    comptime SIGN_DATA_HIDING_ENABLED_FLAG_SET = Self(value = 1 << 9)
-    comptime TRANSFORM_SKIP_ENABLED_FLAG_SET = Self(value = 1 << 10)
-    comptime TRANSFORM_SKIP_ENABLED_FLAG_UNSET = Self(value = 1 << 11)
-    comptime PPS_SLICE_CHROMA_QP_OFFSETS_PRESENT_FLAG_SET = Self(value = 1 << 12)
-    comptime TRANSQUANT_BYPASS_ENABLED_FLAG_SET = Self(value = 1 << 13)
-    comptime CONSTRAINED_INTRA_PRED_FLAG_SET = Self(value = 1 << 14)
-    comptime ENTROPY_CODING_SYNC_ENABLED_FLAG_SET = Self(value = 1 << 15)
-    comptime DEBLOCKING_FILTER_OVERRIDE_ENABLED_FLAG_SET = Self(value = 1 << 16)
-    comptime DEPENDENT_SLICE_SEGMENTS_ENABLED_FLAG_SET = Self(value = 1 << 17)
-    comptime DEPENDENT_SLICE_SEGMENT_FLAG_SET = Self(value = 1 << 18)
-    comptime SLICE_QP_DELTA = Self(value = 1 << 19)
-    comptime DIFFERENT_SLICE_QP_DELTA = Self(value = 1 << 20)
+    comptime SEPARATE_COLOR_PLANE_FLAG_SET = Self(value=1 << 0)
+    comptime SAMPLE_ADAPTIVE_OFFSET_ENABLED_FLAG_SET = Self(value=1 << 1)
+    comptime SCALING_LIST_DATA_PRESENT_FLAG_SET = Self(value=1 << 2)
+    comptime PCM_ENABLED_FLAG_SET = Self(value=1 << 3)
+    comptime SPS_TEMPORAL_MVP_ENABLED_FLAG_SET = Self(value=1 << 4)
+    comptime INIT_QP_MINUS26 = Self(value=1 << 5)
+    comptime WEIGHTED_PRED_FLAG_SET = Self(value=1 << 6)
+    comptime WEIGHTED_BIPRED_FLAG_SET = Self(value=1 << 7)
+    comptime LOG2_PARALLEL_MERGE_LEVEL_MINUS2 = Self(value=1 << 8)
+    comptime SIGN_DATA_HIDING_ENABLED_FLAG_SET = Self(value=1 << 9)
+    comptime TRANSFORM_SKIP_ENABLED_FLAG_SET = Self(value=1 << 10)
+    comptime TRANSFORM_SKIP_ENABLED_FLAG_UNSET = Self(value=1 << 11)
+    comptime PPS_SLICE_CHROMA_QP_OFFSETS_PRESENT_FLAG_SET = Self(value=1 << 12)
+    comptime TRANSQUANT_BYPASS_ENABLED_FLAG_SET = Self(value=1 << 13)
+    comptime CONSTRAINED_INTRA_PRED_FLAG_SET = Self(value=1 << 14)
+    comptime ENTROPY_CODING_SYNC_ENABLED_FLAG_SET = Self(value=1 << 15)
+    comptime DEBLOCKING_FILTER_OVERRIDE_ENABLED_FLAG_SET = Self(value=1 << 16)
+    comptime DEPENDENT_SLICE_SEGMENTS_ENABLED_FLAG_SET = Self(value=1 << 17)
+    comptime DEPENDENT_SLICE_SEGMENT_FLAG_SET = Self(value=1 << 18)
+    comptime SLICE_QP_DELTA = Self(value=1 << 19)
+    comptime DIFFERENT_SLICE_QP_DELTA = Self(value=1 << 20)
 
 
-struct VideoEncodeH265RateControlFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoEncodeH265RateControlFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -15349,19 +18107,19 @@ struct VideoEncodeH265RateControlFlagsKHR(TrivialRegisterPassable, Equatable, Ha
         return Bool(self._value)
 
     def __or__(self, other: VideoEncodeH265RateControlFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoEncodeH265RateControlFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoEncodeH265RateControlFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoEncodeH265RateControlFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoEncodeH265RateControlFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoEncodeH265RateControlFlagsKHR):
         self._value &= other.value()
@@ -15375,14 +18133,26 @@ struct VideoEncodeH265RateControlFlagsKHR(TrivialRegisterPassable, Equatable, Ha
     def is_superset(self, other: VideoEncodeH265RateControlFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime ATTEMPT_HRD_COMPLIANCE = Self(value = VideoEncodeH265RateControlFlagBitsKHR.ATTEMPT_HRD_COMPLIANCE.value())
-    comptime REGULAR_GOP = Self(value = VideoEncodeH265RateControlFlagBitsKHR.REGULAR_GOP.value())
-    comptime REFERENCE_PATTERN_FLAT = Self(value = VideoEncodeH265RateControlFlagBitsKHR.REFERENCE_PATTERN_FLAT.value())
-    comptime REFERENCE_PATTERN_DYADIC = Self(value = VideoEncodeH265RateControlFlagBitsKHR.REFERENCE_PATTERN_DYADIC.value())
-    comptime TEMPORAL_SUB_LAYER_PATTERN_DYADIC = Self(value = VideoEncodeH265RateControlFlagBitsKHR.TEMPORAL_SUB_LAYER_PATTERN_DYADIC.value())
+    comptime ATTEMPT_HRD_COMPLIANCE = Self(
+        value=VideoEncodeH265RateControlFlagBitsKHR.ATTEMPT_HRD_COMPLIANCE.value()
+    )
+    comptime REGULAR_GOP = Self(
+        value=VideoEncodeH265RateControlFlagBitsKHR.REGULAR_GOP.value()
+    )
+    comptime REFERENCE_PATTERN_FLAT = Self(
+        value=VideoEncodeH265RateControlFlagBitsKHR.REFERENCE_PATTERN_FLAT.value()
+    )
+    comptime REFERENCE_PATTERN_DYADIC = Self(
+        value=VideoEncodeH265RateControlFlagBitsKHR.REFERENCE_PATTERN_DYADIC.value()
+    )
+    comptime TEMPORAL_SUB_LAYER_PATTERN_DYADIC = Self(
+        value=VideoEncodeH265RateControlFlagBitsKHR.TEMPORAL_SUB_LAYER_PATTERN_DYADIC.value()
+    )
 
 
-struct VideoEncodeH265RateControlFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoEncodeH265RateControlFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -15392,16 +18162,20 @@ struct VideoEncodeH265RateControlFlagBitsKHR(TrivialRegisterPassable, Hashable, 
         return self._value
 
     def __or__(self, other: Self) -> VideoEncodeH265RateControlFlagsKHR:
-        return VideoEncodeH265RateControlFlagsKHR(value = self._value | other._value)
+        return VideoEncodeH265RateControlFlagsKHR(
+            value=self._value | other._value
+        )
 
-    comptime ATTEMPT_HRD_COMPLIANCE = Self(value = 1 << 0)
-    comptime REGULAR_GOP = Self(value = 1 << 1)
-    comptime REFERENCE_PATTERN_FLAT = Self(value = 1 << 2)
-    comptime REFERENCE_PATTERN_DYADIC = Self(value = 1 << 3)
-    comptime TEMPORAL_SUB_LAYER_PATTERN_DYADIC = Self(value = 1 << 4)
+    comptime ATTEMPT_HRD_COMPLIANCE = Self(value=1 << 0)
+    comptime REGULAR_GOP = Self(value=1 << 1)
+    comptime REFERENCE_PATTERN_FLAT = Self(value=1 << 2)
+    comptime REFERENCE_PATTERN_DYADIC = Self(value=1 << 3)
+    comptime TEMPORAL_SUB_LAYER_PATTERN_DYADIC = Self(value=1 << 4)
 
 
-struct VideoEncodeH265CtbSizeFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoEncodeH265CtbSizeFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -15421,19 +18195,19 @@ struct VideoEncodeH265CtbSizeFlagsKHR(TrivialRegisterPassable, Equatable, Hashab
         return Bool(self._value)
 
     def __or__(self, other: VideoEncodeH265CtbSizeFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoEncodeH265CtbSizeFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoEncodeH265CtbSizeFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoEncodeH265CtbSizeFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoEncodeH265CtbSizeFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoEncodeH265CtbSizeFlagsKHR):
         self._value &= other.value()
@@ -15447,12 +18221,20 @@ struct VideoEncodeH265CtbSizeFlagsKHR(TrivialRegisterPassable, Equatable, Hashab
     def is_superset(self, other: VideoEncodeH265CtbSizeFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime SIZE_16 = Self(value = VideoEncodeH265CtbSizeFlagBitsKHR.SIZE_16.value())
-    comptime SIZE_32 = Self(value = VideoEncodeH265CtbSizeFlagBitsKHR.SIZE_32.value())
-    comptime SIZE_64 = Self(value = VideoEncodeH265CtbSizeFlagBitsKHR.SIZE_64.value())
+    comptime SIZE_16 = Self(
+        value=VideoEncodeH265CtbSizeFlagBitsKHR.SIZE_16.value()
+    )
+    comptime SIZE_32 = Self(
+        value=VideoEncodeH265CtbSizeFlagBitsKHR.SIZE_32.value()
+    )
+    comptime SIZE_64 = Self(
+        value=VideoEncodeH265CtbSizeFlagBitsKHR.SIZE_64.value()
+    )
 
 
-struct VideoEncodeH265CtbSizeFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoEncodeH265CtbSizeFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -15462,14 +18244,16 @@ struct VideoEncodeH265CtbSizeFlagBitsKHR(TrivialRegisterPassable, Hashable, Writ
         return self._value
 
     def __or__(self, other: Self) -> VideoEncodeH265CtbSizeFlagsKHR:
-        return VideoEncodeH265CtbSizeFlagsKHR(value = self._value | other._value)
+        return VideoEncodeH265CtbSizeFlagsKHR(value=self._value | other._value)
 
-    comptime SIZE_16 = Self(value = 1 << 0)
-    comptime SIZE_32 = Self(value = 1 << 1)
-    comptime SIZE_64 = Self(value = 1 << 2)
+    comptime SIZE_16 = Self(value=1 << 0)
+    comptime SIZE_32 = Self(value=1 << 1)
+    comptime SIZE_64 = Self(value=1 << 2)
 
 
-struct VideoEncodeH265TransformBlockSizeFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoEncodeH265TransformBlockSizeFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -15489,39 +18273,57 @@ struct VideoEncodeH265TransformBlockSizeFlagsKHR(TrivialRegisterPassable, Equata
         return Bool(self._value)
 
     def __or__(self, other: VideoEncodeH265TransformBlockSizeFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoEncodeH265TransformBlockSizeFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoEncodeH265TransformBlockSizeFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoEncodeH265TransformBlockSizeFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
-    def __rand__(self, other: VideoEncodeH265TransformBlockSizeFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+    def __rand__(
+        self, other: VideoEncodeH265TransformBlockSizeFlagsKHR
+    ) -> Self:
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoEncodeH265TransformBlockSizeFlagsKHR):
         self._value &= other.value()
 
-    def __contains__(self, other: VideoEncodeH265TransformBlockSizeFlagsKHR) -> Bool:
+    def __contains__(
+        self, other: VideoEncodeH265TransformBlockSizeFlagsKHR
+    ) -> Bool:
         return self.is_superset(other)
 
-    def is_subset(self, other: VideoEncodeH265TransformBlockSizeFlagsKHR) -> Bool:
+    def is_subset(
+        self, other: VideoEncodeH265TransformBlockSizeFlagsKHR
+    ) -> Bool:
         return self & other == self
 
-    def is_superset(self, other: VideoEncodeH265TransformBlockSizeFlagsKHR) -> Bool:
+    def is_superset(
+        self, other: VideoEncodeH265TransformBlockSizeFlagsKHR
+    ) -> Bool:
         return self & other == other
 
-    comptime SIZE_4 = Self(value = VideoEncodeH265TransformBlockSizeFlagBitsKHR.SIZE_4.value())
-    comptime SIZE_8 = Self(value = VideoEncodeH265TransformBlockSizeFlagBitsKHR.SIZE_8.value())
-    comptime SIZE_16 = Self(value = VideoEncodeH265TransformBlockSizeFlagBitsKHR.SIZE_16.value())
-    comptime SIZE_32 = Self(value = VideoEncodeH265TransformBlockSizeFlagBitsKHR.SIZE_32.value())
+    comptime SIZE_4 = Self(
+        value=VideoEncodeH265TransformBlockSizeFlagBitsKHR.SIZE_4.value()
+    )
+    comptime SIZE_8 = Self(
+        value=VideoEncodeH265TransformBlockSizeFlagBitsKHR.SIZE_8.value()
+    )
+    comptime SIZE_16 = Self(
+        value=VideoEncodeH265TransformBlockSizeFlagBitsKHR.SIZE_16.value()
+    )
+    comptime SIZE_32 = Self(
+        value=VideoEncodeH265TransformBlockSizeFlagBitsKHR.SIZE_32.value()
+    )
 
 
-struct VideoEncodeH265TransformBlockSizeFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoEncodeH265TransformBlockSizeFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -15531,15 +18333,19 @@ struct VideoEncodeH265TransformBlockSizeFlagBitsKHR(TrivialRegisterPassable, Has
         return self._value
 
     def __or__(self, other: Self) -> VideoEncodeH265TransformBlockSizeFlagsKHR:
-        return VideoEncodeH265TransformBlockSizeFlagsKHR(value = self._value | other._value)
+        return VideoEncodeH265TransformBlockSizeFlagsKHR(
+            value=self._value | other._value
+        )
 
-    comptime SIZE_4 = Self(value = 1 << 0)
-    comptime SIZE_8 = Self(value = 1 << 1)
-    comptime SIZE_16 = Self(value = 1 << 2)
-    comptime SIZE_32 = Self(value = 1 << 3)
+    comptime SIZE_4 = Self(value=1 << 0)
+    comptime SIZE_8 = Self(value=1 << 1)
+    comptime SIZE_16 = Self(value=1 << 2)
+    comptime SIZE_32 = Self(value=1 << 3)
 
 
-struct VideoEncodeAV1CapabilityFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoEncodeAV1CapabilityFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -15559,19 +18365,19 @@ struct VideoEncodeAV1CapabilityFlagsKHR(TrivialRegisterPassable, Equatable, Hash
         return Bool(self._value)
 
     def __or__(self, other: VideoEncodeAV1CapabilityFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoEncodeAV1CapabilityFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoEncodeAV1CapabilityFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoEncodeAV1CapabilityFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoEncodeAV1CapabilityFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoEncodeAV1CapabilityFlagsKHR):
         self._value &= other.value()
@@ -15585,15 +18391,29 @@ struct VideoEncodeAV1CapabilityFlagsKHR(TrivialRegisterPassable, Equatable, Hash
     def is_superset(self, other: VideoEncodeAV1CapabilityFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime PER_RATE_CONTROL_GROUP_MIN_MAX_Q_INDEX = Self(value = VideoEncodeAV1CapabilityFlagBitsKHR.PER_RATE_CONTROL_GROUP_MIN_MAX_Q_INDEX.value())
-    comptime GENERATE_OBU_EXTENSION_HEADER = Self(value = VideoEncodeAV1CapabilityFlagBitsKHR.GENERATE_OBU_EXTENSION_HEADER.value())
-    comptime PRIMARY_REFERENCE_CDF_ONLY = Self(value = VideoEncodeAV1CapabilityFlagBitsKHR.PRIMARY_REFERENCE_CDF_ONLY.value())
-    comptime FRAME_SIZE_OVERRIDE = Self(value = VideoEncodeAV1CapabilityFlagBitsKHR.FRAME_SIZE_OVERRIDE.value())
-    comptime MOTION_VECTOR_SCALING = Self(value = VideoEncodeAV1CapabilityFlagBitsKHR.MOTION_VECTOR_SCALING.value())
-    comptime COMPOUND_PREDICTION_INTRA_REFRESH = Self(value = VideoEncodeAV1CapabilityFlagBitsKHR.COMPOUND_PREDICTION_INTRA_REFRESH.value())
+    comptime PER_RATE_CONTROL_GROUP_MIN_MAX_Q_INDEX = Self(
+        value=VideoEncodeAV1CapabilityFlagBitsKHR.PER_RATE_CONTROL_GROUP_MIN_MAX_Q_INDEX.value()
+    )
+    comptime GENERATE_OBU_EXTENSION_HEADER = Self(
+        value=VideoEncodeAV1CapabilityFlagBitsKHR.GENERATE_OBU_EXTENSION_HEADER.value()
+    )
+    comptime PRIMARY_REFERENCE_CDF_ONLY = Self(
+        value=VideoEncodeAV1CapabilityFlagBitsKHR.PRIMARY_REFERENCE_CDF_ONLY.value()
+    )
+    comptime FRAME_SIZE_OVERRIDE = Self(
+        value=VideoEncodeAV1CapabilityFlagBitsKHR.FRAME_SIZE_OVERRIDE.value()
+    )
+    comptime MOTION_VECTOR_SCALING = Self(
+        value=VideoEncodeAV1CapabilityFlagBitsKHR.MOTION_VECTOR_SCALING.value()
+    )
+    comptime COMPOUND_PREDICTION_INTRA_REFRESH = Self(
+        value=VideoEncodeAV1CapabilityFlagBitsKHR.COMPOUND_PREDICTION_INTRA_REFRESH.value()
+    )
 
 
-struct VideoEncodeAV1CapabilityFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoEncodeAV1CapabilityFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -15603,17 +18423,21 @@ struct VideoEncodeAV1CapabilityFlagBitsKHR(TrivialRegisterPassable, Hashable, Wr
         return self._value
 
     def __or__(self, other: Self) -> VideoEncodeAV1CapabilityFlagsKHR:
-        return VideoEncodeAV1CapabilityFlagsKHR(value = self._value | other._value)
+        return VideoEncodeAV1CapabilityFlagsKHR(
+            value=self._value | other._value
+        )
 
-    comptime PER_RATE_CONTROL_GROUP_MIN_MAX_Q_INDEX = Self(value = 1 << 0)
-    comptime GENERATE_OBU_EXTENSION_HEADER = Self(value = 1 << 1)
-    comptime PRIMARY_REFERENCE_CDF_ONLY = Self(value = 1 << 2)
-    comptime FRAME_SIZE_OVERRIDE = Self(value = 1 << 3)
-    comptime MOTION_VECTOR_SCALING = Self(value = 1 << 4)
-    comptime COMPOUND_PREDICTION_INTRA_REFRESH = Self(value = 1 << 5)
+    comptime PER_RATE_CONTROL_GROUP_MIN_MAX_Q_INDEX = Self(value=1 << 0)
+    comptime GENERATE_OBU_EXTENSION_HEADER = Self(value=1 << 1)
+    comptime PRIMARY_REFERENCE_CDF_ONLY = Self(value=1 << 2)
+    comptime FRAME_SIZE_OVERRIDE = Self(value=1 << 3)
+    comptime MOTION_VECTOR_SCALING = Self(value=1 << 4)
+    comptime COMPOUND_PREDICTION_INTRA_REFRESH = Self(value=1 << 5)
 
 
-struct VideoEncodeAV1StdFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoEncodeAV1StdFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -15633,19 +18457,19 @@ struct VideoEncodeAV1StdFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, W
         return Bool(self._value)
 
     def __or__(self, other: VideoEncodeAV1StdFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoEncodeAV1StdFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoEncodeAV1StdFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoEncodeAV1StdFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoEncodeAV1StdFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoEncodeAV1StdFlagsKHR):
         self._value &= other.value()
@@ -15659,13 +18483,21 @@ struct VideoEncodeAV1StdFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, W
     def is_superset(self, other: VideoEncodeAV1StdFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime UNIFORM_TILE_SPACING_FLAG_SET = Self(value = VideoEncodeAV1StdFlagBitsKHR.UNIFORM_TILE_SPACING_FLAG_SET.value())
-    comptime SKIP_MODE_PRESENT_UNSET = Self(value = VideoEncodeAV1StdFlagBitsKHR.SKIP_MODE_PRESENT_UNSET.value())
-    comptime PRIMARY_REF_FRAME = Self(value = VideoEncodeAV1StdFlagBitsKHR.PRIMARY_REF_FRAME.value())
-    comptime DELTA_Q = Self(value = VideoEncodeAV1StdFlagBitsKHR.DELTA_Q.value())
+    comptime UNIFORM_TILE_SPACING_FLAG_SET = Self(
+        value=VideoEncodeAV1StdFlagBitsKHR.UNIFORM_TILE_SPACING_FLAG_SET.value()
+    )
+    comptime SKIP_MODE_PRESENT_UNSET = Self(
+        value=VideoEncodeAV1StdFlagBitsKHR.SKIP_MODE_PRESENT_UNSET.value()
+    )
+    comptime PRIMARY_REF_FRAME = Self(
+        value=VideoEncodeAV1StdFlagBitsKHR.PRIMARY_REF_FRAME.value()
+    )
+    comptime DELTA_Q = Self(value=VideoEncodeAV1StdFlagBitsKHR.DELTA_Q.value())
 
 
-struct VideoEncodeAV1StdFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoEncodeAV1StdFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -15675,15 +18507,17 @@ struct VideoEncodeAV1StdFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable)
         return self._value
 
     def __or__(self, other: Self) -> VideoEncodeAV1StdFlagsKHR:
-        return VideoEncodeAV1StdFlagsKHR(value = self._value | other._value)
+        return VideoEncodeAV1StdFlagsKHR(value=self._value | other._value)
 
-    comptime UNIFORM_TILE_SPACING_FLAG_SET = Self(value = 1 << 0)
-    comptime SKIP_MODE_PRESENT_UNSET = Self(value = 1 << 1)
-    comptime PRIMARY_REF_FRAME = Self(value = 1 << 2)
-    comptime DELTA_Q = Self(value = 1 << 3)
+    comptime UNIFORM_TILE_SPACING_FLAG_SET = Self(value=1 << 0)
+    comptime SKIP_MODE_PRESENT_UNSET = Self(value=1 << 1)
+    comptime PRIMARY_REF_FRAME = Self(value=1 << 2)
+    comptime DELTA_Q = Self(value=1 << 3)
 
 
-struct VideoEncodeAV1RateControlFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoEncodeAV1RateControlFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -15703,19 +18537,19 @@ struct VideoEncodeAV1RateControlFlagsKHR(TrivialRegisterPassable, Equatable, Has
         return Bool(self._value)
 
     def __or__(self, other: VideoEncodeAV1RateControlFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoEncodeAV1RateControlFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoEncodeAV1RateControlFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoEncodeAV1RateControlFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoEncodeAV1RateControlFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoEncodeAV1RateControlFlagsKHR):
         self._value &= other.value()
@@ -15729,13 +18563,23 @@ struct VideoEncodeAV1RateControlFlagsKHR(TrivialRegisterPassable, Equatable, Has
     def is_superset(self, other: VideoEncodeAV1RateControlFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime REGULAR_GOP = Self(value = VideoEncodeAV1RateControlFlagBitsKHR.REGULAR_GOP.value())
-    comptime TEMPORAL_LAYER_PATTERN_DYADIC = Self(value = VideoEncodeAV1RateControlFlagBitsKHR.TEMPORAL_LAYER_PATTERN_DYADIC.value())
-    comptime REFERENCE_PATTERN_FLAT = Self(value = VideoEncodeAV1RateControlFlagBitsKHR.REFERENCE_PATTERN_FLAT.value())
-    comptime REFERENCE_PATTERN_DYADIC = Self(value = VideoEncodeAV1RateControlFlagBitsKHR.REFERENCE_PATTERN_DYADIC.value())
+    comptime REGULAR_GOP = Self(
+        value=VideoEncodeAV1RateControlFlagBitsKHR.REGULAR_GOP.value()
+    )
+    comptime TEMPORAL_LAYER_PATTERN_DYADIC = Self(
+        value=VideoEncodeAV1RateControlFlagBitsKHR.TEMPORAL_LAYER_PATTERN_DYADIC.value()
+    )
+    comptime REFERENCE_PATTERN_FLAT = Self(
+        value=VideoEncodeAV1RateControlFlagBitsKHR.REFERENCE_PATTERN_FLAT.value()
+    )
+    comptime REFERENCE_PATTERN_DYADIC = Self(
+        value=VideoEncodeAV1RateControlFlagBitsKHR.REFERENCE_PATTERN_DYADIC.value()
+    )
 
 
-struct VideoEncodeAV1RateControlFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoEncodeAV1RateControlFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -15745,15 +18589,19 @@ struct VideoEncodeAV1RateControlFlagBitsKHR(TrivialRegisterPassable, Hashable, W
         return self._value
 
     def __or__(self, other: Self) -> VideoEncodeAV1RateControlFlagsKHR:
-        return VideoEncodeAV1RateControlFlagsKHR(value = self._value | other._value)
+        return VideoEncodeAV1RateControlFlagsKHR(
+            value=self._value | other._value
+        )
 
-    comptime REGULAR_GOP = Self(value = 1 << 0)
-    comptime TEMPORAL_LAYER_PATTERN_DYADIC = Self(value = 1 << 1)
-    comptime REFERENCE_PATTERN_FLAT = Self(value = 1 << 2)
-    comptime REFERENCE_PATTERN_DYADIC = Self(value = 1 << 3)
+    comptime REGULAR_GOP = Self(value=1 << 0)
+    comptime TEMPORAL_LAYER_PATTERN_DYADIC = Self(value=1 << 1)
+    comptime REFERENCE_PATTERN_FLAT = Self(value=1 << 2)
+    comptime REFERENCE_PATTERN_DYADIC = Self(value=1 << 3)
 
 
-struct VideoEncodeAV1SuperblockSizeFlagsKHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct VideoEncodeAV1SuperblockSizeFlagsKHR(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self):
@@ -15773,19 +18621,19 @@ struct VideoEncodeAV1SuperblockSizeFlagsKHR(TrivialRegisterPassable, Equatable, 
         return Bool(self._value)
 
     def __or__(self, other: VideoEncodeAV1SuperblockSizeFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: VideoEncodeAV1SuperblockSizeFlagsKHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: VideoEncodeAV1SuperblockSizeFlagsKHR):
         self._value |= other.value()
 
     def __and__(self, other: VideoEncodeAV1SuperblockSizeFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: VideoEncodeAV1SuperblockSizeFlagsKHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: VideoEncodeAV1SuperblockSizeFlagsKHR):
         self._value &= other.value()
@@ -15799,11 +18647,17 @@ struct VideoEncodeAV1SuperblockSizeFlagsKHR(TrivialRegisterPassable, Equatable, 
     def is_superset(self, other: VideoEncodeAV1SuperblockSizeFlagsKHR) -> Bool:
         return self & other == other
 
-    comptime SIZE_64 = Self(value = VideoEncodeAV1SuperblockSizeFlagBitsKHR.SIZE_64.value())
-    comptime SIZE_128 = Self(value = VideoEncodeAV1SuperblockSizeFlagBitsKHR.SIZE_128.value())
+    comptime SIZE_64 = Self(
+        value=VideoEncodeAV1SuperblockSizeFlagBitsKHR.SIZE_64.value()
+    )
+    comptime SIZE_128 = Self(
+        value=VideoEncodeAV1SuperblockSizeFlagBitsKHR.SIZE_128.value()
+    )
 
 
-struct VideoEncodeAV1SuperblockSizeFlagBitsKHR(TrivialRegisterPassable, Hashable, Writable):
+struct VideoEncodeAV1SuperblockSizeFlagBitsKHR(
+    Hashable, TrivialRegisterPassable, Writable
+):
     var _value: UInt32
 
     def __init__(out self, *, value: UInt32):
@@ -15813,13 +18667,15 @@ struct VideoEncodeAV1SuperblockSizeFlagBitsKHR(TrivialRegisterPassable, Hashable
         return self._value
 
     def __or__(self, other: Self) -> VideoEncodeAV1SuperblockSizeFlagsKHR:
-        return VideoEncodeAV1SuperblockSizeFlagsKHR(value = self._value | other._value)
+        return VideoEncodeAV1SuperblockSizeFlagsKHR(
+            value=self._value | other._value
+        )
 
-    comptime SIZE_64 = Self(value = 1 << 0)
-    comptime SIZE_128 = Self(value = 1 << 1)
+    comptime SIZE_64 = Self(value=1 << 0)
+    comptime SIZE_128 = Self(value=1 << 1)
 
 
-struct AccessFlags3KHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct AccessFlags3KHR(Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt64
 
     def __init__(out self):
@@ -15839,19 +18695,19 @@ struct AccessFlags3KHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
         return Bool(self._value)
 
     def __or__(self, other: AccessFlags3KHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ror__(self, other: AccessFlags3KHR) -> Self:
-        return Self(value = self.value() | other.value())
+        return Self(value=self.value() | other.value())
 
     def __ior__(mut self, other: AccessFlags3KHR):
         self._value |= other.value()
 
     def __and__(self, other: AccessFlags3KHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __rand__(self, other: AccessFlags3KHR) -> Self:
-        return Self(value = self.value() & other.value())
+        return Self(value=self.value() & other.value())
 
     def __iand__(mut self, other: AccessFlags3KHR):
         self._value &= other.value()
@@ -15865,10 +18721,10 @@ struct AccessFlags3KHR(TrivialRegisterPassable, Equatable, Hashable, Writable):
     def is_superset(self, other: AccessFlags3KHR) -> Bool:
         return self & other == other
 
-    comptime NONE = Self(value = AccessFlagBits3KHR.NONE.value())
+    comptime NONE = Self(value=AccessFlagBits3KHR.NONE.value())
 
 
-struct AccessFlagBits3KHR(TrivialRegisterPassable, Hashable, Writable):
+struct AccessFlagBits3KHR(Hashable, TrivialRegisterPassable, Writable):
     var _value: UInt64
 
     def __init__(out self, *, value: UInt64):
@@ -15878,6 +18734,6 @@ struct AccessFlagBits3KHR(TrivialRegisterPassable, Hashable, Writable):
         return self._value
 
     def __or__(self, other: Self) -> AccessFlags3KHR:
-        return AccessFlags3KHR(value = self._value | other._value)
+        return AccessFlags3KHR(value=self._value | other._value)
 
-    comptime NONE = Self(value = 0)
+    comptime NONE = Self(value=0)

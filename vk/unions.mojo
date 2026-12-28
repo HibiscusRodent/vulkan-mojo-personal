@@ -14,31 +14,33 @@ struct ClearColorValue(ImplicitlyCopyable):
         size_of[InlineArray[UInt32, Int(4)]](),
     )
     comptime _AlignType = UInt32
-    comptime _InnerType = InlineArray[Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())]
+    comptime _InnerType = InlineArray[
+        Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
+    ]
     var _value: Self._InnerType
 
     def __init__(out self, value: InlineArray[Float32, Int(4)]):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[InlineArray[Float32, Int(4)]](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[InlineArray[Float32, Int(4)]](),
         )
 
     def __init__(out self, value: InlineArray[Int32, Int(4)]):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[InlineArray[Int32, Int(4)]](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[InlineArray[Int32, Int(4)]](),
         )
 
     def __init__(out self, value: InlineArray[UInt32, Int(4)]):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[InlineArray[UInt32, Int(4)]](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[InlineArray[UInt32, Int(4)]](),
         )
 
     def __init__(out self, *, copy: Self):
@@ -51,23 +53,25 @@ struct ClearValue(ImplicitlyCopyable):
         size_of[ClearDepthStencilValue](),
     )
     comptime _AlignType = UInt32
-    comptime _InnerType = InlineArray[Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())]
+    comptime _InnerType = InlineArray[
+        Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
+    ]
     var _value: Self._InnerType
 
     def __init__(out self, value: ClearColorValue):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[ClearColorValue](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[ClearColorValue](),
         )
 
     def __init__(out self, value: ClearDepthStencilValue):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[ClearDepthStencilValue](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[ClearDepthStencilValue](),
         )
 
     def __init__(out self, *, copy: Self):
@@ -76,36 +80,85 @@ struct ClearValue(ImplicitlyCopyable):
 
 struct ClusterAccelerationStructureOpInputNV(ImplicitlyCopyable):
     comptime _size = max(
-        size_of[Ptr[ClusterAccelerationStructureClustersBottomLevelInputNV, MutUntrackedOrigin]](),
-        size_of[Ptr[ClusterAccelerationStructureTriangleClusterInputNV, MutUntrackedOrigin]](),
-        size_of[Ptr[ClusterAccelerationStructureMoveObjectsInputNV, MutUntrackedOrigin]](),
+        size_of[
+            Ptr[
+                ClusterAccelerationStructureClustersBottomLevelInputNV,
+                MutUntrackedOrigin,
+            ]
+        ](),
+        size_of[
+            Ptr[
+                ClusterAccelerationStructureTriangleClusterInputNV,
+                MutUntrackedOrigin,
+            ]
+        ](),
+        size_of[
+            Ptr[
+                ClusterAccelerationStructureMoveObjectsInputNV,
+                MutUntrackedOrigin,
+            ]
+        ](),
     )
     comptime _AlignType = UInt
-    comptime _InnerType = InlineArray[Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())]
+    comptime _InnerType = InlineArray[
+        Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
+    ]
     var _value: Self._InnerType
 
-    def __init__(out self, value: Ptr[ClusterAccelerationStructureClustersBottomLevelInputNV, MutUntrackedOrigin]):
+    def __init__(
+        out self,
+        value: Ptr[
+            ClusterAccelerationStructureClustersBottomLevelInputNV,
+            MutUntrackedOrigin,
+        ],
+    ):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Ptr[ClusterAccelerationStructureClustersBottomLevelInputNV, MutUntrackedOrigin]](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[
+                Ptr[
+                    ClusterAccelerationStructureClustersBottomLevelInputNV,
+                    MutUntrackedOrigin,
+                ]
+            ](),
         )
 
-    def __init__(out self, value: Ptr[ClusterAccelerationStructureTriangleClusterInputNV, MutUntrackedOrigin]):
+    def __init__(
+        out self,
+        value: Ptr[
+            ClusterAccelerationStructureTriangleClusterInputNV,
+            MutUntrackedOrigin,
+        ],
+    ):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Ptr[ClusterAccelerationStructureTriangleClusterInputNV, MutUntrackedOrigin]](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[
+                Ptr[
+                    ClusterAccelerationStructureTriangleClusterInputNV,
+                    MutUntrackedOrigin,
+                ]
+            ](),
         )
 
-    def __init__(out self, value: Ptr[ClusterAccelerationStructureMoveObjectsInputNV, MutUntrackedOrigin]):
+    def __init__(
+        out self,
+        value: Ptr[
+            ClusterAccelerationStructureMoveObjectsInputNV, MutUntrackedOrigin
+        ],
+    ):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Ptr[ClusterAccelerationStructureMoveObjectsInputNV, MutUntrackedOrigin]](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[
+                Ptr[
+                    ClusterAccelerationStructureMoveObjectsInputNV,
+                    MutUntrackedOrigin,
+                ]
+            ](),
         )
 
     def __init__(out self, *, copy: Self):
@@ -122,55 +175,57 @@ struct PerformanceCounterResultKHR(ImplicitlyCopyable):
         size_of[Float64](),
     )
     comptime _AlignType = UInt64
-    comptime _InnerType = InlineArray[Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())]
+    comptime _InnerType = InlineArray[
+        Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
+    ]
     var _value: Self._InnerType
 
     def __init__(out self, value: Int32):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Int32](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[Int32](),
         )
 
     def __init__(out self, value: Int64):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Int64](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[Int64](),
         )
 
     def __init__(out self, value: UInt32):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[UInt32](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[UInt32](),
         )
 
     def __init__(out self, value: UInt64):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[UInt64](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[UInt64](),
         )
 
     def __init__(out self, value: Float32):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Float32](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[Float32](),
         )
 
     def __init__(out self, value: Float64):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Float64](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[Float64](),
         )
 
     def __init__(out self, *, copy: Self):
@@ -186,47 +241,49 @@ struct PerformanceValueDataINTEL(ImplicitlyCopyable):
         size_of[CStringSlice[ImmutUntrackedOrigin]](),
     )
     comptime _AlignType = UInt64
-    comptime _InnerType = InlineArray[Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())]
+    comptime _InnerType = InlineArray[
+        Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
+    ]
     var _value: Self._InnerType
 
     def __init__(out self, value: UInt32):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[UInt32](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[UInt32](),
         )
 
     def __init__(out self, value: UInt64):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[UInt64](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[UInt64](),
         )
 
     def __init__(out self, value: Float32):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Float32](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[Float32](),
         )
 
     def __init__(out self, value: Bool32):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Bool32](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[Bool32](),
         )
 
     def __init__(out self, value: CStringSlice[ImmutUntrackedOrigin]):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[CStringSlice[ImmutUntrackedOrigin]](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[CStringSlice[ImmutUntrackedOrigin]](),
         )
 
     def __init__(out self, *, copy: Self):
@@ -241,39 +298,41 @@ struct PipelineExecutableStatisticValueKHR(ImplicitlyCopyable):
         size_of[Float64](),
     )
     comptime _AlignType = UInt64
-    comptime _InnerType = InlineArray[Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())]
+    comptime _InnerType = InlineArray[
+        Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
+    ]
     var _value: Self._InnerType
 
     def __init__(out self, value: Bool32):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Bool32](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[Bool32](),
         )
 
     def __init__(out self, value: Int64):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Int64](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[Int64](),
         )
 
     def __init__(out self, value: UInt64):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[UInt64](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[UInt64](),
         )
 
     def __init__(out self, value: Float64):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Float64](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[Float64](),
         )
 
     def __init__(out self, *, copy: Self):
@@ -286,23 +345,25 @@ struct DeviceOrHostAddressKHR(ImplicitlyCopyable):
         size_of[Ptr[NoneType, MutUntrackedOrigin]](),
     )
     comptime _AlignType = UInt64
-    comptime _InnerType = InlineArray[Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())]
+    comptime _InnerType = InlineArray[
+        Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
+    ]
     var _value: Self._InnerType
 
     def __init__(out self, value: DeviceAddress):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[DeviceAddress](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[DeviceAddress](),
         )
 
     def __init__(out self, value: Ptr[NoneType, MutUntrackedOrigin]):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Ptr[NoneType, MutUntrackedOrigin]](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[Ptr[NoneType, MutUntrackedOrigin]](),
         )
 
     def __init__(out self, *, copy: Self):
@@ -315,23 +376,25 @@ struct DeviceOrHostAddressConstKHR(ImplicitlyCopyable):
         size_of[Ptr[NoneType, ImmutUntrackedOrigin]](),
     )
     comptime _AlignType = UInt64
-    comptime _InnerType = InlineArray[Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())]
+    comptime _InnerType = InlineArray[
+        Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
+    ]
     var _value: Self._InnerType
 
     def __init__(out self, value: DeviceAddress):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[DeviceAddress](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[DeviceAddress](),
         )
 
     def __init__(out self, value: Ptr[NoneType, ImmutUntrackedOrigin]):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Ptr[NoneType, ImmutUntrackedOrigin]](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[Ptr[NoneType, ImmutUntrackedOrigin]](),
         )
 
     def __init__(out self, *, copy: Self):
@@ -344,23 +407,25 @@ struct DeviceOrHostAddressConstAMDX(ImplicitlyCopyable):
         size_of[Ptr[NoneType, ImmutUntrackedOrigin]](),
     )
     comptime _AlignType = UInt64
-    comptime _InnerType = InlineArray[Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())]
+    comptime _InnerType = InlineArray[
+        Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
+    ]
     var _value: Self._InnerType
 
     def __init__(out self, value: DeviceAddress):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[DeviceAddress](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[DeviceAddress](),
         )
 
     def __init__(out self, value: Ptr[NoneType, ImmutUntrackedOrigin]):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Ptr[NoneType, ImmutUntrackedOrigin]](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[Ptr[NoneType, ImmutUntrackedOrigin]](),
         )
 
     def __init__(out self, *, copy: Self):
@@ -374,31 +439,37 @@ struct AccelerationStructureGeometryDataKHR(ImplicitlyCopyable):
         size_of[AccelerationStructureGeometryInstancesDataKHR](),
     )
     comptime _AlignType = UInt64
-    comptime _InnerType = InlineArray[Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())]
+    comptime _InnerType = InlineArray[
+        Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
+    ]
     var _value: Self._InnerType
 
-    def __init__(out self, value: AccelerationStructureGeometryTrianglesDataKHR):
+    def __init__(
+        out self, value: AccelerationStructureGeometryTrianglesDataKHR
+    ):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[AccelerationStructureGeometryTrianglesDataKHR](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[AccelerationStructureGeometryTrianglesDataKHR](),
         )
 
     def __init__(out self, value: AccelerationStructureGeometryAabbsDataKHR):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[AccelerationStructureGeometryAabbsDataKHR](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[AccelerationStructureGeometryAabbsDataKHR](),
         )
 
-    def __init__(out self, value: AccelerationStructureGeometryInstancesDataKHR):
+    def __init__(
+        out self, value: AccelerationStructureGeometryInstancesDataKHR
+    ):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[AccelerationStructureGeometryInstancesDataKHR](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[AccelerationStructureGeometryInstancesDataKHR](),
         )
 
     def __init__(out self, *, copy: Self):
@@ -407,27 +478,41 @@ struct AccelerationStructureGeometryDataKHR(ImplicitlyCopyable):
 
 struct IndirectExecutionSetInfoEXT(ImplicitlyCopyable):
     comptime _size = max(
-        size_of[Ptr[IndirectExecutionSetPipelineInfoEXT, ImmutUntrackedOrigin]](),
+        size_of[
+            Ptr[IndirectExecutionSetPipelineInfoEXT, ImmutUntrackedOrigin]
+        ](),
         size_of[Ptr[IndirectExecutionSetShaderInfoEXT, ImmutUntrackedOrigin]](),
     )
     comptime _AlignType = UInt
-    comptime _InnerType = InlineArray[Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())]
+    comptime _InnerType = InlineArray[
+        Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
+    ]
     var _value: Self._InnerType
 
-    def __init__(out self, value: Ptr[IndirectExecutionSetPipelineInfoEXT, ImmutUntrackedOrigin]):
+    def __init__(
+        out self,
+        value: Ptr[IndirectExecutionSetPipelineInfoEXT, ImmutUntrackedOrigin],
+    ):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Ptr[IndirectExecutionSetPipelineInfoEXT, ImmutUntrackedOrigin]](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[
+                Ptr[IndirectExecutionSetPipelineInfoEXT, ImmutUntrackedOrigin]
+            ](),
         )
 
-    def __init__(out self, value: Ptr[IndirectExecutionSetShaderInfoEXT, ImmutUntrackedOrigin]):
+    def __init__(
+        out self,
+        value: Ptr[IndirectExecutionSetShaderInfoEXT, ImmutUntrackedOrigin],
+    ):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Ptr[IndirectExecutionSetShaderInfoEXT, ImmutUntrackedOrigin]](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[
+                Ptr[IndirectExecutionSetShaderInfoEXT, ImmutUntrackedOrigin]
+            ](),
         )
 
     def __init__(out self, *, copy: Self):
@@ -436,45 +521,75 @@ struct IndirectExecutionSetInfoEXT(ImplicitlyCopyable):
 
 struct IndirectCommandsTokenDataEXT(ImplicitlyCopyable):
     comptime _size = max(
-        size_of[Ptr[IndirectCommandsPushConstantTokenEXT, ImmutUntrackedOrigin]](),
-        size_of[Ptr[IndirectCommandsVertexBufferTokenEXT, ImmutUntrackedOrigin]](),
-        size_of[Ptr[IndirectCommandsIndexBufferTokenEXT, ImmutUntrackedOrigin]](),
-        size_of[Ptr[IndirectCommandsExecutionSetTokenEXT, ImmutUntrackedOrigin]](),
+        size_of[
+            Ptr[IndirectCommandsPushConstantTokenEXT, ImmutUntrackedOrigin]
+        ](),
+        size_of[
+            Ptr[IndirectCommandsVertexBufferTokenEXT, ImmutUntrackedOrigin]
+        ](),
+        size_of[
+            Ptr[IndirectCommandsIndexBufferTokenEXT, ImmutUntrackedOrigin]
+        ](),
+        size_of[
+            Ptr[IndirectCommandsExecutionSetTokenEXT, ImmutUntrackedOrigin]
+        ](),
     )
     comptime _AlignType = UInt
-    comptime _InnerType = InlineArray[Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())]
+    comptime _InnerType = InlineArray[
+        Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
+    ]
     var _value: Self._InnerType
 
-    def __init__(out self, value: Ptr[IndirectCommandsPushConstantTokenEXT, ImmutUntrackedOrigin]):
+    def __init__(
+        out self,
+        value: Ptr[IndirectCommandsPushConstantTokenEXT, ImmutUntrackedOrigin],
+    ):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Ptr[IndirectCommandsPushConstantTokenEXT, ImmutUntrackedOrigin]](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[
+                Ptr[IndirectCommandsPushConstantTokenEXT, ImmutUntrackedOrigin]
+            ](),
         )
 
-    def __init__(out self, value: Ptr[IndirectCommandsVertexBufferTokenEXT, ImmutUntrackedOrigin]):
+    def __init__(
+        out self,
+        value: Ptr[IndirectCommandsVertexBufferTokenEXT, ImmutUntrackedOrigin],
+    ):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Ptr[IndirectCommandsVertexBufferTokenEXT, ImmutUntrackedOrigin]](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[
+                Ptr[IndirectCommandsVertexBufferTokenEXT, ImmutUntrackedOrigin]
+            ](),
         )
 
-    def __init__(out self, value: Ptr[IndirectCommandsIndexBufferTokenEXT, ImmutUntrackedOrigin]):
+    def __init__(
+        out self,
+        value: Ptr[IndirectCommandsIndexBufferTokenEXT, ImmutUntrackedOrigin],
+    ):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Ptr[IndirectCommandsIndexBufferTokenEXT, ImmutUntrackedOrigin]](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[
+                Ptr[IndirectCommandsIndexBufferTokenEXT, ImmutUntrackedOrigin]
+            ](),
         )
 
-    def __init__(out self, value: Ptr[IndirectCommandsExecutionSetTokenEXT, ImmutUntrackedOrigin]):
+    def __init__(
+        out self,
+        value: Ptr[IndirectCommandsExecutionSetTokenEXT, ImmutUntrackedOrigin],
+    ):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Ptr[IndirectCommandsExecutionSetTokenEXT, ImmutUntrackedOrigin]](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[
+                Ptr[IndirectCommandsExecutionSetTokenEXT, ImmutUntrackedOrigin]
+            ](),
         )
 
     def __init__(out self, *, copy: Self):
@@ -489,39 +604,47 @@ struct DescriptorDataEXT(ImplicitlyCopyable):
         size_of[DeviceAddress](),
     )
     comptime _AlignType = UInt64
-    comptime _InnerType = InlineArray[Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())]
+    comptime _InnerType = InlineArray[
+        Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
+    ]
     var _value: Self._InnerType
 
     def __init__(out self, value: Ptr[Sampler, ImmutUntrackedOrigin]):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Ptr[Sampler, ImmutUntrackedOrigin]](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[Ptr[Sampler, ImmutUntrackedOrigin]](),
         )
 
-    def __init__(out self, value: Ptr[DescriptorImageInfo, ImmutUntrackedOrigin]):
+    def __init__(
+        out self, value: Ptr[DescriptorImageInfo, ImmutUntrackedOrigin]
+    ):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Ptr[DescriptorImageInfo, ImmutUntrackedOrigin]](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[Ptr[DescriptorImageInfo, ImmutUntrackedOrigin]](),
         )
 
-    def __init__(out self, value: Ptr[DescriptorAddressInfoEXT, ImmutUntrackedOrigin]):
+    def __init__(
+        out self, value: Ptr[DescriptorAddressInfoEXT, ImmutUntrackedOrigin]
+    ):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Ptr[DescriptorAddressInfoEXT, ImmutUntrackedOrigin]](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[
+                Ptr[DescriptorAddressInfoEXT, ImmutUntrackedOrigin]
+            ](),
         )
 
     def __init__(out self, value: DeviceAddress):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[DeviceAddress](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[DeviceAddress](),
         )
 
     def __init__(out self, *, copy: Self):
@@ -535,31 +658,33 @@ struct AccelerationStructureMotionInstanceDataNV(ImplicitlyCopyable):
         size_of[AccelerationStructureSRTMotionInstanceNV](),
     )
     comptime _AlignType = UInt64
-    comptime _InnerType = InlineArray[Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())]
+    comptime _InnerType = InlineArray[
+        Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
+    ]
     var _value: Self._InnerType
 
     def __init__(out self, value: AccelerationStructureInstanceKHR):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[AccelerationStructureInstanceKHR](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[AccelerationStructureInstanceKHR](),
         )
 
     def __init__(out self, value: AccelerationStructureMatrixMotionInstanceNV):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[AccelerationStructureMatrixMotionInstanceNV](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[AccelerationStructureMatrixMotionInstanceNV](),
         )
 
     def __init__(out self, value: AccelerationStructureSRTMotionInstanceNV):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[AccelerationStructureSRTMotionInstanceNV](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[AccelerationStructureSRTMotionInstanceNV](),
         )
 
     def __init__(out self, *, copy: Self):
@@ -574,39 +699,51 @@ struct ResourceDescriptorDataEXT(ImplicitlyCopyable):
         size_of[Ptr[TensorViewCreateInfoARM, ImmutUntrackedOrigin]](),
     )
     comptime _AlignType = UInt
-    comptime _InnerType = InlineArray[Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())]
+    comptime _InnerType = InlineArray[
+        Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
+    ]
     var _value: Self._InnerType
 
-    def __init__(out self, value: Ptr[ImageDescriptorInfoEXT, ImmutUntrackedOrigin]):
+    def __init__(
+        out self, value: Ptr[ImageDescriptorInfoEXT, ImmutUntrackedOrigin]
+    ):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Ptr[ImageDescriptorInfoEXT, ImmutUntrackedOrigin]](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[Ptr[ImageDescriptorInfoEXT, ImmutUntrackedOrigin]](),
         )
 
-    def __init__(out self, value: Ptr[TexelBufferDescriptorInfoEXT, ImmutUntrackedOrigin]):
+    def __init__(
+        out self, value: Ptr[TexelBufferDescriptorInfoEXT, ImmutUntrackedOrigin]
+    ):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Ptr[TexelBufferDescriptorInfoEXT, ImmutUntrackedOrigin]](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[
+                Ptr[TexelBufferDescriptorInfoEXT, ImmutUntrackedOrigin]
+            ](),
         )
 
-    def __init__(out self, value: Ptr[DeviceAddressRangeEXT, ImmutUntrackedOrigin]):
+    def __init__(
+        out self, value: Ptr[DeviceAddressRangeEXT, ImmutUntrackedOrigin]
+    ):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Ptr[DeviceAddressRangeEXT, ImmutUntrackedOrigin]](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[Ptr[DeviceAddressRangeEXT, ImmutUntrackedOrigin]](),
         )
 
-    def __init__(out self, value: Ptr[TensorViewCreateInfoARM, ImmutUntrackedOrigin]):
+    def __init__(
+        out self, value: Ptr[TensorViewCreateInfoARM, ImmutUntrackedOrigin]
+    ):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[Ptr[TensorViewCreateInfoARM, ImmutUntrackedOrigin]](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[Ptr[TensorViewCreateInfoARM, ImmutUntrackedOrigin]](),
         )
 
     def __init__(out self, *, copy: Self):
@@ -625,71 +762,73 @@ struct DescriptorMappingSourceDataEXT(ImplicitlyCopyable):
         size_of[DescriptorMappingSourceShaderRecordIndexEXT](),
     )
     comptime _AlignType = UInt
-    comptime _InnerType = InlineArray[Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())]
+    comptime _InnerType = InlineArray[
+        Self._AlignType, ceildiv(Self._size, size_of[Self._AlignType]())
+    ]
     var _value: Self._InnerType
 
     def __init__(out self, value: DescriptorMappingSourceConstantOffsetEXT):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[DescriptorMappingSourceConstantOffsetEXT](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[DescriptorMappingSourceConstantOffsetEXT](),
         )
 
     def __init__(out self, value: DescriptorMappingSourcePushIndexEXT):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[DescriptorMappingSourcePushIndexEXT](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[DescriptorMappingSourcePushIndexEXT](),
         )
 
     def __init__(out self, value: DescriptorMappingSourceIndirectIndexEXT):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[DescriptorMappingSourceIndirectIndexEXT](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[DescriptorMappingSourceIndirectIndexEXT](),
         )
 
     def __init__(out self, value: DescriptorMappingSourceIndirectIndexArrayEXT):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[DescriptorMappingSourceIndirectIndexArrayEXT](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[DescriptorMappingSourceIndirectIndexArrayEXT](),
         )
 
     def __init__(out self, value: DescriptorMappingSourceHeapDataEXT):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[DescriptorMappingSourceHeapDataEXT](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[DescriptorMappingSourceHeapDataEXT](),
         )
 
     def __init__(out self, value: UInt32):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[UInt32](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[UInt32](),
         )
 
     def __init__(out self, value: DescriptorMappingSourceIndirectAddressEXT):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[DescriptorMappingSourceIndirectAddressEXT](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[DescriptorMappingSourceIndirectAddressEXT](),
         )
 
     def __init__(out self, value: DescriptorMappingSourceShaderRecordIndexEXT):
         self._value = zero_init[Self._InnerType]()
         memcpy(
-            dest = Ptr(to=self._value).bitcast[Byte](),
-            src = Ptr(to=value).bitcast[Byte](),
-            count = size_of[DescriptorMappingSourceShaderRecordIndexEXT](),
+            dest=Ptr(to=self._value).bitcast[Byte](),
+            src=Ptr(to=value).bitcast[Byte](),
+            count=size_of[DescriptorMappingSourceShaderRecordIndexEXT](),
         )
 
     def __init__(out self, *, copy: Self):

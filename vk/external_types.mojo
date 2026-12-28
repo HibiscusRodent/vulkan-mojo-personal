@@ -1,5 +1,3 @@
-
-
 struct Display:
     pass
 
@@ -322,7 +320,9 @@ struct IOSurfaceRef(TrivialRegisterPassable):
         return self._value
 
 
-struct StdVideoH264ProfileIdc(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct StdVideoH264ProfileIdc(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: Int32
 
     def __init__(out self, *, value: Int32):
@@ -331,14 +331,16 @@ struct StdVideoH264ProfileIdc(TrivialRegisterPassable, Equatable, Hashable, Writ
     def value(self) -> Int32:
         return self._value
 
-    comptime BASELINE = StdVideoH264ProfileIdc(value = 66)
-    comptime MAIN = StdVideoH264ProfileIdc(value = 77)
-    comptime HIGH = StdVideoH264ProfileIdc(value = 100)
-    comptime HIGH_444_PREDICTIVE = StdVideoH264ProfileIdc(value = 244)
-    comptime INVALID = StdVideoH264ProfileIdc(value = 2147483647)
+    comptime BASELINE = StdVideoH264ProfileIdc(value=66)
+    comptime MAIN = StdVideoH264ProfileIdc(value=77)
+    comptime HIGH = StdVideoH264ProfileIdc(value=100)
+    comptime HIGH_444_PREDICTIVE = StdVideoH264ProfileIdc(value=244)
+    comptime INVALID = StdVideoH264ProfileIdc(value=2147483647)
 
 
-struct StdVideoH264LevelIdc(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct StdVideoH264LevelIdc(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: Int32
 
     def __init__(out self, *, value: Int32):
@@ -347,26 +349,26 @@ struct StdVideoH264LevelIdc(TrivialRegisterPassable, Equatable, Hashable, Writab
     def value(self) -> Int32:
         return self._value
 
-    comptime LEVEL_1_0 = StdVideoH264LevelIdc(value = 0)
-    comptime LEVEL_1_1 = StdVideoH264LevelIdc(value = 1)
-    comptime LEVEL_1_2 = StdVideoH264LevelIdc(value = 2)
-    comptime LEVEL_1_3 = StdVideoH264LevelIdc(value = 3)
-    comptime LEVEL_2_0 = StdVideoH264LevelIdc(value = 4)
-    comptime LEVEL_2_1 = StdVideoH264LevelIdc(value = 5)
-    comptime LEVEL_2_2 = StdVideoH264LevelIdc(value = 6)
-    comptime LEVEL_3_0 = StdVideoH264LevelIdc(value = 7)
-    comptime LEVEL_3_1 = StdVideoH264LevelIdc(value = 8)
-    comptime LEVEL_3_2 = StdVideoH264LevelIdc(value = 9)
-    comptime LEVEL_4_0 = StdVideoH264LevelIdc(value = 10)
-    comptime LEVEL_4_1 = StdVideoH264LevelIdc(value = 11)
-    comptime LEVEL_4_2 = StdVideoH264LevelIdc(value = 12)
-    comptime LEVEL_5_0 = StdVideoH264LevelIdc(value = 13)
-    comptime LEVEL_5_1 = StdVideoH264LevelIdc(value = 14)
-    comptime LEVEL_5_2 = StdVideoH264LevelIdc(value = 15)
-    comptime LEVEL_6_0 = StdVideoH264LevelIdc(value = 16)
-    comptime LEVEL_6_1 = StdVideoH264LevelIdc(value = 17)
-    comptime LEVEL_6_2 = StdVideoH264LevelIdc(value = 18)
-    comptime INVALID = StdVideoH264LevelIdc(value = 2147483647)
+    comptime LEVEL_1_0 = StdVideoH264LevelIdc(value=0)
+    comptime LEVEL_1_1 = StdVideoH264LevelIdc(value=1)
+    comptime LEVEL_1_2 = StdVideoH264LevelIdc(value=2)
+    comptime LEVEL_1_3 = StdVideoH264LevelIdc(value=3)
+    comptime LEVEL_2_0 = StdVideoH264LevelIdc(value=4)
+    comptime LEVEL_2_1 = StdVideoH264LevelIdc(value=5)
+    comptime LEVEL_2_2 = StdVideoH264LevelIdc(value=6)
+    comptime LEVEL_3_0 = StdVideoH264LevelIdc(value=7)
+    comptime LEVEL_3_1 = StdVideoH264LevelIdc(value=8)
+    comptime LEVEL_3_2 = StdVideoH264LevelIdc(value=9)
+    comptime LEVEL_4_0 = StdVideoH264LevelIdc(value=10)
+    comptime LEVEL_4_1 = StdVideoH264LevelIdc(value=11)
+    comptime LEVEL_4_2 = StdVideoH264LevelIdc(value=12)
+    comptime LEVEL_5_0 = StdVideoH264LevelIdc(value=13)
+    comptime LEVEL_5_1 = StdVideoH264LevelIdc(value=14)
+    comptime LEVEL_5_2 = StdVideoH264LevelIdc(value=15)
+    comptime LEVEL_6_0 = StdVideoH264LevelIdc(value=16)
+    comptime LEVEL_6_1 = StdVideoH264LevelIdc(value=17)
+    comptime LEVEL_6_2 = StdVideoH264LevelIdc(value=18)
+    comptime INVALID = StdVideoH264LevelIdc(value=2147483647)
 
 
 struct StdVideoH264SequenceParameterSet:
@@ -397,7 +399,9 @@ struct StdVideoDecodeH264ReferenceInfo:
     pass
 
 
-struct StdVideoH265ProfileIdc(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct StdVideoH265ProfileIdc(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: Int32
 
     def __init__(out self, *, value: Int32):
@@ -406,15 +410,17 @@ struct StdVideoH265ProfileIdc(TrivialRegisterPassable, Equatable, Hashable, Writ
     def value(self) -> Int32:
         return self._value
 
-    comptime MAIN = StdVideoH265ProfileIdc(value = 1)
-    comptime MAIN_10 = StdVideoH265ProfileIdc(value = 2)
-    comptime MAIN_STILL_PICTURE = StdVideoH265ProfileIdc(value = 3)
-    comptime FORMAT_RANGE_EXTENSIONS = StdVideoH265ProfileIdc(value = 4)
-    comptime SCC_EXTENSIONS = StdVideoH265ProfileIdc(value = 9)
-    comptime INVALID = StdVideoH265ProfileIdc(value = 2147483647)
+    comptime MAIN = StdVideoH265ProfileIdc(value=1)
+    comptime MAIN_10 = StdVideoH265ProfileIdc(value=2)
+    comptime MAIN_STILL_PICTURE = StdVideoH265ProfileIdc(value=3)
+    comptime FORMAT_RANGE_EXTENSIONS = StdVideoH265ProfileIdc(value=4)
+    comptime SCC_EXTENSIONS = StdVideoH265ProfileIdc(value=9)
+    comptime INVALID = StdVideoH265ProfileIdc(value=2147483647)
 
 
-struct StdVideoH265LevelIdc(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct StdVideoH265LevelIdc(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: Int32
 
     def __init__(out self, *, value: Int32):
@@ -423,20 +429,20 @@ struct StdVideoH265LevelIdc(TrivialRegisterPassable, Equatable, Hashable, Writab
     def value(self) -> Int32:
         return self._value
 
-    comptime LEVEL_1_0 = StdVideoH265LevelIdc(value = 0)
-    comptime LEVEL_2_0 = StdVideoH265LevelIdc(value = 1)
-    comptime LEVEL_2_1 = StdVideoH265LevelIdc(value = 2)
-    comptime LEVEL_3_0 = StdVideoH265LevelIdc(value = 3)
-    comptime LEVEL_3_1 = StdVideoH265LevelIdc(value = 4)
-    comptime LEVEL_4_0 = StdVideoH265LevelIdc(value = 5)
-    comptime LEVEL_4_1 = StdVideoH265LevelIdc(value = 6)
-    comptime LEVEL_5_0 = StdVideoH265LevelIdc(value = 7)
-    comptime LEVEL_5_1 = StdVideoH265LevelIdc(value = 8)
-    comptime LEVEL_5_2 = StdVideoH265LevelIdc(value = 9)
-    comptime LEVEL_6_0 = StdVideoH265LevelIdc(value = 10)
-    comptime LEVEL_6_1 = StdVideoH265LevelIdc(value = 11)
-    comptime LEVEL_6_2 = StdVideoH265LevelIdc(value = 12)
-    comptime INVALID = StdVideoH265LevelIdc(value = 2147483647)
+    comptime LEVEL_1_0 = StdVideoH265LevelIdc(value=0)
+    comptime LEVEL_2_0 = StdVideoH265LevelIdc(value=1)
+    comptime LEVEL_2_1 = StdVideoH265LevelIdc(value=2)
+    comptime LEVEL_3_0 = StdVideoH265LevelIdc(value=3)
+    comptime LEVEL_3_1 = StdVideoH265LevelIdc(value=4)
+    comptime LEVEL_4_0 = StdVideoH265LevelIdc(value=5)
+    comptime LEVEL_4_1 = StdVideoH265LevelIdc(value=6)
+    comptime LEVEL_5_0 = StdVideoH265LevelIdc(value=7)
+    comptime LEVEL_5_1 = StdVideoH265LevelIdc(value=8)
+    comptime LEVEL_5_2 = StdVideoH265LevelIdc(value=9)
+    comptime LEVEL_6_0 = StdVideoH265LevelIdc(value=10)
+    comptime LEVEL_6_1 = StdVideoH265LevelIdc(value=11)
+    comptime LEVEL_6_2 = StdVideoH265LevelIdc(value=12)
+    comptime INVALID = StdVideoH265LevelIdc(value=2147483647)
 
 
 struct StdVideoH265VideoParameterSet:
@@ -471,7 +477,9 @@ struct StdVideoDecodeH265ReferenceInfo:
     pass
 
 
-struct StdVideoAV1Profile(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct StdVideoAV1Profile(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: Int32
 
     def __init__(out self, *, value: Int32):
@@ -480,13 +488,13 @@ struct StdVideoAV1Profile(TrivialRegisterPassable, Equatable, Hashable, Writable
     def value(self) -> Int32:
         return self._value
 
-    comptime MAIN = StdVideoAV1Profile(value = 0)
-    comptime HIGH = StdVideoAV1Profile(value = 1)
-    comptime PROFESSIONAL = StdVideoAV1Profile(value = 2)
-    comptime INVALID = StdVideoAV1Profile(value = 2147483647)
+    comptime MAIN = StdVideoAV1Profile(value=0)
+    comptime HIGH = StdVideoAV1Profile(value=1)
+    comptime PROFESSIONAL = StdVideoAV1Profile(value=2)
+    comptime INVALID = StdVideoAV1Profile(value=2147483647)
 
 
-struct StdVideoAV1Level(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct StdVideoAV1Level(Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: Int32
 
     def __init__(out self, *, value: Int32):
@@ -495,31 +503,31 @@ struct StdVideoAV1Level(TrivialRegisterPassable, Equatable, Hashable, Writable):
     def value(self) -> Int32:
         return self._value
 
-    comptime LEVEL_2_0 = StdVideoAV1Level(value = 0)
-    comptime LEVEL_2_1 = StdVideoAV1Level(value = 1)
-    comptime LEVEL_2_2 = StdVideoAV1Level(value = 2)
-    comptime LEVEL_2_3 = StdVideoAV1Level(value = 3)
-    comptime LEVEL_3_0 = StdVideoAV1Level(value = 4)
-    comptime LEVEL_3_1 = StdVideoAV1Level(value = 5)
-    comptime LEVEL_3_2 = StdVideoAV1Level(value = 6)
-    comptime LEVEL_3_3 = StdVideoAV1Level(value = 7)
-    comptime LEVEL_4_0 = StdVideoAV1Level(value = 8)
-    comptime LEVEL_4_1 = StdVideoAV1Level(value = 9)
-    comptime LEVEL_4_2 = StdVideoAV1Level(value = 10)
-    comptime LEVEL_4_3 = StdVideoAV1Level(value = 11)
-    comptime LEVEL_5_0 = StdVideoAV1Level(value = 12)
-    comptime LEVEL_5_1 = StdVideoAV1Level(value = 13)
-    comptime LEVEL_5_2 = StdVideoAV1Level(value = 14)
-    comptime LEVEL_5_3 = StdVideoAV1Level(value = 15)
-    comptime LEVEL_6_0 = StdVideoAV1Level(value = 16)
-    comptime LEVEL_6_1 = StdVideoAV1Level(value = 17)
-    comptime LEVEL_6_2 = StdVideoAV1Level(value = 18)
-    comptime LEVEL_6_3 = StdVideoAV1Level(value = 19)
-    comptime LEVEL_7_0 = StdVideoAV1Level(value = 20)
-    comptime LEVEL_7_1 = StdVideoAV1Level(value = 21)
-    comptime LEVEL_7_2 = StdVideoAV1Level(value = 22)
-    comptime LEVEL_7_3 = StdVideoAV1Level(value = 23)
-    comptime INVALID = StdVideoAV1Level(value = 2147483647)
+    comptime LEVEL_2_0 = StdVideoAV1Level(value=0)
+    comptime LEVEL_2_1 = StdVideoAV1Level(value=1)
+    comptime LEVEL_2_2 = StdVideoAV1Level(value=2)
+    comptime LEVEL_2_3 = StdVideoAV1Level(value=3)
+    comptime LEVEL_3_0 = StdVideoAV1Level(value=4)
+    comptime LEVEL_3_1 = StdVideoAV1Level(value=5)
+    comptime LEVEL_3_2 = StdVideoAV1Level(value=6)
+    comptime LEVEL_3_3 = StdVideoAV1Level(value=7)
+    comptime LEVEL_4_0 = StdVideoAV1Level(value=8)
+    comptime LEVEL_4_1 = StdVideoAV1Level(value=9)
+    comptime LEVEL_4_2 = StdVideoAV1Level(value=10)
+    comptime LEVEL_4_3 = StdVideoAV1Level(value=11)
+    comptime LEVEL_5_0 = StdVideoAV1Level(value=12)
+    comptime LEVEL_5_1 = StdVideoAV1Level(value=13)
+    comptime LEVEL_5_2 = StdVideoAV1Level(value=14)
+    comptime LEVEL_5_3 = StdVideoAV1Level(value=15)
+    comptime LEVEL_6_0 = StdVideoAV1Level(value=16)
+    comptime LEVEL_6_1 = StdVideoAV1Level(value=17)
+    comptime LEVEL_6_2 = StdVideoAV1Level(value=18)
+    comptime LEVEL_6_3 = StdVideoAV1Level(value=19)
+    comptime LEVEL_7_0 = StdVideoAV1Level(value=20)
+    comptime LEVEL_7_1 = StdVideoAV1Level(value=21)
+    comptime LEVEL_7_2 = StdVideoAV1Level(value=22)
+    comptime LEVEL_7_3 = StdVideoAV1Level(value=23)
+    comptime INVALID = StdVideoAV1Level(value=2147483647)
 
 
 struct StdVideoAV1SequenceHeader:
@@ -590,7 +598,9 @@ struct StdVideoDecodeAV1ReferenceInfo:
     pass
 
 
-struct StdVideoVP9Profile(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct StdVideoVP9Profile(
+    Equatable, Hashable, TrivialRegisterPassable, Writable
+):
     var _value: Int32
 
     def __init__(out self, *, value: Int32):
@@ -599,14 +609,14 @@ struct StdVideoVP9Profile(TrivialRegisterPassable, Equatable, Hashable, Writable
     def value(self) -> Int32:
         return self._value
 
-    comptime PROFILE_0 = StdVideoVP9Profile(value = 0)
-    comptime PROFILE_1 = StdVideoVP9Profile(value = 1)
-    comptime PROFILE_2 = StdVideoVP9Profile(value = 2)
-    comptime PROFILE_3 = StdVideoVP9Profile(value = 3)
-    comptime INVALID = StdVideoVP9Profile(value = 2147483647)
+    comptime PROFILE_0 = StdVideoVP9Profile(value=0)
+    comptime PROFILE_1 = StdVideoVP9Profile(value=1)
+    comptime PROFILE_2 = StdVideoVP9Profile(value=2)
+    comptime PROFILE_3 = StdVideoVP9Profile(value=3)
+    comptime INVALID = StdVideoVP9Profile(value=2147483647)
 
 
-struct StdVideoVP9Level(TrivialRegisterPassable, Equatable, Hashable, Writable):
+struct StdVideoVP9Level(Equatable, Hashable, TrivialRegisterPassable, Writable):
     var _value: Int32
 
     def __init__(out self, *, value: Int32):
@@ -615,21 +625,21 @@ struct StdVideoVP9Level(TrivialRegisterPassable, Equatable, Hashable, Writable):
     def value(self) -> Int32:
         return self._value
 
-    comptime LEVEL_1_0 = StdVideoVP9Level(value = 0)
-    comptime LEVEL_1_1 = StdVideoVP9Level(value = 1)
-    comptime LEVEL_2_0 = StdVideoVP9Level(value = 2)
-    comptime LEVEL_2_1 = StdVideoVP9Level(value = 3)
-    comptime LEVEL_3_0 = StdVideoVP9Level(value = 4)
-    comptime LEVEL_3_1 = StdVideoVP9Level(value = 5)
-    comptime LEVEL_4_0 = StdVideoVP9Level(value = 6)
-    comptime LEVEL_4_1 = StdVideoVP9Level(value = 7)
-    comptime LEVEL_5_0 = StdVideoVP9Level(value = 8)
-    comptime LEVEL_5_1 = StdVideoVP9Level(value = 9)
-    comptime LEVEL_5_2 = StdVideoVP9Level(value = 10)
-    comptime LEVEL_6_0 = StdVideoVP9Level(value = 11)
-    comptime LEVEL_6_1 = StdVideoVP9Level(value = 12)
-    comptime LEVEL_6_2 = StdVideoVP9Level(value = 13)
-    comptime INVALID = StdVideoVP9Level(value = 2147483647)
+    comptime LEVEL_1_0 = StdVideoVP9Level(value=0)
+    comptime LEVEL_1_1 = StdVideoVP9Level(value=1)
+    comptime LEVEL_2_0 = StdVideoVP9Level(value=2)
+    comptime LEVEL_2_1 = StdVideoVP9Level(value=3)
+    comptime LEVEL_3_0 = StdVideoVP9Level(value=4)
+    comptime LEVEL_3_1 = StdVideoVP9Level(value=5)
+    comptime LEVEL_4_0 = StdVideoVP9Level(value=6)
+    comptime LEVEL_4_1 = StdVideoVP9Level(value=7)
+    comptime LEVEL_5_0 = StdVideoVP9Level(value=8)
+    comptime LEVEL_5_1 = StdVideoVP9Level(value=9)
+    comptime LEVEL_5_2 = StdVideoVP9Level(value=10)
+    comptime LEVEL_6_0 = StdVideoVP9Level(value=11)
+    comptime LEVEL_6_1 = StdVideoVP9Level(value=12)
+    comptime LEVEL_6_2 = StdVideoVP9Level(value=13)
+    comptime INVALID = StdVideoVP9Level(value=2147483647)
 
 
 struct StdVideoDecodeVP9PictureInfo:
