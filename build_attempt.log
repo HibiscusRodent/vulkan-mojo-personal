@@ -1,3 +1,39 @@
+vk/core_functions.mojo:7196:50: error: cannot call function that may raise in a context that cannot raise
+        self._v1_1 = DeviceFunctionsAdditionsV1_1(self._dlhandle, device)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+vk/core_functions.mojo:7196:50: note: try surrounding the call in a 'try' block
+        self._v1_1 = DeviceFunctionsAdditionsV1_1(self._dlhandle, device)
+                                                 ^
+vk/core_functions.mojo:7191:9: note: or mark surrounding function as 'raises'
+    def __init__(
+        ^
+vk/core_functions.mojo:10099:50: error: cannot call function that may raise in a context that cannot raise
+        self._v1_1 = DeviceFunctionsAdditionsV1_1(self._dlhandle, device)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+vk/core_functions.mojo:10099:50: note: try surrounding the call in a 'try' block
+        self._v1_1 = DeviceFunctionsAdditionsV1_1(self._dlhandle, device)
+                                                 ^
+vk/core_functions.mojo:10094:9: note: or mark surrounding function as 'raises'
+    def __init__(
+        ^
+vk/core_functions.mojo:13233:50: error: cannot call function that may raise in a context that cannot raise
+        self._v1_1 = DeviceFunctionsAdditionsV1_1(self._dlhandle, device)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+vk/core_functions.mojo:13233:50: note: try surrounding the call in a 'try' block
+        self._v1_1 = DeviceFunctionsAdditionsV1_1(self._dlhandle, device)
+                                                 ^
+vk/core_functions.mojo:13228:9: note: or mark surrounding function as 'raises'
+    def __init__(
+        ^
+vk/core_functions.mojo:16998:50: error: cannot call function that may raise in a context that cannot raise
+        self._v1_1 = DeviceFunctionsAdditionsV1_1(self._dlhandle, device)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+vk/core_functions.mojo:16998:50: note: try surrounding the call in a 'try' block
+        self._v1_1 = DeviceFunctionsAdditionsV1_1(self._dlhandle, device)
+                                                 ^
+vk/core_functions.mojo:16993:9: note: or mark surrounding function as 'raises'
+    def __init__(
+        ^
 vk/core_functions.mojo:21112:10: error: cannot call function that may raise in a context that cannot raise
         ]("vkGetInstanceProcAddr")
 ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
@@ -50,15 +86,6 @@ vk/core_functions.mojo:22229:10: note: try surrounding the call in a 'try' block
         ]("vkGetDeviceProcAddr")
          ^
 vk/core_functions.mojo:22224:9: note: or mark surrounding function as 'raises'
-    def __init__(out self, dlhandle: ArcPointer[OwnedDLHandle], device: Device):
-        ^
-vk/core_functions.mojo:22908:10: error: cannot call function that may raise in a context that cannot raise
-        ]("vkGetDeviceProcAddr")
-~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
-vk/core_functions.mojo:22908:10: note: try surrounding the call in a 'try' block
-        ]("vkGetDeviceProcAddr")
-         ^
-vk/core_functions.mojo:22903:9: note: or mark surrounding function as 'raises'
     def __init__(out self, dlhandle: ArcPointer[OwnedDLHandle], device: Device):
         ^
 vk/core_functions.mojo:23073:10: error: cannot call function that may raise in a context that cannot raise

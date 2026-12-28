@@ -22900,7 +22900,7 @@ struct DeviceFunctionsAdditionsV1_1(Copyable):
         p_allocator: Optional[Ptr[AllocationCallbacks, ImmUnsafeUntrackedOrigin]],
     ) thin abi("C")
 
-    def __init__(out self, dlhandle: ArcPointer[OwnedDLHandle], device: Device):
+    def __init__(out self, dlhandle: ArcPointer[OwnedDLHandle], device: Device) raises:
         var get_device_proc_addr = dlhandle[].get_function[
             def(
                 device: Device, p_name: CStringSpan[ImmStaticOrigin]
