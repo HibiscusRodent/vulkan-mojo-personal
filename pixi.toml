@@ -11,5 +11,5 @@ compile = "mojo precompile vk -o vk.mojoc"
 build = {depends-on = ["bindgen", "compile"]}
 
 [dependencies]
-mojo = "==1.0.0b3.dev2026070506"
+mojo = ">=1.4.0.dev2026122705,<2"
 python = ">=3.10,<3.11"
