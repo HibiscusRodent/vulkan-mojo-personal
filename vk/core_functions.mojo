@@ -65,9 +65,7 @@ struct GlobalFunctionsV1_0(GlobalFunctions, Movable):
         https://registry.khronos.org/vulkan/specs/latest/man/html/vkEnumerateInstanceExtensionProperties.html
         """
         return self._v1_0.enumerate_instance_extension_properties(
-            Ptr(to=p_layer_name).bitcast[
-                CStringSlice[ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_layer_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
             .bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -215,9 +213,7 @@ struct GlobalFunctionsV1_1(GlobalFunctions, Movable):
         https://registry.khronos.org/vulkan/specs/latest/man/html/vkEnumerateInstanceExtensionProperties.html
         """
         return self._v1_0.enumerate_instance_extension_properties(
-            Ptr(to=p_layer_name).bitcast[
-                CStringSlice[ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_layer_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
             .bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -376,9 +372,7 @@ struct GlobalFunctionsV1_2(GlobalFunctions, Movable):
         https://registry.khronos.org/vulkan/specs/latest/man/html/vkEnumerateInstanceExtensionProperties.html
         """
         return self._v1_0.enumerate_instance_extension_properties(
-            Ptr(to=p_layer_name).bitcast[
-                CStringSlice[ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_layer_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
             .bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -537,9 +531,7 @@ struct GlobalFunctionsV1_3(GlobalFunctions, Movable):
         https://registry.khronos.org/vulkan/specs/latest/man/html/vkEnumerateInstanceExtensionProperties.html
         """
         return self._v1_0.enumerate_instance_extension_properties(
-            Ptr(to=p_layer_name).bitcast[
-                CStringSlice[ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_layer_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
             .bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -698,9 +690,7 @@ struct GlobalFunctionsV1_4(GlobalFunctions, Movable):
         https://registry.khronos.org/vulkan/specs/latest/man/html/vkEnumerateInstanceExtensionProperties.html
         """
         return self._v1_0.enumerate_instance_extension_properties(
-            Ptr(to=p_layer_name).bitcast[
-                CStringSlice[ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_layer_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
             .bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -1087,9 +1077,7 @@ struct InstanceFunctionsV1_0(Copyable):
         """
         return self._v1_0.enumerate_device_extension_properties(
             physical_device,
-            Ptr(to=p_layer_name).bitcast[
-                CStringSlice[ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_layer_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
             .bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -1554,9 +1542,7 @@ struct InstanceFunctionsV1_1(Copyable):
         """
         return self._v1_0.enumerate_device_extension_properties(
             physical_device,
-            Ptr(to=p_layer_name).bitcast[
-                CStringSlice[ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_layer_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
             .bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -2342,9 +2328,7 @@ struct InstanceFunctionsV1_2(Copyable):
         """
         return self._v1_0.enumerate_device_extension_properties(
             physical_device,
-            Ptr(to=p_layer_name).bitcast[
-                CStringSlice[ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_layer_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
             .bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -3132,9 +3116,7 @@ struct InstanceFunctionsV1_3(Copyable):
         """
         return self._v1_0.enumerate_device_extension_properties(
             physical_device,
-            Ptr(to=p_layer_name).bitcast[
-                CStringSlice[ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_layer_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
             .bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -3980,9 +3962,7 @@ struct InstanceFunctionsV1_4(Copyable):
         """
         return self._v1_0.enumerate_device_extension_properties(
             physical_device,
-            Ptr(to=p_layer_name).bitcast[
-                CStringSlice[ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_layer_name).bitcast[CStringSlice[ImmUntrackedOrigin]]()[],
             Ptr(to=property_count)
             .bitcast[UInt32]()
             .unsafe_origin_cast[MutUntrackedOrigin](),
@@ -4621,9 +4601,7 @@ struct DeviceFunctionsV1_0(Copyable):
         return self._v1_0.queue_submit(
             queue,
             submit_count,
-            Ptr(to=p_submits).bitcast[
-                Ptr[SubmitInfo, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_submits).bitcast[Ptr[SubmitInfo, ImmUntrackedOrigin]]()[],
             fence,
         )
 
@@ -5450,9 +5428,7 @@ struct DeviceFunctionsV1_0(Copyable):
             src_buffer,
             dst_buffer,
             region_count,
-            Ptr(to=p_regions).bitcast[
-                Ptr[BufferCopy, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_regions).bitcast[Ptr[BufferCopy, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_copy_image[
@@ -6670,9 +6646,7 @@ struct DeviceFunctionsV1_0(Copyable):
             command_buffer,
             first_viewport,
             viewport_count,
-            Ptr(to=p_viewports).bitcast[
-                Ptr[Viewport, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_viewports).bitcast[Ptr[Viewport, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_set_scissor[
@@ -6826,9 +6800,7 @@ struct DeviceFunctionsV1_0(Copyable):
             first_binding,
             binding_count,
             Ptr(to=p_buffers).bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
-            Ptr(to=p_offsets).bitcast[
-                Ptr[DeviceSize, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_offsets).bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_draw(
@@ -7129,9 +7101,7 @@ struct DeviceFunctionsV1_1(Copyable):
         return self._v1_0.queue_submit(
             queue,
             submit_count,
-            Ptr(to=p_submits).bitcast[
-                Ptr[SubmitInfo, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_submits).bitcast[Ptr[SubmitInfo, ImmUntrackedOrigin]]()[],
             fence,
         )
 
@@ -7958,9 +7928,7 @@ struct DeviceFunctionsV1_1(Copyable):
             src_buffer,
             dst_buffer,
             region_count,
-            Ptr(to=p_regions).bitcast[
-                Ptr[BufferCopy, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_regions).bitcast[Ptr[BufferCopy, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_copy_image[
@@ -9178,9 +9146,7 @@ struct DeviceFunctionsV1_1(Copyable):
             command_buffer,
             first_viewport,
             viewport_count,
-            Ptr(to=p_viewports).bitcast[
-                Ptr[Viewport, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_viewports).bitcast[Ptr[Viewport, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_set_scissor[
@@ -9334,9 +9300,7 @@ struct DeviceFunctionsV1_1(Copyable):
             first_binding,
             binding_count,
             Ptr(to=p_buffers).bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
-            Ptr(to=p_offsets).bitcast[
-                Ptr[DeviceSize, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_offsets).bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_draw(
@@ -10003,9 +9967,7 @@ struct DeviceFunctionsV1_2(Copyable):
         return self._v1_0.queue_submit(
             queue,
             submit_count,
-            Ptr(to=p_submits).bitcast[
-                Ptr[SubmitInfo, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_submits).bitcast[Ptr[SubmitInfo, ImmUntrackedOrigin]]()[],
             fence,
         )
 
@@ -10832,9 +10794,7 @@ struct DeviceFunctionsV1_2(Copyable):
             src_buffer,
             dst_buffer,
             region_count,
-            Ptr(to=p_regions).bitcast[
-                Ptr[BufferCopy, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_regions).bitcast[Ptr[BufferCopy, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_copy_image[
@@ -12052,9 +12012,7 @@ struct DeviceFunctionsV1_2(Copyable):
             command_buffer,
             first_viewport,
             viewport_count,
-            Ptr(to=p_viewports).bitcast[
-                Ptr[Viewport, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_viewports).bitcast[Ptr[Viewport, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_set_scissor[
@@ -12208,9 +12166,7 @@ struct DeviceFunctionsV1_2(Copyable):
             first_binding,
             binding_count,
             Ptr(to=p_buffers).bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
-            Ptr(to=p_offsets).bitcast[
-                Ptr[DeviceSize, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_offsets).bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_draw(
@@ -13108,9 +13064,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_0.queue_submit(
             queue,
             submit_count,
-            Ptr(to=p_submits).bitcast[
-                Ptr[SubmitInfo, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_submits).bitcast[Ptr[SubmitInfo, ImmUntrackedOrigin]]()[],
             fence,
         )
 
@@ -13937,9 +13891,7 @@ struct DeviceFunctionsV1_3(Copyable):
             src_buffer,
             dst_buffer,
             region_count,
-            Ptr(to=p_regions).bitcast[
-                Ptr[BufferCopy, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_regions).bitcast[Ptr[BufferCopy, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_copy_image[
@@ -15157,9 +15109,7 @@ struct DeviceFunctionsV1_3(Copyable):
             command_buffer,
             first_viewport,
             viewport_count,
-            Ptr(to=p_viewports).bitcast[
-                Ptr[Viewport, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_viewports).bitcast[Ptr[Viewport, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_set_scissor[
@@ -15313,9 +15263,7 @@ struct DeviceFunctionsV1_3(Copyable):
             first_binding,
             binding_count,
             Ptr(to=p_buffers).bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
-            Ptr(to=p_offsets).bitcast[
-                Ptr[DeviceSize, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_offsets).bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_draw(
@@ -16257,9 +16205,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_3.queue_submit_2(
             queue,
             submit_count,
-            Ptr(to=p_submits).bitcast[
-                Ptr[SubmitInfo2, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_submits).bitcast[Ptr[SubmitInfo2, ImmUntrackedOrigin]]()[],
             fence,
         )
 
@@ -16581,9 +16527,7 @@ struct DeviceFunctionsV1_3(Copyable):
         return self._v1_3.cmd_set_viewport_with_count(
             command_buffer,
             viewport_count,
-            Ptr(to=p_viewports).bitcast[
-                Ptr[Viewport, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_viewports).bitcast[Ptr[Viewport, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_set_scissor_with_count[
@@ -16628,9 +16572,7 @@ struct DeviceFunctionsV1_3(Copyable):
             first_binding,
             binding_count,
             Ptr(to=p_buffers).bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
-            Ptr(to=p_offsets).bitcast[
-                Ptr[DeviceSize, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_offsets).bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
             Ptr(to=p_sizes).bitcast[
                 Optional[Ptr[DeviceSize, ImmUntrackedOrigin]]
             ]()[],
@@ -16836,9 +16778,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_0.queue_submit(
             queue,
             submit_count,
-            Ptr(to=p_submits).bitcast[
-                Ptr[SubmitInfo, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_submits).bitcast[Ptr[SubmitInfo, ImmUntrackedOrigin]]()[],
             fence,
         )
 
@@ -17665,9 +17605,7 @@ struct DeviceFunctionsV1_4(Copyable):
             src_buffer,
             dst_buffer,
             region_count,
-            Ptr(to=p_regions).bitcast[
-                Ptr[BufferCopy, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_regions).bitcast[Ptr[BufferCopy, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_copy_image[
@@ -18885,9 +18823,7 @@ struct DeviceFunctionsV1_4(Copyable):
             command_buffer,
             first_viewport,
             viewport_count,
-            Ptr(to=p_viewports).bitcast[
-                Ptr[Viewport, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_viewports).bitcast[Ptr[Viewport, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_set_scissor[
@@ -19041,9 +18977,7 @@ struct DeviceFunctionsV1_4(Copyable):
             first_binding,
             binding_count,
             Ptr(to=p_buffers).bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
-            Ptr(to=p_offsets).bitcast[
-                Ptr[DeviceSize, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_offsets).bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_draw(
@@ -19985,9 +19919,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_3.queue_submit_2(
             queue,
             submit_count,
-            Ptr(to=p_submits).bitcast[
-                Ptr[SubmitInfo2, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_submits).bitcast[Ptr[SubmitInfo2, ImmUntrackedOrigin]]()[],
             fence,
         )
 
@@ -20309,9 +20241,7 @@ struct DeviceFunctionsV1_4(Copyable):
         return self._v1_3.cmd_set_viewport_with_count(
             command_buffer,
             viewport_count,
-            Ptr(to=p_viewports).bitcast[
-                Ptr[Viewport, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_viewports).bitcast[Ptr[Viewport, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_set_scissor_with_count[
@@ -20356,9 +20286,7 @@ struct DeviceFunctionsV1_4(Copyable):
             first_binding,
             binding_count,
             Ptr(to=p_buffers).bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
-            Ptr(to=p_offsets).bitcast[
-                Ptr[DeviceSize, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_offsets).bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
             Ptr(to=p_sizes).bitcast[
                 Optional[Ptr[DeviceSize, ImmUntrackedOrigin]]
             ]()[],
@@ -21509,9 +21437,7 @@ struct DeviceFunctionsAdditionsV1_0(Copyable):
         memory_barrier_count: UInt32,
         p_memory_barriers: Ptr[MemoryBarrier, ImmUntrackedOrigin],
         buffer_memory_barrier_count: UInt32,
-        p_buffer_memory_barriers: Ptr[
-            BufferMemoryBarrier, ImmUntrackedOrigin
-        ],
+        p_buffer_memory_barriers: Ptr[BufferMemoryBarrier, ImmUntrackedOrigin],
         image_memory_barrier_count: UInt32,
         p_image_memory_barriers: Ptr[ImageMemoryBarrier, ImmUntrackedOrigin],
     ) thin abi("C")
@@ -21743,9 +21669,7 @@ struct DeviceFunctionsAdditionsV1_0(Copyable):
         memory_barrier_count: UInt32,
         p_memory_barriers: Ptr[MemoryBarrier, ImmUntrackedOrigin],
         buffer_memory_barrier_count: UInt32,
-        p_buffer_memory_barriers: Ptr[
-            BufferMemoryBarrier, ImmUntrackedOrigin
-        ],
+        p_buffer_memory_barriers: Ptr[BufferMemoryBarrier, ImmUntrackedOrigin],
         image_memory_barrier_count: UInt32,
         p_image_memory_barriers: Ptr[ImageMemoryBarrier, ImmUntrackedOrigin],
     ) thin abi("C")
@@ -22020,9 +21944,7 @@ struct DeviceFunctionsAdditionsV1_0(Copyable):
             to=get_device_proc_addr(device, "vkCreateFence".as_c_string_span())
         ).bitcast[type_of(self.create_fence)]()[]
         self.destroy_fence = Ptr(
-            to=get_device_proc_addr(
-                device, "vkDestroyFence".as_c_string_span()
-            )
+            to=get_device_proc_addr(device, "vkDestroyFence".as_c_string_span())
         ).bitcast[type_of(self.destroy_fence)]()[]
         self.reset_fences = Ptr(
             to=get_device_proc_addr(device, "vkResetFences".as_c_string_span())
@@ -22063,9 +21985,7 @@ struct DeviceFunctionsAdditionsV1_0(Copyable):
             )
         ).bitcast[type_of(self.get_query_pool_results)]()[]
         self.create_buffer = Ptr(
-            to=get_device_proc_addr(
-                device, "vkCreateBuffer".as_c_string_span()
-            )
+            to=get_device_proc_addr(device, "vkCreateBuffer".as_c_string_span())
         ).bitcast[type_of(self.create_buffer)]()[]
         self.destroy_buffer = Ptr(
             to=get_device_proc_addr(
@@ -22076,9 +21996,7 @@ struct DeviceFunctionsAdditionsV1_0(Copyable):
             to=get_device_proc_addr(device, "vkCreateImage".as_c_string_span())
         ).bitcast[type_of(self.create_image)]()[]
         self.destroy_image = Ptr(
-            to=get_device_proc_addr(
-                device, "vkDestroyImage".as_c_string_span()
-            )
+            to=get_device_proc_addr(device, "vkDestroyImage".as_c_string_span())
         ).bitcast[type_of(self.destroy_image)]()[]
         self.get_image_subresource_layout = Ptr(
             to=get_device_proc_addr(
@@ -22141,9 +22059,7 @@ struct DeviceFunctionsAdditionsV1_0(Copyable):
             )
         ).bitcast[type_of(self.cmd_copy_buffer)]()[]
         self.cmd_copy_image = Ptr(
-            to=get_device_proc_addr(
-                device, "vkCmdCopyImage".as_c_string_span()
-            )
+            to=get_device_proc_addr(device, "vkCmdCopyImage".as_c_string_span())
         ).bitcast[type_of(self.cmd_copy_image)]()[]
         self.cmd_copy_buffer_to_image = Ptr(
             to=get_device_proc_addr(
@@ -22202,9 +22118,7 @@ struct DeviceFunctionsAdditionsV1_0(Copyable):
             to=get_device_proc_addr(device, "vkCreateEvent".as_c_string_span())
         ).bitcast[type_of(self.create_event)]()[]
         self.destroy_event = Ptr(
-            to=get_device_proc_addr(
-                device, "vkDestroyEvent".as_c_string_span()
-            )
+            to=get_device_proc_addr(device, "vkDestroyEvent".as_c_string_span())
         ).bitcast[type_of(self.destroy_event)]()[]
         self.get_event_status = Ptr(
             to=get_device_proc_addr(
@@ -22472,9 +22386,7 @@ struct DeviceFunctionsAdditionsV1_0(Copyable):
             )
         ).bitcast[type_of(self.cmd_draw_indexed_indirect)]()[]
         self.cmd_blit_image = Ptr(
-            to=get_device_proc_addr(
-                device, "vkCmdBlitImage".as_c_string_span()
-            )
+            to=get_device_proc_addr(device, "vkCmdBlitImage".as_c_string_span())
         ).bitcast[type_of(self.cmd_blit_image)]()[]
         self.cmd_clear_depth_stencil_image = Ptr(
             to=get_device_proc_addr(
@@ -23046,9 +22958,7 @@ struct DeviceFunctionsAdditionsV1_3(Copyable):
             )
         ).bitcast[type_of(self.cmd_write_timestamp_2)]()[]
         self.queue_submit_2 = Ptr(
-            to=get_device_proc_addr(
-                device, "vkQueueSubmit2".as_c_string_span()
-            )
+            to=get_device_proc_addr(device, "vkQueueSubmit2".as_c_string_span())
         ).bitcast[type_of(self.queue_submit_2)]()[]
         self.cmd_copy_buffer_2 = Ptr(
             to=get_device_proc_addr(
@@ -23088,9 +22998,7 @@ struct DeviceFunctionsAdditionsV1_3(Copyable):
             )
         ).bitcast[type_of(self.get_device_image_sparse_memory_requirements)]()[]
         self.cmd_set_event_2 = Ptr(
-            to=get_device_proc_addr(
-                device, "vkCmdSetEvent2".as_c_string_span()
-            )
+            to=get_device_proc_addr(device, "vkCmdSetEvent2".as_c_string_span())
         ).bitcast[type_of(self.cmd_set_event_2)]()[]
         self.cmd_reset_event_2 = Ptr(
             to=get_device_proc_addr(
@@ -23320,9 +23228,7 @@ struct DeviceFunctionsAdditionsV1_4(Copyable):
             to=get_device_proc_addr(device, "vkMapMemory2".as_c_string_span())
         ).bitcast[type_of(self.map_memory_2)]()[]
         self.unmap_memory_2 = Ptr(
-            to=get_device_proc_addr(
-                device, "vkUnmapMemory2".as_c_string_span()
-            )
+            to=get_device_proc_addr(device, "vkUnmapMemory2".as_c_string_span())
         ).bitcast[type_of(self.unmap_memory_2)]()[]
         self.get_device_image_subresource_layout = Ptr(
             to=get_device_proc_addr(

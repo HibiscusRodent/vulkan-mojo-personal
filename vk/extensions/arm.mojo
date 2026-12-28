@@ -63,9 +63,7 @@ struct Tensors(Copyable):
     ) thin abi("C") -> Result
     var _get_tensor_view_opaque_capture_descriptor_data: def(
         device: Device,
-        p_info: Ptr[
-            TensorViewCaptureDescriptorDataInfoARM, ImmUntrackedOrigin
-        ],
+        p_info: Ptr[TensorViewCaptureDescriptorDataInfoARM, ImmUntrackedOrigin],
         p_data: Ptr[NoneType, MutUntrackedOrigin],
     ) thin abi("C") -> Result
 
@@ -388,9 +386,7 @@ struct DataGraph(Copyable):
         deferred_operation: DeferredOperationKHR,
         pipeline_cache: PipelineCache,
         create_info_count: UInt32,
-        p_create_infos: Ptr[
-            DataGraphPipelineCreateInfoARM, ImmUntrackedOrigin
-        ],
+        p_create_infos: Ptr[DataGraphPipelineCreateInfoARM, ImmUntrackedOrigin],
         p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
         p_pipelines: Ptr[Pipeline, MutUntrackedOrigin],
     ) thin abi("C") -> Result
@@ -553,8 +549,7 @@ struct DataGraph(Copyable):
         self._get_data_graph_pipeline_available_properties = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetDataGraphPipelineAvailablePropertiesARM"
-                .as_c_string_span(),
+                "vkGetDataGraphPipelineAvailablePropertiesARM".as_c_string_span(),
             )
         ).bitcast[
             type_of(self._get_data_graph_pipeline_available_properties)

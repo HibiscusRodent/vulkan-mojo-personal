@@ -697,8 +697,7 @@ struct Display(Copyable):
         self._get_physical_device_display_plane_properties = Ptr(
             to=get_instance_proc_addr(
                 instance,
-                "vkGetPhysicalDeviceDisplayPlanePropertiesKHR"
-                .as_c_string_span(),
+                "vkGetPhysicalDeviceDisplayPlanePropertiesKHR".as_c_string_span(),
             )
         ).bitcast[
             type_of(self._get_physical_device_display_plane_properties)
@@ -1215,8 +1214,7 @@ struct XcbSurface(Copyable):
         self._get_physical_device_xcb_presentation_support = Ptr(
             to=get_instance_proc_addr(
                 instance,
-                "vkGetPhysicalDeviceXcbPresentationSupportKHR"
-                .as_c_string_span(),
+                "vkGetPhysicalDeviceXcbPresentationSupportKHR".as_c_string_span(),
             )
         ).bitcast[
             type_of(self._get_physical_device_xcb_presentation_support)
@@ -3951,18 +3949,14 @@ struct GetSurfaceCapabilities2(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _get_physical_device_surface_capabilities_2: def(
         physical_device: PhysicalDevice,
-        p_surface_info: Ptr[
-            PhysicalDeviceSurfaceInfo2KHR, ImmUntrackedOrigin
-        ],
+        p_surface_info: Ptr[PhysicalDeviceSurfaceInfo2KHR, ImmUntrackedOrigin],
         p_surface_capabilities: Ptr[
             SurfaceCapabilities2KHR, MutUntrackedOrigin
         ],
     ) thin abi("C") -> Result
     var _get_physical_device_surface_formats_2: def(
         physical_device: PhysicalDevice,
-        p_surface_info: Ptr[
-            PhysicalDeviceSurfaceInfo2KHR, ImmUntrackedOrigin
-        ],
+        p_surface_info: Ptr[PhysicalDeviceSurfaceInfo2KHR, ImmUntrackedOrigin],
         p_surface_format_count: Ptr[UInt32, MutUntrackedOrigin],
         p_surface_formats: Optional[Ptr[SurfaceFormat2KHR, MutUntrackedOrigin]],
     ) thin abi("C") -> Result
@@ -6596,9 +6590,7 @@ struct MapMemory2(Copyable):
             to=get_device_proc_addr(device, "vkMapMemory2".as_c_string_span())
         ).bitcast[type_of(self._map_memory_2)]()[]
         self._unmap_memory_2 = Ptr(
-            to=get_device_proc_addr(
-                device, "vkUnmapMemory2".as_c_string_span()
-            )
+            to=get_device_proc_addr(device, "vkUnmapMemory2".as_c_string_span())
         ).bitcast[type_of(self._unmap_memory_2)]()[]
 
     def map_memory_2[
@@ -6895,9 +6887,7 @@ struct Synchronization2(Copyable):
             ]("vkGetDeviceProcAddr")
         )
         self._cmd_set_event_2 = Ptr(
-            to=get_device_proc_addr(
-                device, "vkCmdSetEvent2".as_c_string_span()
-            )
+            to=get_device_proc_addr(device, "vkCmdSetEvent2".as_c_string_span())
         ).bitcast[type_of(self._cmd_set_event_2)]()[]
         self._cmd_reset_event_2 = Ptr(
             to=get_device_proc_addr(
@@ -6920,9 +6910,7 @@ struct Synchronization2(Copyable):
             )
         ).bitcast[type_of(self._cmd_write_timestamp_2)]()[]
         self._queue_submit_2 = Ptr(
-            to=get_device_proc_addr(
-                device, "vkQueueSubmit2".as_c_string_span()
-            )
+            to=get_device_proc_addr(device, "vkQueueSubmit2".as_c_string_span())
         ).bitcast[type_of(self._queue_submit_2)]()[]
 
     def cmd_set_event_2(
@@ -7023,9 +7011,7 @@ struct Synchronization2(Copyable):
         return self._queue_submit_2(
             queue,
             submit_count,
-            Ptr(to=p_submits).bitcast[
-                Ptr[SubmitInfo2, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_submits).bitcast[Ptr[SubmitInfo2, ImmUntrackedOrigin]]()[],
             fence,
         )
 
@@ -7821,9 +7807,7 @@ struct SwapchainMaintenance1(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _release_swapchain_images: def(
         device: Device,
-        p_release_info: Ptr[
-            ReleaseSwapchainImagesInfoKHR, ImmUntrackedOrigin
-        ],
+        p_release_info: Ptr[ReleaseSwapchainImagesInfoKHR, ImmUntrackedOrigin],
     ) thin abi("C") -> Result
 
     def __init__[
@@ -8005,9 +7989,7 @@ struct CalibratedTimestamps(Copyable):
     var _get_calibrated_timestamps: def(
         device: Device,
         timestamp_count: UInt32,
-        p_timestamp_infos: Ptr[
-            CalibratedTimestampInfoKHR, ImmUntrackedOrigin
-        ],
+        p_timestamp_infos: Ptr[CalibratedTimestampInfoKHR, ImmUntrackedOrigin],
         p_timestamps: Ptr[UInt64, MutUntrackedOrigin],
         p_max_deviation: Ptr[UInt64, MutUntrackedOrigin],
     ) thin abi("C") -> Result

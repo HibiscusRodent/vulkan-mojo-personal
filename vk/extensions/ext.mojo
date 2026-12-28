@@ -276,18 +276,14 @@ struct TransformFeedback(Copyable):
         first_counter_buffer: UInt32,
         counter_buffer_count: UInt32,
         p_counter_buffers: Ptr[Buffer, ImmUntrackedOrigin],
-        p_counter_buffer_offsets: Optional[
-            Ptr[DeviceSize, ImmUntrackedOrigin]
-        ],
+        p_counter_buffer_offsets: Optional[Ptr[DeviceSize, ImmUntrackedOrigin]],
     ) thin abi("C")
     var _cmd_end_transform_feedback: def(
         command_buffer: CommandBuffer,
         first_counter_buffer: UInt32,
         counter_buffer_count: UInt32,
         p_counter_buffers: Ptr[Buffer, ImmUntrackedOrigin],
-        p_counter_buffer_offsets: Optional[
-            Ptr[DeviceSize, ImmUntrackedOrigin]
-        ],
+        p_counter_buffer_offsets: Optional[Ptr[DeviceSize, ImmUntrackedOrigin]],
     ) thin abi("C")
     var _cmd_begin_query_indexed: def(
         command_buffer: CommandBuffer,
@@ -377,9 +373,7 @@ struct TransformFeedback(Copyable):
             first_binding,
             binding_count,
             Ptr(to=p_buffers).bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
-            Ptr(to=p_offsets).bitcast[
-                Ptr[DeviceSize, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_offsets).bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
             Ptr(to=p_sizes).bitcast[
                 Optional[Ptr[DeviceSize, ImmUntrackedOrigin]]
             ]()[],
@@ -1986,9 +1980,7 @@ struct CalibratedTimestamps(Copyable):
     var _get_calibrated_timestamps: def(
         device: Device,
         timestamp_count: UInt32,
-        p_timestamp_infos: Ptr[
-            CalibratedTimestampInfoKHR, ImmUntrackedOrigin
-        ],
+        p_timestamp_infos: Ptr[CalibratedTimestampInfoKHR, ImmUntrackedOrigin],
         p_timestamps: Ptr[UInt64, MutUntrackedOrigin],
         p_max_deviation: Ptr[UInt64, MutUntrackedOrigin],
     ) thin abi("C") -> Result
@@ -2445,9 +2437,7 @@ struct FullScreenExclusive(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _get_physical_device_surface_present_modes_2: def(
         physical_device: PhysicalDevice,
-        p_surface_info: Ptr[
-            PhysicalDeviceSurfaceInfo2KHR, ImmUntrackedOrigin
-        ],
+        p_surface_info: Ptr[PhysicalDeviceSurfaceInfo2KHR, ImmUntrackedOrigin],
         p_present_mode_count: Ptr[UInt32, MutUntrackedOrigin],
         p_present_modes: Optional[Ptr[PresentModeKHR, MutUntrackedOrigin]],
     ) thin abi("C") -> Result
@@ -2459,9 +2449,7 @@ struct FullScreenExclusive(Copyable):
     ) thin abi("C") -> Result
     var _get_device_group_surface_present_modes_2: def(
         device: Device,
-        p_surface_info: Ptr[
-            PhysicalDeviceSurfaceInfo2KHR, ImmUntrackedOrigin
-        ],
+        p_surface_info: Ptr[PhysicalDeviceSurfaceInfo2KHR, ImmUntrackedOrigin],
         p_modes: Ptr[DeviceGroupPresentModeFlagsKHR, MutUntrackedOrigin],
     ) thin abi("C") -> Result
 
@@ -2924,9 +2912,7 @@ struct ExtendedDynamicState(Copyable):
         return self._cmd_set_viewport_with_count(
             command_buffer,
             viewport_count,
-            Ptr(to=p_viewports).bitcast[
-                Ptr[Viewport, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_viewports).bitcast[Ptr[Viewport, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_set_scissor_with_count[
@@ -2971,9 +2957,7 @@ struct ExtendedDynamicState(Copyable):
             first_binding,
             binding_count,
             Ptr(to=p_buffers).bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
-            Ptr(to=p_offsets).bitcast[
-                Ptr[DeviceSize, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_offsets).bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
             Ptr(to=p_sizes).bitcast[
                 Optional[Ptr[DeviceSize, ImmUntrackedOrigin]]
             ]()[],
@@ -3216,9 +3200,7 @@ struct SwapchainMaintenance1(Copyable):
     var _dlhandle: ArcPointer[OwnedDLHandle]
     var _release_swapchain_images: def(
         device: Device,
-        p_release_info: Ptr[
-            ReleaseSwapchainImagesInfoKHR, ImmUntrackedOrigin
-        ],
+        p_release_info: Ptr[ReleaseSwapchainImagesInfoKHR, ImmUntrackedOrigin],
     ) thin abi("C") -> Result
 
     def __init__[
@@ -3599,9 +3581,7 @@ struct DescriptorBuffer(Copyable):
     ) thin abi("C") -> Result
     var _get_image_view_opaque_capture_descriptor_data: def(
         device: Device,
-        p_info: Ptr[
-            ImageViewCaptureDescriptorDataInfoEXT, ImmUntrackedOrigin
-        ],
+        p_info: Ptr[ImageViewCaptureDescriptorDataInfoEXT, ImmUntrackedOrigin],
         p_data: Ptr[NoneType, MutUntrackedOrigin],
     ) thin abi("C") -> Result
     var _get_sampler_opaque_capture_descriptor_data: def(
@@ -3658,8 +3638,7 @@ struct DescriptorBuffer(Copyable):
         self._cmd_bind_descriptor_buffer_embedded_samplers = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkCmdBindDescriptorBufferEmbeddedSamplersEXT"
-                .as_c_string_span(),
+                "vkCmdBindDescriptorBufferEmbeddedSamplersEXT".as_c_string_span(),
             )
         ).bitcast[
             type_of(self._cmd_bind_descriptor_buffer_embedded_samplers)
@@ -3679,8 +3658,7 @@ struct DescriptorBuffer(Copyable):
         self._get_image_view_opaque_capture_descriptor_data = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkGetImageViewOpaqueCaptureDescriptorDataEXT"
-                .as_c_string_span(),
+                "vkGetImageViewOpaqueCaptureDescriptorDataEXT".as_c_string_span(),
             )
         ).bitcast[
             type_of(self._get_image_view_opaque_capture_descriptor_data)
@@ -3811,9 +3789,7 @@ struct DescriptorBuffer(Copyable):
             Ptr(to=p_buffer_indices).bitcast[
                 Ptr[UInt32, ImmUntrackedOrigin]
             ]()[],
-            Ptr(to=p_offsets).bitcast[
-                Ptr[DeviceSize, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_offsets).bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_bind_descriptor_buffer_embedded_samplers(
@@ -5105,9 +5081,7 @@ struct ExtendedDynamicState3(Copyable):
         command_buffer: CommandBuffer,
         first_attachment: UInt32,
         attachment_count: UInt32,
-        p_color_blend_equations: Ptr[
-            ColorBlendEquationEXT, ImmUntrackedOrigin
-        ],
+        p_color_blend_equations: Ptr[ColorBlendEquationEXT, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_set_color_write_mask: def(
         command_buffer: CommandBuffer,
@@ -5139,9 +5113,7 @@ struct ExtendedDynamicState3(Copyable):
         command_buffer: CommandBuffer,
         first_attachment: UInt32,
         attachment_count: UInt32,
-        p_color_blend_advanced: Ptr[
-            ColorBlendAdvancedEXT, ImmUntrackedOrigin
-        ],
+        p_color_blend_advanced: Ptr[ColorBlendAdvancedEXT, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_set_provoking_vertex_mode: def(
         command_buffer: CommandBuffer,
@@ -6027,9 +5999,7 @@ struct ShaderObject(Copyable):
         command_buffer: CommandBuffer,
         first_attachment: UInt32,
         attachment_count: UInt32,
-        p_color_blend_equations: Ptr[
-            ColorBlendEquationEXT, ImmUntrackedOrigin
-        ],
+        p_color_blend_equations: Ptr[ColorBlendEquationEXT, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_set_color_write_mask: def(
         command_buffer: CommandBuffer,
@@ -6058,9 +6028,7 @@ struct ShaderObject(Copyable):
         command_buffer: CommandBuffer,
         first_attachment: UInt32,
         attachment_count: UInt32,
-        p_color_blend_advanced: Ptr[
-            ColorBlendAdvancedEXT, ImmUntrackedOrigin
-        ],
+        p_color_blend_advanced: Ptr[ColorBlendAdvancedEXT, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_set_provoking_vertex_mode: def(
         command_buffer: CommandBuffer,
@@ -6589,9 +6557,7 @@ struct ShaderObject(Copyable):
         return self._cmd_set_viewport_with_count(
             command_buffer,
             viewport_count,
-            Ptr(to=p_viewports).bitcast[
-                Ptr[Viewport, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_viewports).bitcast[Ptr[Viewport, ImmUntrackedOrigin]]()[],
         )
 
     def cmd_set_scissor_with_count[
@@ -6636,9 +6602,7 @@ struct ShaderObject(Copyable):
             first_binding,
             binding_count,
             Ptr(to=p_buffers).bitcast[Ptr[Buffer, ImmUntrackedOrigin]]()[],
-            Ptr(to=p_offsets).bitcast[
-                Ptr[DeviceSize, ImmUntrackedOrigin]
-            ]()[],
+            Ptr(to=p_offsets).bitcast[Ptr[DeviceSize, ImmUntrackedOrigin]]()[],
             Ptr(to=p_sizes).bitcast[
                 Optional[Ptr[DeviceSize, ImmUntrackedOrigin]]
             ]()[],

@@ -461,9 +461,7 @@ struct PhysicalDeviceProperties(Copyable, Equatable):
         device_type: PhysicalDeviceType = zero_init[PhysicalDeviceType](),
         device_name: Array[
             c_char, Int(MAX_PHYSICAL_DEVICE_NAME_SIZE)
-        ] = zero_init[
-            Array[c_char, Int(MAX_PHYSICAL_DEVICE_NAME_SIZE)]
-        ](),
+        ] = zero_init[Array[c_char, Int(MAX_PHYSICAL_DEVICE_NAME_SIZE)]](),
         pipeline_cache_uuid: Array[UInt8, Int(UUID_SIZE)] = zero_init[
             Array[UInt8, Int(UUID_SIZE)]
         ](),
@@ -494,9 +492,9 @@ struct ExtensionProperties(Copyable, Equatable):
 
     def __init__(
         out self,
-        extension_name: Array[
-            c_char, Int(MAX_EXTENSION_NAME_SIZE)
-        ] = zero_init[Array[c_char, Int(MAX_EXTENSION_NAME_SIZE)]](),
+        extension_name: Array[c_char, Int(MAX_EXTENSION_NAME_SIZE)] = zero_init[
+            Array[c_char, Int(MAX_EXTENSION_NAME_SIZE)]
+        ](),
         spec_version: Version = zero_init[Version](),
     ):
         self.extension_name = extension_name.copy()
@@ -518,9 +516,9 @@ struct LayerProperties(Copyable, Equatable):
 
     def __init__(
         out self,
-        layer_name: Array[
-            c_char, Int(MAX_EXTENSION_NAME_SIZE)
-        ] = zero_init[Array[c_char, Int(MAX_EXTENSION_NAME_SIZE)]](),
+        layer_name: Array[c_char, Int(MAX_EXTENSION_NAME_SIZE)] = zero_init[
+            Array[c_char, Int(MAX_EXTENSION_NAME_SIZE)]
+        ](),
         spec_version: Version = zero_init[Version](),
         implementation_version: Version = zero_init[Version](),
         description: Array[c_char, Int(MAX_DESCRIPTION_SIZE)] = zero_init[
@@ -843,13 +841,13 @@ struct PhysicalDeviceMemoryProperties(Copyable, Equatable):
     def __init__(
         out self,
         memory_type_count: UInt32 = zero_init[UInt32](),
-        memory_types: Array[
-            MemoryType, Int(MAX_MEMORY_TYPES)
-        ] = zero_init[Array[MemoryType, Int(MAX_MEMORY_TYPES)]](),
+        memory_types: Array[MemoryType, Int(MAX_MEMORY_TYPES)] = zero_init[
+            Array[MemoryType, Int(MAX_MEMORY_TYPES)]
+        ](),
         memory_heap_count: UInt32 = zero_init[UInt32](),
-        memory_heaps: Array[
-            MemoryHeap, Int(MAX_MEMORY_HEAPS)
-        ] = zero_init[Array[MemoryHeap, Int(MAX_MEMORY_HEAPS)]](),
+        memory_heaps: Array[MemoryHeap, Int(MAX_MEMORY_HEAPS)] = zero_init[
+            Array[MemoryHeap, Int(MAX_MEMORY_HEAPS)]
+        ](),
     ):
         self.memory_type_count = memory_type_count
         self.memory_types = memory_types.copy()
@@ -3154,9 +3152,7 @@ struct PipelineCacheHeaderVersionDataGraphQCOM(Copyable, Equatable):
         toolchain_version: Array[
             UInt32, Int(DATA_GRAPH_MODEL_TOOLCHAIN_VERSION_LENGTH_QCOM)
         ] = zero_init[
-            Array[
-                UInt32, Int(DATA_GRAPH_MODEL_TOOLCHAIN_VERSION_LENGTH_QCOM)
-            ]
+            Array[UInt32, Int(DATA_GRAPH_MODEL_TOOLCHAIN_VERSION_LENGTH_QCOM)]
         ](),
     ):
         self.header_size = header_size
@@ -3323,9 +3319,7 @@ struct PipelineBinaryKeyKHR(Copyable, Equatable):
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
         key_size: UInt32 = zero_init[UInt32](),
-        key: Array[
-            UInt8, Int(MAX_PIPELINE_BINARY_KEY_SIZE_KHR)
-        ] = zero_init[
+        key: Array[UInt8, Int(MAX_PIPELINE_BINARY_KEY_SIZE_KHR)] = zero_init[
             Array[UInt8, Int(MAX_PIPELINE_BINARY_KEY_SIZE_KHR)]
         ](),
     ):
@@ -5884,9 +5878,7 @@ struct DebugMarkerMarkerInfoEXT(Copyable, Equatable):
         p_marker_name: CStringSlice[p_marker_name_origin] = zero_init[
             CStringSlice[p_marker_name_origin]
         ](),
-        color: Array[Float32, Int(4)] = zero_init[
-            Array[Float32, Int(4)]
-        ](),
+        color: Array[Float32, Int(4)] = zero_init[Array[Float32, Int(4)]](),
     ):
         self.s_type = s_type
         self.p_next = Ptr(to=p_next).bitcast[type_of(self.p_next)]()[]
@@ -9213,9 +9205,7 @@ struct PhysicalDeviceGroupProperties(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
     var physical_device_count: UInt32
-    var physical_devices: Array[
-        PhysicalDevice, Int(MAX_DEVICE_GROUP_SIZE)
-    ]
+    var physical_devices: Array[PhysicalDevice, Int(MAX_DEVICE_GROUP_SIZE)]
     var subset_allocation: Bool32
 
     def __init__[
@@ -9229,9 +9219,7 @@ struct PhysicalDeviceGroupProperties(Copyable, Equatable):
         physical_device_count: UInt32 = zero_init[UInt32](),
         physical_devices: Array[
             PhysicalDevice, Int(MAX_DEVICE_GROUP_SIZE)
-        ] = zero_init[
-            Array[PhysicalDevice, Int(MAX_DEVICE_GROUP_SIZE)]
-        ](),
+        ] = zero_init[Array[PhysicalDevice, Int(MAX_DEVICE_GROUP_SIZE)]](),
         subset_allocation: Bool32 = zero_init[Bool32](),
     ):
         self.s_type = s_type
@@ -9521,9 +9509,9 @@ struct DeviceGroupPresentCapabilitiesKHR(Copyable, Equatable):
         p_next: Optional[Ptr[NoneType, p_next_origin]] = zero_init[
             Optional[Ptr[NoneType, p_next_origin]]
         ](),
-        present_mask: Array[
-            UInt32, Int(MAX_DEVICE_GROUP_SIZE)
-        ] = zero_init[Array[UInt32, Int(MAX_DEVICE_GROUP_SIZE)]](),
+        present_mask: Array[UInt32, Int(MAX_DEVICE_GROUP_SIZE)] = zero_init[
+            Array[UInt32, Int(MAX_DEVICE_GROUP_SIZE)]
+        ](),
         modes: DeviceGroupPresentModeFlagsKHR = zero_init[
             DeviceGroupPresentModeFlagsKHR
         ](),
@@ -10191,9 +10179,7 @@ struct PresentTimingsInfoEXT(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
     var swapchain_count: UInt32
-    var p_timing_infos: Optional[
-        Ptr[PresentTimingInfoEXT, ImmUntrackedOrigin]
-    ]
+    var p_timing_infos: Optional[Ptr[PresentTimingInfoEXT, ImmUntrackedOrigin]]
 
     def __init__[
         p_next_origin: ImmOrigin = ImmUntrackedOrigin,
@@ -11888,9 +11874,9 @@ struct PhysicalDeviceSampleLocationsPropertiesEXT(Copyable, Equatable):
             SampleCountFlags
         ](),
         max_sample_location_grid_size: Extent2D = zero_init[Extent2D](),
-        sample_location_coordinate_range: Array[
-            Float32, Int(2)
-        ] = zero_init[Array[Float32, Int(2)]](),
+        sample_location_coordinate_range: Array[Float32, Int(2)] = zero_init[
+            Array[Float32, Int(2)]
+        ](),
         sample_location_sub_pixel_bits: UInt32 = zero_init[UInt32](),
         variable_sample_locations: Bool32 = zero_init[Bool32](),
     ):
@@ -12194,9 +12180,7 @@ struct PipelineCoverageModulationStateCreateInfoNV(Copyable, Equatable):
     var coverage_modulation_mode: CoverageModulationModeNV
     var coverage_modulation_table_enable: Bool32
     var coverage_modulation_table_count: UInt32
-    var p_coverage_modulation_table: Optional[
-        Ptr[Float32, ImmUntrackedOrigin]
-    ]
+    var p_coverage_modulation_table: Optional[Ptr[Float32, ImmUntrackedOrigin]]
 
     def __init__[
         p_next_origin: ImmOrigin = ImmUntrackedOrigin,
@@ -12653,9 +12637,7 @@ struct PhysicalDeviceLayeredApiPropertiesKHR(Copyable, Equatable):
         ](),
         device_name: Array[
             c_char, Int(MAX_PHYSICAL_DEVICE_NAME_SIZE)
-        ] = zero_init[
-            Array[c_char, Int(MAX_PHYSICAL_DEVICE_NAME_SIZE)]
-        ](),
+        ] = zero_init[Array[c_char, Int(MAX_PHYSICAL_DEVICE_NAME_SIZE)]](),
     ):
         self.s_type = s_type
         self.p_next = Ptr(to=p_next).bitcast[type_of(self.p_next)]()[]
@@ -13153,9 +13135,7 @@ struct QueueFamilyGlobalPriorityProperties(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
     var priority_count: UInt32
-    var priorities: Array[
-        QueueGlobalPriority, Int(MAX_GLOBAL_PRIORITY_SIZE)
-    ]
+    var priorities: Array[QueueGlobalPriority, Int(MAX_GLOBAL_PRIORITY_SIZE)]
 
     def __init__[
         p_next_origin: MutOrigin = MutUntrackedOrigin
@@ -13262,9 +13242,7 @@ struct DebugUtilsLabelEXT(Copyable, Equatable):
         p_label_name: CStringSlice[p_label_name_origin] = zero_init[
             CStringSlice[p_label_name_origin]
         ](),
-        color: Array[Float32, Int(4)] = zero_init[
-            Array[Float32, Int(4)]
-        ](),
+        color: Array[Float32, Int(4)] = zero_init[Array[Float32, Int(4)]](),
     ):
         self.s_type = s_type
         self.p_next = Ptr(to=p_next).bitcast[type_of(self.p_next)]()[]
@@ -20989,9 +20967,9 @@ struct PhysicalDeviceVulkan14Properties(Copyable, Equatable):
         p_copy_dst_layouts: Optional[
             Ptr[ImageLayout, p_copy_dst_layouts_origin]
         ] = zero_init[Optional[Ptr[ImageLayout, p_copy_dst_layouts_origin]]](),
-        optimal_tiling_layout_uuid: Array[
-            UInt8, Int(UUID_SIZE)
-        ] = zero_init[Array[UInt8, Int(UUID_SIZE)]](),
+        optimal_tiling_layout_uuid: Array[UInt8, Int(UUID_SIZE)] = zero_init[
+            Array[UInt8, Int(UUID_SIZE)]
+        ](),
         identical_memory_type_requirements: Bool32 = zero_init[Bool32](),
     ):
         self.s_type = s_type
@@ -25137,9 +25115,7 @@ struct DependencyInfo(Copyable, Equatable):
     var memory_barrier_count: UInt32
     var p_memory_barriers: Ptr[MemoryBarrier2, ImmUntrackedOrigin]
     var buffer_memory_barrier_count: UInt32
-    var p_buffer_memory_barriers: Ptr[
-        BufferMemoryBarrier2, ImmUntrackedOrigin
-    ]
+    var p_buffer_memory_barriers: Ptr[BufferMemoryBarrier2, ImmUntrackedOrigin]
     var image_memory_barrier_count: UInt32
     var p_image_memory_barriers: Ptr[ImageMemoryBarrier2, ImmUntrackedOrigin]
 
@@ -25248,9 +25224,7 @@ struct SubmitInfo2(Copyable, Equatable):
     var wait_semaphore_info_count: UInt32
     var p_wait_semaphore_infos: Ptr[SemaphoreSubmitInfo, ImmUntrackedOrigin]
     var command_buffer_info_count: UInt32
-    var p_command_buffer_infos: Ptr[
-        CommandBufferSubmitInfo, ImmUntrackedOrigin
-    ]
+    var p_command_buffer_infos: Ptr[CommandBufferSubmitInfo, ImmUntrackedOrigin]
     var signal_semaphore_info_count: UInt32
     var p_signal_semaphore_infos: Ptr[SemaphoreSubmitInfo, ImmUntrackedOrigin]
 
@@ -25443,9 +25417,9 @@ struct PhysicalDeviceHostImageCopyProperties(Copyable, Equatable):
         p_copy_dst_layouts: Optional[
             Ptr[ImageLayout, p_copy_dst_layouts_origin]
         ] = zero_init[Optional[Ptr[ImageLayout, p_copy_dst_layouts_origin]]](),
-        optimal_tiling_layout_uuid: Array[
-            UInt8, Int(UUID_SIZE)
-        ] = zero_init[Array[UInt8, Int(UUID_SIZE)]](),
+        optimal_tiling_layout_uuid: Array[UInt8, Int(UUID_SIZE)] = zero_init[
+            Array[UInt8, Int(UUID_SIZE)]
+        ](),
         identical_memory_type_requirements: Bool32 = zero_init[Bool32](),
     ):
         self.s_type = s_type
@@ -32482,9 +32456,7 @@ struct AttachmentSampleCountInfoAMD(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, ImmUntrackedOrigin]]
     var color_attachment_count: UInt32
-    var p_color_attachment_samples: Ptr[
-        SampleCountFlagBits, ImmUntrackedOrigin
-    ]
+    var p_color_attachment_samples: Ptr[SampleCountFlagBits, ImmUntrackedOrigin]
     var depth_stencil_attachment_samples: SampleCountFlagBits
 
     def __init__[
@@ -32930,9 +32902,7 @@ struct PhysicalDeviceShaderModuleIdentifierFeaturesEXT(Copyable, Equatable):
 struct PhysicalDeviceShaderModuleIdentifierPropertiesEXT(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
-    var shader_module_identifier_algorithm_uuid: Array[
-        UInt8, Int(UUID_SIZE)
-    ]
+    var shader_module_identifier_algorithm_uuid: Array[UInt8, Int(UUID_SIZE)]
 
     def __init__[
         p_next_origin: MutOrigin = MutUntrackedOrigin
@@ -32985,9 +32955,7 @@ struct ShaderModuleIdentifierEXT(Copyable, Equatable):
     var s_type: StructureType
     var p_next: Optional[Ptr[NoneType, MutUntrackedOrigin]]
     var identifier_size: UInt32
-    var identifier: Array[
-        UInt8, Int(MAX_SHADER_MODULE_IDENTIFIER_SIZE_EXT)
-    ]
+    var identifier: Array[UInt8, Int(MAX_SHADER_MODULE_IDENTIFIER_SIZE_EXT)]
 
     def __init__[
         p_next_origin: MutOrigin = MutUntrackedOrigin
@@ -36567,9 +36535,9 @@ struct PhysicalDeviceShaderEnqueuePropertiesAMDX(Copyable, Equatable):
         execution_graph_dispatch_address_alignment: UInt32 = zero_init[
             UInt32
         ](),
-        max_execution_graph_workgroup_count: Array[
-            UInt32, Int(3)
-        ] = zero_init[Array[UInt32, Int(3)]](),
+        max_execution_graph_workgroup_count: Array[UInt32, Int(3)] = zero_init[
+            Array[UInt32, Int(3)]
+        ](),
         max_execution_graph_workgroups: UInt32 = zero_init[UInt32](),
     ):
         self.s_type = s_type
@@ -41600,9 +41568,7 @@ struct PushDataInfoEXT(Copyable, Equatable):
 struct DescriptorMappingSourceConstantOffsetEXT(Copyable, Equatable):
     var heap_offset: UInt32
     var heap_array_stride: UInt32
-    var p_embedded_sampler: Optional[
-        Ptr[SamplerCreateInfo, ImmUntrackedOrigin]
-    ]
+    var p_embedded_sampler: Optional[Ptr[SamplerCreateInfo, ImmUntrackedOrigin]]
     var sampler_heap_offset: UInt32
     var sampler_heap_array_stride: UInt32
 
@@ -41634,9 +41600,7 @@ struct DescriptorMappingSourcePushIndexEXT(Copyable, Equatable):
     var push_offset: UInt32
     var heap_index_stride: UInt32
     var heap_array_stride: UInt32
-    var p_embedded_sampler: Optional[
-        Ptr[SamplerCreateInfo, ImmUntrackedOrigin]
-    ]
+    var p_embedded_sampler: Optional[Ptr[SamplerCreateInfo, ImmUntrackedOrigin]]
     var use_combined_image_sampler_index: Bool32
     var sampler_heap_offset: UInt32
     var sampler_push_offset: UInt32
@@ -41682,9 +41646,7 @@ struct DescriptorMappingSourceIndirectIndexEXT(Copyable, Equatable):
     var address_offset: UInt32
     var heap_index_stride: UInt32
     var heap_array_stride: UInt32
-    var p_embedded_sampler: Optional[
-        Ptr[SamplerCreateInfo, ImmUntrackedOrigin]
-    ]
+    var p_embedded_sampler: Optional[Ptr[SamplerCreateInfo, ImmUntrackedOrigin]]
     var use_combined_image_sampler_index: Bool32
     var sampler_heap_offset: UInt32
     var sampler_push_offset: UInt32
@@ -41734,9 +41696,7 @@ struct DescriptorMappingSourceIndirectIndexArrayEXT(Copyable, Equatable):
     var push_offset: UInt32
     var address_offset: UInt32
     var heap_index_stride: UInt32
-    var p_embedded_sampler: Optional[
-        Ptr[SamplerCreateInfo, ImmUntrackedOrigin]
-    ]
+    var p_embedded_sampler: Optional[Ptr[SamplerCreateInfo, ImmUntrackedOrigin]]
     var use_combined_image_sampler_index: Bool32
     var sampler_heap_offset: UInt32
     var sampler_push_offset: UInt32
@@ -41794,9 +41754,7 @@ struct DescriptorMappingSourceShaderRecordIndexEXT(Copyable, Equatable):
     var shader_record_offset: UInt32
     var heap_index_stride: UInt32
     var heap_array_stride: UInt32
-    var p_embedded_sampler: Optional[
-        Ptr[SamplerCreateInfo, ImmUntrackedOrigin]
-    ]
+    var p_embedded_sampler: Optional[Ptr[SamplerCreateInfo, ImmUntrackedOrigin]]
     var use_combined_image_sampler_index: Bool32
     var sampler_heap_offset: UInt32
     var sampler_shader_record_offset: UInt32

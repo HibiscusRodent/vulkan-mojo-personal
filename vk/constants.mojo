@@ -47,15 +47,11 @@ comptime KHR_DISPLAY_SWAPCHAIN_EXTENSION_NAME = (
 comptime KHR_XLIB_SURFACE_EXTENSION_NAME = (
     "VK_KHR_xlib_surface".as_c_string_span()
 )
-comptime KHR_XCB_SURFACE_EXTENSION_NAME = (
-    "VK_KHR_xcb_surface".as_c_string_span()
-)
+comptime KHR_XCB_SURFACE_EXTENSION_NAME = "VK_KHR_xcb_surface".as_c_string_span()
 comptime KHR_WAYLAND_SURFACE_EXTENSION_NAME = (
     "VK_KHR_wayland_surface".as_c_string_span()
 )
-comptime KHR_MIR_SURFACE_EXTENSION_NAME = (
-    "VK_KHR_mir_surface".as_c_string_span()
-)
+comptime KHR_MIR_SURFACE_EXTENSION_NAME = "VK_KHR_mir_surface".as_c_string_span()
 comptime KHR_ANDROID_SURFACE_EXTENSION_NAME = (
     "VK_KHR_android_surface".as_c_string_span()
 )
@@ -99,9 +95,7 @@ comptime AMD_SHADER_EXPLICIT_VERTEX_PARAMETER_EXTENSION_NAME = (
 comptime EXT_DEBUG_MARKER_EXTENSION_NAME = (
     "VK_EXT_debug_marker".as_c_string_span()
 )
-comptime KHR_VIDEO_QUEUE_EXTENSION_NAME = (
-    "VK_KHR_video_queue".as_c_string_span()
-)
+comptime KHR_VIDEO_QUEUE_EXTENSION_NAME = "VK_KHR_video_queue".as_c_string_span()
 comptime KHR_VIDEO_DECODE_QUEUE_EXTENSION_NAME = (
     "VK_KHR_video_decode_queue".as_c_string_span()
 )
@@ -154,9 +148,7 @@ comptime KHR_VIDEO_DECODE_H264_EXTENSION_NAME = (
 comptime AMD_TEXTURE_GATHER_BIAS_LOD_EXTENSION_NAME = (
     "VK_AMD_texture_gather_bias_lod".as_c_string_span()
 )
-comptime AMD_SHADER_INFO_EXTENSION_NAME = (
-    "VK_AMD_shader_info".as_c_string_span()
-)
+comptime AMD_SHADER_INFO_EXTENSION_NAME = "VK_AMD_shader_info".as_c_string_span()
 comptime AMD_EXTENSION_44_EXTENSION_NAME = (
     "VK_AMD_extension_44".as_c_string_span()
 )
@@ -184,9 +176,7 @@ comptime NV_CORNER_SAMPLED_IMAGE_EXTENSION_NAME = (
 comptime NV_PRIVATE_VENDOR_INFO_EXTENSION_NAME = (
     "VK_NV_private_vendor_info".as_c_string_span()
 )
-comptime NV_EXTENSION_53_EXTENSION_NAME = (
-    "VK_NV_extension_53".as_c_string_span()
-)
+comptime NV_EXTENSION_53_EXTENSION_NAME = "VK_NV_extension_53".as_c_string_span()
 comptime KHR_MULTIVIEW_EXTENSION_NAME = "VK_KHR_multiview".as_c_string_span()
 comptime IMG_FORMAT_PVRTC_EXTENSION_NAME = (
     "VK_IMG_format_pvrtc".as_c_string_span()
@@ -390,9 +380,7 @@ comptime KHR_VARIABLE_POINTERS_EXTENSION_NAME = (
 comptime KHR_GET_DISPLAY_PROPERTIES_2_EXTENSION_NAME = (
     "VK_KHR_get_display_properties2".as_c_string_span()
 )
-comptime MVK_IOS_SURFACE_EXTENSION_NAME = (
-    "VK_MVK_ios_surface".as_c_string_span()
-)
+comptime MVK_IOS_SURFACE_EXTENSION_NAME = "VK_MVK_ios_surface".as_c_string_span()
 comptime MVK_MACOS_SURFACE_EXTENSION_NAME = (
     "VK_MVK_macos_surface".as_c_string_span()
 )
@@ -406,9 +394,7 @@ comptime EXT_QUEUE_FAMILY_FOREIGN_EXTENSION_NAME = (
 comptime KHR_DEDICATED_ALLOCATION_EXTENSION_NAME = (
     "VK_KHR_dedicated_allocation".as_c_string_span()
 )
-comptime EXT_DEBUG_UTILS_EXTENSION_NAME = (
-    "VK_EXT_debug_utils".as_c_string_span()
-)
+comptime EXT_DEBUG_UTILS_EXTENSION_NAME = "VK_EXT_debug_utils".as_c_string_span()
 comptime ANDROID_EXTERNAL_MEMORY_ANDROID_HARDWARE_BUFFER_EXTENSION_NAME = (
     "VK_ANDROID_external_memory_android_hardware_buffer".as_c_string_span()
 )
@@ -597,9 +583,7 @@ comptime AMD_MEMORY_OVERALLOCATION_BEHAVIOR_EXTENSION_NAME = (
 comptime EXT_VERTEX_ATTRIBUTE_DIVISOR_EXTENSION_NAME = (
     "VK_EXT_vertex_attribute_divisor".as_c_string_span()
 )
-comptime GGP_FRAME_TOKEN_EXTENSION_NAME = (
-    "VK_GGP_frame_token".as_c_string_span()
-)
+comptime GGP_FRAME_TOKEN_EXTENSION_NAME = "VK_GGP_frame_token".as_c_string_span()
 comptime EXT_PIPELINE_CREATION_FEEDBACK_EXTENSION_NAME = (
     "VK_EXT_pipeline_creation_feedback".as_c_string_span()
 )
@@ -1000,9 +984,7 @@ comptime NV_FRAGMENT_SHADING_RATE_ENUMS_EXTENSION_NAME = (
 comptime NV_RAY_TRACING_MOTION_BLUR_EXTENSION_NAME = (
     "VK_NV_ray_tracing_motion_blur".as_c_string_span()
 )
-comptime EXT_MESH_SHADER_EXTENSION_NAME = (
-    "VK_EXT_mesh_shader".as_c_string_span()
-)
+comptime EXT_MESH_SHADER_EXTENSION_NAME = "VK_EXT_mesh_shader".as_c_string_span()
 comptime NV_EXTENSION_330_EXTENSION_NAME = (
     "VK_NV_extension_330".as_c_string_span()
 )
@@ -1398,9 +1380,7 @@ comptime EXT_SHADER_MODULE_IDENTIFIER_EXTENSION_NAME = (
 comptime EXT_RASTERIZATION_ORDER_ATTACHMENT_ACCESS_EXTENSION_NAME = (
     "VK_EXT_rasterization_order_attachment_access".as_c_string_span()
 )
-comptime NV_OPTICAL_FLOW_EXTENSION_NAME = (
-    "VK_NV_optical_flow".as_c_string_span()
-)
+comptime NV_OPTICAL_FLOW_EXTENSION_NAME = "VK_NV_optical_flow".as_c_string_span()
 comptime EXT_LEGACY_DITHERING_EXTENSION_NAME = (
     "VK_EXT_legacy_dithering".as_c_string_span()
 )
@@ -1828,9 +1808,7 @@ comptime KHR_EXTENSION_608_EXTENSION_NAME = (
 comptime EXT_VERTEX_ATTRIBUTE_ROBUSTNESS_EXTENSION_NAME = (
     "VK_EXT_vertex_attribute_robustness".as_c_string_span()
 )
-comptime ARM_FORMAT_PACK_EXTENSION_NAME = (
-    "VK_ARM_format_pack".as_c_string_span()
-)
+comptime ARM_FORMAT_PACK_EXTENSION_NAME = "VK_ARM_format_pack".as_c_string_span()
 comptime NV_EXTENSION_611_EXTENSION_NAME = (
     "VK_NV_extension_611".as_c_string_span()
 )

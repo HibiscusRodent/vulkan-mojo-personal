@@ -274,8 +274,7 @@ struct BufferCollection(Copyable):
         self._set_buffer_collection_image_constraints = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkSetBufferCollectionImageConstraintsFUCHSIA"
-                .as_c_string_span(),
+                "vkSetBufferCollectionImageConstraintsFUCHSIA".as_c_string_span(),
             )
         ).bitcast[type_of(self._set_buffer_collection_image_constraints)]()[]
         self._set_buffer_collection_buffer_constraints = Ptr(

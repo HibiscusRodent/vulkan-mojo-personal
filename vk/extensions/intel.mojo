@@ -25,9 +25,7 @@ struct PerformanceQuery(Copyable):
     ) thin abi("C") -> Result
     var _cmd_set_performance_override: def(
         command_buffer: CommandBuffer,
-        p_override_info: Ptr[
-            PerformanceOverrideInfoINTEL, ImmUntrackedOrigin
-        ],
+        p_override_info: Ptr[PerformanceOverrideInfoINTEL, ImmUntrackedOrigin],
     ) thin abi("C") -> Result
     var _acquire_performance_configuration: def(
         device: Device,

@@ -478,9 +478,7 @@ struct AccelerationStructureGeometryDataKHR(ImplicitlyCopyable):
 
 struct IndirectExecutionSetInfoEXT(ImplicitlyCopyable):
     comptime _size = max(
-        size_of[
-            Ptr[IndirectExecutionSetPipelineInfoEXT, ImmUntrackedOrigin]
-        ](),
+        size_of[Ptr[IndirectExecutionSetPipelineInfoEXT, ImmUntrackedOrigin]](),
         size_of[Ptr[IndirectExecutionSetShaderInfoEXT, ImmUntrackedOrigin]](),
     )
     comptime _AlignType = UInt
@@ -527,9 +525,7 @@ struct IndirectCommandsTokenDataEXT(ImplicitlyCopyable):
         size_of[
             Ptr[IndirectCommandsVertexBufferTokenEXT, ImmUntrackedOrigin]
         ](),
-        size_of[
-            Ptr[IndirectCommandsIndexBufferTokenEXT, ImmUntrackedOrigin]
-        ](),
+        size_of[Ptr[IndirectCommandsIndexBufferTokenEXT, ImmUntrackedOrigin]](),
         size_of[
             Ptr[IndirectCommandsExecutionSetTokenEXT, ImmUntrackedOrigin]
         ](),
@@ -617,9 +613,7 @@ struct DescriptorDataEXT(ImplicitlyCopyable):
             count=size_of[Ptr[Sampler, ImmUntrackedOrigin]](),
         )
 
-    def __init__(
-        out self, value: Ptr[DescriptorImageInfo, ImmUntrackedOrigin]
-    ):
+    def __init__(out self, value: Ptr[DescriptorImageInfo, ImmUntrackedOrigin]):
         self._value = zero_init[Self._InnerType]()
         memcpy(
             dest=Ptr(to=self._value).bitcast[Byte](),
@@ -634,9 +628,7 @@ struct DescriptorDataEXT(ImplicitlyCopyable):
         memcpy(
             dest=Ptr(to=self._value).bitcast[Byte](),
             src=Ptr(to=value).bitcast[Byte](),
-            count=size_of[
-                Ptr[DescriptorAddressInfoEXT, ImmUntrackedOrigin]
-            ](),
+            count=size_of[Ptr[DescriptorAddressInfoEXT, ImmUntrackedOrigin]](),
         )
 
     def __init__(out self, value: DeviceAddress):

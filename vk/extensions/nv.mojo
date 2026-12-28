@@ -179,9 +179,7 @@ struct ShadingRateImage(Copyable):
         command_buffer: CommandBuffer,
         first_viewport: UInt32,
         viewport_count: UInt32,
-        p_shading_rate_palettes: Ptr[
-            ShadingRatePaletteNV, ImmUntrackedOrigin
-        ],
+        p_shading_rate_palettes: Ptr[ShadingRatePaletteNV, ImmUntrackedOrigin],
     ) thin abi("C")
     var _cmd_set_coarse_sample_order: def(
         command_buffer: CommandBuffer,
@@ -352,9 +350,7 @@ struct RayTracing(Copyable):
         device: Device,
         pipeline_cache: PipelineCache,
         create_info_count: UInt32,
-        p_create_infos: Ptr[
-            RayTracingPipelineCreateInfoNV, ImmUntrackedOrigin
-        ],
+        p_create_infos: Ptr[RayTracingPipelineCreateInfoNV, ImmUntrackedOrigin],
         p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
         p_pipelines: Ptr[Pipeline, MutUntrackedOrigin],
     ) thin abi("C") -> Result
@@ -456,8 +452,7 @@ struct RayTracing(Copyable):
         self._cmd_write_acceleration_structures_properties = Ptr(
             to=get_device_proc_addr(
                 device,
-                "vkCmdWriteAccelerationStructuresPropertiesNV"
-                .as_c_string_span(),
+                "vkCmdWriteAccelerationStructuresPropertiesNV".as_c_string_span(),
             )
         ).bitcast[
             type_of(self._cmd_write_acceleration_structures_properties)
@@ -2173,9 +2168,7 @@ struct OpticalFlow(Copyable):
     ) thin abi("C") -> Result
     var _create_optical_flow_session: def(
         device: Device,
-        p_create_info: Ptr[
-            OpticalFlowSessionCreateInfoNV, ImmUntrackedOrigin
-        ],
+        p_create_info: Ptr[OpticalFlowSessionCreateInfoNV, ImmUntrackedOrigin],
         p_allocator: Optional[Ptr[AllocationCallbacks, ImmUntrackedOrigin]],
         p_session: Ptr[OpticalFlowSessionNV, MutUntrackedOrigin],
     ) thin abi("C") -> Result
@@ -2219,8 +2212,7 @@ struct OpticalFlow(Copyable):
         self._get_physical_device_optical_flow_image_formats = Ptr(
             to=get_instance_proc_addr(
                 instance,
-                "vkGetPhysicalDeviceOpticalFlowImageFormatsNV"
-                .as_c_string_span(),
+                "vkGetPhysicalDeviceOpticalFlowImageFormatsNV".as_c_string_span(),
             )
         ).bitcast[
             type_of(self._get_physical_device_optical_flow_image_formats)
@@ -2418,9 +2410,7 @@ struct CooperativeVector(Copyable):
     var _cmd_convert_cooperative_vector_matrix: def(
         command_buffer: CommandBuffer,
         info_count: UInt32,
-        p_infos: Ptr[
-            ConvertCooperativeVectorMatrixInfoNV, ImmUntrackedOrigin
-        ],
+        p_infos: Ptr[ConvertCooperativeVectorMatrixInfoNV, ImmUntrackedOrigin],
     ) thin abi("C")
 
     def __init__[
@@ -2575,9 +2565,7 @@ struct LowLatency2(Copyable):
     var _set_latency_marker: def(
         device: Device,
         swapchain: SwapchainKHR,
-        p_latency_marker_info: Ptr[
-            SetLatencyMarkerInfoNV, ImmUntrackedOrigin
-        ],
+        p_latency_marker_info: Ptr[SetLatencyMarkerInfoNV, ImmUntrackedOrigin],
     ) thin abi("C")
     var _get_latency_timings: def(
         device: Device,

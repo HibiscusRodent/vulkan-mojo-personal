@@ -73,9 +73,7 @@ comptime PFN_vkFaultCallbackFunction = def(
 
 
 comptime PFN_vkDeviceMemoryReportCallbackEXT = def(
-    p_callback_data: Ptr[
-        DeviceMemoryReportCallbackDataEXT, ImmUntrackedOrigin
-    ],
+    p_callback_data: Ptr[DeviceMemoryReportCallbackDataEXT, ImmUntrackedOrigin],
     p_user_data: Ptr[NoneType, MutUntrackedOrigin],
 ) thin abi("C")
 
